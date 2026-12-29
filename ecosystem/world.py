@@ -16,9 +16,24 @@ CAUSES = ["starved", "poisoned", "burned", "eaten", "speared", "frozen"]
 STARVED, POISONED, BURNED, EATEN, SPEARED, FROZEN = range(6)
 SPECIES = ["grazer", "hunter"]
 ABILITIES = ["nothing", "memory", "learning", "hearing calls", "calling", "building", "pain", "perfect knowledge"]
-
 NATURAL = ABILITIES[:-1]       # the last one exists only as a test
 CALLS = [k for k, name in enumerate(SENSORS) if "call" in name]
+
+
+def _senses(*starts) -> list:
+    return [k for k, name in enumerate(SENSORS) if name.startswith(starts)]
+
+
+# Senses that fall silent in cells with the handicap gene
+SENSE_GROUPS = {
+    "hearing calls": CALLS,
+    "all senses": list(range(N_IN)),
+    "food senses": _senses("food", "sugar", "digestible", "berry", "learnt"),
+    "danger senses": _senses("rival scent", "rival left", "rival change", "vibration", "toxin",
+                             "light", "warmth", "pain"),
+    "company senses": _senses("own kind", "own structure", "rival structure", "rival call"),
+}
+ABILITIES += [name for name in SENSE_GROUPS if name not in ABILITIES]
 
 
 class World:
@@ -213,7 +228,9 @@ class World:
             if self.blocked[species]:
                 rows = np.flatnonzero(hunter == species)
                 s[np.ix_(rows, self.blocked[species])] = 0
-        s[np.ix_(np.flatnonzero(self._lack(i, "hearing calls")), CALLS)] = 0
+        if self.lacking in SENSE_GROUPS:
+            rows = np.flatnonzero(self.genes.handicap[i])
+            s[np.ix_(rows, SENSE_GROUPS[self.lacking])] = 0
         self.sensors[i] = s
         return s
 

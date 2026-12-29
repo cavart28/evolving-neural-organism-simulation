@@ -286,3 +286,20 @@ def test_slow_neurons_hold_on_to_the_past(rng):
     hidden = np.ones((2, CFG.max_neurons), np.float32)
     now, _ = think(g, np.zeros((2, N_IN), np.float32), hidden)
     assert now[0, 0] == 0 and now[1, 0] > 0.9
+
+
+def test_losing_a_group_of_senses_silences_only_that_group(rng):
+    from ecosystem.world import SENSE_GROUPS
+    g = [random_genomes(rng, 60, CFG, False), random_genomes(rng, 20, CFG, True)]
+    for x in g:
+        x.acuity[:] = 1
+        x.handicap[::2] = True
+    w = World(CFG, 0, g, reproduce=False, handicap="danger senses")
+    w.step()
+    i = np.flatnonzero(w.alive)
+    lost, group = w.genes.handicap[i], SENSE_GROUPS["danger senses"]
+    others = np.setdiff1d(np.arange(w.sensors.shape[1]), group)
+    seen = w.sensors[i]
+    assert not seen[lost][:, group].any()
+    assert seen[~lost][:, group].any()
+    assert (seen[lost][:, others].any(0) == seen[~lost][:, others].any(0)).all()
