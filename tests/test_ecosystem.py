@@ -150,3 +150,14 @@ def test_nests_serve_the_family_only(rng):
         w.genes.hue[0] = 0.0
         wounds.append(w._fight()[0][0])
     assert wounds[0] < wounds[1] / 2
+
+
+def test_scent_pulses_average_to_steady_scent(rng):
+    from ecosystem.water import Water
+    water, pos = Water(CFG, rng), rng.uniform(0, CFG.size, (50, 2))
+    strength = []
+    for water.clock in range(CFG.pulse_period):
+        strength.append(water.smelling(pos))
+    strength = np.array(strength)
+    assert (strength == 0).any(0).all()             # every region goes quiet at times
+    np.testing.assert_allclose(strength.mean(0), 1, atol=0.05)

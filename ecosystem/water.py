@@ -14,6 +14,7 @@ DECAY = np.array([0.012] * N_MOL + [0.03, 0.02, 0.04, 0.04], np.float32)[:, None
 class Water(Environment):
     def __init__(self, cfg, rng):
         g = cfg.grid
+        self.clock = 0
         # Structures: built[0] is mud made by grazers, built[1] is web made by hunters.
         # Loose + built + carried material is constant.
         self.built = np.zeros((2, g, g), np.float32)
@@ -87,9 +88,26 @@ class Water(Environment):
             self.chem[m] += freed - caught
             self.bound[m] += caught - freed
 
+    def smelling(self, pos: np.ndarray) -> np.ndarray:
+        """Scent strength of food at pos. Pulses average to 1 over time, like steady scent."""
+        cfg = self.cfg
+        if not cfg.pulse_period:
+            return np.ones(len(pos), np.float32)
+        # Regions a quarter of the world wide pulse at different moments
+        region = np.floor(4 * pos / cfg.size).astype(int) % 4
+        phase = (region[:, 0] * 5 + region[:, 1] * 3) % 16 / 16
+        on = (self.clock / cfg.pulse_period + phase) % 1 < cfg.pulse_share
+        return on.astype(np.float32) / cfg.pulse_share
+
+    def _scent(self, pos: np.ndarray, amount: float) -> np.ndarray:
+        size = self.cfg.grid**2
+        return amount * np.bincount(self.tiles(pos), self.smelling(pos), size).reshape(
+            self.cfg.grid, self.cfg.grid)
+
     def _update_chemicals(self, scents):
         """scents: (grazer positions, hunter positions)."""
         cfg, c = self.cfg, self.chem
+        self.clock += 1
         if len(c) != N_FIELDS:                      # first call
             c = np.zeros((N_FIELDS, cfg.grid, cfg.grid), np.float32)
         index, weight = self.upstream
@@ -97,8 +115,8 @@ class Water(Environment):
         around = np.roll(c, 1, 1) + np.roll(c, -1, 1) + np.roll(c, 1, 2) + np.roll(c, -1, 2)
         c += DIFFUSION * (around - 4 * c) - DECAY * c
         c[VENT] += self._deposit(self.toxin_pos, cfg.vent_rate)
-        c[FOOD] += self._deposit(self.food_pos[self.food_alive & ~self.is_sugar], 0.1)
-        c[SUGAR] += self._deposit(self.food_pos[self.food_alive & self.is_sugar], 0.3)
+        c[FOOD] += self._scent(self.food_pos[self.food_alive & ~self.is_sugar], 0.1)
+        c[SUGAR] += self._scent(self.food_pos[self.food_alive & self.is_sugar], 0.3)
         if len(scents):
             c[GRAZER] += self._deposit(scents[0], 0.1)
             c[HUNTER] += self._deposit(scents[1], 0.3)

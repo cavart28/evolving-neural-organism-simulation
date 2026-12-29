@@ -15,6 +15,11 @@ class EcoConfig(Config):
     n_lights: int = 4
     n_toxin: int = 7
 
+    # Food and sugar give off scent in pulses: each region smells for a while, then goes
+    # quiet although the food is still there. Finding it then takes memory.
+    pulse_period: int = 240         # steps from one pulse to the next; 0 = steady scent
+    pulse_share: float = 0.3        # share of the time a region smells
+
     # Populations: grazers eat food, sugar and molecules; hunters eat grazers
     max_grazers: int = 500
     max_hunters: int = 180
