@@ -25,12 +25,12 @@ Four lineages with evolving brain size and four locked at 3 neurons, 40,000 step
 * Growable brains did no better, and on average worse. With four lineages each and this much
   spread, "worse" is not established either.
 * Hunter brains grew to 4 to 8 neurons in three of four lineages, with no visible benefit.
-  Grazers stayed at 1.5 to 5.
+  Grazers ended at 1.5 to 5 (one lineage peaked near 10).
 * Brains do improve greatly on random ones (grazers 6 to 14 times the food), but most of it
   comes within the first 10,000 steps. After that there is no steady progress.
 * Removing memory changes little. Switching off lifetime learning does not hurt, and raises
   grazer food in three of four lineages.
-* Hunters needed the extinction guard in six of eight runs, so their results are weaker evidence.
+* Hunters needed the extinction guard in seven of eight runs (5 to 517 cells added), so their results are weaker evidence.
 
 Likely reason: the senses already point left or right to everything important, so a cell can
 react well with very few neurons. Smarter cells need problems that a reflex cannot solve.
