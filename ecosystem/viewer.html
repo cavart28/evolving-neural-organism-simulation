@@ -42,7 +42,7 @@ dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;margin
 <div class="row"><button id="play" aria-pressed="false">Pause</button><input type="range" id="scrub" min="0" value="0" aria-label="Position in clip">
 <select id="rate" aria-label="Playback speed"><option value="0.3">Slow</option><option value="1" selected>Normal</option><option value="2.5">Fast</option></select></div>
 <div class="row"><button id="follow" aria-pressed="false">Follow cell</button><button id="flow" aria-pressed="true">Currents</button><button id="scent" aria-pressed="true">Toxin products</button></div>
-<div class="key"><span><i style="background:#57c98a"></i>Grazer, green to violet by family</span><span><i style="background:#ff7a5c"></i>Hunter</span><span><i style="background:#fffbe0"></i>Food</span><span><i style="background:#fffbe0;border-radius:0;transform:rotate(45deg) scale(.8)"></i>Sugar</span><span><i style="background:#b04bd0"></i>Toxin</span><span><i style="background:#35d0d8"></i>Half-digested toxin</span><span><i style="background:#eee68f"></i>Burning light</span><span><i style="background:#8a5a3c;border-radius:0"></i>Mud wall, by grazers</span><span><i style="border:2px solid #ffd3c4"></i>Web, by hunters</span><span>Brown pellet: carried material.</span><span>Front spine: spike. Thick rim: armour</span></div>
+<div class="key"><span><i style="background:#57c98a"></i>Grazer, green to violet by family</span><span><i style="background:#ff7a5c"></i>Hunter</span><span><i style="background:#fffbe0"></i>Food</span><span><i style="background:#fffbe0;border-radius:0;transform:rotate(45deg) scale(.8)"></i>Sugar</span><span><i style="background:#b04bd0"></i>Toxin</span><span><i style="background:#35d0d8"></i>Half-digested toxin</span><span><i style="background:#eee68f"></i>Burning light</span><span><i style="background:#8a5a3c;border-radius:0"></i>Mud wall, by grazers</span><span><i style="border:2px solid #ffd3c4"></i>Web, by hunters</span><span>Brown pellet: carried material.</span><span>White ring: calling.</span><span>Front spine: spike. Thick rim: armour</span></div>
 <div><h3>What its enzymes can do</h3><svg id="mol" role="img" aria-label="Molecules and the reactions this cell can perform"></svg><small>Each molecule is a ring with up to three groups. Vents release the full one. Arrows are this cell’s enzymes, thicker when stronger. <span style="color:#d58bee">Violet</span> molecules are toxic.</small></div></div>
 <div><div><h3 id="who">Cell</h3><small id="note" aria-live="polite"></small></div>
 <dl id="facts"></dl>
@@ -135,7 +135,7 @@ function drawStructures(f, at, seen) {        // mud: solid brown blocks; web: p
   g.globalAlpha = 1;
 }
 const tint = id => clip.hunter[id] ? (345+45*clip.hue[id])%360 : 85+190*clip.hue[id];
-function drawCell(x, y, a, id, energy, thrust, turn, strike, alpha, on, load) {
+function drawCell(x, y, a, id, energy, thrust, turn, strike, alpha, on, load, call) {
   const [, spike, armour] = clip.body[id], hunter = clip.hunter[id], h = tint(id);
   g.save(); g.translate(x,y); g.rotate(a); g.globalAlpha = alpha; if (hunter) g.scale(1.45,1.45);
   const beat = wave*(2+10*thrust)+clip.hue[id]*40, amp = .15+.5*thrust;
@@ -148,6 +148,7 @@ function drawCell(x, y, a, id, energy, thrust, turn, strike, alpha, on, load) {
   g.strokeStyle = `hsl(${h} 70% 88%)`; g.lineWidth = .15+.55*armour; g.stroke();
   g.beginPath(); g.arc(-.3,0,.2+.5*energy,0,TAU); g.fillStyle = `hsl(${h} 60% 20%)`; g.fill();
   if (load > .05) { g.beginPath(); g.arc(.75,0,.25+.5*load,0,TAU); g.fillStyle = '#b98359'; g.fill(); g.strokeStyle = '#4a2f1f'; g.lineWidth = .12; g.stroke(); }
+  if (call > .3) { const q = (wave*1.5+clip.hue[id]*7)%1; g.beginPath(); g.arc(0,0,2.2+4*q,0,TAU); g.strokeStyle = `rgba(255,255,255,${(1-q)*call})`; g.lineWidth = .22; g.stroke(); }
   if (on) { g.beginPath(); g.arc(0,0,3.8,0,TAU); g.strokeStyle = '#fff'; g.lineWidth = .3; g.stroke(); }
   g.restore();
 }
@@ -183,7 +184,7 @@ function drawDish() {
   const C = clip.cells, next = clip.index[f+1];
   for (const [id,i] of clip.index[f]) {
     const [x,y,a,al] = pose(id,i,next,t), [px,py] = at(x,y); if (!seen(px,py)) continue;
-    const m = i*nAct+nIn+nH; drawCell(px,py,a,id,clip.energy[i]/255,Math.max(0,clip.nets[m]/127),clip.nets[m+1]/127,Math.max(0,clip.nets[m+2]/127),al,id===sel,clip.load[i]/255);
+    const m = i*nAct+nIn+nH; drawCell(px,py,a,id,clip.energy[i]/255,Math.max(0,clip.nets[m]/127),clip.nets[m+1]/127,Math.max(0,clip.nets[m+2]/127),al,id===sel,clip.load[i]/255,clip.nets[m+4]/127);
   }
 }
 function pose(id, i, next, t) {

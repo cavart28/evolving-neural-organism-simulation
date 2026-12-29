@@ -40,3 +40,7 @@ runs/inert[1-4]/*
 !runs/build[1-4]/config.json
 !runs/inert[1-4]/history.csv
 !runs/inert[1-4]/config.json
+# Experiment tables
+!runs/exp*/
+runs/exp*/*
+!runs/exp*/experiment.json

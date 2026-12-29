@@ -1,4 +1,4 @@
-"""Command line:  python -m ecosystem train | evaluate | compare | view"""
+"""Command line:  python -m ecosystem train | evaluate | compare | experiment | view"""
 import argparse
 import csv
 import json
@@ -12,6 +12,7 @@ import numpy as np
 from .arena import tournament
 from .chemistry import ENERGY, NAMES, TOXICITY
 from .config import EcoConfig
+from .experiment import CONDITIONS, experiment, without
 from .genome import MOTORS, SENSORS, Genomes
 from .recorder import EcoClip
 from .world import SPECIES, World
@@ -26,8 +27,7 @@ def train(args):
     cfg = EcoConfig()
     if args.fixed_brains:
         cfg = replace(cfg, neuron_change=0.0)
-    if args.inert_structures:
-        cfg = replace(cfg, structure_effect=0.0)
+    cfg = replace(cfg, **CONDITIONS[args.condition])
     world = World(cfg, args.seed)
     marks = {0, args.steps // 4, args.steps // 2, args.steps}
     snapshots, clips, clip, rows = {}, [], None, []
@@ -64,6 +64,13 @@ def train(args):
     log.info("Saved run to %s", out)
 
 
+def load_config(run: Path) -> EcoConfig:
+    """The settings a run was made with."""
+    saved = json.loads((run / "config.json").read_text())
+    saved.pop("seed")
+    return EcoConfig(**{k: tuple(v) if isinstance(v, list) else v for k, v in saved.items()})
+
+
 def load_snapshots(path: Path) -> dict:
     """step -> [grazer genomes, hunter genomes]"""
     data = np.load(path)
@@ -74,13 +81,15 @@ def load_snapshots(path: Path) -> dict:
         for s in steps}
 
 
-def without(g: Genomes, what: str) -> Genomes:
-    """The same genomes with one ability removed."""
-    if what == "memory":
-        return replace(g, w_rec=np.zeros_like(g.w_rec))
-    if what == "learning":
-        return replace(g, body=g.body * np.array([1, 1, 1, 0], np.float32))
-    raise ValueError(what)
+def run_experiment(args):
+    """Evolve the full world and its controls from several seeds, then test abilities."""
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    seeds = range(args.first_seed, args.first_seed + args.seeds)
+    rows = experiment(args.conditions, seeds, args.steps, args.worlds, args.workers)
+    (out / "experiment.json").write_text(json.dumps(
+        {"steps": args.steps, "worlds": args.worlds, "runs": rows}, indent=1))
+    log.info("Saved %d runs to %s", len(rows), out / "experiment.json")
 
 
 def evaluate(args):
@@ -94,7 +103,7 @@ def evaluate(args):
     for ability in ("memory", "learning"):
         pairs[f"grazers without {ability}"] = (without(grazers, ability), hunters)
         pairs[f"hunters without {ability}"] = (grazers, without(hunters, ability))
-    result = tournament(EcoConfig(), pairs, args.worlds, args.workers)
+    result = tournament(load_config(out), pairs, args.worlds, args.workers)
     names = ("food", "eaten", "kills")
     for k, (m, e) in result.items():
         log.info("%-26s food per grazer %5.1f ±%.1f   grazers eaten %3.0f%%   "
@@ -153,8 +162,8 @@ def main():
     t.add_argument("--frames", type=int, default=240, help="frames per recorded clip")
     t.add_argument("--log-every", type=int, default=1000)
     t.add_argument("--fixed-brains", action="store_true", help="brain size cannot evolve")
-    t.add_argument("--inert-structures", action="store_true",
-                   help="control: cells can build, but structures do nothing")
+    t.add_argument("--condition", choices=CONDITIONS, default="everything",
+                   help="a control world that lacks one feature")
     t.set_defaults(run=train)
     e = sub.add_parser("evaluate", help="contests between brains from different moments")
     e.add_argument("--worlds", type=int, default=12)
@@ -165,6 +174,14 @@ def main():
     c.add_argument("--worlds", type=int, default=3)
     c.add_argument("--workers", type=int, default=4)
     c.set_defaults(run=compare)
+    x = sub.add_parser("experiment", help="full world against controls, several seeds")
+    x.add_argument("--conditions", nargs="+", choices=CONDITIONS, default=list(CONDITIONS))
+    x.add_argument("--seeds", type=int, default=5)
+    x.add_argument("--first-seed", type=int, default=1)
+    x.add_argument("--steps", type=int, default=12_000)
+    x.add_argument("--worlds", type=int, default=3)
+    x.add_argument("--workers", type=int, default=4)
+    x.set_defaults(run=run_experiment)
     v = sub.add_parser("view", help="build the HTML viewer")
     v.set_defaults(run=view)
     args = p.parse_args()

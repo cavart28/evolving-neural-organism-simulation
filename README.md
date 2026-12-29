@@ -43,7 +43,12 @@ Both can collect material and build structures. Results, including failures, are
     python -m ecosystem --out runs/eco view                          # writes viewer.html
     python -m ecosystem --out runs/cmp compare runs/a runs/b         # contests between runs
 
-Controls: `train --fixed-brains` (brain size cannot evolve) and `train --inert-structures`.
+Cells also shelter in nests that only serve their family, call to each other, and can learn by
+trial and error. Food scent comes and goes. To test whether each of these matters:
+
+    python -m ecosystem --out runs/exp experiment                    # full world and controls
+
+Single controls: `train --fixed-brains` or `train --condition "steady scent"`.
 
 ## Files
 In `microbe/`: `config.py` every parameter · `brain.py` network and mutation · `environment.py` water, food,
