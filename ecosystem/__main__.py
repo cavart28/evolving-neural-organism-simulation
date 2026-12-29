@@ -12,7 +12,7 @@ import numpy as np
 from .arena import tournament
 from .chemistry import ENERGY, NAMES, TOXICITY
 from .config import EcoConfig
-from .experiment import CONDITIONS, experiment, report, selection, senses, without
+from .experiment import CONDITIONS, experiment, report, rivalry, selection, senses, without
 from .genome import MOTORS, SENSORS, Genomes
 from .recorder import EcoClip
 from .world import ABILITIES, NATURAL, SPECIES, World
@@ -117,6 +117,20 @@ def run_senses(args):
     kept = senses(args.condition, seeds, args.steps, args.workers)
     (out / f"senses {args.condition}.json".replace(" ", "_")).write_text(
         json.dumps({"steps": args.steps, "acuity": kept}, indent=1))
+
+
+def run_rivalry(args):
+    """Do lineages that evolved with a feature beat lineages that evolved without it?"""
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    def save(shares):
+        (out / "rivalry.json").write_text(json.dumps(
+            {"steps": args.steps, "worlds": args.worlds, "test_steps": args.test_steps,
+             "share_of_full_world": shares}, indent=1))
+
+    seeds = range(args.first_seed, args.first_seed + args.seeds)
+    rivalry(args.controls, seeds, args.steps, args.worlds, args.test_steps, args.workers, save)
 
 
 def run_report(args):
@@ -232,6 +246,15 @@ def main():
     k.add_argument("--steps", type=int, default=12_000)
     k.add_argument("--workers", type=int, default=4)
     k.set_defaults(run=run_senses)
+    r = sub.add_parser("rivalry", help="lineages with a feature against lineages without it")
+    r.add_argument("--controls", nargs="+", choices=CONDITIONS, required=True)
+    r.add_argument("--seeds", type=int, default=8)
+    r.add_argument("--first-seed", type=int, default=61)
+    r.add_argument("--steps", type=int, default=12_000)
+    r.add_argument("--test-steps", type=int, default=1500)
+    r.add_argument("--worlds", type=int, default=6)
+    r.add_argument("--workers", type=int, default=4)
+    r.set_defaults(run=run_rivalry)
     sub.add_parser("report", help="summarise an experiment").set_defaults(run=run_report)
     v = sub.add_parser("view", help="build the HTML viewer")
     v.set_defaults(run=view)

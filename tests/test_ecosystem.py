@@ -37,7 +37,7 @@ def test_enzyme_chain_turns_toxin_into_food():
 
 
 def test_new_neuron_does_not_change_behaviour(rng):
-    cfg = replace(CFG, neuron_change=0.5, mutation_rate=0)
+    cfg = replace(CFG, neuron_change=0.5, wire_change=0.0, pace_sd=0.0, mutation_rate=0)
     parents = random_genomes(rng, 60, cfg, False)
     children = mutate(rng, parents[np.arange(60)], cfg)
     grown = children.size == cfg.start_neurons + 1
@@ -267,3 +267,22 @@ def test_senses_can_be_gained_and_lost(rng):
     after = g.acuity > 0
     assert (before & ~after).any() and (~before & after).any()
     assert g.acuity.min() >= 0 and g.acuity.max() <= 1
+
+
+def test_wiring_changes_but_does_not_grow_by_itself(rng):
+    g = random_genomes(rng, 400, CFG, False)
+    first, before = g.wires.mean(), (g.w_in[:, 0, :-1] != 0)
+    for _ in range(20):
+        g = mutate(rng, g[np.arange(400)], replace(CFG, neuron_change=0.0, sense_gain=0.0,
+                                                  sense_sd=0.0))
+    after = g.w_in[:, 0, :-1] != 0
+    assert (before & ~after).any() and (~before & after).any()
+    assert abs(g.wires.mean() - first) < 0.15 * first
+
+
+def test_slow_neurons_hold_on_to_the_past(rng):
+    g = random_genomes(rng, 2, replace(CFG, start_neurons=1), False)
+    g.w_in[:], g.w_rec[:], g.pace[0], g.pace[1] = 0, 0, 1.0, 0.05
+    hidden = np.ones((2, CFG.max_neurons), np.float32)
+    now, _ = think(g, np.zeros((2, N_IN), np.float32), hidden)
+    assert now[0, 0] == 0 and now[1, 0] > 0.9

@@ -211,3 +211,21 @@ time. Its predictions 1 and 2 are tested together with round 11, in the world wi
 senses, on the same eight lineages. An ability counts with at least seven of eight lineages on
 the same side and a mean more than two standard errors from 0.5. Prediction 3 of round 10 is
 only tested if building turns out to pay.
+
+## Round 12: evolving wiring and slow neurons
+So far every neuron was connected to every sense, neuron and motor. Now the connections evolve:
+they are gained and lost equally often and cost energy. Each neuron also has a heritable pace.
+A slow neuron renews only part of its activity per step, and so holds on to the past.
+
+Lineages from the full world meet lineages that evolved with full wiring, or with only fast
+neurons, in one world, starting half and half (`python -m ecosystem rivalry`, `runs/exp7`).
+Eight pairs. The criterion is seven of eight pairs on one side and a mean more than two
+standard errors from 0.5. The pairs are independent lineages, so luck during evolution counts
+as noise. Full wiring pays for all its connections in this contest, so a win of evolved wiring
+may come from thrift rather than from better decisions.
+
+Predictions, written down before the run:
+
+1. Evolved wiring beats full wiring in both species.
+2. Lineages with slow neurons beat lineages with only fast neurons in grazers, as scent pulses
+   make memory useful.

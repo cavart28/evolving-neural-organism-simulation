@@ -47,6 +47,16 @@ class EcoConfig(Config):
     berry_harm: float = 5.0
     berry_swap: float = 1000.0      # mean steps between swaps; 0 = never, a control
 
+    # Wiring: which neurons, senses and motors are connected evolves too. On average as many
+    # connections are gained as lost, so brains only get complex if that pays.
+    evolving_wiring: bool = True    # False: everything is connected to everything, for free
+    start_wiring: float = 0.4       # share of all connections that the first cells have
+    wire_change: float = 1.0        # connections gained, and lost, per division, on average
+    wire_cost: float = 0.0001       # energy per connection per step
+    evolving_pace: bool = True      # False: every neuron forgets its past activity at once
+    pace_sd: float = 0.15           # mutation size of the pace, relative
+    slowest_pace: float = 0.02      # share of its activity that the slowest neuron renews per step
+
     # Senses: each cell has only some of them. A sense has an acuity (0 = missing, 1 = perfect):
     # sharper senses are less noisy but cost more energy.
     evolving_senses: bool = True    # False: every cell has every sense, perfect and free

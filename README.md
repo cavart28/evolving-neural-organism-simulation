@@ -48,6 +48,9 @@ taste, since two kinds of berries keep swapping between food and poison. Cold wa
 energy, nests keep cells warm, and pain lingers and teaches. Food scent comes and goes. To test whether each of these matters:
 
     python -m ecosystem --out runs/exp experiment                    # full world and controls
+    python -m ecosystem --out runs/exp selection                     # abilities, within one world
+    python -m ecosystem --out runs/exp senses                        # which senses are kept?
+    python -m ecosystem --out runs/exp rivalry --controls "full wiring" "fast neurons"
 
 Single controls: `train --fixed-brains` or `train --condition "steady scent"`.
 

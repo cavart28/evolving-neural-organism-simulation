@@ -319,7 +319,8 @@ class World:
         if not len(i):
             return
         genes, hunter = self.genes[i], self.is_hunter[i]
-        self.hidden[i[self._lack(i, "memory")]] = 0
+        forgetful = self._lack(i, "memory")
+        self.hidden[i[forgetful]], genes.pace[forgetful] = 0, 1
         self.hidden[i], self.motors[i] = think(genes, self._sense(i), self.hidden[i])
         thrust, strike = np.maximum(self.motors[i, 0], 0), np.maximum(self.motors[i, 2], 0)
         speed, spike, armour = genes.body.T[:3]
@@ -350,6 +351,7 @@ class World:
                   + cfg.armour_cost * armour + cfg.strike_cost * strike * spike
                   + work + cfg.call_cost * call
                   + cfg.evolving_senses * cfg.sense_cost * genes.acuity.sum(1)
+                  + cfg.evolving_wiring * cfg.wire_cost * genes.wires
                   + cfg.enzyme_cost * genes.enzymes.sum((1, 2)))
 
         # Feeding (grazers) and chemistry (everyone)
@@ -412,6 +414,8 @@ class World:
             row[f"{name}s"] = len(live)
             row[f"{name}_generation"] = self.generation[live].mean() if len(live) else 0
             row[f"{name}_neurons"] = g.size.mean() if len(live) else 0
+            row[f"{name}_wires"] = g.wires.mean() if len(live) else 0
+            row[f"{name}_pace"] = g.pace[g.active].mean() if len(live) else 0
             row[f"{name}_senses"] = (g.acuity > 0).sum(1).mean() if len(live) else 0
             for k, trait in enumerate(("speed", "spike", "armour", "learning", "pain")):
                 row[f"{name}_{trait}"] = g.body[:, k].mean() if len(live) else 0

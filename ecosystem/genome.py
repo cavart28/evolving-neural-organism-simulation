@@ -39,6 +39,7 @@ class Genomes:
     w_rec: np.ndarray       # [n, neurons, neurons]: memory
     w_out: np.ndarray       # [n, motors, neurons + 1]
     active: np.ndarray      # [n, neurons]: which neurons exist
+    pace: np.ndarray        # [n, neurons]: 1 = reacts at once .. 0.02 = slow, holds on to the past
     body: np.ndarray        # [n, 5]: speed, spike length, armour, learning rate, pain sensitivity
     acuity: np.ndarray      # [n, sensors]: 0 = lacks this sense .. 1 = perfect
     enzymes: np.ndarray     # [n, molecule, site]: activity 0..1
@@ -59,6 +60,13 @@ class Genomes:
         return {f.name: getattr(self, f.name).copy() for f in fields(self)}
 
     @property
+    def wires(self) -> np.ndarray:
+        """Working connections per cell. A connection to a missing sense does not count."""
+        senses = (self.w_in[:, :, :-1] != 0) & (self.acuity[:, None, :] > 0)
+        return (senses.sum((1, 2)) + (self.w_rec != 0).sum((1, 2))
+                + (self.w_out[:, :, :-1] != 0).sum((1, 2)))
+
+    @property
     def size(self) -> np.ndarray:
         return self.active.sum(1)
 
@@ -66,6 +74,7 @@ class Genomes:
 def empty(n: int, cfg: EcoConfig) -> Genomes:
     h, z = cfg.max_neurons, lambda *s: np.zeros(s, np.float32)
     return Genomes(z(n, h, N_IN + 1), z(n, h, h), z(n, N_OUT, h + 1), np.zeros((n, h), bool),
+                   np.ones((n, h), np.float32),
                    z(n, 5), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool))
 
 
@@ -82,6 +91,11 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
     g.w_in[:] = rng.normal(0, 0.7, g.w_in.shape)
     g.w_rec[:] = rng.normal(0, 0.7, g.w_rec.shape)
     g.w_out[:] = rng.normal(0, 0.7, g.w_out.shape)
+    if cfg.evolving_wiring:                 # a weight of exactly 0 means: not connected
+        for w in (g.w_in[:, :, :-1], g.w_rec, g.w_out[:, :, :-1]):
+            w *= rng.random(w.shape) < cfg.start_wiring
+    if cfg.evolving_pace:
+        g.pace[:] = np.exp(rng.uniform(np.log(0.1), 0, g.pace.shape))
     g.active[:, :cfg.start_neurons] = True
     g.body[:] = (1.0, 0.7, 0, 0, 0) if hunter else (1.0, 0, 0, 0, 0)
     g.body[:, [LEARNING, PAIN]] = rng.random((n, 2))
@@ -92,11 +106,36 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
     return g
 
 
+def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
+    """Gain and lose a few connections. Both are equally likely."""
+    a = g.active
+    parts = [(g.w_in[:, :, :-1], a[:, :, None]), (g.w_rec, a[:, :, None] & a[:, None, :]),
+             (g.w_out[:, :, :-1], a[:, None, :])]
+    there = [w != 0 for w, _ in parts]
+    absent = [(w == 0) & allowed for w, allowed in parts]
+    n_there = sum(x.sum((1, 2)) for x in there)
+    n_absent = sum(x.sum((1, 2)) for x in absent)
+    # A brain with few connections left loses fewer, and a full one gains fewer
+    lose = (cfg.wire_change / np.maximum(n_there, 1))[:, None, None]
+    gain = (cfg.wire_change / np.maximum(n_absent, 1))[:, None, None]
+    for (w, _), old, free in zip(parts, there, absent):
+        dice = rng.random(w.shape)
+        w[old & (dice < lose)] = 0
+        new = free & (dice < gain)
+        w[new] = rng.normal(0, 0.5, new.sum())
+
+
 def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genomes:
     """parents must already be a copy (indexing with an array makes one)."""
     g, n = parents, len(parents)
     for w in (g.w_in, g.w_rec, g.w_out):
-        w += (rng.random(w.shape) < cfg.mutation_rate) * rng.normal(0, cfg.mutation_sd, w.shape)
+        change = rng.random(w.shape) < cfg.mutation_rate
+        if cfg.evolving_wiring:                         # missing connections stay missing
+            keep = w != 0
+            if w is not g.w_rec:
+                keep[:, :, -1] = True                   # the last column is the resting level
+            change &= keep
+        w += change * rng.normal(0, cfg.mutation_sd, w.shape)
 
     # One neuron more or one fewer, with equal probability
     dice = rng.random(n)
@@ -109,6 +148,7 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
             g.active[i, k] = True
             g.w_in[i, k] = g.w_in[i, j]
             g.w_rec[i, k] = g.w_rec[i, j]
+            g.pace[i, k] = g.pace[i, j]
             for w in (g.w_rec[i], g.w_out[i]):
                 w[:, j] /= 2
                 w[:, k] = w[:, j]
@@ -117,6 +157,12 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
         if len(have) > 1:
             g.active[i, rng.choice(have)] = False
     _silence_missing(g)
+
+    if cfg.evolving_wiring:
+        _rewire(rng, g, cfg)
+    if cfg.evolving_pace:
+        g.pace *= np.exp(rng.normal(0, cfg.pace_sd, g.pace.shape))
+        np.clip(g.pace, cfg.slowest_pace, 1, out=g.pace)
 
     g.body += rng.normal(0, cfg.body_sd, g.body.shape)
     np.clip(g.body, (0.4, 0, 0, 0, 0), (1.8, cfg.max_spike, 1, 1, 1), out=g.body)
@@ -142,6 +188,6 @@ def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray):
     drive = (g.w_in[:, :k, :-1] @ sensors[:, :, None])[:, :, 0] + g.w_in[:, :k, -1]
     drive += (g.w_rec[:, :k, :k] @ hidden[:, :k, None])[:, :, 0]
     now = np.zeros_like(hidden)
-    now[:, :k] = np.tanh(drive)
+    now[:, :k] = hidden[:, :k] + g.pace[:, :k] * (np.tanh(drive) - hidden[:, :k])
     motors = np.tanh((g.w_out[:, :, :k] @ now[:, :k, None])[:, :, 0] + g.w_out[:, :, -1])
     return now, motors

@@ -27,6 +27,8 @@ CONDITIONS = {
     "constant berries": {"berry_swap": 0.0},
     "no cold": {"cold_drain": 0.0},
     "no pain": {"pain": False},
+    "full wiring": {"evolving_wiring": False},
+    "fast neurons": {"evolving_pace": False},
     "all senses": {"evolving_senses": False},
 }
 
@@ -34,7 +36,7 @@ CONDITIONS = {
 def without(g: Genomes, what: str) -> Genomes:
     """The same genomes with one ability removed."""
     if what == "memory":
-        return replace(g, w_rec=np.zeros_like(g.w_rec))
+        return replace(g, w_rec=np.zeros_like(g.w_rec), pace=np.ones_like(g.pace))
     if what == "learning":
         body = g.body.copy()
         body[:, LEARNING] = 0
@@ -203,4 +205,44 @@ def senses(condition, seeds, steps, workers) -> dict:
             log.info("%-7s %-28s acuity %.2f   sharper than every phantom in %d of %d", species,
                      SENSORS[k], acuity[:, k].mean(), (acuity[:, k] > best_phantom).sum(),
                      len(lineages))
+    return out
+
+
+# ---- rivalry between lineages ---------------------------------------------------------
+def _rival(job) -> list:
+    """One species consists half of cells from each of two lineages, the other species as well.
+    Returns the share of the first lineage in both species after some generations."""
+    seed, first, second, steps = job
+    rng, mixed = np.random.default_rng(seed), []
+    for a, b in zip(first, second):
+        n = 200 if len(mixed) == 0 else 60
+        parts = [g[rng.choice(len(g), n // 2)] for g in (a, b)]
+        both = Genomes(*(np.concatenate([getattr(p, f.name) for p in parts])
+                         for f in fields(Genomes)))
+        both.handicap[:] = np.arange(n) >= n // 2       # used only as a label here
+        mixed.append(both)
+    world = World(EcoConfig(), 30_000 + seed, mixed)
+    for _ in range(steps):
+        world.step()
+    return [float(1 - world.genes.handicap[r[world.alive[r]]].mean()) for r in world.ranges]
+
+
+def rivalry(controls, seeds, steps, n_worlds, test_steps, workers, save) -> dict:
+    """Lineages from the full world against lineages that evolved without one feature."""
+    out = {}
+    with ProcessPoolExecutor(workers) as pool:
+        full = list(pool.map(_evolve, [("everything", s, steps) for s in seeds]))
+        for control in controls:
+            lacking = list(pool.map(_evolve, [(control, s, steps) for s in seeds]))
+            jobs = [(1000 * k + w, full[k], lacking[k], test_steps)
+                    for k in range(len(full)) for w in range(n_worlds)]
+            table = np.array(list(pool.map(_rival, jobs))).reshape(len(full), n_worlds, 2)
+            out[control] = {}
+            for s, species in enumerate(SPECIES):
+                x = table[:, :, s].mean(1)
+                out[control][species] = [round(float(v), 3) for v in x]
+                log.info("full world against %-13s %-7s share %.2f ±%.2f   pairs %s", control,
+                         species, x.mean(), x.std(ddof=1) / np.sqrt(len(x)),
+                         " ".join(f"{v:.2f}" for v in x))
+            save(out)
     return out
