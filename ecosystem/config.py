@@ -72,6 +72,10 @@ class EcoConfig(Config):
     binding: float = 0.04           # share of toxin caught per step by dense structure
     leak: float = 0.002             # share of caught toxin that escapes per step
 
+    # Signals: a short-lived chemical that cells release on purpose
+    signals: bool = True            # False: calling does nothing, for control experiments
+    call_cost: float = 0.01         # energy per step at full strength
+
     # Chemistry
     vent_rate: float = 1.0          # toxin molecules released per vent and step
     uptake: float = 0.10            # share of local molecules that pass through a cell per step

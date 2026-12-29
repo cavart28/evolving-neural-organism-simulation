@@ -19,8 +19,9 @@ SENSORS = [
     "loose material", "material left-right",
     "own structure", "own structure left-right",
     "rival structure", "rival structure left-right", "load",
+    "own kind call", "own kind call left-right", "rival call",
 ]
-MOTORS = ["thrust", "turn", "strike", "build"]
+MOTORS = ["thrust", "turn", "strike", "build", "call"]
 N_IN, N_OUT = len(SENSORS), len(MOTORS)
 SPEED, SPIKE, ARMOUR, LEARNING = 0, 1, 2, 3
 

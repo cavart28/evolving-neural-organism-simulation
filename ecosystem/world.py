@@ -10,7 +10,7 @@ import numpy as np
 from .chemistry import N_MOL, RELEASED, TOXICITY, metabolise
 from .config import EcoConfig
 from .genome import (ARMOUR, LEARNING, N_IN, N_OUT, SPEED, SPIKE, empty, mutate, random_genomes, think)
-from .water import FOOD, GRAZER, HUNTER, SUGAR, Water
+from .water import FOOD, GRAZER, GRAZER_CALL, HUNTER, HUNTER_CALL, SUGAR, Water
 
 CAUSES = ["starved", "poisoned", "burned", "eaten", "speared"]
 STARVED, POISONED, BURNED, EATEN, SPEARED = range(5)
@@ -167,7 +167,9 @@ class World:
         own, other = np.where(both, raw[-1], raw[-2]), np.where(both, raw[-2], raw[-1])
         smell = np.stack([raw[FOOD], raw[SUGAR], TOXICITY @ molecules,
                           (molecules * np.tile(taste, 2)).sum(0), rival, kin, raw[-4],
-                          raw[-3] / 4, own / 4, other / 4])
+                          raw[-3] / 4, own / 4, other / 4,
+                          np.where(both, raw[HUNTER_CALL], raw[GRAZER_CALL]),
+                          np.where(both, raw[GRAZER_CALL], raw[HUNTER_CALL])])
         smell = np.log1p(8 * smell)
         level = (smell[:, :n] + smell[:, n:]) / 2
         side = 4 * (smell[:, :n] - smell[:, n:])
@@ -181,7 +183,8 @@ class World:
                       level[6], side[6], feel[:, 0], feel[:, 1], spin,
                       self.energy[i] / self.divide_at[i], self.pain[i],
                       level[7], side[7], level[8], side[8], level[9], side[9],
-                      2 * self.load[i] / self.cfg.carry_max], 1)
+                      2 * self.load[i] / self.cfg.carry_max,
+                      level[10], side[10], level[11]], 1)
         s = np.clip(s, -3, 3).astype(np.float32)
         for species in (0, 1):
             if self.blocked[species]:
@@ -298,13 +301,19 @@ class World:
         self.pos[i] = (self.pos[i] + push[:, None] * np.stack([np.cos(a), np.sin(a)], 1)
                        + water.drift(self.pos[i])) % cfg.size
         work = self._build(i)
+        call = np.maximum(self.motors[i, 4], 0) * cfg.signals
+        for s in (0, 1):
+            k = hunter == s
+            water.call(s, self.pos[i[k]], call[k])
+            self.tally[f"{SPECIES[s]}_call"] += float(call[k].sum())
+            self.tally[f"{SPECIES[s]}_time"] += int(k.sum())
 
         # Costs of living
         base = np.where(hunter, cfg.hunter_base_cost, cfg.base_cost)
         upkeep = (base * (1 + self.age[i] / cfg.old_age) + cfg.move_cost * (thrust * speed)**2
                   + cfg.neuron_cost * genes.size + cfg.spike_cost * spike
                   + cfg.armour_cost * armour + cfg.strike_cost * strike * spike
-                  + work
+                  + work + cfg.call_cost * call
                   + cfg.enzyme_cost * genes.enzymes.sum((1, 2)))
 
         # Feeding (grazers) and chemistry (everyone)
@@ -374,6 +383,7 @@ class World:
             row[f"{name}_inside"] = inside.mean() if len(live) else 0
             home = inside & (self._kin_share(live) > 0.5)
             row[f"{name}_at_home"] = home.mean() if len(live) else 0
+            row[f"{name}_call"] = t[f"{name}_call"] / max(t[f"{name}_time"], 1)
             row[f"{name}_births"] = t[f"{name}_births"]
             row[f"{name}_displaced"] = t[f"{name}_displaced"]
             row[f"{name}_rescued"] = t[f"{name}_rescued"]

@@ -161,3 +161,14 @@ def test_scent_pulses_average_to_steady_scent(rng):
     strength = np.array(strength)
     assert (strength == 0).any(0).all()             # every region goes quiet at times
     np.testing.assert_allclose(strength.mean(0), 1, atol=0.05)
+
+
+def test_calls_are_heard_by_both_species(rng):
+    from ecosystem.genome import SENSORS
+    w, _ = _duel(rng, 1, 0)
+    s = CFG.max_grazers
+    w.water.call(0, w.pos[[0]], np.array([5.0]))
+    heard = w._sense(np.array([0, s]))
+    assert heard[0, SENSORS.index("own kind call")] > 0
+    assert heard[1, SENSORS.index("rival call")] > 0
+    assert heard[1, SENSORS.index("own kind call")] == 0

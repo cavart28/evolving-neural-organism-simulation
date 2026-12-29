@@ -5,10 +5,11 @@ from microbe.environment import Environment
 
 from .chemistry import N_MOL, TOXICITY, VENT
 
-FOOD, SUGAR, GRAZER, HUNTER = range(N_MOL, N_MOL + 4)       # field numbers after the molecules
-N_FIELDS = N_MOL + 4
-DIFFUSION = np.array([0.16] * N_MOL + [0.2] * 4, np.float32)[:, None, None]
-DECAY = np.array([0.012] * N_MOL + [0.03, 0.02, 0.04, 0.04], np.float32)[:, None, None]
+# Field numbers after the molecules. The calls are the signals of grazers and hunters.
+FOOD, SUGAR, GRAZER, HUNTER, GRAZER_CALL, HUNTER_CALL = range(N_MOL, N_MOL + 6)
+N_FIELDS = N_MOL + 6
+DIFFUSION = np.array([0.16] * N_MOL + [0.2] * 6, np.float32)[:, None, None]
+DECAY = np.array([0.012] * N_MOL + [0.03, 0.02, 0.04, 0.04, 0.12, 0.12], np.float32)[:, None, None]
 
 
 class Water(Environment):
@@ -98,6 +99,11 @@ class Water(Environment):
         phase = (region[:, 0] * 5 + region[:, 1] * 3) % 16 / 16
         on = (self.clock / cfg.pulse_period + phase) % 1 < cfg.pulse_share
         return on.astype(np.float32) / cfg.pulse_share
+
+    def call(self, species: int, pos: np.ndarray, strength: np.ndarray):
+        g = self.cfg.grid
+        self.chem[GRAZER_CALL + species] += np.bincount(
+            self.tiles(pos), strength, g * g).reshape(g, g)
 
     def _scent(self, pos: np.ndarray, amount: float) -> np.ndarray:
         size = self.cfg.grid**2
