@@ -97,12 +97,16 @@ def run_selection(args):
     """Cells with and without each ability compete in the same world."""
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    path = out / f"selection {args.condition}.json".replace(" ", "_")
+
+    def save(shares):
+        path.write_text(json.dumps({"steps": args.steps, "worlds": args.worlds,
+                                    "test_steps": args.test_steps,
+                                    "share_with_ability": shares}, indent=1))
+
     seeds = range(args.first_seed, args.first_seed + args.seeds)
-    shares = selection(args.condition, seeds, args.steps, args.worlds, args.test_steps,
-                       args.workers, args.abilities)
-    (out / f"selection {args.condition}.json".replace(" ", "_")).write_text(
-        json.dumps({"steps": args.steps, "worlds": args.worlds, "test_steps": args.test_steps,
-                    "share_with_ability": shares}, indent=1))
+    selection(args.condition, seeds, args.steps, args.worlds, args.test_steps, args.workers,
+              args.abilities, save)
 
 
 def run_senses(args):

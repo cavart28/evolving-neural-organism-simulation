@@ -205,3 +205,9 @@ Predictions, written down before the run:
 2. At least one sense is kept by one species and not by the other.
 3. Perfect knowledge wins clearly in grazers. If it does not, the brains fail to use what they
    know, and the problem is not the learning.
+
+Change of plan before any result was seen: round 10 was stopped because it would have run out of
+time. Its predictions 1 and 2 are tested together with round 11, in the world with evolving
+senses, on the same eight lineages. An ability counts with at least seven of eight lineages on
+the same side and a mean more than two standard errors from 0.5. Prediction 3 of round 10 is
+only tested if building turns out to pay.

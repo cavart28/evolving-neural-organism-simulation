@@ -3,9 +3,11 @@
 Every condition is evolved from several seeds. The final brains are then tested with one
 ability removed at a time, in their own kind of world and with equal bodies.
 """
+import hashlib
 import logging
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from dataclasses import replace
+from dataclasses import fields, replace
+from pathlib import Path
 
 import numpy as np
 
@@ -124,11 +126,25 @@ def report(runs: list) -> list:
 
 # ---- selection test ---------------------------------------------------------------
 def _evolve(job):
+    """Final genomes of both species. Kept on disk, so that several tests can share them."""
     condition, seed, steps = job
-    world = World(replace(EcoConfig(), **CONDITIONS[condition]), seed)
+    cfg = replace(EcoConfig(), **CONDITIONS[condition])
+    source = b"".join(p.read_bytes() for p in sorted(Path(__file__).parent.glob("*.py"))
+                      if p.name in ("config.py", "genome.py", "water.py", "world.py", "chemistry.py"))
+    key = hashlib.sha1(source + repr((cfg, seed, steps)).encode()).hexdigest()[:16]
+    path = Path("runs/lineages") / f"{key}.npz"
+    if path.exists():
+        with np.load(path) as f:
+            return [Genomes(**{x.name: f[f"{s}/{x.name}"] for x in fields(Genomes)})
+                    for s in SPECIES]
+    world = World(cfg, seed)
     while world.t < steps:
         world.step()
-    return [world.genes[r[world.alive[r]]] for r in world.ranges]
+    found = [world.genes[r[world.alive[r]]] for r in world.ranges]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, **{f"{s}/{k}": v for s, g in zip(SPECIES, found)
+                                 for k, v in g.as_dict().items()})
+    return found
 
 
 def _compete(job) -> list:
@@ -148,25 +164,26 @@ def _compete(job) -> list:
 
 
 def selection(condition, seeds, steps, n_worlds, test_steps, workers,
-              abilities=NATURAL) -> dict:
+              abilities=NATURAL, save=lambda table: None) -> dict:
     """ability -> species -> share per lineage. 0.5 means the ability does not matter."""
     with ProcessPoolExecutor(workers) as pool:
         lineages = list(pool.map(_evolve, [(condition, s, steps) for s in seeds]))
         log.info("Evolved %d lineages", len(lineages))
-        keys = [(a, k, w) for a in abilities for k in range(len(lineages))
-                for w in range(n_worlds)]
-        shares = pool.map(_compete, [(condition, 1000 * k + w, lineages[k], a, test_steps)
-                                     for a, k, w in keys])
-        table = np.array(list(shares)).reshape(len(abilities), len(lineages), n_worlds, 2)
-    out = {}
-    for a, ability in enumerate(abilities):
-        out[ability] = {}
-        for s, species in enumerate(SPECIES):
-            per_lineage = table[a, :, :, s].mean(1)
-            error = per_lineage.std(ddof=1) / np.sqrt(len(lineages))
-            out[ability][species] = [round(float(x), 3) for x in per_lineage]
-            log.info("%-14s %-7s share %.2f ±%.2f   lineages %s", ability, species,
-                     per_lineage.mean(), error, " ".join(f"{x:.2f}" for x in per_lineage))
+        out = {}
+        for ability in abilities:
+            jobs = [(condition, 1000 * k + w, lineages[k], ability, test_steps)
+                    for k in range(len(lineages)) for w in range(n_worlds)]
+            table = np.array(list(pool.map(_compete, jobs))).reshape(len(lineages), n_worlds, 2)
+            out[ability] = {}
+            for s, species in enumerate(SPECIES):
+                x = table[:, :, s].mean(1)
+                error = x.std(ddof=1) / np.sqrt(len(x))
+                same = max((x > 0.5).sum(), (x < 0.5).sum())
+                out[ability][species] = [round(float(v), 3) for v in x]
+                log.info("%-17s %-7s share %.2f ±%.2f %s lineages %s", ability, species, x.mean(),
+                         error, "*" if same >= len(x) - 1 and abs(x.mean() - 0.5) > 2 * error
+                         else " ", " ".join(f"{v:.2f}" for v in x))
+            save(out)
     return out
 
 
