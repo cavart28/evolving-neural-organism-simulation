@@ -37,10 +37,14 @@ class EcoConfig(Config):
     neuron_change: float = 0.05     # chance of gaining, and of losing, one per division
     neuron_cost: float = 0.0008     # energy per neuron per step
 
-    # Learning during life: output weights shift after rewards and pain
-    learning_step: float = 0.1
+    # Learning during life, by trial and error: a cell varies its actions slightly and keeps
+    # the variations that turned out better than what it has come to expect
+    learning: bool = True           # False: nobody learns, for control experiments
+    learning_step: float = 1.0
+    exploration: float = 0.3        # size of the variations at learning rate 1
     trace_decay: float = 0.9        # how long an action stays linked to what follows
-    forgetting: float = 0.998
+    expectation_rate: float = 0.02  # how fast the expected outcome adapts
+    forgetting: float = 0.9995
 
     # Body
     move_cost: float = 0.10

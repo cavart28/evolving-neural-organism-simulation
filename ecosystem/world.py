@@ -44,6 +44,7 @@ class World:
         self.hidden = np.zeros((n, cfg.max_neurons), np.float32)
         self.learned = np.zeros((n, N_OUT, cfg.max_neurons), np.float32)
         self.trace = np.zeros_like(self.learned)        # recent actions, awaiting their outcome
+        self.expected = np.zeros(n, np.float32)         # running average of outcomes
         self.sensors = np.zeros((n, N_IN), np.float32)
         self.motors = np.zeros((n, N_OUT), np.float32)
         self.before = np.zeros((n, 2), np.float32)      # last food and rival scent levels
@@ -64,7 +65,7 @@ class World:
         self.generation[slots] = generation
         self.angle[slots] = self.rng.uniform(-np.pi, np.pi, n)
         for a in (self.age, self.kills, self.hidden, self.motors, self.pain, self.before,
-                  self.learned, self.trace):
+                  self.learned, self.trace, self.expected):
             a[slots] = 0
 
     def _drop_load(self, slots):
@@ -262,13 +263,23 @@ class World:
         gain[hunters] = cfg.digest * bites * scale
         return wound, gain, killer
 
+    def _explore(self, i):
+        """Vary the motors a little. Cells with learning rate 0 do not vary."""
+        size = self.cfg.exploration * np.abs(self.genes.body[i, LEARNING]) * self.cfg.learning
+        variation = size[:, None] * self.rng.normal(0, 1, (len(i), N_OUT))
+        self.trace[i] = (self.cfg.trace_decay * self.trace[i]
+                         + variation[:, :, None] * self.hidden[i][:, None, :])
+        self.motors[i] = np.clip(self.motors[i] + variation, -1, 1)
+
     def _learn(self, i, outcome):
-        """Strengthen (or weaken) the output weights behind recent actions, by their outcome.
-        The heritable learning rate starts at 0 and may become positive or negative."""
+        """Reinforce recent variations if things went better than expected, weaken them if
+        worse. The heritable learning rate starts at 0 and may become positive or negative."""
         cfg = self.cfg
-        self.trace[i] = (cfg.trace_decay * self.trace[i]
-                         + self.motors[i][:, :, None] * self.hidden[i][:, None, :])
-        rate = cfg.learning_step * self.genes.body[i, LEARNING] * outcome
+        if not cfg.learning:
+            return
+        surprise = outcome - self.expected[i]
+        self.expected[i] += cfg.expectation_rate * surprise
+        rate = cfg.learning_step * self.genes.body[i, LEARNING] * surprise
         self.learned[i] = np.clip(cfg.forgetting * self.learned[i]
                                   + rate[:, None, None] * self.trace[i], -2, 2)
 
@@ -286,6 +297,7 @@ class World:
         genes, hunter = self.genes[i], self.is_hunter[i]
         self.hidden[i], self.motors[i] = think(genes, self._sense(i), self.hidden[i],
                                                self.learned[i])
+        self._explore(i)
         thrust, strike = np.maximum(self.motors[i, 0], 0), np.maximum(self.motors[i, 2], 0)
         speed, spike, armour, _ = genes.body.T
         spin = water.sample(water.spin[None], self.pos[i])[0]

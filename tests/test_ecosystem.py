@@ -172,3 +172,22 @@ def test_calls_are_heard_by_both_species(rng):
     assert heard[0, SENSORS.index("own kind call")] > 0
     assert heard[1, SENSORS.index("rival call")] > 0
     assert heard[1, SENSORS.index("own kind call")] == 0
+
+
+@pytest.mark.parametrize("rate, better", [(0.5, True), (-0.5, False), (0.0, None)])
+def test_learning_moves_behaviour_towards_reward(rng, rate, better):
+    """Reward turning left: positive learners turn left more, negative ones less."""
+    from ecosystem.genome import LEARNING
+    w = World(CFG, 0, [random_genomes(rng, 100, CFG, False), random_genomes(rng, 1, CFG, True)])
+    i = np.arange(100)
+    w.genes.body[i, LEARNING], w.genes.w_out[i] = rate, 0
+    x = rng.normal(size=(100, N_IN)).astype(np.float32)
+    for _ in range(400):
+        w.hidden[i], w.motors[i] = think(w.genes[i], x, w.hidden[i], w.learned[i])
+        planned = w.motors[i, 1].copy()
+        w._explore(i)
+        w._learn(i, w.motors[i, 1])
+    if better is None:
+        assert (planned == 0).all()
+    else:
+        assert (planned.mean() > 0.2) if better else (planned.mean() < -0.2)
