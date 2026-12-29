@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Microbe evolution</title>
+<meta name="claude:search" content="Artificial life simulation replay: single-celled organisms with small neural networks swim through currents, eat, avoid toxin and predators, divide and evolve. Compare four moments of evolution, scrub and zoom the dish, and click a cell to watch its brain working. Deep petrol microscope look, with charts of what evolution improved.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d3038;--deep:#092329;--ink:#eef6ee;--dim:#a9c6c1;--rule:#2a555c;--food:#c5e86c;--pos:#7cc7ff;--neg:#ff9a7a;--hit:#ff7d9c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,44px) max(4vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.deep{background:var(--deep)}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.05;font-weight:600;margin:0 0 6px}
+h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 8px}h3{font-size:18px;font-weight:600;margin:0}
+p{margin:0 0 14px;max-width:68ch}.dim{color:var(--dim)}small{font-size:14px;color:var(--dim)}
+button,select{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+select{background:var(--bg)}button:hover{border-color:var(--dim)}button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--food);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.5vw,36px);align-items:start}
+.stage>div{display:grid;gap:12px}
+#dish{width:100%;aspect-ratio:1;display:block;border-radius:18px;cursor:pointer;background:#123f49}
+#net{width:100%;height:390px;display:block}
+input[type=range]{flex:1 1 160px;accent-color:var(--food);height:44px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--dim)}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}dt{font-size:14px;color:var(--dim)}dd{margin:0;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.2em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.bar b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}.bar u{display:block;height:14px;background:var(--dim);border-radius:0 4px 4px 0}.bar.on u{background:var(--food)}
+.chart{position:relative}.chart svg{width:100%;height:190px;display:block;overflow:visible}.chart text{fill:var(--dim);font-size:13px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--deep);padding:3px 9px;border-radius:8px;font-size:14px;white-space:nowrap;display:none}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:5px 10px;text-align:right;border-bottom:1px solid var(--rule);font-weight:400}summary{cursor:pointer;min-height:44px;padding-top:10px}
+@media(max-width:820px){.stage,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.bar{grid-template-columns:7.5em minmax(0,1fr) 5.6em;font-size:14px}dd{font-size:19px}}
+</style></head><body>
+<header class="band" style="padding-bottom:0"><h1>Microbe evolution</h1>
+<p class="dim">Each cell steers with its own small neural network. Nothing scores them: those that eat enough divide, and their offspring inherit a slightly altered brain.</p>
+<div class="row" id="stages" role="group" aria-label="Moment in evolution"></div></header>
+<main>
+<section class="band"><div class="stage">
+<div><canvas id="dish" role="img" aria-label="Replay of cells, food, toxin and predators in the dish. Click a cell to inspect it."></canvas>
+<div class="row"><button id="play" aria-pressed="false">Pause</button><input type="range" id="scrub" min="0" value="0" aria-label="Position in clip">
+<select id="rate" aria-label="Playback speed"><option value="0.3">Slow</option><option value="1" selected>Normal</option><option value="2.5">Fast</option></select></div>
+<div class="row"><button id="follow" aria-pressed="false">Follow cell</button><button id="flow" aria-pressed="true">Currents</button><button id="scent" aria-pressed="false">Predator scent</button></div>
+<div class="key"><span><i style="background:#fffbe0"></i>Food</span><span><i style="background:#b04bd0"></i>Toxin</span><span><i style="background:#ff6f61"></i>Predator</span><span><i style="background:#8fc3a4"></i>Lit water, where food grows</span><span>Cells: similar colour, related family</span></div></div>
+<div><div><h3 id="who">Cell</h3><small id="note" aria-live="polite"></small></div>
+<dl id="facts"></dl>
+<canvas id="net" role="img" aria-label="The selected cell's neural network: sensors, hidden neurons and motors, with live activity"></canvas>
+<small>Click any cell to inspect it. Dot size shows how active a neuron is; <span style="color:var(--pos)">blue</span> is positive, <span style="color:var(--neg)">orange</span> negative. Lines light up when a signal is passing. The hidden neurons also feed back into each other as a short-term memory (not drawn).</small></div>
+</div></section>
+<section class="band deep"><h2 id="finding"></h2>
+<p class="dim">Brains from different moments were released into the same 24 new worlds, 30 cells at a time, with division switched off. Any difference comes from behaviour and inherited speed, not numbers. ± is the standard error. Fewer toxin deaths need not mean avoidance: well-fed cells also survive more of it. The senses test below tells the two apart.</p>
+<div class="two"><div><h3>Meals per cell</h3><div id="meals"></div></div><div><h3>Cells killed by toxin</h3><div id="toxic"></div></div></div></section>
+<section class="band"><div class="two"><div><h2>Which senses matter</h2><p class="dim">The final brains again, with one sense switched off at a time. The further a bar falls, the more the cells rely on that sense.</p><h3>Meals per cell</h3><div id="lesion"></div><h3 style="margin-top:18px">Cells alive at the end</h3><div id="alive"></div></div>
+<div><h2>During evolution</h2><h3>Meals in a lifetime</h3><div class="chart" id="c1"></div><h3>Living cells</h3><div class="chart" id="c2"></div></div></div>
+<details><summary>Numbers behind the charts</summary><div class="scroll"><table id="table"></table></div></details></section>
+</main>
+<script type="module">
+async function download() {            // only used when the data sits beside the page
+  const reader = (await fetch('data.json')).body.getReader(), parts = []; let n = 0;
+  for (let x; !(x = await reader.read()).done;) { parts.push(x.value); n += x.value.length; document.getElementById('who').textContent = `Loading replay, ${(n/1e6).toFixed(1)} MB`; }
+  return JSON.parse(await new Blob(parts).text());
+}
+const D = /*DATA*/null ?? await download();
+const $ = id => document.getElementById(id), S = D.size, TAU = Math.PI*2;
+const nIn = D.sensors.length, nH = D.hidden, nOut = D.motors.length, nAct = nIn+nH+nOut;
+const wrap = d => d - S*Math.round(d/S);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const POS = css('--pos'), NEG = css('--neg'), INK = css('--ink'), DIM = css('--dim');
+
+// ---- data -----------------------------------------------------------------
+async function unpack(s, T) {
+  const raw = Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new T(await new Response(stream).arrayBuffer());
+}
+const cache = [];
+async function load(k) {
+  if (cache[k]) return cache[k];
+  const c = {...D.clips[k]}, types = {cells:Uint16Array, energy:Uint8Array, nets:Int8Array, genomes:Int8Array,
+    food:Uint16Array, preds:Uint16Array, fields:Uint8Array, flow:Int8Array};
+  await Promise.all(Object.keys(types).map(async f => c[f] = await unpack(c[f], types[f])));
+  c.off = [0]; c.counts.forEach(n => c.off.push(c.off.at(-1)+n));
+  c.index = c.counts.map((n,f) => { const m = new Map(); for (let i=c.off[f]; i<c.off[f]+n; i++) m.set(c.cells[i*4], i); return m; });
+  c.images = [];
+  return cache[k] = c;
+}
+
+// ---- state ----------------------------------------------------------------
+let clip, stage = -1, time = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sel = null, follow = false, showFlow = true, showScent = false, cam = {x:S/2, y:S/2, view:S}, last = 0, wave = 0;
+const U = S/65535, A = TAU/65535;
+
+function pickCell(f) {                       // the best-fed cell that lives longest from here
+  let best = null, score = -1;
+  for (const [id,i] of clip.index[f]) {
+    let g = f; while (g+20 < clip.counts.length && clip.index[g+20].has(id)) g += 20;
+    const s = g*1000 + clip.energy[i]; if (s > score) { score = s; best = id; }
+  }
+  return best;
+}
+async function setStage(k) {
+  const c = await load(k); clip = c; stage = k; time = 0; sel = pickCell(0); $('note').textContent = '';
+  $('scrub').max = c.counts.length-2;
+  [...$('stages').children].forEach((b,i) => b.setAttribute('aria-pressed', i===k));
+}
+
+// ---- dish -----------------------------------------------------------------
+const dish = $('dish'), g = dish.getContext('2d');
+function background(f) {
+  const k = Math.floor(f/clip.fieldEvery), key = k+(showScent?'s':'');
+  if (clip.images[key]) return clip.images[key];
+  const n = clip.grid, c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d'), im = x.createImageData(n,n), o = k*3*n*n, F = clip.fields;
+  for (let i=0; i<n*n; i++) {
+    const l = F[o+i]/255, t = Math.min(1,(F[o+n*n+i]/255)**1.5*1.15), p = showScent ? F[o+2*n*n+i]/255*.8 : 0;
+    const base = [18+110*l, 63+115*l, 73+72*l], tox = [150,52,190], pr = [255,111,97];
+    for (let j=0; j<3; j++) { let v = base[j]+(tox[j]-base[j])*t; v += (pr[j]-v)*p; im.data[i*4+j] = v; }
+    im.data[i*4+3] = 255;
+  }
+  x.putImageData(im,0,0); return clip.images[key] = c;
+}
+function drawCell(x, y, a, hue, energy, thrust, turn, alpha, on) {
+  g.save(); g.translate(x,y); g.rotate(a); g.globalAlpha = alpha;
+  const beat = wave*(2+10*thrust)+hue*40, amp = .15+.5*thrust;
+  g.beginPath(); g.moveTo(-1.5,0);
+  for (let s=1; s<=8; s++) g.lineTo(-1.5-s*.42, Math.sin(beat-s*.9)*amp*s/6 - turn*s*s*.018);
+  g.strokeStyle = `hsl(${hue*360} 70% 82%)`; g.lineWidth = .22; g.stroke();
+  g.beginPath(); g.ellipse(0,0,1.75,1.12,0,0,TAU);
+  g.fillStyle = `hsl(${hue*360} 62% ${42+22*energy}%)`; g.fill();
+  g.strokeStyle = `hsl(${hue*360} 80% 88%)`; g.lineWidth = .2; g.stroke();
+  g.beginPath(); g.arc(-.3,0,.2+.5*energy,0,TAU); g.fillStyle = `hsl(${hue*360} 60% 22%)`; g.fill();
+  if (on) { g.beginPath(); g.arc(0,0,3.6,0,TAU); g.strokeStyle = '#fff'; g.lineWidth = .3; g.stroke(); }
+  g.restore();
+}
+function drawPredator(x, y, a, full) {
+  g.save(); g.translate(x,y); g.rotate(a);
+  g.strokeStyle = '#ffc2b5'; g.lineWidth = .18; g.beginPath();
+  for (let i=0; i<26; i++) { const q = i/26*TAU, w = Math.sin(wave*7+i*.8)*.2; g.moveTo(3.1*Math.cos(q),2.2*Math.sin(q)); g.lineTo(3.9*Math.cos(q+w),2.95*Math.sin(q+w)); }
+  g.stroke();
+  g.beginPath(); g.ellipse(0,0,3.2,2.3,0,0,TAU); g.fillStyle = full ? '#a8443f' : '#ff6f61'; g.fill(); g.strokeStyle = '#ffd9cf'; g.lineWidth = .25; g.stroke();
+  g.beginPath(); g.ellipse(1.7,0,.9,full?.25:1,0,0,TAU); g.fillStyle = '#4c1420'; g.fill();
+  g.beginPath(); g.arc(-1.1,.3,.75,0,TAU); g.fillStyle = full ? '#e6a08c' : '#c94a48'; g.fill();
+  g.restore();
+}
+function drawDish() {
+  const f = Math.floor(time), t = time-f, W = dish.width, k = W/cam.view;
+  const at = (x,y) => [cam.x+wrap(x-cam.x), cam.y+wrap(y-cam.y)], R = cam.view/2+5;
+  const seen = (x,y) => Math.abs(x-cam.x)<R && Math.abs(y-cam.y)<R;
+  g.setTransform(k,0,0,-k,W/2-cam.x*k,W/2+cam.y*k);      // y points up, so "left" is left
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  const im = background(f), h = S/clip.grid/2;
+  for (const dx of [-S,0,S]) for (const dy of [-S,0,S]) if (Math.abs(dx+S/2-cam.x)<S/2+R && Math.abs(dy+S/2-cam.y)<S/2+R) g.drawImage(im,dx-h,dy-h,S+.05,S+.05);
+  if (showFlow) {
+    const n = clip.grid/5, o = Math.floor(f/clip.fieldEvery)*2*n*n, st = S/n;
+    g.strokeStyle = 'rgba(238,246,238,.3)'; g.lineWidth = .22; g.beginPath();
+    for (let i=0; i<n*n; i++) {
+      const u = clip.flow[o+i]/127*9, v = clip.flow[o+n*n+i]/127*9, [x,y] = at((i%n+.5)*st,(Math.floor(i/n)+.5)*st), a = Math.atan2(v,u);
+      g.moveTo(x-u/2,y-v/2); g.lineTo(x+u/2,y+v/2);
+      for (const s of [2.6,-2.6]) { g.moveTo(x+u/2,y+v/2); g.lineTo(x+u/2+.9*Math.cos(a+s),y+v/2+.9*Math.sin(a+s)); }
+    }
+    g.stroke();
+  }
+  const M = clip.maxFood, F = clip.food; g.fillStyle = '#fffbe0'; g.strokeStyle = 'rgba(10,40,40,.8)'; g.lineWidth = .15; g.beginPath();
+  for (let i=0; i<M; i++) {
+    const p = (f*M+i)*2, q = p+M*2; if (F[p]===65535 && F[p+1]===65535) continue;
+    let x = F[p]*U, y = F[p+1]*U; const dx = wrap(F[q]*U-x), dy = wrap(F[q+1]*U-y);
+    if (Math.abs(dx)+Math.abs(dy)<3) { x += dx*t; y += dy*t; } else if (t>.5) continue;
+    [x,y] = at(x,y); if (seen(x,y)) { g.moveTo(x+.5,y); g.arc(x,y,.5,0,TAU); }
+  }
+  g.fill(); g.stroke();
+  const C = clip.cells, next = clip.index[f+1];
+  for (const [id,i] of clip.index[f]) {
+    const [x,y,a,al] = pose(id,i,next,t), [px,py] = at(x,y); if (!seen(px,py)) continue;
+    drawCell(px,py,a,clip.hue[id],clip.energy[i]/255,Math.max(0,clip.nets[i*nAct+nAct-2]/127),clip.nets[i*nAct+nAct-1]/127,al,id===sel);
+  }
+  for (let i=0; i<clip.nPred; i++) {
+    const p = (f*clip.nPred+i)*4, q = p+clip.nPred*4, P = clip.preds, da = (P[q+2]-P[p+2])*A;
+    const [x,y] = at(P[p]*U+wrap((P[q]-P[p])*U)*t, P[p+1]*U+wrap((P[q+1]-P[p+1])*U)*t);
+    if (seen(x,y)) drawPredator(x,y,P[p+2]*A+(da-TAU*Math.round(da/TAU))*t,P[p+3]);
+  }
+}
+function pose(id, i, next, t) {
+  const C = clip.cells, p = i*4, j = next.get(id); let x = C[p+1]*U, y = C[p+2]*U, a = C[p+3]*A;
+  if (j===undefined) return [x,y,a,1-t];
+  const q = j*4, da = (C[q+3]-C[p+3])*A;
+  return [x+wrap(C[q+1]*U-x)*t, y+wrap(C[q+2]*U-y)*t, a+(da-TAU*Math.round(da/TAU))*t, 1];
+}
+
+// ---- brain ----------------------------------------------------------------
+const net = $('net'), b = net.getContext('2d');
+function drawNet(i) {
+  const W = net.clientWidth, H = net.clientHeight, r = net.width/W; b.setTransform(r,0,0,r,0,0); b.clearRect(0,0,W,H);
+  const act = j => clip.nets[i*nAct+j]/127, len = clip.genomes.length/clip.hue.length, w = j => clip.genomes[sel*len+j]/127;
+  const col = (n,x) => Array.from({length:n},(_,k) => [x, (k+.5)*H/n]);
+  const I = col(nIn,158), Hd = col(nH,(158+W-72)/2), O = col(nOut,W-72);
+  const edge = (p,q,wt,a) => { const s = wt*a; b.beginPath(); b.moveTo(...p); b.lineTo(...q); b.strokeStyle = s>0?POS:NEG; b.globalAlpha = Math.min(1,.07+1.5*Math.abs(s)); b.lineWidth = .5+3*Math.abs(wt); b.stroke(); };
+  for (let h=0; h<nH; h++) {
+    for (let k=0; k<nIn; k++) edge(I[k],Hd[h],w(h*(nIn+1)+k),act(k));
+    for (let o=0; o<nOut; o++) edge(Hd[h],O[o],w(nH*(nIn+1)+nH*nH+o*(nH+1)+h),act(nIn+h));
+  }
+  b.globalAlpha = 1; b.font = '14px Outfit,system-ui,sans-serif'; b.textBaseline = 'middle';
+  const node = ([x,y],a) => { b.beginPath(); b.arc(x,y,4+7*Math.abs(a),0,TAU); b.fillStyle = a>=0?POS:NEG; b.fill(); b.strokeStyle = '#0d3038'; b.lineWidth = 2; b.stroke(); };
+  I.forEach((p,k) => { b.textAlign = 'right'; b.fillStyle = INK; b.fillText(D.sensors[k],p[0]-16,p[1]); node(p,act(k)); });
+  Hd.forEach((p,k) => node(p,act(nIn+k)));
+  O.forEach((p,k) => { const a = act(nIn+nH+k); node(p,a); b.textAlign = 'left'; b.fillStyle = INK; b.fillText(D.motors[k],p[0]+15,p[1]); b.fillStyle = DIM; b.fillText(k ? (Math.abs(a)<.1?'straight':a>0?'left':'right') : Math.round(100*Math.max(0,a))+'%',p[0]+15,p[1]+18); });
+}
+let factsAt = 0;
+function drawPanel(now) {
+  const f = Math.floor(time); let i = clip.index[f].get(sel);
+  if (i===undefined) { const had = sel!==null; sel = pickCell(f); i = clip.index[f].get(sel); if (had && i!==undefined) $('note').textContent = 'The previous cell is gone. Showing another one.'; }
+  if (i===undefined) return;
+  drawNet(i);
+  if (now-factsAt < 150) return; factsAt = now;
+  $('who').textContent = 'Cell '+sel;
+  const v = [['Generation',clip.gen[sel]],['Energy',Math.round(clip.energy[i]/2.55)+'%'],['Top speed',clip.speed[sel].toFixed(2)+'×'],['Step',(clip.start+f*clip.every).toLocaleString('en')]];
+  $('facts').innerHTML = v.map(([k,x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('');
+}
+
+// ---- loop and controls ----------------------------------------------------
+function resize() { const r = Math.min(devicePixelRatio||1,2); dish.width = dish.height = Math.round(dish.clientWidth*r); net.width = Math.round(net.clientWidth*r); net.height = Math.round(net.clientHeight*r); }
+const sizer = new ResizeObserver(resize); sizer.observe(dish); sizer.observe(net); resize();
+function frame(now) {
+  const dt = Math.min(.1,(now-last)/1000); last = now;
+  if (clip) {
+    if (playing) { time += dt*14*+$('rate').value; wave += dt*+$('rate').value; if (time >= clip.counts.length-1) { time = 0; sel = pickCell(0); $('note').textContent = ''; } $('scrub').value = Math.floor(time); }
+    const f = Math.floor(time), i = clip.index[f].get(sel);
+    if (follow && i!==undefined) { const [x,y] = pose(sel,i,clip.index[f+1],time-f); cam = {x, y, view:cam.view+(38-cam.view)*Math.min(1,dt*5)}; }
+    else if (!follow) cam = {x:S/2, y:S/2, view:S};
+    drawPanel(now); drawDish();
+  }
+  requestAnimationFrame(frame);
+}
+const toggle = (id,fn) => $(id).onclick = e => e.currentTarget.setAttribute('aria-pressed', fn());
+const playLabel = () => { $('play').textContent = playing ? 'Pause' : 'Play'; };
+$('play').onclick = () => { playing = !playing; playLabel(); };
+$('scrub').oninput = e => { time = +e.target.value; playing = false; playLabel(); };
+toggle('follow',() => follow = !follow); toggle('flow',() => showFlow = !showFlow); toggle('scent',() => showScent = !showScent);
+dish.onclick = e => {
+  if (!clip) return;
+  const r = dish.getBoundingClientRect(), x = cam.x+((e.clientX-r.left)/r.width-.5)*cam.view, y = cam.y-((e.clientY-r.top)/r.height-.5)*cam.view, f = Math.floor(time);
+  let best = 8; for (const [id,i] of clip.index[f]) { const d = Math.hypot(wrap(clip.cells[i*4+1]*U-x),wrap(clip.cells[i*4+2]*U-y)); if (d<best) { best = d; sel = id; $('note').textContent = ''; } }
+};
+const meanGen = c => Math.round(c.gen.slice(0,c.counts[0]).reduce((a,x) => a+x,0)/c.counts[0]);
+$('stages').innerHTML = D.clips.map((c,i) => `<button id="stage-${i}" aria-pressed="false">${c.start ? 'Generation '+meanGen(c) : 'Random brains'}</button>`).join('');
+[...$('stages').children].forEach((x,i) => x.onclick = () => setStage(i));
+
+// ---- results ----------------------------------------------------------------
+{
+  const E = D.evaluation, steps = Object.keys(E).filter(k => k.startsWith('step ')), final = steps.at(-1);
+  const name = k => k==='random' ? 'Random brains' : 'Generation '+meanGen(D.clips.find(c => 'step '+c.start===k));
+  const bars = (id,rows,key,fmt) => { const top = Math.max(...rows.map(r => E[r[1]][key][0])); $(id).innerHTML = rows.map(([n,k,on]) => { const [m,s] = E[k][key]; return `<div class="bar${on?' on':''}" title="${n}: ${fmt(m)}, standard error ${fmt(s)}"><span>${n}</span><span><u style="width:${100*m/top}%"></u></span><b>${fmt(m)} ±${fmt(s)}</b></div>`; }).join(''); };
+  const groups = ['random',...steps].map(k => [name(k),k,k===final]);
+  bars('meals',groups,'meals',v => v.toFixed(1)); bars('toxic',groups,'poisoned',v => (100*v).toFixed(0)+'%');
+  const lost = key => [['All senses',final,true],...Object.keys(E).filter(k => k.startsWith('without ')).sort((p,q) => E[p][key][0]-E[q][key][0]).map(k => ['No '+k.slice(8).toLowerCase(),k])];
+  bars('lesion',lost('meals'),'meals',v => v.toFixed(1)); bars('alive',lost('survival'),'survival',v => (100*v).toFixed(0)+'%');
+  $('finding').textContent = `Evolved cells eat ${(E[final].meals[0]/E.random.meals[0]).toFixed(1)} times as much as random ones`;
+  const line = (id,key,dp) => {
+    const box = $(id), H = D.history, top = Math.max(...H.map(r => r[key]))*1.1;
+    box.innerHTML = '<svg></svg><div class="tip"></div>'; const [svg,tip] = box.children;
+    const draw = () => {
+      const w = svg.clientWidth, h = 190, l = 34, X = r => l+(w-l-6)*r.step/H.at(-1).step, Y = v => 160-150*v/top;
+      const st = 10**Math.floor(Math.log10(top)), tick = top/st>4 ? st*2 : top/st>2 ? st : st/2, ys = []; for (let v=0; v<=top; v+=tick) ys.push(v);
+      svg.innerHTML = ys.map(v => `<line x1="${l}" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a555c"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')
+        + `<text x="${l}" y="182">Step 0</text><text x="${w}" y="182" text-anchor="end">Step ${H.at(-1).step.toLocaleString('en')}</text>`
+        + `<polyline fill="none" stroke="#c5e86c" stroke-width="2" stroke-linejoin="round" points="${H.map(r => X(r)+','+Y(r[key])).join(' ')}"/><circle r="4" fill="#c5e86c" stroke="#0d3038" stroke-width="2" visibility="hidden"/>`;
+      svg.onpointermove = e => { const x = e.clientX-svg.getBoundingClientRect().left, r = H.reduce((a,c) => Math.abs(X(c)-x)<Math.abs(X(a)-x)?c:a), c = svg.querySelector('circle'); c.setAttribute('cx',X(r)); c.setAttribute('cy',Y(r[key])); c.setAttribute('visibility','visible'); tip.style.display = 'block'; tip.textContent = `Step ${r.step.toLocaleString('en')}: ${r[key].toFixed(dp)}`; tip.style.left = Math.min(Math.max(0,X(r)-60),w-150)+'px'; };
+      svg.onpointerleave = () => { tip.style.display = 'none'; svg.querySelector('circle').setAttribute('visibility','hidden'); };
+    };
+    const ro = new ResizeObserver(draw); ro.observe(svg);
+  };
+  line('c1','meals',1); line('c2','population',0);
+  const cols = ['step','population','generation','lifespan','meals','starved','poisoned','eaten','rescued'];
+  $('table').innerHTML = '<tr>'+cols.map(c => `<th>${c[0].toUpperCase()+c.slice(1)}</th>`).join('')+'</tr>'+D.history.map(r => '<tr>'+cols.map(c => `<td>${Math.round(r[c]*10)/10}</td>`).join('')+'</tr>').join('');
+}
+playLabel(); await setStage(D.clips.length-1); requestAnimationFrame(frame);
+</script></body></html>
