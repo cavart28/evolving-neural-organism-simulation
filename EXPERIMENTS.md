@@ -129,3 +129,26 @@ Exploratory (`python -m ecosystem.tune_learning`, `runs/exp3`): brains evolved w
 get several versions of the rule. "Variation only" varies the actions without learning from
 them, which separates the cost of trying things out from the effect of what is learnt. The best
 version must be confirmed on new lineages before it counts.
+
+### Outcome of round 8
+Share of grazers with learning after 1,200 steps (0.5 = no effect): as it is 0.32, with the
+opposite sign 0.33, variation without learning 0.42, small variation 0.36, long trace 0.32,
+both 0.30, gentle 0.47. No version helped. Part of the harm is the cost of trying things out.
+The rest is that whatever was learnt was noise: learning backwards was just as bad. The code
+for this test is in the history (`ecosystem/tune_learning.py`); the rule itself is gone too.
+
+## Round 9: a world in which there is something to learn
+Learning pays when the world changes too fast for evolution and slowly enough for a lifetime.
+Now berries of two scents grow in patches. One kind feeds, the other poisons, and they swap
+roles at random moments, every 1,000 steps on average (a grazer lives about 200). A cell
+remembers how each kind turned out and senses the scents weighted by that experience.
+
+The world was adjusted twice before this test, by looking at how many berries are eaten and
+whether both species survive. Without learning, grazers also eat 60-80% good berries, so that
+share alone proves nothing. The selection test decides, with the criterion of round 7 on six
+new lineages (`runs/exp4`). Predictions:
+
+1. Grazers with learning win when berries swap roles.
+2. Their advantage is smaller when berries never swap ("constant berries"), because evolution
+   can then build the preference in.
+3. Hunters eat no berries, so learning makes no difference to them.

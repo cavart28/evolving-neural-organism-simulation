@@ -15,7 +15,7 @@ from .config import EcoConfig
 from .experiment import CONDITIONS, experiment, report, selection, without
 from .genome import MOTORS, SENSORS, Genomes
 from .recorder import EcoClip
-from .world import SPECIES, World
+from .world import ABILITIES, SPECIES, World
 
 log = logging.getLogger("ecosystem")
 
@@ -99,7 +99,7 @@ def run_selection(args):
     out.mkdir(parents=True, exist_ok=True)
     seeds = range(args.first_seed, args.first_seed + args.seeds)
     shares = selection(args.condition, seeds, args.steps, args.worlds, args.test_steps,
-                       args.workers)
+                       args.workers, args.abilities)
     (out / f"selection {args.condition}.json".replace(" ", "_")).write_text(
         json.dumps({"steps": args.steps, "worlds": args.worlds, "test_steps": args.test_steps,
                     "share_with_ability": shares}, indent=1))
@@ -203,6 +203,7 @@ def main():
     x.set_defaults(run=run_experiment)
     s = sub.add_parser("selection", help="do cells with an ability outcompete cells without?")
     s.add_argument("--condition", choices=CONDITIONS, default="everything")
+    s.add_argument("--abilities", nargs="+", choices=ABILITIES, default=ABILITIES)
     s.add_argument("--seeds", type=int, default=6)
     s.add_argument("--first-seed", type=int, default=11)
     s.add_argument("--steps", type=int, default=12_000)
