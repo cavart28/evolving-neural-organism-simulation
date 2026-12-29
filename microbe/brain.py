@@ -10,12 +10,13 @@ SENSORS = [
     "toxin level", "toxin left-right",
     "predator level", "predator left-right",
     "light level", "light left-right",
+    "sugar level", "sugar left-right",
     "water spin", "own energy",
 ]
 MOTORS = ["thrust", "turn"]
 SENSOR_GROUPS = {
     "Food scent": [0, 1, 2], "Toxin": [3, 4], "Predator scent": [5, 6],
-    "Light": [7, 8], "Water spin": [9], "Own energy": [10],
+    "Light": [7, 8], "Sugar scent": [9, 10], "Water spin": [11], "Own energy": [12],
 }
 N_IN, N_OUT = len(SENSORS), len(MOTORS)
 

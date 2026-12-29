@@ -17,16 +17,17 @@ from .simulation import Simulation
 
 log = logging.getLogger("microbe")
 FIELDS = ["step", "population", "generation", "food", "speed", "lifespan", "meals",
-          "births", "starved", "poisoned", "eaten", "rescued"]
+          "sugar", "births", "starved", "poisoned", "eaten", "burned", "rescued"]
 
 
 def _history_row(sim, dead, births, rescued) -> dict:
-    d = np.array(dead, dtype=float).reshape(-1, 5)
-    causes = np.bincount(d[:, 1].astype(int), minlength=3)
+    d = np.array(dead, dtype=float).reshape(-1, 6)
+    causes = np.bincount(d[:, 1].astype(int), minlength=4)
     a = sim.alive
     values = [sim.t, a.sum(), sim.generation[a].mean(), sim.env.food_alive.sum(),
               sim.speed[a].mean(), d[:, 2].mean() if len(d) else 0,
-              d[:, 3].mean() if len(d) else 0, births, *causes, rescued]
+              d[:, 3].mean() if len(d) else 0,
+              d[:, 5].mean() if len(d) else 0, births, *causes, rescued]
     return {k: round(float(v), 3) for k, v in zip(FIELDS, values)}
 
 
@@ -74,9 +75,11 @@ def run_evaluation(args):
     snapshots = {s: (data[f"genome_{s}"], data[f"speed_{s}"]) for s in steps if s > 0}
     results = evaluate(Config(), standard_groups(snapshots), args.worlds, args.workers)
     for name, r in results.items():
-        log.info("%-24s meals %5.2f ±%.2f  survival %3.0f%%  starved %3.0f%%  poisoned %3.0f%%  "
-                 "eaten %3.0f%%", name, *r["meals"],
-                 *(100 * r[k][0] for k in ("survival", "starved", "poisoned", "eaten")))
+        log.info("%-21s meals %5.1f ±%.1f  sugar %4.1f  alive %2.0f%%  starved %2.0f%%  poisoned %2.0f%%  "
+                 "eaten %2.0f%%  burned %2.0f%%  exposure: toxin %.2f ±%.2f  burn %.2f ±%.2f",
+                 name, *r["meals"], r["sugar"][0],
+                 *(100 * r[k][0] for k in ("survival", "starved", "poisoned", "eaten", "burned")),
+                 *r["toxin_exposure"], *r["burn_exposure"])
     (out / "evaluation.json").write_text(json.dumps(results, indent=2))
 
 

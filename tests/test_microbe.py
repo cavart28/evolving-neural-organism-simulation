@@ -46,10 +46,11 @@ def test_left_receptor_reads_left(rng):
 def test_eating_removes_food_and_wraps(rng):
     env = Environment(CFG, rng)
     env.food_alive[:] = False
-    env.food_pos[:2], env.food_alive[:2] = [[0.3, 50], [60, 60]], True
-    meals = env.eat(np.array([[119.8, 50.0], [10, 10]]), 1.4)
-    assert meals.tolist() == [1, 0]
-    assert env.food_alive[:2].tolist() == [False, True]
+    env.food_pos[:3], env.food_alive[:3] = [[0.3, 50], [60, 60], [10, 10.5]], True
+    env.is_sugar[:3] = [False, False, True]
+    meals, sugars = env.eat(np.array([[119.8, 50.0], [10, 10]]), 1.4)
+    assert meals.tolist() == [1, 0] and sugars.tolist() == [0, 1]
+    assert env.food_alive[:3].tolist() == [False, True, False]
 
 
 def test_division_shares_energy(rng):
@@ -64,8 +65,9 @@ def test_division_shares_energy(rng):
 def test_toxin_kills(rng):
     sim = Simulation(CFG, 0, random_genomes(rng, 5, CFG.n_hidden), reproduce=False)
     sim.pred_pos[:], sim.pos[:5] = 0, 60
-    sim.env.chem[TOXIN] = 100
-    sim.step()
+    for _ in range(8):          # damage per step is limited, so this takes a few steps
+        sim.env.chem[TOXIN] = 100
+        sim.step()
     assert [d[1] for d in sim.dead] == [1] * 5
 
 
@@ -84,3 +86,20 @@ def test_training_saves_first_and_final_snapshots(tmp_path):
     train(Namespace(out=tmp_path, seed=0, steps=40, frames=3, log_every=20))
     data = np.load(tmp_path / "genomes.npz")
     assert {"genome_0", "genome_2", "genome_10", "genome_40"} <= set(data)
+
+
+def test_burning_only_in_strong_light(rng):
+    sim = Simulation(CFG, 0, random_genomes(rng, 1, CFG.n_hidden))
+    sim.env.chem[TOXIN] = 0
+    for level, hurts in ((CFG.burn_from - 0.1, False), (1.0, True)):
+        sim.env.light[:] = level
+        assert (sim._damage(sim.pos[:1])[1][0] > 0) == hurts
+
+
+def test_dead_cells_become_food_unless_eaten(rng):
+    sim = Simulation(CFG, 0, random_genomes(rng, 4, CFG.n_hidden))
+    before = sim.env.food_alive.sum()
+    sim._kill(np.array([0]), 2)
+    assert sim.env.food_alive.sum() == before
+    sim._kill(np.array([1]), 0)
+    assert sim.env.food_alive.sum() == before + CFG.carrion

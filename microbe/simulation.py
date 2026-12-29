@@ -9,10 +9,11 @@ import numpy as np
 
 from .brain import N_IN, N_OUT, genome_length, mutate, random_genomes, think
 from .config import Config
-from .environment import FOOD, PREDATOR, TOXIN, Environment
+from .environment import FOOD, PREDATOR, SUGAR, TOXIN, Environment
 
 log = logging.getLogger(__name__)
-CAUSES = ["starved", "poisoned", "eaten"]
+CAUSES = ["starved", "poisoned", "eaten", "burned"]
+STARVED, POISONED, EATEN, BURNED = range(4)
 
 
 class Simulation:
@@ -28,7 +29,7 @@ class Simulation:
         self.next_id = 0
         self.rescued = 0            # cells added by the extinction guard
         self.births = 0
-        self.dead = []              # (step, cause, age, meals, generation)
+        self.dead = []              # (step, cause, age, meals, generation, sugars)
 
         n = cfg.max_pop
         self.alive = np.zeros(n, bool)
@@ -38,6 +39,7 @@ class Simulation:
         self.energy = np.zeros(n, np.float32)
         self.age = np.zeros(n, np.int64)
         self.meals = np.zeros(n, np.int64)
+        self.sugars = np.zeros(n, np.int64)
         self.generation = np.zeros(n, np.int64)
         self.genome = np.zeros((n, genome_length(cfg.n_hidden)), np.float32)
         self.speed = np.ones(n, np.float32)     # heritable: faster but hungrier
@@ -65,7 +67,7 @@ class Simulation:
         self.pos[slots], self.energy[slots] = pos % self.cfg.size, energy
         self.generation[slots] = generation
         self.angle[slots] = self.rng.uniform(-np.pi, np.pi, n)
-        self.age[slots] = self.meals[slots] = 0
+        self.age[slots] = self.meals[slots] = self.sugars[slots] = 0
         self.hidden[slots] = self.last_food[slots] = self.motors[slots] = 0
 
     def _found(self, genomes, speed, hue=None, generation=0):
@@ -111,9 +113,11 @@ class Simulation:
 
     def _kill(self, slots, cause: int):
         self.alive[slots] = False
+        if cause != EATEN:
+            self.env.leave_remains(self.pos[slots])
         for s in slots:
             self.dead.append((self.t, cause, int(self.age[s]), int(self.meals[s]),
-                              int(self.generation[s])))
+                              int(self.generation[s]), int(self.sugars[s])))
 
     # ---- senses ---------------------------------------------------------------
     def _sense(self, i):
@@ -136,12 +140,21 @@ class Simulation:
         self.last_food[i] = food_now
         spin = 40 * env.sample(env.spin[None], self.pos[i])[0]
         s = np.stack([food_now, diff[FOOD], change, level[TOXIN], diff[TOXIN],
-                      level[PREDATOR], diff[PREDATOR], level[3], diff[3],
+                      level[PREDATOR], diff[PREDATOR], level[4], diff[4],
+                      level[SUGAR], diff[SUGAR],
                       spin, self.energy[i] / self.cfg.divide_energy], 1)
         s = np.clip(s, -3, 3)
         s[:, self.blocked] = 0
         self.sensors[i] = s
         return s
+
+    def _damage(self, pos):
+        """Energy lost per step to toxin (mild far away, deadly close by) and to strong light."""
+        cfg, env = self.cfg, self.env
+        toxin, light = env.sample(np.stack([env.chem[TOXIN], env.light]), pos)
+        poison = cfg.toxin_damage * toxin**2 / (toxin**2 + cfg.toxin_half**2)
+        burn = cfg.burn_damage * np.maximum(light - cfg.burn_from, 0) / (1 - cfg.burn_from)
+        return poison, burn
 
     # ---- predators --------------------------------------------------------------
     def _step_predators(self):
@@ -162,7 +175,7 @@ class Simulation:
             turn = np.where(chase, np.clip(error, -cfg.predator_turn, cfg.predator_turn), turn)
             caught = hungry & (d < cfg.predator_radius + 0.5 * cfg.cell_radius)
             self.pred_full[caught] = cfg.predator_digestion
-            self._kill(np.unique(i[near[caught]]), 2)
+            self._kill(np.unique(i[near[caught]]), EATEN)
         self.pred_angle += turn
         speed = cfg.predator_speed * np.where(self.pred_full > 0, 0.4, 1.0)
         step = speed[:, None] * np.stack([np.cos(self.pred_angle), np.sin(self.pred_angle)], 1)
@@ -187,18 +200,21 @@ class Simulation:
             self.pos[i] = (self.pos[i] + push * np.stack([np.cos(a), np.sin(a)], 1)
                            + env.sample(env.flow, self.pos[i]).T) % cfg.size
 
-            meals = env.eat(self.pos[i], cfg.cell_radius + 0.4)
+            meals, sugars = env.eat(self.pos[i], cfg.cell_radius + 0.4)
             self.meals[i] += meals
+            self.sugars[i] += sugars
             upkeep = (cfg.base_cost * (1 + self.age[i] / cfg.old_age)
                       + cfg.move_cost * (thrust * self.speed[i])**2)
-            poison = cfg.toxin_damage * env.sample(env.chem[TOXIN][None], self.pos[i])[0]
-            self.energy[i] += meals * cfg.food_energy - upkeep - poison
+            poison, burn = self._damage(self.pos[i])
+            self.energy[i] += (meals * cfg.food_energy + sugars * cfg.sugar_energy
+                               - upkeep - poison - burn)
             if not self.reproduce:
                 self.energy[i] = np.minimum(self.energy[i], cfg.divide_energy)
             self.age[i] += 1
             out = self.energy[i] <= 0
-            self._kill(i[out & (poison > upkeep)], 1)
-            self._kill(i[out & (poison <= upkeep)], 0)
+            worst = np.argmax([upkeep, poison, burn], 0)        # what cost it most this step
+            for k, cause in enumerate((STARVED, POISONED, BURNED)):
+                self._kill(i[out & (worst == k)], cause)
         self._step_predators()
         if self.reproduce:
             self._divide()

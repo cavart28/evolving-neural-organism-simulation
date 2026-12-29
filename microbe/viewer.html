@@ -42,15 +42,15 @@ dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}d
 <div class="row"><button id="play" aria-pressed="false">Pause</button><input type="range" id="scrub" min="0" value="0" aria-label="Position in clip">
 <select id="rate" aria-label="Playback speed"><option value="0.3">Slow</option><option value="1" selected>Normal</option><option value="2.5">Fast</option></select></div>
 <div class="row"><button id="follow" aria-pressed="false">Follow cell</button><button id="flow" aria-pressed="true">Currents</button><button id="scent" aria-pressed="false">Predator scent</button></div>
-<div class="key"><span><i style="background:#fffbe0"></i>Food</span><span><i style="background:#b04bd0"></i>Toxin</span><span><i style="background:#ff6f61"></i>Predator</span><span><i style="background:#8fc3a4"></i>Lit water, where food grows</span><span>Cells: similar colour, related family</span></div></div>
+<div class="key"><span><i style="background:#fffbe0"></i>Food</span><span><i style="background:#fffbe0;border-radius:0;transform:rotate(45deg) scale(.8)"></i>Sugar, rich and rare</span><span><i style="background:#b04bd0"></i>Toxin</span><span><i style="background:#ff6f61"></i>Predator</span><span><i style="background:#8fc3a4"></i>Lit water, where food grows</span><span><i style="background:#eee68f"></i>Burning light</span><span>Cells: similar colour, related family</span></div></div>
 <div><div><h3 id="who">Cell</h3><small id="note" aria-live="polite"></small></div>
 <dl id="facts"></dl>
 <canvas id="net" role="img" aria-label="The selected cell's neural network: sensors, hidden neurons and motors, with live activity"></canvas>
 <small>Click any cell to inspect it. Dot size shows how active a neuron is; <span style="color:var(--pos)">blue</span> is positive, <span style="color:var(--neg)">orange</span> negative. Lines light up when a signal is passing. The hidden neurons also feed back into each other as a short-term memory (not drawn).</small></div>
 </div></section>
 <section class="band deep"><h2 id="finding"></h2>
-<p class="dim">Brains from different moments were released into the same 24 new worlds, 30 cells at a time, with division switched off. Any difference comes from behaviour and inherited speed, not numbers. ± is the standard error. Fewer toxin deaths need not mean avoidance: well-fed cells also survive more of it. The senses test below tells the two apart.</p>
-<div class="two"><div><h3>Meals per cell</h3><div id="meals"></div></div><div><h3>Cells killed by toxin</h3><div id="toxic"></div></div></div></section>
+<p class="dim">Brains from different moments were released into the same new worlds, 30 cells at a time, with division switched off. Any difference comes from behaviour and inherited speed, not numbers. ± is the standard error. Toxin exposure was measured with toxin made harmless, so that staying away can only come from behaviour. 1 means no avoidance.</p>
+<div class="two"><div><h3>Meals per cell</h3><div id="meals"></div></div><div><h3>Toxin met, relative to the water’s average</h3><div id="toxic"></div></div></div></section>
 <section class="band"><div class="two"><div><h2>Which senses matter</h2><p class="dim">The final brains again, with one sense switched off at a time. The further a bar falls, the more the cells rely on that sense.</p><h3>Meals per cell</h3><div id="lesion"></div><h3 style="margin-top:18px">Cells alive at the end</h3><div id="alive"></div></div>
 <div><h2>During evolution</h2><h3>Meals in a lifetime</h3><div class="chart" id="c1"></div><h3>Living cells</h3><div class="chart" id="c2"></div></div></div>
 <details><summary>Numbers behind the charts</summary><div class="scroll"><table id="table"></table></div></details></section>
@@ -78,7 +78,7 @@ const cache = [];
 async function load(k) {
   if (cache[k]) return cache[k];
   const c = {...D.clips[k]}, types = {cells:Uint16Array, energy:Uint8Array, nets:Int8Array, genomes:Int8Array,
-    food:Uint16Array, preds:Uint16Array, fields:Uint8Array, flow:Int8Array};
+    food:Uint16Array, sweet:Uint8Array, preds:Uint16Array, fields:Uint8Array, flow:Int8Array};
   await Promise.all(Object.keys(types).map(async f => c[f] = await unpack(c[f], types[f])));
   c.off = [0]; c.counts.forEach(n => c.off.push(c.off.at(-1)+n));
   c.index = c.counts.map((n,f) => { const m = new Map(); for (let i=c.off[f]; i<c.off[f]+n; i++) m.set(c.cells[i*4], i); return m; });
@@ -114,7 +114,7 @@ function background(f) {
   const x = c.getContext('2d'), im = x.createImageData(n,n), o = k*3*n*n, F = clip.fields;
   for (let i=0; i<n*n; i++) {
     const l = F[o+i]/255, t = Math.min(1,(F[o+n*n+i]/255)**1.5*1.15), p = showScent ? F[o+2*n*n+i]/255*.8 : 0;
-    const base = [18+110*l, 63+115*l, 73+72*l], tox = [150,52,190], pr = [255,111,97];
+    const lit = F[o+i]/255, b = Math.max(0,(lit-.6)/.4)*.75, base = [18+110*l+110*b, 63+115*l+50*b, 73+72*l], tox = [150,52,190], pr = [255,111,97];
     for (let j=0; j<3; j++) { let v = base[j]+(tox[j]-base[j])*t; v += (pr[j]-v)*p; im.data[i*4+j] = v; }
     im.data[i*4+3] = 255;
   }
@@ -166,7 +166,9 @@ function drawDish() {
     const p = (f*M+i)*2, q = p+M*2; if (F[p]===65535 && F[p+1]===65535) continue;
     let x = F[p]*U, y = F[p+1]*U; const dx = wrap(F[q]*U-x), dy = wrap(F[q+1]*U-y);
     if (Math.abs(dx)+Math.abs(dy)<3) { x += dx*t; y += dy*t; } else if (t>.5) continue;
-    [x,y] = at(x,y); if (seen(x,y)) { g.moveTo(x+.5,y); g.arc(x,y,.5,0,TAU); }
+    [x,y] = at(x,y); if (!seen(x,y)) continue;
+    if (clip.sweet[f*M+i]) { g.moveTo(x+1.2,y); g.lineTo(x,y+1.2); g.lineTo(x-1.2,y); g.lineTo(x,y-1.2); g.closePath(); }
+    else { g.moveTo(x+.5,y); g.arc(x,y,.5,0,TAU); }
   }
   g.fill(); g.stroke();
   const C = clip.cells, next = clip.index[f+1];
@@ -251,7 +253,7 @@ $('stages').innerHTML = D.clips.map((c,i) => `<button id="stage-${i}" aria-press
   const name = k => k==='random' ? 'Random brains' : 'Generation '+meanGen(D.clips.find(c => 'step '+c.start===k));
   const bars = (id,rows,key,fmt) => { const top = Math.max(...rows.map(r => E[r[1]][key][0])); $(id).innerHTML = rows.map(([n,k,on]) => { const [m,s] = E[k][key]; return `<div class="bar${on?' on':''}" title="${n}: ${fmt(m)}, standard error ${fmt(s)}"><span>${n}</span><span><u style="width:${100*m/top}%"></u></span><b>${fmt(m)} ±${fmt(s)}</b></div>`; }).join(''); };
   const groups = ['random',...steps].map(k => [name(k),k,k===final]);
-  bars('meals',groups,'meals',v => v.toFixed(1)); bars('toxic',groups,'poisoned',v => (100*v).toFixed(0)+'%');
+  bars('meals',groups,'meals',v => v.toFixed(1)); bars('toxic',[...groups,['Final, toxin sense off','without Toxin']],'toxin_exposure',v => v.toFixed(2));
   const lost = key => [['All senses',final,true],...Object.keys(E).filter(k => k.startsWith('without ')).sort((p,q) => E[p][key][0]-E[q][key][0]).map(k => ['No '+k.slice(8).toLowerCase(),k])];
   bars('lesion',lost('meals'),'meals',v => v.toFixed(1)); bars('alive',lost('survival'),'survival',v => (100*v).toFixed(0)+'%');
   $('finding').textContent = `Evolved cells eat ${(E[final].meals[0]/E.random.meals[0]).toFixed(1)} times as much as random ones`;
@@ -270,7 +272,7 @@ $('stages').innerHTML = D.clips.map((c,i) => `<button id="stage-${i}" aria-press
     const ro = new ResizeObserver(draw); ro.observe(svg);
   };
   line('c1','meals',1); line('c2','population',0);
-  const cols = ['step','population','generation','lifespan','meals','starved','poisoned','eaten','rescued'];
+  const cols = ['step','population','generation','lifespan','meals','sugar','starved','poisoned','eaten','burned','rescued'];
   $('table').innerHTML = '<tr>'+cols.map(c => `<th>${c[0].toUpperCase()+c.slice(1)}</th>`).join('')+'</tr>'+D.history.map(r => '<tr>'+cols.map(c => `<td>${Math.round(r[c]*10)/10}</td>`).join('')+'</tr>').join('');
 }
 playLabel(); await setStage(D.clips.length-1); requestAnimationFrame(frame);

@@ -6,7 +6,7 @@ mutations. There is no training loop with a loss and no fitness score: brains th
 gather enough energy to divide simply leave more copies ("neuroevolution").
 
     pip install -r requirements.txt
-    python -m microbe --out runs/mine train --steps 40000 --seed 1   # about 2-3 min
+    python -m microbe --out runs/mine train --steps 60000 --seed 1   # about 4 min
     python -m microbe --out runs/mine evaluate                       # about 1-2 min
     python -m microbe --out runs/mine view                           # writes viewer.html
     python -m pytest
@@ -16,14 +16,17 @@ Open `runs/mine/viewer.html` in any browser.
 ## The organism
 | Part | What it does |
 |---|---|
-| 11 sensors | Two front receptors (left, right) for food scent, toxin, predator scent and light; change in food scent over time; spin of the water; own energy |
+| 13 sensors | Two front receptors (left, right) for food scent, sugar scent, toxin, predator scent and light; change in food scent over time; spin of the water; own energy |
 | 8 hidden neurons | Fed by the sensors and by their own previous state (short-term memory) |
 | 2 motors | Thrust and turn |
-| Genome | 178 network weights, a top-speed gene (fast costs more energy) and a colour gene with no effect, which only shows family ties |
+| Genome | 194 network weights, a top-speed gene (fast costs more energy) and a colour gene with no effect, which only shows family ties |
 
 ## The world (edges wrap around)
 * **Food** grows mostly in lit water, drifts with the current and gives off scent.
-* **Toxin** seeps from four wandering sources and drains energy.
+* **Sugar** is rare, worth three food particles, has its own scent and forms in dark water.
+* **Toxin** seeps from four wandering sources: mild far away, deadly close by.
+* **Strong light burns**, and the middle of a light patch is also where most food grows.
+* **Dead cells** leave food behind, unless they were eaten.
 * **Predators** follow fixed rules: chase the nearest cell in sight, then digest. They do not evolve.
 * **Currents** carry cells, food, predators and every scent.
 * A cell divides at 40 energy, sharing it with its offspring. Upkeep rises with age.
@@ -34,13 +37,21 @@ Open `runs/mine/viewer.html` in any browser.
 chemicals · `simulation.py` senses, life, death · `evaluate.py` controlled tests ·
 `recorder.py`, `viewer.html` replay
 
-## Reference results
-`runs/seed1` to `runs/seed3` hold three finished runs of 40,000 steps:
+## Does toxin avoidance really evolve?
+Yes. `evaluate` includes a test with toxin made harmless, so exposed cells are not simply
+removed by death. Evolved cells still choose cleaner water, and stop doing so when their
+toxin sense is blocked. (In the first version of the world toxin was too weak: fewer cells
+died of it only because they were well fed.)
 
-* `genomes.npz` brains and top speeds of all living cells at steps 0, 2,000, 10,000 and 40,000
+## Reference results
+`runs/harsh1` to `runs/harsh3` belong to the current world. `runs/seed1` to `runs/seed3` are from
+the first, milder world: their brains have fewer sensors and only run with commit `3cc4c20`.
+Each folder holds one run (60,000 steps for `harsh`, 40,000 for `seed`):
+
+* `genomes.npz` brains and top speeds of all living cells at the start, at 1/20, at 1/4 and at the end of the run
 * `history.csv` population, lifespan, meals and causes of death over time
 * `evaluation.json` controlled tests, as [mean, standard error]
 * `config.json` seed and settings
 
 `evaluate` works on these directly. `view` also needs the recorded clips, which are too
-large to keep here: recreate them with `train --seed 1` (or 2, 3) into the same folder.
+large to keep here: recreate them with `train --seed 1` (or 2, 3) into the matching `harsh` folder.

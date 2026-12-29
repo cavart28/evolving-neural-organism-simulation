@@ -15,6 +15,11 @@ class Config:
     food_decay: float = 1 / 1500
     food_energy: float = 8.0
     food_dark_growth: float = 0.06  # growth in the dark relative to full light
+    carrion: int = 2            # food particles left by a cell that dies uneaten
+
+    # Sugar: rare, energy-rich grains that form in dark water
+    sugar_growth: float = 0.25
+    sugar_energy: float = 24.0
 
     # Currents, light, toxin
     flow_speed: float = 0.10
@@ -22,11 +27,14 @@ class Config:
     light_radius: float = 20.0
     n_toxin: int = 4
     toxin_rate: float = 1.0
-    toxin_damage: float = 0.45
+    toxin_damage: float = 4.0   # energy lost per step at very high concentration
+    toxin_half: float = 0.5     # concentration at which damage is half of that
+    burn_from: float = 0.6      # light above this level burns (full light = 1)
+    burn_damage: float = 0.5    # energy lost per step at full light
 
-    # Chemical fields (food scent, toxin, predator scent)
-    diffusion: tuple = (0.20, 0.16, 0.20)
-    decay: tuple = (0.03, 0.012, 0.03)
+    # Chemical fields (food scent, toxin, predator scent, sugar scent)
+    diffusion: tuple = (0.20, 0.16, 0.20, 0.20)
+    decay: tuple = (0.03, 0.012, 0.03, 0.02)
 
     # Predators (fixed rules: they do not evolve)
     n_predators: int = 6

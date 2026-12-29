@@ -27,7 +27,7 @@ class Clip:
         self.sim, self.n_frames, self.start = sim, n_frames, sim.t
         self.first_id = None
         self.frames, self.cells, self.body, self.nets = [], [], [], []
-        self.foods, self.preds, self.fields, self.flows = [], [], [], []
+        self.foods, self.sweet, self.preds, self.fields, self.flows = [], [], [], [], []
         self.genomes = {}
 
     def observe(self) -> bool:
@@ -51,6 +51,7 @@ class Clip:
         food = _u16(s.env.food_pos, size)
         food[~s.env.food_alive] = 65535
         self.foods.append(food)
+        self.sweet.append(s.env.is_sugar.astype(np.uint8))
         self.preds.append(np.concatenate([
             _u16(s.pred_pos, size), _u16(s.pred_angle % (2 * np.pi), 2 * np.pi)[:, None],
             (s.pred_full > 0).astype("<u2")[:, None]], 1))
@@ -71,6 +72,7 @@ class Clip:
             "speed": [round(g[4], 2) for g in info],
             "cells": pack(np.concatenate(self.cells)), "energy": pack(np.concatenate(self.body)),
             "nets": pack(np.concatenate(self.nets)), "genomes": pack(genomes),
-            "food": pack(np.stack(self.foods)), "preds": pack(np.stack(self.preds)),
+            "food": pack(np.stack(self.foods)), "sweet": pack(np.stack(self.sweet)),
+            "preds": pack(np.stack(self.preds)),
             "fields": pack(np.stack(self.fields)), "flow": pack(np.stack(self.flows)),
         }
