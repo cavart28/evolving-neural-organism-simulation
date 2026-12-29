@@ -14,3 +14,14 @@ runs/harsh[123]/*
 !runs/harsh[123]/history.csv
 !runs/harsh[123]/evaluation.json
 !runs/harsh[123]/config.json
+# Growable versus fixed brains
+!runs/grow[1-4]/
+!runs/fixed[1-4]/
+runs/grow[1-4]/*
+runs/fixed[1-4]/*
+!runs/grow[1-4]/history.csv
+!runs/grow[1-4]/evaluation.json
+!runs/grow[1-4]/config.json
+!runs/fixed[1-4]/history.csv
+!runs/fixed[1-4]/config.json
+!runs/comparison/
