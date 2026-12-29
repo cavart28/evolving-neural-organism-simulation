@@ -85,3 +85,16 @@ Five seeds, 12,000 steps, the full world against controls that each lack one fea
    longer raises food as it did with the old rule.
 
 A prediction counts as supported only if it holds in at least four of five seeds.
+
+### Outcome of round 6 (`python -m ecosystem --out runs/exp1 report`)
+| Prediction | Seeds in favour | Verdict |
+|---|---|---|
+| Family nests: more grazers inside mud than with public walls / with inert walls | 3 / 3 of 5 | Not supported |
+| Pulsing scent: memory matters more than with steady scent | 2 of 5 | Not supported |
+| Deaf cells do worse: grazers / hunters | 4 / 1 of 5 | Grazers barely (losses 27, 32, 3, -7, 24%), hunters no |
+| Learning gene becomes positive: grazers / hunters | 2 / 1 of 5 | Not supported |
+| Removing learning no longer raises grazer food | 1 of 5 | Not supported |
+
+The comparison itself is weak: within one condition the number of grazers ranges from 91 to 499,
+depending on whether hunters happened to establish. Such swings hide moderate effects. The next
+test therefore puts both kinds of cell in the same world.

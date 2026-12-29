@@ -1,0 +1,2916 @@
+{
+ "steps": 12000,
+ "worlds": 3,
+ "runs": [
+  {
+   "condition": "everything",
+   "seed": 1,
+   "late": {
+    "step": 9500.0,
+    "grazers": 499.3333333333333,
+    "grazer_generation": 62.96475000000001,
+    "grazer_neurons": 4.242966666666667,
+    "grazer_speed": 1.3898,
+    "grazer_spike": 0.23539999999999997,
+    "grazer_armour": 0.11403333333333336,
+    "grazer_learning": 0.14231666666666667,
+    "grazer_toxin_left": 0.039333333333333324,
+    "grazer_toxin_energy": 8.543133333333333,
+    "grazer_starved": 521.6666666666666,
+    "grazer_poisoned": 27.666666666666668,
+    "grazer_burned": 318.8333333333333,
+    "grazer_eaten": 17.333333333333332,
+    "grazer_speared": 0.0,
+    "grazer_structure": 727.9558666666667,
+    "grazer_deposits": 909.3948666666665,
+    "grazer_torn": 0.00125,
+    "grazer_shared": 0.8477666666666667,
+    "grazer_inside": 0.5574333333333333,
+    "grazer_at_home": 0.2622666666666667,
+    "grazer_call": 0.11768333333333332,
+    "grazer_births": 2073.1666666666665,
+    "grazer_displaced": 1187.8333333333333,
+    "grazer_rescued": 0.0,
+    "hunters": 10.166666666666666,
+    "hunter_generation": 52.47273333333334,
+    "hunter_neurons": 4.18485,
+    "hunter_speed": 1.1572333333333333,
+    "hunter_spike": 0.6679166666666667,
+    "hunter_armour": 0.22771666666666665,
+    "hunter_learning": -0.027333333333333334,
+    "hunter_toxin_left": 0.5616,
+    "hunter_toxin_energy": 2.803333333333333,
+    "hunter_starved": 25.833333333333332,
+    "hunter_poisoned": 0.3333333333333333,
+    "hunter_burned": 7.666666666666667,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 3.0,
+    "hunter_structure": 0.0010666666666666667,
+    "hunter_deposits": 0.0,
+    "hunter_torn": 0.0,
+    "hunter_shared": 0.0,
+    "hunter_inside": 0.0,
+    "hunter_at_home": 0.0,
+    "hunter_call": 0.9208166666666666,
+    "hunter_births": 5.166666666666667,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 31.666666666666668,
+    "food_energy": 0.11073333333333334,
+    "sugar_energy": 0.0173,
+    "chem_energy": 0.14416666666666667,
+    "toxin_bound": 8.392233333333332,
+    "grazer_lifespan": 250.62663333333333
+   },
+   "abilities": {
+    "intact": {
+     "food": 83.06666666666666,
+     "eaten": 0.06666666666666667,
+     "kills": 0.16
+    },
+    "grazers without memory": {
+     "food": 62.97777777777778,
+     "eaten": 0.044444444444444446,
+     "kills": 0.10666666666666667
+    },
+    "hunters without memory": {
+     "food": 83.15555555555557,
+     "eaten": 0.044444444444444446,
+     "kills": 0.10666666666666667
+    },
+    "grazers without learning": {
+     "food": 79.68888888888888,
+     "eaten": 0.061111111111111116,
+     "kills": 0.14666666666666667
+    },
+    "hunters without learning": {
+     "food": 70.97777777777777,
+     "eaten": 0.06666666666666667,
+     "kills": 0.16
+    },
+    "grazers deaf": {
+     "food": 60.48888888888888,
+     "eaten": 0.07777777777777778,
+     "kills": 0.18666666666666668
+    },
+    "hunters deaf": {
+     "food": 89.2,
+     "eaten": 0.07222222222222223,
+     "kills": 0.17333333333333334
+    }
+   }
+  },
+  {
+   "condition": "everything",
+   "seed": 2,
+   "late": {
+    "step": 9500.0,
+    "grazers": 284.0,
+    "grazer_generation": 51.10715,
+    "grazer_neurons": 5.623283333333333,
+    "grazer_speed": 1.2490499999999998,
+    "grazer_spike": 0.15895,
+    "grazer_armour": 0.08498333333333331,
+    "grazer_learning": 0.055850000000000004,
+    "grazer_toxin_left": 0.1653666666666667,
+    "grazer_toxin_energy": 5.5436499999999995,
+    "grazer_starved": 490.8333333333333,
+    "grazer_poisoned": 21.333333333333332,
+    "grazer_burned": 401.1666666666667,
+    "grazer_eaten": 54.0,
+    "grazer_speared": 0.0,
+    "grazer_structure": 440.12508333333335,
+    "grazer_deposits": 589.8535833333334,
+    "grazer_torn": 22.1431,
+    "grazer_shared": 0.67515,
+    "grazer_inside": 0.19018333333333334,
+    "grazer_at_home": 0.10753333333333333,
+    "grazer_call": 0.42865,
+    "grazer_births": 994.8333333333334,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 0.0,
+    "hunters": 11.0,
+    "hunter_generation": 23.57368333333333,
+    "hunter_neurons": 3.5447,
+    "hunter_speed": 0.8880166666666667,
+    "hunter_spike": 0.7547666666666667,
+    "hunter_armour": 0.1094,
+    "hunter_learning": 0.14185,
+    "hunter_toxin_left": 0.9709499999999999,
+    "hunter_toxin_energy": 0.17890000000000003,
+    "hunter_starved": 17.833333333333332,
+    "hunter_poisoned": 6.333333333333333,
+    "hunter_burned": 4.833333333333333,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 0.0,
+    "hunter_structure": 97.76163333333334,
+    "hunter_deposits": 145.51678333333334,
+    "hunter_torn": 15.644533333333333,
+    "hunter_shared": 0.32985,
+    "hunter_inside": 0.4984,
+    "hunter_at_home": 0.3895,
+    "hunter_call": 0.8862333333333333,
+    "hunter_births": 15.333333333333334,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 13.166666666666666,
+    "food_energy": 0.21865,
+    "sugar_energy": 0.03535,
+    "chem_energy": 0.05726666666666667,
+    "toxin_bound": 1.62415,
+    "grazer_lifespan": 264.25688333333335
+   },
+   "abilities": {
+    "intact": {
+     "food": 100.44444444444444,
+     "eaten": 0.18333333333333335,
+     "kills": 0.44
+    },
+    "grazers without memory": {
+     "food": 81.51111111111112,
+     "eaten": 0.2833333333333333,
+     "kills": 0.68
+    },
+    "hunters without memory": {
+     "food": 84.04444444444444,
+     "eaten": 0.19444444444444445,
+     "kills": 0.4666666666666666
+    },
+    "grazers without learning": {
+     "food": 121.2,
+     "eaten": 0.15555555555555556,
+     "kills": 0.37333333333333335
+    },
+    "hunters without learning": {
+     "food": 91.95555555555556,
+     "eaten": 0.19444444444444442,
+     "kills": 0.4666666666666666
+    },
+    "grazers deaf": {
+     "food": 68.39999999999999,
+     "eaten": 0.2111111111111111,
+     "kills": 0.5066666666666667
+    },
+    "hunters deaf": {
+     "food": 112.35555555555555,
+     "eaten": 0.18888888888888888,
+     "kills": 0.4533333333333333
+    }
+   }
+  },
+  {
+   "condition": "everything",
+   "seed": 3,
+   "late": {
+    "step": 9500.0,
+    "grazers": 468.6666666666667,
+    "grazer_generation": 56.27778333333333,
+    "grazer_neurons": 4.6269,
+    "grazer_speed": 0.8789000000000001,
+    "grazer_spike": 0.17658333333333334,
+    "grazer_armour": 0.12173333333333332,
+    "grazer_learning": -0.03495,
+    "grazer_toxin_left": 0.1767,
+    "grazer_toxin_energy": 6.8654833333333345,
+    "grazer_starved": 580.3333333333334,
+    "grazer_poisoned": 14.333333333333334,
+    "grazer_burned": 447.0,
+    "grazer_eaten": 213.83333333333334,
+    "grazer_speared": 0.0,
+    "grazer_structure": 600.6479666666668,
+    "grazer_deposits": 838.8373,
+    "grazer_torn": 61.637683333333335,
+    "grazer_shared": 0.8473833333333333,
+    "grazer_inside": 0.40759999999999996,
+    "grazer_at_home": 0.18506666666666668,
+    "grazer_call": 0.4223166666666667,
+    "grazer_births": 1535.8333333333333,
+    "grazer_displaced": 274.0,
+    "grazer_rescued": 0.0,
+    "hunters": 32.166666666666664,
+    "hunter_generation": 36.497733333333336,
+    "hunter_neurons": 3.3835166666666665,
+    "hunter_speed": 0.7478666666666666,
+    "hunter_spike": 1.0253166666666667,
+    "hunter_armour": 0.18061666666666668,
+    "hunter_learning": -0.3581833333333333,
+    "hunter_toxin_left": 0.9078,
+    "hunter_toxin_energy": 0.5764333333333334,
+    "hunter_starved": 37.833333333333336,
+    "hunter_poisoned": 43.833333333333336,
+    "hunter_burned": 10.0,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 0.16666666666666666,
+    "hunter_structure": 206.87161666666668,
+    "hunter_deposits": 322.47381666666666,
+    "hunter_torn": 53.49271666666667,
+    "hunter_shared": 0.6853666666666666,
+    "hunter_inside": 0.5675,
+    "hunter_at_home": 0.5030333333333333,
+    "hunter_call": 0.6444666666666666,
+    "hunter_births": 104.0,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 3.3333333333333335,
+    "food_energy": 0.12526666666666667,
+    "sugar_energy": 0.019016666666666664,
+    "chem_energy": 0.12215,
+    "toxin_bound": 6.071316666666667,
+    "grazer_lifespan": 308.46431666666666
+   },
+   "abilities": {
+    "intact": {
+     "food": 128.79999999999998,
+     "eaten": 0.17777777777777778,
+     "kills": 0.4266666666666667
+    },
+    "grazers without memory": {
+     "food": 96.40000000000002,
+     "eaten": 0.18888888888888888,
+     "kills": 0.4533333333333333
+    },
+    "hunters without memory": {
+     "food": 134.04444444444445,
+     "eaten": 0.2111111111111111,
+     "kills": 0.5066666666666667
+    },
+    "grazers without learning": {
+     "food": 133.46666666666667,
+     "eaten": 0.20555555555555557,
+     "kills": 0.49333333333333335
+    },
+    "hunters without learning": {
+     "food": 129.20000000000002,
+     "eaten": 0.24444444444444446,
+     "kills": 0.5866666666666668
+    },
+    "grazers deaf": {
+     "food": 125.06666666666666,
+     "eaten": 0.2333333333333333,
+     "kills": 0.56
+    },
+    "hunters deaf": {
+     "food": 122.97777777777777,
+     "eaten": 0.18888888888888888,
+     "kills": 0.4533333333333333
+    }
+   }
+  },
+  {
+   "condition": "everything",
+   "seed": 4,
+   "late": {
+    "step": 9500.0,
+    "grazers": 477.8333333333333,
+    "grazer_generation": 64.28738333333334,
+    "grazer_neurons": 3.4212666666666665,
+    "grazer_speed": 1.4271500000000001,
+    "grazer_spike": 0.19828333333333334,
+    "grazer_armour": 0.16598333333333334,
+    "grazer_learning": -0.12794999999999998,
+    "grazer_toxin_left": 0.25045,
+    "grazer_toxin_energy": 7.041833333333334,
+    "grazer_starved": 675.1666666666666,
+    "grazer_poisoned": 23.833333333333332,
+    "grazer_burned": 508.3333333333333,
+    "grazer_eaten": 84.66666666666667,
+    "grazer_speared": 0.0,
+    "grazer_structure": 401.05699999999996,
+    "grazer_deposits": 531.1881,
+    "grazer_torn": 17.908866666666665,
+    "grazer_shared": 0.84335,
+    "grazer_inside": 0.3770833333333334,
+    "grazer_at_home": 0.19688333333333333,
+    "grazer_call": 0.0008500000000000001,
+    "grazer_births": 1666.1666666666667,
+    "grazer_displaced": 361.0,
+    "grazer_rescued": 0.0,
+    "hunters": 17.166666666666668,
+    "hunter_generation": 19.459183333333335,
+    "hunter_neurons": 2.3671333333333333,
+    "hunter_speed": 1.2497166666666668,
+    "hunter_spike": 0.6595333333333333,
+    "hunter_armour": 0.06349999999999999,
+    "hunter_learning": -0.10704999999999999,
+    "hunter_toxin_left": 0.5976,
+    "hunter_toxin_energy": 1.9610666666666667,
+    "hunter_starved": 17.333333333333332,
+    "hunter_poisoned": 0.3333333333333333,
+    "hunter_burned": 8.333333333333334,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 5.333333333333333,
+    "hunter_structure": 52.73539999999999,
+    "hunter_deposits": 80.52423333333334,
+    "hunter_torn": 9.303450000000002,
+    "hunter_shared": 0.28426666666666667,
+    "hunter_inside": 0.10555000000000002,
+    "hunter_at_home": 0.10555000000000002,
+    "hunter_call": 0.026616666666666663,
+    "hunter_births": 26.666666666666668,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 5.166666666666667,
+    "food_energy": 0.13044999999999998,
+    "sugar_energy": 0.019366666666666667,
+    "chem_energy": 0.15121666666666667,
+    "toxin_bound": 4.593616666666667,
+    "grazer_lifespan": 281.9822666666667
+   },
+   "abilities": {
+    "intact": {
+     "food": 53.15555555555556,
+     "eaten": 0.11666666666666665,
+     "kills": 0.28
+    },
+    "grazers without memory": {
+     "food": 60.84444444444444,
+     "eaten": 0.11666666666666665,
+     "kills": 0.28
+    },
+    "hunters without memory": {
+     "food": 55.6,
+     "eaten": 0.11666666666666665,
+     "kills": 0.28
+    },
+    "grazers without learning": {
+     "food": 62.57777777777778,
+     "eaten": 0.11666666666666665,
+     "kills": 0.28
+    },
+    "hunters without learning": {
+     "food": 37.82222222222222,
+     "eaten": 0.10555555555555556,
+     "kills": 0.25333333333333335
+    },
+    "grazers deaf": {
+     "food": 57.111111111111114,
+     "eaten": 0.09444444444444444,
+     "kills": 0.22666666666666668
+    },
+    "hunters deaf": {
+     "food": 47.68888888888889,
+     "eaten": 0.10000000000000002,
+     "kills": 0.24
+    }
+   }
+  },
+  {
+   "condition": "everything",
+   "seed": 5,
+   "late": {
+    "step": 9500.0,
+    "grazers": 91.33333333333333,
+    "grazer_generation": 83.97346666666667,
+    "grazer_neurons": 3.13365,
+    "grazer_speed": 1.6399333333333335,
+    "grazer_spike": 0.1458,
+    "grazer_armour": 0.07836666666666667,
+    "grazer_learning": -0.20153333333333331,
+    "grazer_toxin_left": 0.2636,
+    "grazer_toxin_energy": 4.395883333333334,
+    "grazer_starved": 187.33333333333334,
+    "grazer_poisoned": 10.166666666666666,
+    "grazer_burned": 136.33333333333334,
+    "grazer_eaten": 654.1666666666666,
+    "grazer_speared": 0.0,
+    "grazer_structure": 22.939733333333333,
+    "grazer_deposits": 38.00463333333334,
+    "grazer_torn": 12.151916666666667,
+    "grazer_shared": 0.12541666666666665,
+    "grazer_inside": 0.005216666666666667,
+    "grazer_at_home": 0.0014333333333333333,
+    "grazer_call": 0.5785166666666667,
+    "grazer_births": 972.8333333333334,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 10.166666666666666,
+    "hunters": 69.16666666666667,
+    "hunter_generation": 58.556483333333325,
+    "hunter_neurons": 4.8727833333333335,
+    "hunter_speed": 1.1634666666666666,
+    "hunter_spike": 1.3656333333333333,
+    "hunter_armour": 0.08323333333333334,
+    "hunter_learning": -0.09588333333333333,
+    "hunter_toxin_left": 0.2504,
+    "hunter_toxin_energy": 3.37675,
+    "hunter_starved": 170.33333333333334,
+    "hunter_poisoned": 27.833333333333332,
+    "hunter_burned": 59.666666666666664,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 0.3333333333333333,
+    "hunter_structure": 300.7008333333334,
+    "hunter_deposits": 375.06548333333336,
+    "hunter_torn": 7.768350000000001,
+    "hunter_shared": 0.5330166666666667,
+    "hunter_inside": 0.030783333333333333,
+    "hunter_at_home": 0.01995,
+    "hunter_call": 0.3322,
+    "hunter_births": 271.3333333333333,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.5696833333333333,
+    "sugar_energy": 0.09068333333333334,
+    "chem_energy": 0.02888333333333333,
+    "toxin_bound": 0.7218999999999999,
+    "grazer_lifespan": 89.23456666666668
+   },
+   "abilities": {
+    "intact": {
+     "food": 122.97777777777777,
+     "eaten": 0.4722222222222223,
+     "kills": 1.1333333333333335
+    },
+    "grazers without memory": {
+     "food": 144.66666666666666,
+     "eaten": 0.4388888888888889,
+     "kills": 1.0533333333333335
+    },
+    "hunters without memory": {
+     "food": 148.08888888888887,
+     "eaten": 0.4166666666666667,
+     "kills": 1.0
+    },
+    "grazers without learning": {
+     "food": 175.55555555555554,
+     "eaten": 0.45555555555555555,
+     "kills": 1.0933333333333335
+    },
+    "hunters without learning": {
+     "food": 163.06666666666666,
+     "eaten": 0.45555555555555555,
+     "kills": 1.0933333333333335
+    },
+    "grazers deaf": {
+     "food": 93.95555555555556,
+     "eaten": 0.5055555555555555,
+     "kills": 1.2133333333333334
+    },
+    "hunters deaf": {
+     "food": 118.57777777777778,
+     "eaten": 0.48333333333333334,
+     "kills": 1.16
+    }
+   }
+  },
+  {
+   "condition": "public walls",
+   "seed": 1,
+   "late": {
+    "step": 9500.0,
+    "grazers": 500.0,
+    "grazer_generation": 59.03066666666666,
+    "grazer_neurons": 3.853999999999999,
+    "grazer_speed": 1.1077833333333331,
+    "grazer_spike": 0.17425000000000002,
+    "grazer_armour": 0.09049999999999998,
+    "grazer_learning": 0.03275,
+    "grazer_toxin_left": 0.20681666666666668,
+    "grazer_toxin_energy": 7.672999999999999,
+    "grazer_starved": 429.6666666666667,
+    "grazer_poisoned": 38.833333333333336,
+    "grazer_burned": 399.0,
+    "grazer_eaten": 24.166666666666668,
+    "grazer_speared": 0.0,
+    "grazer_structure": 513.19675,
+    "grazer_deposits": 643.56805,
+    "grazer_torn": 13.5214,
+    "grazer_shared": 0.85035,
+    "grazer_inside": 0.5443333333333333,
+    "grazer_at_home": 0.5443333333333333,
+    "grazer_call": 0.1350666666666667,
+    "grazer_births": 2135.3333333333335,
+    "grazer_displaced": 1243.6666666666667,
+    "grazer_rescued": 0.0,
+    "hunters": 10.166666666666666,
+    "hunter_generation": 41.70151666666667,
+    "hunter_neurons": 2.9500000000000006,
+    "hunter_speed": 0.8763333333333333,
+    "hunter_spike": 0.5095,
+    "hunter_armour": 0.12503333333333333,
+    "hunter_learning": 0.0012499999999999987,
+    "hunter_toxin_left": 0.8334333333333334,
+    "hunter_toxin_energy": 0.9926833333333334,
+    "hunter_starved": 24.166666666666668,
+    "hunter_poisoned": 2.0,
+    "hunter_burned": 9.5,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 1.6666666666666667,
+    "hunter_structure": 48.46856666666667,
+    "hunter_deposits": 76.05718333333333,
+    "hunter_torn": 17.174466666666664,
+    "hunter_shared": 0.23529999999999998,
+    "hunter_inside": 0.19999999999999998,
+    "hunter_at_home": 0.19999999999999998,
+    "hunter_call": 0.1475,
+    "hunter_births": 8.833333333333334,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 28.166666666666668,
+    "food_energy": 0.11170000000000001,
+    "sugar_energy": 0.017666666666666667,
+    "chem_energy": 0.14171666666666666,
+    "toxin_bound": 5.6693,
+    "grazer_lifespan": 225.77791666666667
+   },
+   "abilities": {
+    "intact": {
+     "food": 76.08888888888889,
+     "eaten": 0.09444444444444444,
+     "kills": 0.22666666666666668
+    },
+    "grazers without memory": {
+     "food": 76.31111111111112,
+     "eaten": 0.07222222222222223,
+     "kills": 0.17333333333333334
+    },
+    "hunters without memory": {
+     "food": 71.06666666666666,
+     "eaten": 0.07222222222222223,
+     "kills": 0.17333333333333334
+    },
+    "grazers without learning": {
+     "food": 72.04444444444444,
+     "eaten": 0.049999999999999996,
+     "kills": 0.12
+    },
+    "hunters without learning": {
+     "food": 70.93333333333334,
+     "eaten": 0.07222222222222223,
+     "kills": 0.17333333333333334
+    },
+    "grazers deaf": {
+     "food": 59.82222222222222,
+     "eaten": 0.09444444444444444,
+     "kills": 0.22666666666666668
+    },
+    "hunters deaf": {
+     "food": 65.82222222222224,
+     "eaten": 0.05555555555555556,
+     "kills": 0.13333333333333333
+    }
+   }
+  },
+  {
+   "condition": "public walls",
+   "seed": 2,
+   "late": {
+    "step": 9500.0,
+    "grazers": 498.3333333333333,
+    "grazer_generation": 53.044383333333336,
+    "grazer_neurons": 4.027549999999999,
+    "grazer_speed": 0.9331333333333333,
+    "grazer_spike": 0.21634999999999996,
+    "grazer_armour": 0.11551666666666666,
+    "grazer_learning": -0.14491666666666667,
+    "grazer_toxin_left": 0.24218333333333333,
+    "grazer_toxin_energy": 7.263533333333332,
+    "grazer_starved": 526.8333333333334,
+    "grazer_poisoned": 17.5,
+    "grazer_burned": 271.6666666666667,
+    "grazer_eaten": 148.83333333333334,
+    "grazer_speared": 0.0,
+    "grazer_structure": 830.4621000000001,
+    "grazer_deposits": 1080.7107666666668,
+    "grazer_torn": 89.8137,
+    "grazer_shared": 0.8493666666666666,
+    "grazer_inside": 0.6916666666666665,
+    "grazer_at_home": 0.6916666666666665,
+    "grazer_call": 0.48335,
+    "grazer_births": 1696.0,
+    "grazer_displaced": 731.6666666666666,
+    "grazer_rescued": 0.0,
+    "hunters": 24.833333333333332,
+    "hunter_generation": 31.283616666666664,
+    "hunter_neurons": 2.01875,
+    "hunter_speed": 1.1949666666666667,
+    "hunter_spike": 1.3203333333333334,
+    "hunter_armour": 0.06411666666666667,
+    "hunter_learning": -0.34123333333333333,
+    "hunter_toxin_left": 0.7395666666666667,
+    "hunter_toxin_energy": 1.4429833333333335,
+    "hunter_starved": 38.833333333333336,
+    "hunter_poisoned": 7.0,
+    "hunter_burned": 6.166666666666667,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 1.0,
+    "hunter_structure": 192.67483333333337,
+    "hunter_deposits": 334.2078666666667,
+    "hunter_torn": 101.94525,
+    "hunter_shared": 0.5377166666666667,
+    "hunter_inside": 0.3858333333333333,
+    "hunter_at_home": 0.3858333333333333,
+    "hunter_call": 0.55925,
+    "hunter_births": 57.166666666666664,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 0.5,
+    "food_energy": 0.11145,
+    "sugar_energy": 0.017516666666666666,
+    "chem_energy": 0.14053333333333334,
+    "toxin_bound": 6.240166666666667,
+    "grazer_lifespan": 265.54006666666663
+   },
+   "abilities": {
+    "intact": {
+     "food": 58.400000000000006,
+     "eaten": 0.29444444444444445,
+     "kills": 0.7066666666666667
+    },
+    "grazers without memory": {
+     "food": 79.55555555555556,
+     "eaten": 0.24444444444444446,
+     "kills": 0.5866666666666668
+    },
+    "hunters without memory": {
+     "food": 66.8,
+     "eaten": 0.3,
+     "kills": 0.7200000000000001
+    },
+    "grazers without learning": {
+     "food": 73.64444444444443,
+     "eaten": 0.2611111111111111,
+     "kills": 0.6266666666666668
+    },
+    "hunters without learning": {
+     "food": 81.77777777777779,
+     "eaten": 0.2722222222222222,
+     "kills": 0.6533333333333334
+    },
+    "grazers deaf": {
+     "food": 65.6,
+     "eaten": 0.26666666666666666,
+     "kills": 0.64
+    },
+    "hunters deaf": {
+     "food": 60.666666666666664,
+     "eaten": 0.26666666666666666,
+     "kills": 0.64
+    }
+   }
+  },
+  {
+   "condition": "public walls",
+   "seed": 3,
+   "late": {
+    "step": 9500.0,
+    "grazers": 110.66666666666667,
+    "grazer_generation": 88.96283333333334,
+    "grazer_neurons": 3.4363333333333337,
+    "grazer_speed": 1.6210166666666666,
+    "grazer_spike": 0.13186666666666666,
+    "grazer_armour": 0.08198333333333334,
+    "grazer_learning": -0.02911666666666667,
+    "grazer_toxin_left": 0.14183333333333334,
+    "grazer_toxin_energy": 4.269749999999999,
+    "grazer_starved": 225.0,
+    "grazer_poisoned": 12.166666666666666,
+    "grazer_burned": 256.1666666666667,
+    "grazer_eaten": 455.1666666666667,
+    "grazer_speared": 0.0,
+    "grazer_structure": 116.83706666666666,
+    "grazer_deposits": 163.96371666666664,
+    "grazer_torn": 0.23563333333333336,
+    "grazer_shared": 0.46974999999999995,
+    "grazer_inside": 0.003833333333333333,
+    "grazer_at_home": 0.003833333333333333,
+    "grazer_call": 0.15441666666666665,
+    "grazer_births": 936.0,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 1.0,
+    "hunters": 91.0,
+    "hunter_generation": 35.10143333333333,
+    "hunter_neurons": 2.8880500000000002,
+    "hunter_speed": 1.1546333333333334,
+    "hunter_spike": 1.208,
+    "hunter_armour": 0.24563333333333334,
+    "hunter_learning": -0.10915000000000001,
+    "hunter_toxin_left": 0.11581666666666668,
+    "hunter_toxin_energy": 6.742266666666667,
+    "hunter_starved": 142.0,
+    "hunter_poisoned": 8.5,
+    "hunter_burned": 79.16666666666667,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 0.5,
+    "hunter_structure": 2.2466833333333334,
+    "hunter_deposits": 2.7022666666666666,
+    "hunter_torn": 0.5622833333333334,
+    "hunter_shared": 0.0,
+    "hunter_inside": 0.0009333333333333333,
+    "hunter_at_home": 0.0009333333333333333,
+    "hunter_call": 0.5165333333333333,
+    "hunter_births": 261.0,
+    "hunter_displaced": 3.8333333333333335,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.5366333333333333,
+    "sugar_energy": 0.08341666666666665,
+    "chem_energy": 0.02408333333333333,
+    "toxin_bound": 0.24041666666666664,
+    "grazer_lifespan": 110.22113333333334
+   },
+   "abilities": {
+    "intact": {
+     "food": 136.84444444444443,
+     "eaten": 0.16666666666666666,
+     "kills": 0.4000000000000001
+    },
+    "grazers without memory": {
+     "food": 71.06666666666668,
+     "eaten": 0.23888888888888885,
+     "kills": 0.5733333333333334
+    },
+    "hunters without memory": {
+     "food": 127.73333333333333,
+     "eaten": 0.21666666666666667,
+     "kills": 0.52
+    },
+    "grazers without learning": {
+     "food": 136.04444444444445,
+     "eaten": 0.19444444444444442,
+     "kills": 0.46666666666666673
+    },
+    "hunters without learning": {
+     "food": 119.86666666666667,
+     "eaten": 0.2222222222222222,
+     "kills": 0.5333333333333333
+    },
+    "grazers deaf": {
+     "food": 133.95555555555555,
+     "eaten": 0.15,
+     "kills": 0.36000000000000004
+    },
+    "hunters deaf": {
+     "food": 146.7111111111111,
+     "eaten": 0.12777777777777777,
+     "kills": 0.30666666666666664
+    }
+   }
+  },
+  {
+   "condition": "public walls",
+   "seed": 4,
+   "late": {
+    "step": 9500.0,
+    "grazers": 490.0,
+    "grazer_generation": 47.8321,
+    "grazer_neurons": 4.034983333333334,
+    "grazer_speed": 0.9047833333333334,
+    "grazer_spike": 0.17648333333333333,
+    "grazer_armour": 0.2722833333333333,
+    "grazer_learning": -0.17363333333333333,
+    "grazer_toxin_left": 0.16468333333333332,
+    "grazer_toxin_energy": 6.904050000000001,
+    "grazer_starved": 509.1666666666667,
+    "grazer_poisoned": 37.333333333333336,
+    "grazer_burned": 332.3333333333333,
+    "grazer_eaten": 156.0,
+    "grazer_speared": 0.0,
+    "grazer_structure": 1085.3676333333333,
+    "grazer_deposits": 1394.9277333333332,
+    "grazer_torn": 14.093733333333335,
+    "grazer_shared": 0.8659500000000001,
+    "grazer_inside": 0.6752166666666666,
+    "grazer_at_home": 0.6752166666666666,
+    "grazer_call": 0.0242,
+    "grazer_births": 1612.3333333333333,
+    "grazer_displaced": 577.0,
+    "grazer_rescued": 0.0,
+    "hunters": 19.0,
+    "hunter_generation": 29.470583333333334,
+    "hunter_neurons": 1.4925833333333334,
+    "hunter_speed": 0.9445833333333334,
+    "hunter_spike": 1.0855666666666666,
+    "hunter_armour": 0.1039,
+    "hunter_learning": -0.04768333333333333,
+    "hunter_toxin_left": 0.7848333333333333,
+    "hunter_toxin_energy": 1.1060333333333332,
+    "hunter_starved": 38.0,
+    "hunter_poisoned": 11.666666666666666,
+    "hunter_burned": 6.833333333333333,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 11.333333333333334,
+    "hunter_structure": 13.824383333333332,
+    "hunter_deposits": 23.401283333333335,
+    "hunter_torn": 12.890133333333333,
+    "hunter_shared": 0.04545,
+    "hunter_inside": 0.016666666666666666,
+    "hunter_at_home": 0.016666666666666666,
+    "hunter_call": 0.4325666666666667,
+    "hunter_births": 51.666666666666664,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 13.666666666666666,
+    "food_energy": 0.11398333333333333,
+    "sugar_energy": 0.017666666666666667,
+    "chem_energy": 0.13593333333333332,
+    "toxin_bound": 8.469883333333334,
+    "grazer_lifespan": 290.1310833333334
+   },
+   "abilities": {
+    "intact": {
+     "food": 98.22222222222223,
+     "eaten": 0.15,
+     "kills": 0.36000000000000004
+    },
+    "grazers without memory": {
+     "food": 81.46666666666667,
+     "eaten": 0.12777777777777777,
+     "kills": 0.3066666666666667
+    },
+    "hunters without memory": {
+     "food": 101.73333333333333,
+     "eaten": 0.10555555555555556,
+     "kills": 0.25333333333333335
+    },
+    "grazers without learning": {
+     "food": 95.55555555555556,
+     "eaten": 0.12777777777777777,
+     "kills": 0.30666666666666664
+    },
+    "hunters without learning": {
+     "food": 87.5111111111111,
+     "eaten": 0.11666666666666665,
+     "kills": 0.28
+    },
+    "grazers deaf": {
+     "food": 85.15555555555555,
+     "eaten": 0.13888888888888887,
+     "kills": 0.3333333333333333
+    },
+    "hunters deaf": {
+     "food": 84.84444444444445,
+     "eaten": 0.11666666666666665,
+     "kills": 0.28
+    }
+   }
+  },
+  {
+   "condition": "public walls",
+   "seed": 5,
+   "late": {
+    "step": 9500.0,
+    "grazers": 267.3333333333333,
+    "grazer_generation": 59.843266666666665,
+    "grazer_neurons": 3.7960833333333333,
+    "grazer_speed": 1.1255666666666666,
+    "grazer_spike": 0.1992333333333333,
+    "grazer_armour": 0.10513333333333334,
+    "grazer_learning": -0.09336666666666667,
+    "grazer_toxin_left": 0.1233,
+    "grazer_toxin_energy": 5.4766,
+    "grazer_starved": 427.0,
+    "grazer_poisoned": 6.333333333333333,
+    "grazer_burned": 414.5,
+    "grazer_eaten": 158.33333333333334,
+    "grazer_speared": 0.0,
+    "grazer_structure": 26.588533333333334,
+    "grazer_deposits": 36.730199999999996,
+    "grazer_torn": 0.40995,
+    "grazer_shared": 0.17933333333333334,
+    "grazer_inside": 0.0007,
+    "grazer_at_home": 0.0007,
+    "grazer_call": 0.28925,
+    "grazer_births": 1025.5,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 0.0,
+    "hunters": 14.833333333333334,
+    "hunter_generation": 31.14378333333333,
+    "hunter_neurons": 3.616633333333333,
+    "hunter_speed": 0.8518333333333334,
+    "hunter_spike": 0.66655,
+    "hunter_armour": 0.06938333333333334,
+    "hunter_learning": -0.0367,
+    "hunter_toxin_left": 0.6177,
+    "hunter_toxin_energy": 2.3835166666666665,
+    "hunter_starved": 24.0,
+    "hunter_poisoned": 30.166666666666668,
+    "hunter_burned": 5.666666666666667,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 1.1666666666666667,
+    "hunter_structure": 20.83205,
+    "hunter_deposits": 31.719283333333333,
+    "hunter_torn": 1.8167833333333332,
+    "hunter_shared": 0.07906666666666666,
+    "hunter_inside": 0.020833333333333332,
+    "hunter_at_home": 0.020833333333333332,
+    "hunter_call": 0.13215000000000002,
+    "hunter_births": 54.166666666666664,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 4.666666666666667,
+    "food_energy": 0.22881666666666667,
+    "sugar_energy": 0.0366,
+    "chem_energy": 0.06631666666666666,
+    "toxin_bound": 0.19496666666666665,
+    "grazer_lifespan": 239.26585
+   },
+   "abilities": {
+    "intact": {
+     "food": 133.46666666666667,
+     "eaten": 0.2388888888888889,
+     "kills": 0.5733333333333334
+    },
+    "grazers without memory": {
+     "food": 130.66666666666666,
+     "eaten": 0.24444444444444446,
+     "kills": 0.5866666666666668
+    },
+    "hunters without memory": {
+     "food": 137.77777777777777,
+     "eaten": 0.2111111111111111,
+     "kills": 0.5066666666666667
+    },
+    "grazers without learning": {
+     "food": 122.71111111111111,
+     "eaten": 0.19444444444444442,
+     "kills": 0.4666666666666666
+    },
+    "hunters without learning": {
+     "food": 113.37777777777778,
+     "eaten": 0.24444444444444446,
+     "kills": 0.5866666666666668
+    },
+    "grazers deaf": {
+     "food": 117.33333333333333,
+     "eaten": 0.20555555555555557,
+     "kills": 0.49333333333333335
+    },
+    "hunters deaf": {
+     "food": 106.44444444444444,
+     "eaten": 0.22222222222222224,
+     "kills": 0.5333333333333333
+    }
+   }
+  },
+  {
+   "condition": "inert walls",
+   "seed": 1,
+   "late": {
+    "step": 9500.0,
+    "grazers": 475.1666666666667,
+    "grazer_generation": 59.35744999999999,
+    "grazer_neurons": 4.105483333333334,
+    "grazer_speed": 1.1630666666666665,
+    "grazer_spike": 0.16331666666666667,
+    "grazer_armour": 0.24025000000000005,
+    "grazer_learning": 0.12706666666666666,
+    "grazer_toxin_left": 0.09613333333333333,
+    "grazer_toxin_energy": 8.140583333333334,
+    "grazer_starved": 626.1666666666666,
+    "grazer_poisoned": 19.166666666666668,
+    "grazer_burned": 623.8333333333334,
+    "grazer_eaten": 355.3333333333333,
+    "grazer_speared": 0.0,
+    "grazer_structure": 764.375,
+    "grazer_deposits": 1029.7993999999999,
+    "grazer_torn": 57.050766666666654,
+    "grazer_shared": 0.8702666666666667,
+    "grazer_inside": 0.5683833333333334,
+    "grazer_at_home": 0.27394999999999997,
+    "grazer_call": 0.3386833333333334,
+    "grazer_births": 1759.8333333333333,
+    "grazer_displaced": 117.33333333333333,
+    "grazer_rescued": 0.0,
+    "hunters": 33.666666666666664,
+    "hunter_generation": 52.00411666666667,
+    "hunter_neurons": 2.8363166666666664,
+    "hunter_speed": 1.5941,
+    "hunter_spike": 1.1579833333333334,
+    "hunter_armour": 0.13186666666666666,
+    "hunter_learning": -0.30056666666666665,
+    "hunter_toxin_left": 0.2492833333333333,
+    "hunter_toxin_energy": 5.1712,
+    "hunter_starved": 117.33333333333333,
+    "hunter_poisoned": 8.0,
+    "hunter_burned": 13.0,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 13.0,
+    "hunter_structure": 129.06691666666666,
+    "hunter_deposits": 217.34063333333333,
+    "hunter_torn": 75.09658333333333,
+    "hunter_shared": 0.42129999999999995,
+    "hunter_inside": 0.10408333333333332,
+    "hunter_at_home": 0.08235,
+    "hunter_call": 0.21856666666666666,
+    "hunter_births": 148.5,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 1.6666666666666667,
+    "food_energy": 0.14223333333333335,
+    "sugar_energy": 0.01921666666666667,
+    "chem_energy": 0.1481,
+    "toxin_bound": 0.0,
+    "grazer_lifespan": 256.61240000000004
+   },
+   "abilities": {
+    "intact": {
+     "food": 56.17777777777778,
+     "eaten": 0.22777777777777777,
+     "kills": 0.5466666666666667
+    },
+    "grazers without memory": {
+     "food": 46.26666666666667,
+     "eaten": 0.19999999999999998,
+     "kills": 0.48
+    },
+    "hunters without memory": {
+     "food": 60.31111111111111,
+     "eaten": 0.15555555555555556,
+     "kills": 0.37333333333333335
+    },
+    "grazers without learning": {
+     "food": 71.6,
+     "eaten": 0.20000000000000004,
+     "kills": 0.48
+    },
+    "hunters without learning": {
+     "food": 67.64444444444445,
+     "eaten": 0.20555555555555557,
+     "kills": 0.49333333333333335
+    },
+    "grazers deaf": {
+     "food": 55.111111111111114,
+     "eaten": 0.15,
+     "kills": 0.36000000000000004
+    },
+    "hunters deaf": {
+     "food": 83.73333333333333,
+     "eaten": 0.15,
+     "kills": 0.36000000000000004
+    }
+   }
+  },
+  {
+   "condition": "inert walls",
+   "seed": 2,
+   "late": {
+    "step": 9500.0,
+    "grazers": 138.16666666666666,
+    "grazer_generation": 61.5985,
+    "grazer_neurons": 3.26545,
+    "grazer_speed": 1.5036000000000003,
+    "grazer_spike": 0.12508333333333335,
+    "grazer_armour": 0.11331666666666666,
+    "grazer_learning": -0.029599999999999998,
+    "grazer_toxin_left": 0.14883333333333335,
+    "grazer_toxin_energy": 5.578066666666667,
+    "grazer_starved": 348.5,
+    "grazer_poisoned": 12.5,
+    "grazer_burned": 199.16666666666666,
+    "grazer_eaten": 393.6666666666667,
+    "grazer_speared": 0.0,
+    "grazer_structure": 50.958499999999994,
+    "grazer_deposits": 74.23016666666666,
+    "grazer_torn": 18.3977,
+    "grazer_shared": 0.15995,
+    "grazer_inside": 0.004350000000000001,
+    "grazer_at_home": 0.004350000000000001,
+    "grazer_call": 0.45903333333333335,
+    "grazer_births": 940.3333333333334,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 0.0,
+    "hunters": 60.666666666666664,
+    "hunter_generation": 28.92696666666666,
+    "hunter_neurons": 3.6420999999999997,
+    "hunter_speed": 0.8560500000000001,
+    "hunter_spike": 1.0255166666666666,
+    "hunter_armour": 0.10728333333333333,
+    "hunter_learning": 0.11,
+    "hunter_toxin_left": 0.4512333333333334,
+    "hunter_toxin_energy": 6.208500000000001,
+    "hunter_starved": 87.83333333333333,
+    "hunter_poisoned": 22.666666666666668,
+    "hunter_burned": 34.166666666666664,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 0.0,
+    "hunter_structure": 267.04405,
+    "hunter_deposits": 361.4865666666667,
+    "hunter_torn": 11.073783333333333,
+    "hunter_shared": 0.5273333333333333,
+    "hunter_inside": 0.0229,
+    "hunter_at_home": 0.020383333333333333,
+    "hunter_call": 0.18189999999999998,
+    "hunter_births": 146.66666666666666,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.37860000000000005,
+    "sugar_energy": 0.0655,
+    "chem_energy": 0.0478,
+    "toxin_bound": 0.0,
+    "grazer_lifespan": 150.84398333333334
+   },
+   "abilities": {
+    "intact": {
+     "food": 126.04444444444444,
+     "eaten": 0.19999999999999998,
+     "kills": 0.48
+    },
+    "grazers without memory": {
+     "food": 132.4,
+     "eaten": 0.16666666666666666,
+     "kills": 0.39999999999999997
+    },
+    "hunters without memory": {
+     "food": 132.93333333333334,
+     "eaten": 0.16666666666666666,
+     "kills": 0.4000000000000001
+    },
+    "grazers without learning": {
+     "food": 150.17777777777778,
+     "eaten": 0.22222222222222224,
+     "kills": 0.5333333333333333
+    },
+    "hunters without learning": {
+     "food": 107.77777777777777,
+     "eaten": 0.19444444444444442,
+     "kills": 0.46666666666666673
+    },
+    "grazers deaf": {
+     "food": 103.28888888888889,
+     "eaten": 0.20000000000000004,
+     "kills": 0.48
+    },
+    "hunters deaf": {
+     "food": 110.8,
+     "eaten": 0.1777777777777778,
+     "kills": 0.4266666666666667
+    }
+   }
+  },
+  {
+   "condition": "inert walls",
+   "seed": 3,
+   "late": {
+    "step": 9500.0,
+    "grazers": 91.0,
+    "grazer_generation": 71.69351666666667,
+    "grazer_neurons": 4.486816666666666,
+    "grazer_speed": 1.5623166666666668,
+    "grazer_spike": 0.14223333333333332,
+    "grazer_armour": 0.08421666666666666,
+    "grazer_learning": 0.0147,
+    "grazer_toxin_left": 0.16540000000000002,
+    "grazer_toxin_energy": 5.66545,
+    "grazer_starved": 298.1666666666667,
+    "grazer_poisoned": 6.5,
+    "grazer_burned": 212.83333333333334,
+    "grazer_eaten": 381.6666666666667,
+    "grazer_speared": 0.0,
+    "grazer_structure": 120.70729999999999,
+    "grazer_deposits": 166.58415,
+    "grazer_torn": 4.051516666666667,
+    "grazer_shared": 0.307,
+    "grazer_inside": 0.013883333333333333,
+    "grazer_at_home": 0.01,
+    "grazer_call": 0.40235,
+    "grazer_births": 887.1666666666666,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 0.0,
+    "hunters": 104.16666666666667,
+    "hunter_generation": 31.911966666666668,
+    "hunter_neurons": 1.8836833333333336,
+    "hunter_speed": 0.8975666666666667,
+    "hunter_spike": 0.9514833333333333,
+    "hunter_armour": 0.09048333333333332,
+    "hunter_learning": 0.30924999999999997,
+    "hunter_toxin_left": 0.10385,
+    "hunter_toxin_energy": 5.371716666666667,
+    "hunter_starved": 124.5,
+    "hunter_poisoned": 5.0,
+    "hunter_burned": 49.666666666666664,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 0.0,
+    "hunter_structure": 17.4055,
+    "hunter_deposits": 26.001383333333337,
+    "hunter_torn": 0.9559833333333333,
+    "hunter_shared": 0.007583333333333333,
+    "hunter_inside": 0.0036333333333333335,
+    "hunter_at_home": 0.0036333333333333335,
+    "hunter_call": 0.6420833333333333,
+    "hunter_births": 245.83333333333334,
+    "hunter_displaced": 42.5,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.48715,
+    "sugar_energy": 0.08031666666666666,
+    "chem_energy": 0.02566666666666667,
+    "toxin_bound": 0.0,
+    "grazer_lifespan": 125.79276666666665
+   },
+   "abilities": {
+    "intact": {
+     "food": 129.20000000000002,
+     "eaten": 0.3333333333333333,
+     "kills": 0.8000000000000002
+    },
+    "grazers without memory": {
+     "food": 67.5111111111111,
+     "eaten": 0.29444444444444445,
+     "kills": 0.7066666666666667
+    },
+    "hunters without memory": {
+     "food": 86.35555555555555,
+     "eaten": 0.3833333333333333,
+     "kills": 0.9199999999999999
+    },
+    "grazers without learning": {
+     "food": 130.17777777777778,
+     "eaten": 0.3333333333333333,
+     "kills": 0.8000000000000002
+    },
+    "hunters without learning": {
+     "food": 107.1111111111111,
+     "eaten": 0.3833333333333333,
+     "kills": 0.9199999999999999
+    },
+    "grazers deaf": {
+     "food": 103.02222222222223,
+     "eaten": 0.37222222222222223,
+     "kills": 0.8933333333333334
+    },
+    "hunters deaf": {
+     "food": 116.08888888888889,
+     "eaten": 0.35000000000000003,
+     "kills": 0.84
+    }
+   }
+  },
+  {
+   "condition": "inert walls",
+   "seed": 4,
+   "late": {
+    "step": 9500.0,
+    "grazers": 110.66666666666667,
+    "grazer_generation": 91.42163333333333,
+    "grazer_neurons": 5.016649999999999,
+    "grazer_speed": 1.6424166666666666,
+    "grazer_spike": 0.35145,
+    "grazer_armour": 0.1322,
+    "grazer_learning": 0.010116666666666668,
+    "grazer_toxin_left": 0.31721666666666665,
+    "grazer_toxin_energy": 6.661300000000001,
+    "grazer_starved": 346.0,
+    "grazer_poisoned": 18.666666666666668,
+    "grazer_burned": 175.0,
+    "grazer_eaten": 384.1666666666667,
+    "grazer_speared": 0.0,
+    "grazer_structure": 167.42135000000002,
+    "grazer_deposits": 228.66576666666666,
+    "grazer_torn": 29.50921666666666,
+    "grazer_shared": 0.4916333333333333,
+    "grazer_inside": 0.015916666666666666,
+    "grazer_at_home": 0.00805,
+    "grazer_call": 0.34959999999999997,
+    "grazer_births": 930.1666666666666,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 0.0,
+    "hunters": 46.666666666666664,
+    "hunter_generation": 38.64361666666667,
+    "hunter_neurons": 3.8640166666666667,
+    "hunter_speed": 1.0501666666666665,
+    "hunter_spike": 1.23965,
+    "hunter_armour": 0.16996666666666668,
+    "hunter_learning": 0.06191666666666667,
+    "hunter_toxin_left": 0.11073333333333334,
+    "hunter_toxin_energy": 5.016516666666667,
+    "hunter_starved": 94.66666666666667,
+    "hunter_poisoned": 3.3333333333333335,
+    "hunter_burned": 33.0,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 13.833333333333334,
+    "hunter_structure": 136.77466666666666,
+    "hunter_deposits": 197.07223333333332,
+    "hunter_torn": 15.069016666666668,
+    "hunter_shared": 0.36179999999999995,
+    "hunter_inside": 0.03376666666666667,
+    "hunter_at_home": 0.022716666666666666,
+    "hunter_call": 0.2674166666666667,
+    "hunter_births": 133.0,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 0.16666666666666666,
+    "food_energy": 0.4653666666666667,
+    "sugar_energy": 0.07900000000000001,
+    "chem_energy": 0.04466666666666667,
+    "toxin_bound": 0.0,
+    "grazer_lifespan": 120.97773333333333
+   },
+   "abilities": {
+    "intact": {
+     "food": 160.8888888888889,
+     "eaten": 0.18888888888888888,
+     "kills": 0.45333333333333337
+    },
+    "grazers without memory": {
+     "food": 74.97777777777777,
+     "eaten": 0.22222222222222224,
+     "kills": 0.5333333333333333
+    },
+    "hunters without memory": {
+     "food": 156.0888888888889,
+     "eaten": 0.19444444444444445,
+     "kills": 0.4666666666666666
+    },
+    "grazers without learning": {
+     "food": 179.42222222222222,
+     "eaten": 0.19444444444444445,
+     "kills": 0.4666666666666666
+    },
+    "hunters without learning": {
+     "food": 161.6888888888889,
+     "eaten": 0.16666666666666666,
+     "kills": 0.39999999999999997
+    },
+    "grazers deaf": {
+     "food": 131.7777777777778,
+     "eaten": 0.16666666666666666,
+     "kills": 0.39999999999999997
+    },
+    "hunters deaf": {
+     "food": 135.0666666666667,
+     "eaten": 0.19444444444444442,
+     "kills": 0.4666666666666666
+    }
+   }
+  },
+  {
+   "condition": "inert walls",
+   "seed": 5,
+   "late": {
+    "step": 9500.0,
+    "grazers": 351.8333333333333,
+    "grazer_generation": 63.20881666666667,
+    "grazer_neurons": 3.61505,
+    "grazer_speed": 1.177433333333333,
+    "grazer_spike": 0.16726666666666667,
+    "grazer_armour": 0.11181666666666668,
+    "grazer_learning": 0.12455,
+    "grazer_toxin_left": 0.2026,
+    "grazer_toxin_energy": 5.851633333333333,
+    "grazer_starved": 552.5,
+    "grazer_poisoned": 16.0,
+    "grazer_burned": 536.8333333333334,
+    "grazer_eaten": 431.0,
+    "grazer_speared": 0.0,
+    "grazer_structure": 579.46455,
+    "grazer_deposits": 767.6297833333333,
+    "grazer_torn": 55.10158333333334,
+    "grazer_shared": 0.7826833333333334,
+    "grazer_inside": 0.21723333333333336,
+    "grazer_at_home": 0.10803333333333333,
+    "grazer_call": 0.3254333333333333,
+    "grazer_births": 1630.5,
+    "grazer_displaced": 116.5,
+    "grazer_rescued": 0.0,
+    "hunters": 61.0,
+    "hunter_generation": 42.217033333333326,
+    "hunter_neurons": 1.7191,
+    "hunter_speed": 0.8599833333333332,
+    "hunter_spike": 1.0965,
+    "hunter_armour": 0.09670000000000001,
+    "hunter_learning": 0.23901666666666674,
+    "hunter_toxin_left": 0.3720833333333333,
+    "hunter_toxin_energy": 4.593933333333333,
+    "hunter_starved": 118.5,
+    "hunter_poisoned": 26.0,
+    "hunter_burned": 35.333333333333336,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 11.5,
+    "hunter_structure": 252.8154833333333,
+    "hunter_deposits": 402.64978333333335,
+    "hunter_torn": 68.19631666666666,
+    "hunter_shared": 0.6014333333333334,
+    "hunter_inside": 0.19616666666666668,
+    "hunter_at_home": 0.13588333333333333,
+    "hunter_call": 0.05366666666666667,
+    "hunter_births": 220.66666666666666,
+    "hunter_displaced": 28.833333333333332,
+    "hunter_rescued": 1.3333333333333333,
+    "food_energy": 0.19235,
+    "sugar_energy": 0.02775,
+    "chem_energy": 0.11345,
+    "toxin_bound": 0.0,
+    "grazer_lifespan": 222.80631666666667
+   },
+   "abilities": {
+    "intact": {
+     "food": 174.4888888888889,
+     "eaten": 0.14444444444444446,
+     "kills": 0.3466666666666667
+    },
+    "grazers without memory": {
+     "food": 143.82222222222222,
+     "eaten": 0.1722222222222222,
+     "kills": 0.41333333333333333
+    },
+    "hunters without memory": {
+     "food": 198.17777777777778,
+     "eaten": 0.17777777777777778,
+     "kills": 0.4266666666666667
+    },
+    "grazers without learning": {
+     "food": 205.68888888888887,
+     "eaten": 0.15555555555555556,
+     "kills": 0.37333333333333335
+    },
+    "hunters without learning": {
+     "food": 180.0,
+     "eaten": 0.17222222222222225,
+     "kills": 0.41333333333333333
+    },
+    "grazers deaf": {
+     "food": 190.04444444444445,
+     "eaten": 0.15555555555555556,
+     "kills": 0.37333333333333335
+    },
+    "hunters deaf": {
+     "food": 163.55555555555557,
+     "eaten": 0.12222222222222223,
+     "kills": 0.2933333333333334
+    }
+   }
+  },
+  {
+   "condition": "steady scent",
+   "seed": 1,
+   "late": {
+    "step": 9500.0,
+    "grazers": 215.83333333333334,
+    "grazer_generation": 61.475300000000004,
+    "grazer_neurons": 5.53385,
+    "grazer_speed": 1.2117666666666667,
+    "grazer_spike": 0.14773333333333336,
+    "grazer_armour": 0.2098,
+    "grazer_learning": 0.08903333333333334,
+    "grazer_toxin_left": 0.12533333333333332,
+    "grazer_toxin_energy": 6.561333333333334,
+    "grazer_starved": 247.83333333333334,
+    "grazer_poisoned": 8.333333333333334,
+    "grazer_burned": 402.3333333333333,
+    "grazer_eaten": 747.5,
+    "grazer_speared": 0.0,
+    "grazer_structure": 305.54386666666664,
+    "grazer_deposits": 448.6195833333333,
+    "grazer_torn": 77.88418333333333,
+    "grazer_shared": 0.7117666666666667,
+    "grazer_inside": 0.17081666666666664,
+    "grazer_at_home": 0.06261666666666667,
+    "grazer_call": 0.15708333333333335,
+    "grazer_births": 1384.0,
+    "grazer_displaced": 38.833333333333336,
+    "grazer_rescued": 0.0,
+    "hunters": 118.5,
+    "hunter_generation": 43.68253333333333,
+    "hunter_neurons": 3.644433333333333,
+    "hunter_speed": 1.1956166666666665,
+    "hunter_spike": 1.1655666666666666,
+    "hunter_armour": 0.13778333333333334,
+    "hunter_learning": 0.41933333333333334,
+    "hunter_toxin_left": 0.33425,
+    "hunter_toxin_energy": 5.126666666666667,
+    "hunter_starved": 260.8333333333333,
+    "hunter_poisoned": 35.333333333333336,
+    "hunter_burned": 53.833333333333336,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 8.5,
+    "hunter_structure": 417.43546666666674,
+    "hunter_deposits": 607.2924666666667,
+    "hunter_torn": 86.17734999999999,
+    "hunter_shared": 0.6923499999999999,
+    "hunter_inside": 0.3124833333333334,
+    "hunter_at_home": 0.213,
+    "hunter_call": 0.49128333333333335,
+    "hunter_births": 364.1666666666667,
+    "hunter_displaced": 0.6666666666666666,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.2834666666666667,
+    "sugar_energy": 0.04496666666666666,
+    "chem_energy": 0.12178333333333331,
+    "toxin_bound": 2.4895166666666664,
+    "grazer_lifespan": 179.24243333333334
+   },
+   "abilities": {
+    "intact": {
+     "food": 194.0,
+     "eaten": 0.19444444444444442,
+     "kills": 0.4666666666666666
+    },
+    "grazers without memory": {
+     "food": 146.08888888888887,
+     "eaten": 0.20000000000000004,
+     "kills": 0.48
+    },
+    "hunters without memory": {
+     "food": 236.66666666666666,
+     "eaten": 0.19444444444444442,
+     "kills": 0.4666666666666666
+    },
+    "grazers without learning": {
+     "food": 200.57777777777778,
+     "eaten": 0.15555555555555556,
+     "kills": 0.37333333333333335
+    },
+    "hunters without learning": {
+     "food": 210.13333333333333,
+     "eaten": 0.2333333333333333,
+     "kills": 0.56
+    },
+    "grazers deaf": {
+     "food": 197.1111111111111,
+     "eaten": 0.2222222222222222,
+     "kills": 0.5333333333333333
+    },
+    "hunters deaf": {
+     "food": 207.24444444444444,
+     "eaten": 0.16666666666666666,
+     "kills": 0.39999999999999997
+    }
+   }
+  },
+  {
+   "condition": "steady scent",
+   "seed": 2,
+   "late": {
+    "step": 9500.0,
+    "grazers": 329.5,
+    "grazer_generation": 51.82705000000001,
+    "grazer_neurons": 2.9021666666666666,
+    "grazer_speed": 1.0973333333333333,
+    "grazer_spike": 0.19188333333333332,
+    "grazer_armour": 0.22629999999999997,
+    "grazer_learning": -0.15338333333333334,
+    "grazer_toxin_left": 0.1527,
+    "grazer_toxin_energy": 7.2686833333333345,
+    "grazer_starved": 323.3333333333333,
+    "grazer_poisoned": 40.333333333333336,
+    "grazer_burned": 367.3333333333333,
+    "grazer_eaten": 624.8333333333334,
+    "grazer_speared": 0.0,
+    "grazer_structure": 473.11823333333336,
+    "grazer_deposits": 769.2769,
+    "grazer_torn": 145.30711666666667,
+    "grazer_shared": 0.8668166666666668,
+    "grazer_inside": 0.5662666666666667,
+    "grazer_at_home": 0.37146666666666667,
+    "grazer_call": 0.2387,
+    "grazer_births": 1407.8333333333333,
+    "grazer_displaced": 22.0,
+    "grazer_rescued": 0.0,
+    "hunters": 77.0,
+    "hunter_generation": 35.13726666666667,
+    "hunter_neurons": 3.598716666666667,
+    "hunter_speed": 1.0228166666666667,
+    "hunter_spike": 0.9872833333333334,
+    "hunter_armour": 0.09185,
+    "hunter_learning": -0.23573333333333335,
+    "hunter_toxin_left": 0.44835,
+    "hunter_toxin_energy": 2.905533333333333,
+    "hunter_starved": 107.33333333333333,
+    "hunter_poisoned": 32.333333333333336,
+    "hunter_burned": 30.166666666666668,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 75.66666666666667,
+    "hunter_structure": 308.71728333333334,
+    "hunter_deposits": 518.8112333333332,
+    "hunter_torn": 165.3563166666667,
+    "hunter_shared": 0.5458666666666666,
+    "hunter_inside": 0.11064999999999998,
+    "hunter_at_home": 0.07146666666666666,
+    "hunter_call": 0.030850000000000002,
+    "hunter_births": 238.83333333333334,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.18288333333333331,
+    "sugar_energy": 0.029500000000000002,
+    "chem_energy": 0.14271666666666669,
+    "toxin_bound": 2.8656,
+    "grazer_lifespan": 226.80256666666665
+   },
+   "abilities": {
+    "intact": {
+     "food": 66.62222222222222,
+     "eaten": 0.2333333333333333,
+     "kills": 0.56
+    },
+    "grazers without memory": {
+     "food": 68.04444444444444,
+     "eaten": 0.2333333333333333,
+     "kills": 0.56
+    },
+    "hunters without memory": {
+     "food": 64.13333333333334,
+     "eaten": 0.27777777777777773,
+     "kills": 0.6666666666666666
+    },
+    "grazers without learning": {
+     "food": 64.75555555555555,
+     "eaten": 0.2888888888888889,
+     "kills": 0.6933333333333334
+    },
+    "hunters without learning": {
+     "food": 74.26666666666667,
+     "eaten": 0.25,
+     "kills": 0.6000000000000001
+    },
+    "grazers deaf": {
+     "food": 56.31111111111111,
+     "eaten": 0.25555555555555554,
+     "kills": 0.6133333333333334
+    },
+    "hunters deaf": {
+     "food": 65.2,
+     "eaten": 0.22777777777777777,
+     "kills": 0.5466666666666667
+    }
+   }
+  },
+  {
+   "condition": "steady scent",
+   "seed": 3,
+   "late": {
+    "step": 9500.0,
+    "grazers": 108.5,
+    "grazer_generation": 77.95791666666666,
+    "grazer_neurons": 1.8058333333333332,
+    "grazer_speed": 1.5183333333333333,
+    "grazer_spike": 0.14178333333333332,
+    "grazer_armour": 0.14113333333333333,
+    "grazer_learning": 0.2744666666666667,
+    "grazer_toxin_left": 0.10316666666666667,
+    "grazer_toxin_energy": 7.752516666666666,
+    "grazer_starved": 131.0,
+    "grazer_poisoned": 8.833333333333334,
+    "grazer_burned": 197.5,
+    "grazer_eaten": 888.1666666666666,
+    "grazer_speared": 0.0,
+    "grazer_structure": 85.86928333333333,
+    "grazer_deposits": 92.68936666666667,
+    "grazer_torn": 0.6002,
+    "grazer_shared": 0.45718333333333333,
+    "grazer_inside": 0.012083333333333335,
+    "grazer_at_home": 0.00565,
+    "grazer_call": 0.6297166666666666,
+    "grazer_births": 1201.0,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 2.6666666666666665,
+    "hunters": 88.66666666666667,
+    "hunter_generation": 48.82341666666667,
+    "hunter_neurons": 3.3410333333333333,
+    "hunter_speed": 1.5300833333333337,
+    "hunter_spike": 1.3484833333333333,
+    "hunter_armour": 0.0959,
+    "hunter_learning": 0.010383333333333336,
+    "hunter_toxin_left": 0.3915666666666666,
+    "hunter_toxin_energy": 3.0429,
+    "hunter_starved": 193.0,
+    "hunter_poisoned": 76.16666666666667,
+    "hunter_burned": 113.16666666666667,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 0.5,
+    "hunter_structure": 9.225933333333332,
+    "hunter_deposits": 11.287633333333334,
+    "hunter_torn": 3.6500833333333342,
+    "hunter_shared": 0.08703333333333334,
+    "hunter_inside": 0.0019166666666666666,
+    "hunter_at_home": 0.0019166666666666666,
+    "hunter_call": 0.2937666666666667,
+    "hunter_births": 386.6666666666667,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.4563833333333333,
+    "sugar_energy": 0.0809,
+    "chem_energy": 0.09885,
+    "toxin_bound": 0.3166333333333333,
+    "grazer_lifespan": 106.85508333333333
+   },
+   "abilities": {
+    "intact": {
+     "food": 214.17777777777778,
+     "eaten": 0.2722222222222222,
+     "kills": 0.6533333333333333
+    },
+    "grazers without memory": {
+     "food": 209.24444444444444,
+     "eaten": 0.3333333333333333,
+     "kills": 0.8000000000000002
+    },
+    "hunters without memory": {
+     "food": 191.37777777777777,
+     "eaten": 0.3277777777777778,
+     "kills": 0.7866666666666666
+    },
+    "grazers without learning": {
+     "food": 221.68888888888887,
+     "eaten": 0.2611111111111111,
+     "kills": 0.6266666666666666
+    },
+    "hunters without learning": {
+     "food": 209.33333333333334,
+     "eaten": 0.32222222222222224,
+     "kills": 0.7733333333333334
+    },
+    "grazers deaf": {
+     "food": 185.55555555555554,
+     "eaten": 0.3055555555555556,
+     "kills": 0.7333333333333334
+    },
+    "hunters deaf": {
+     "food": 194.97777777777776,
+     "eaten": 0.31666666666666665,
+     "kills": 0.7600000000000001
+    }
+   }
+  },
+  {
+   "condition": "steady scent",
+   "seed": 4,
+   "late": {
+    "step": 9500.0,
+    "grazers": 204.83333333333334,
+    "grazer_generation": 79.7842,
+    "grazer_neurons": 5.898299999999999,
+    "grazer_speed": 1.4890666666666668,
+    "grazer_spike": 0.14576666666666668,
+    "grazer_armour": 0.0845,
+    "grazer_learning": -0.03783333333333333,
+    "grazer_toxin_left": 0.15651666666666667,
+    "grazer_toxin_energy": 4.214466666666667,
+    "grazer_starved": 474.6666666666667,
+    "grazer_poisoned": 17.166666666666668,
+    "grazer_burned": 289.6666666666667,
+    "grazer_eaten": 111.83333333333333,
+    "grazer_speared": 0.0,
+    "grazer_structure": 188.9247333333333,
+    "grazer_deposits": 278.8924666666666,
+    "grazer_torn": 8.895433333333333,
+    "grazer_shared": 0.6513666666666666,
+    "grazer_inside": 0.09441666666666666,
+    "grazer_at_home": 0.048749999999999995,
+    "grazer_call": 0.025316666666666668,
+    "grazer_births": 899.0,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 0.0,
+    "hunters": 14.0,
+    "hunter_generation": 46.4197,
+    "hunter_neurons": 5.125100000000001,
+    "hunter_speed": 1.1261166666666669,
+    "hunter_spike": 1.4951333333333332,
+    "hunter_armour": 0.14836666666666667,
+    "hunter_learning": -0.15515,
+    "hunter_toxin_left": 0.9140333333333334,
+    "hunter_toxin_energy": 0.3874,
+    "hunter_starved": 29.833333333333332,
+    "hunter_poisoned": 17.166666666666668,
+    "hunter_burned": 8.5,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 0.16666666666666666,
+    "hunter_structure": 51.398300000000006,
+    "hunter_deposits": 67.72996666666667,
+    "hunter_torn": 17.389866666666666,
+    "hunter_shared": 0.3586833333333333,
+    "hunter_inside": 0.033900000000000007,
+    "hunter_at_home": 0.022416666666666668,
+    "hunter_call": 0.31570000000000004,
+    "hunter_births": 41.0,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 17.333333333333332,
+    "food_energy": 0.28373333333333334,
+    "sugar_energy": 0.04778333333333334,
+    "chem_energy": 0.056,
+    "toxin_bound": 0.7648333333333334,
+    "grazer_lifespan": 223.0015
+   },
+   "abilities": {
+    "intact": {
+     "food": 176.75555555555556,
+     "eaten": 0.15,
+     "kills": 0.36000000000000004
+    },
+    "grazers without memory": {
+     "food": 152.79999999999998,
+     "eaten": 0.15555555555555556,
+     "kills": 0.37333333333333335
+    },
+    "hunters without memory": {
+     "food": 194.26666666666665,
+     "eaten": 0.13888888888888887,
+     "kills": 0.3333333333333333
+    },
+    "grazers without learning": {
+     "food": 220.75555555555556,
+     "eaten": 0.14444444444444446,
+     "kills": 0.3466666666666667
+    },
+    "hunters without learning": {
+     "food": 223.91111111111113,
+     "eaten": 0.12222222222222223,
+     "kills": 0.2933333333333334
+    },
+    "grazers deaf": {
+     "food": 232.62222222222223,
+     "eaten": 0.16666666666666666,
+     "kills": 0.4000000000000001
+    },
+    "hunters deaf": {
+     "food": 150.04444444444445,
+     "eaten": 0.18888888888888888,
+     "kills": 0.4533333333333333
+    }
+   }
+  },
+  {
+   "condition": "steady scent",
+   "seed": 5,
+   "late": {
+    "step": 9500.0,
+    "grazers": 453.1666666666667,
+    "grazer_generation": 46.138650000000005,
+    "grazer_neurons": 2.3580166666666664,
+    "grazer_speed": 0.9481833333333333,
+    "grazer_spike": 0.24695,
+    "grazer_armour": 0.13008333333333333,
+    "grazer_learning": -0.14845,
+    "grazer_toxin_left": 0.12371666666666666,
+    "grazer_toxin_energy": 6.872166666666668,
+    "grazer_starved": 515.0,
+    "grazer_poisoned": 34.666666666666664,
+    "grazer_burned": 306.5,
+    "grazer_eaten": 381.1666666666667,
+    "grazer_speared": 0.0,
+    "grazer_structure": 613.0795833333333,
+    "grazer_deposits": 758.9636666666667,
+    "grazer_torn": 71.72726666666667,
+    "grazer_shared": 0.8906499999999999,
+    "grazer_inside": 0.5463166666666667,
+    "grazer_at_home": 0.31231666666666663,
+    "grazer_call": 0.5316500000000001,
+    "grazer_births": 1302.5,
+    "grazer_displaced": 54.5,
+    "grazer_rescued": 0.0,
+    "hunters": 26.666666666666668,
+    "hunter_generation": 35.368199999999995,
+    "hunter_neurons": 4.298433333333333,
+    "hunter_speed": 1.3161166666666666,
+    "hunter_spike": 1.2747833333333334,
+    "hunter_armour": 0.2232666666666667,
+    "hunter_learning": 0.17066666666666666,
+    "hunter_toxin_left": 1.00485,
+    "hunter_toxin_energy": 0.12375000000000001,
+    "hunter_starved": 105.66666666666667,
+    "hunter_poisoned": 19.833333333333332,
+    "hunter_burned": 10.333333333333334,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 10.666666666666666,
+    "hunter_structure": 161.89061666666666,
+    "hunter_deposits": 259.4829666666667,
+    "hunter_torn": 92.23595,
+    "hunter_shared": 0.5428666666666667,
+    "hunter_inside": 0.06033333333333333,
+    "hunter_at_home": 0.06033333333333333,
+    "hunter_call": 0.32875000000000004,
+    "hunter_births": 130.5,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 2.5,
+    "food_energy": 0.13313333333333333,
+    "sugar_energy": 0.021099999999999997,
+    "chem_energy": 0.11131666666666667,
+    "toxin_bound": 2.1824833333333333,
+    "grazer_lifespan": 321.89078333333333
+   },
+   "abilities": {
+    "intact": {
+     "food": 169.42222222222222,
+     "eaten": 0.3055555555555555,
+     "kills": 0.7333333333333334
+    },
+    "grazers without memory": {
+     "food": 153.15555555555554,
+     "eaten": 0.41111111111111115,
+     "kills": 0.9866666666666667
+    },
+    "hunters without memory": {
+     "food": 184.75555555555556,
+     "eaten": 0.29444444444444445,
+     "kills": 0.7066666666666667
+    },
+    "grazers without learning": {
+     "food": 150.0,
+     "eaten": 0.39444444444444443,
+     "kills": 0.9466666666666667
+    },
+    "hunters without learning": {
+     "food": 147.77777777777777,
+     "eaten": 0.37777777777777777,
+     "kills": 0.9066666666666666
+    },
+    "grazers deaf": {
+     "food": 153.11111111111111,
+     "eaten": 0.39444444444444443,
+     "kills": 0.9466666666666667
+    },
+    "hunters deaf": {
+     "food": 162.53333333333333,
+     "eaten": 0.35555555555555546,
+     "kills": 0.8533333333333334
+    }
+   }
+  },
+  {
+   "condition": "mute",
+   "seed": 1,
+   "late": {
+    "step": 9500.0,
+    "grazers": 499.8333333333333,
+    "grazer_generation": 57.82855000000001,
+    "grazer_neurons": 4.496166666666666,
+    "grazer_speed": 1.3061666666666667,
+    "grazer_spike": 0.1855,
+    "grazer_armour": 0.14654999999999999,
+    "grazer_learning": -0.027116666666666667,
+    "grazer_toxin_left": 0.1323666666666667,
+    "grazer_toxin_energy": 8.257083333333332,
+    "grazer_starved": 460.0,
+    "grazer_poisoned": 28.666666666666668,
+    "grazer_burned": 331.0,
+    "grazer_eaten": 53.0,
+    "grazer_speared": 0.0,
+    "grazer_structure": 464.37795000000006,
+    "grazer_deposits": 596.9989833333334,
+    "grazer_torn": 5.8313500000000005,
+    "grazer_shared": 0.8680833333333333,
+    "grazer_inside": 0.5468000000000001,
+    "grazer_at_home": 0.28775,
+    "grazer_call": 0.0,
+    "grazer_births": 1868.1666666666667,
+    "grazer_displaced": 995.5,
+    "grazer_rescued": 0.0,
+    "hunters": 10.333333333333334,
+    "hunter_generation": 30.425750000000004,
+    "hunter_neurons": 2.0894,
+    "hunter_speed": 0.5599666666666666,
+    "hunter_spike": 1.1985833333333333,
+    "hunter_armour": 0.10101666666666666,
+    "hunter_learning": -0.2144,
+    "hunter_toxin_left": 0.79445,
+    "hunter_toxin_energy": 1.5141333333333333,
+    "hunter_starved": 22.0,
+    "hunter_poisoned": 3.8333333333333335,
+    "hunter_burned": 9.0,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 2.0,
+    "hunter_structure": 14.287333333333335,
+    "hunter_deposits": 19.7139,
+    "hunter_torn": 11.809666666666667,
+    "hunter_shared": 0.5206166666666666,
+    "hunter_inside": 0.10000000000000002,
+    "hunter_at_home": 0.06666666666666667,
+    "hunter_call": 0.0,
+    "hunter_births": 20.833333333333332,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 16.0,
+    "food_energy": 0.10961666666666665,
+    "sugar_energy": 0.01711666666666667,
+    "chem_energy": 0.14656666666666665,
+    "toxin_bound": 7.134816666666666,
+    "grazer_lifespan": 248.79066666666665
+   },
+   "abilities": {
+    "intact": {
+     "food": 71.1111111111111,
+     "eaten": 0.06666666666666667,
+     "kills": 0.16
+    },
+    "grazers without memory": {
+     "food": 64.88888888888889,
+     "eaten": 0.07777777777777778,
+     "kills": 0.18666666666666668
+    },
+    "hunters without memory": {
+     "food": 70.75555555555555,
+     "eaten": 0.061111111111111116,
+     "kills": 0.14666666666666667
+    },
+    "grazers without learning": {
+     "food": 62.888888888888886,
+     "eaten": 0.07222222222222223,
+     "kills": 0.17333333333333334
+    },
+    "hunters without learning": {
+     "food": 58.355555555555554,
+     "eaten": 0.06666666666666667,
+     "kills": 0.16
+    },
+    "grazers deaf": {
+     "food": 71.1111111111111,
+     "eaten": 0.06666666666666667,
+     "kills": 0.16
+    },
+    "hunters deaf": {
+     "food": 71.1111111111111,
+     "eaten": 0.06666666666666667,
+     "kills": 0.16
+    }
+   }
+  },
+  {
+   "condition": "mute",
+   "seed": 2,
+   "late": {
+    "step": 9500.0,
+    "grazers": 444.3333333333333,
+    "grazer_generation": 56.808233333333334,
+    "grazer_neurons": 3.102,
+    "grazer_speed": 1.2108499999999998,
+    "grazer_spike": 0.12614999999999998,
+    "grazer_armour": 0.2547833333333333,
+    "grazer_learning": 0.10878333333333334,
+    "grazer_toxin_left": 0.05711666666666667,
+    "grazer_toxin_energy": 7.236333333333334,
+    "grazer_starved": 541.1666666666666,
+    "grazer_poisoned": 14.5,
+    "grazer_burned": 615.6666666666666,
+    "grazer_eaten": 140.33333333333334,
+    "grazer_speared": 0.0,
+    "grazer_structure": 115.73540000000001,
+    "grazer_deposits": 154.46308333333334,
+    "grazer_torn": 3.1988999999999996,
+    "grazer_shared": 0.59975,
+    "grazer_inside": 0.16476666666666664,
+    "grazer_at_home": 0.08613333333333334,
+    "grazer_call": 0.0,
+    "grazer_births": 1545.5,
+    "grazer_displaced": 210.66666666666666,
+    "grazer_rescued": 0.0,
+    "hunters": 32.5,
+    "hunter_generation": 17.387866666666664,
+    "hunter_neurons": 2.8343000000000003,
+    "hunter_speed": 0.8430833333333333,
+    "hunter_spike": 0.7692,
+    "hunter_armour": 0.21663333333333334,
+    "hunter_learning": 0.08493333333333335,
+    "hunter_toxin_left": 0.9539833333333334,
+    "hunter_toxin_energy": 0.27795,
+    "hunter_starved": 38.666666666666664,
+    "hunter_poisoned": 6.833333333333333,
+    "hunter_burned": 8.333333333333334,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 0.3333333333333333,
+    "hunter_structure": 150.93851666666663,
+    "hunter_deposits": 192.18205,
+    "hunter_torn": 2.0365333333333333,
+    "hunter_shared": 0.6676833333333333,
+    "hunter_inside": 0.60645,
+    "hunter_at_home": 0.5138333333333333,
+    "hunter_call": 0.0,
+    "hunter_births": 54.0,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 3.3333333333333335,
+    "food_energy": 0.14418333333333336,
+    "sugar_energy": 0.021933333333333332,
+    "chem_energy": 0.13988333333333333,
+    "toxin_bound": 2.3409333333333335,
+    "grazer_lifespan": 276.1759833333333
+   },
+   "abilities": {
+    "intact": {
+     "food": 105.19999999999999,
+     "eaten": 0.18333333333333332,
+     "kills": 0.44
+    },
+    "grazers without memory": {
+     "food": 115.19999999999999,
+     "eaten": 0.18333333333333335,
+     "kills": 0.44
+    },
+    "hunters without memory": {
+     "food": 96.04444444444444,
+     "eaten": 0.15555555555555556,
+     "kills": 0.37333333333333335
+    },
+    "grazers without learning": {
+     "food": 98.71111111111111,
+     "eaten": 0.1722222222222222,
+     "kills": 0.41333333333333333
+    },
+    "hunters without learning": {
+     "food": 103.60000000000001,
+     "eaten": 0.14444444444444446,
+     "kills": 0.3466666666666667
+    },
+    "grazers deaf": {
+     "food": 105.19999999999999,
+     "eaten": 0.18333333333333332,
+     "kills": 0.44
+    },
+    "hunters deaf": {
+     "food": 105.19999999999999,
+     "eaten": 0.18333333333333332,
+     "kills": 0.44
+    }
+   }
+  },
+  {
+   "condition": "mute",
+   "seed": 3,
+   "late": {
+    "step": 9500.0,
+    "grazers": 345.3333333333333,
+    "grazer_generation": 70.32263333333334,
+    "grazer_neurons": 3.424633333333333,
+    "grazer_speed": 1.1,
+    "grazer_spike": 0.34358333333333335,
+    "grazer_armour": 0.11474999999999998,
+    "grazer_learning": 0.010966666666666666,
+    "grazer_toxin_left": 0.18018333333333333,
+    "grazer_toxin_energy": 7.3299666666666665,
+    "grazer_starved": 390.1666666666667,
+    "grazer_poisoned": 36.5,
+    "grazer_burned": 279.3333333333333,
+    "grazer_eaten": 687.5,
+    "grazer_speared": 0.0,
+    "grazer_structure": 902.97975,
+    "grazer_deposits": 1112.5348333333334,
+    "grazer_torn": 15.16175,
+    "grazer_shared": 0.8692666666666667,
+    "grazer_inside": 0.5933,
+    "grazer_at_home": 0.3062166666666667,
+    "grazer_call": 0.0,
+    "grazer_births": 1373.6666666666667,
+    "grazer_displaced": 14.666666666666666,
+    "grazer_rescued": 0.0,
+    "hunters": 92.16666666666667,
+    "hunter_generation": 32.1492,
+    "hunter_neurons": 3.0799833333333333,
+    "hunter_speed": 1.2011500000000002,
+    "hunter_spike": 1.1634166666666665,
+    "hunter_armour": 0.14396666666666666,
+    "hunter_learning": -0.119,
+    "hunter_toxin_left": 0.6067333333333335,
+    "hunter_toxin_energy": 1.6900666666666666,
+    "hunter_starved": 142.5,
+    "hunter_poisoned": 36.166666666666664,
+    "hunter_burned": 57.166666666666664,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 52.0,
+    "hunter_structure": 25.411166666666663,
+    "hunter_deposits": 47.961999999999996,
+    "hunter_torn": 17.77766666666667,
+    "hunter_shared": 0.2342,
+    "hunter_inside": 0.02316666666666667,
+    "hunter_at_home": 0.008216666666666666,
+    "hunter_call": 0.0,
+    "hunter_births": 281.0,
+    "hunter_displaced": 0.5,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.17616666666666667,
+    "sugar_energy": 0.02735,
+    "chem_energy": 0.12748333333333334,
+    "toxin_bound": 2.032216666666667,
+    "grazer_lifespan": 263.3524333333333
+   },
+   "abilities": {
+    "intact": {
+     "food": 81.95555555555556,
+     "eaten": 0.25,
+     "kills": 0.6
+    },
+    "grazers without memory": {
+     "food": 98.13333333333333,
+     "eaten": 0.2222222222222222,
+     "kills": 0.5333333333333333
+    },
+    "hunters without memory": {
+     "food": 95.33333333333333,
+     "eaten": 0.2888888888888889,
+     "kills": 0.6933333333333334
+    },
+    "grazers without learning": {
+     "food": 116.53333333333335,
+     "eaten": 0.24444444444444446,
+     "kills": 0.5866666666666668
+    },
+    "hunters without learning": {
+     "food": 74.08888888888889,
+     "eaten": 0.22777777777777775,
+     "kills": 0.5466666666666667
+    },
+    "grazers deaf": {
+     "food": 81.95555555555556,
+     "eaten": 0.25,
+     "kills": 0.6
+    },
+    "hunters deaf": {
+     "food": 81.95555555555556,
+     "eaten": 0.25,
+     "kills": 0.6
+    }
+   }
+  },
+  {
+   "condition": "mute",
+   "seed": 4,
+   "late": {
+    "step": 9500.0,
+    "grazers": 102.66666666666667,
+    "grazer_generation": 104.15888333333332,
+    "grazer_neurons": 1.7063333333333333,
+    "grazer_speed": 1.6338833333333334,
+    "grazer_spike": 0.5438833333333333,
+    "grazer_armour": 0.2084,
+    "grazer_learning": -0.04645,
+    "grazer_toxin_left": 0.1964,
+    "grazer_toxin_energy": 4.484333333333333,
+    "grazer_starved": 168.33333333333334,
+    "grazer_poisoned": 22.166666666666668,
+    "grazer_burned": 148.83333333333334,
+    "grazer_eaten": 691.3333333333334,
+    "grazer_speared": 0.0,
+    "grazer_structure": 70.73424999999999,
+    "grazer_deposits": 103.69923333333332,
+    "grazer_torn": 29.878649999999997,
+    "grazer_shared": 0.3828,
+    "grazer_inside": 0.0069,
+    "grazer_at_home": 0.00515,
+    "grazer_call": 0.0,
+    "grazer_births": 1028.6666666666667,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 1.5,
+    "hunters": 111.83333333333333,
+    "hunter_generation": 28.28748333333333,
+    "hunter_neurons": 2.4229666666666665,
+    "hunter_speed": 1.3534333333333333,
+    "hunter_spike": 1.0330333333333332,
+    "hunter_armour": 0.13585,
+    "hunter_learning": -0.09966666666666667,
+    "hunter_toxin_left": 0.09676666666666667,
+    "hunter_toxin_energy": 4.227816666666667,
+    "hunter_starved": 198.0,
+    "hunter_poisoned": 5.333333333333333,
+    "hunter_burned": 76.16666666666667,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 4.833333333333333,
+    "hunter_structure": 515.6889666666667,
+    "hunter_deposits": 683.81715,
+    "hunter_torn": 29.905816666666666,
+    "hunter_shared": 0.6951999999999999,
+    "hunter_inside": 0.2703166666666667,
+    "hunter_at_home": 0.21161666666666665,
+    "hunter_call": 0.0,
+    "hunter_births": 271.1666666666667,
+    "hunter_displaced": 1.0,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.5415166666666666,
+    "sugar_energy": 0.08273333333333334,
+    "chem_energy": 0.03783333333333334,
+    "toxin_bound": 0.9934166666666666,
+    "grazer_lifespan": 88.54261666666666
+   },
+   "abilities": {
+    "intact": {
+     "food": 158.26666666666665,
+     "eaten": 0.2388888888888889,
+     "kills": 0.5733333333333334
+    },
+    "grazers without memory": {
+     "food": 123.42222222222222,
+     "eaten": 0.2833333333333333,
+     "kills": 0.68
+    },
+    "hunters without memory": {
+     "food": 125.2,
+     "eaten": 0.3333333333333333,
+     "kills": 0.8000000000000002
+    },
+    "grazers without learning": {
+     "food": 126.39999999999999,
+     "eaten": 0.2888888888888889,
+     "kills": 0.6933333333333334
+    },
+    "hunters without learning": {
+     "food": 139.64444444444442,
+     "eaten": 0.22777777777777777,
+     "kills": 0.5466666666666667
+    },
+    "grazers deaf": {
+     "food": 158.26666666666665,
+     "eaten": 0.2388888888888889,
+     "kills": 0.5733333333333334
+    },
+    "hunters deaf": {
+     "food": 158.26666666666665,
+     "eaten": 0.2388888888888889,
+     "kills": 0.5733333333333334
+    }
+   }
+  },
+  {
+   "condition": "mute",
+   "seed": 5,
+   "late": {
+    "step": 9500.0,
+    "grazers": 232.5,
+    "grazer_generation": 58.638933333333334,
+    "grazer_neurons": 2.6262333333333334,
+    "grazer_speed": 1.3708333333333336,
+    "grazer_spike": 0.13841666666666666,
+    "grazer_armour": 0.1037,
+    "grazer_learning": -0.07775,
+    "grazer_toxin_left": 0.08373333333333333,
+    "grazer_toxin_energy": 5.923783333333333,
+    "grazer_starved": 520.6666666666666,
+    "grazer_poisoned": 6.166666666666667,
+    "grazer_burned": 358.3333333333333,
+    "grazer_eaten": 88.16666666666667,
+    "grazer_speared": 0.0,
+    "grazer_structure": 1589.9927833333334,
+    "grazer_deposits": 2101.140083333333,
+    "grazer_torn": 151.54763333333332,
+    "grazer_shared": 0.9415833333333333,
+    "grazer_inside": 0.46021666666666666,
+    "grazer_at_home": 0.2752833333333333,
+    "grazer_call": 0.0,
+    "grazer_births": 970.0,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 0.0,
+    "hunters": 13.0,
+    "hunter_generation": 40.23503333333333,
+    "hunter_neurons": 4.9714,
+    "hunter_speed": 0.8926666666666666,
+    "hunter_spike": 1.047,
+    "hunter_armour": 0.10341666666666667,
+    "hunter_learning": -0.17848333333333333,
+    "hunter_toxin_left": 0.6730666666666667,
+    "hunter_toxin_energy": 1.3825500000000002,
+    "hunter_starved": 27.5,
+    "hunter_poisoned": 18.5,
+    "hunter_burned": 11.166666666666666,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 0.0,
+    "hunter_structure": 120.70818333333334,
+    "hunter_deposits": 313.25233333333335,
+    "hunter_torn": 123.57063333333333,
+    "hunter_shared": 0.22669999999999998,
+    "hunter_inside": 0.34355,
+    "hunter_at_home": 0.2710166666666667,
+    "hunter_call": 0.0,
+    "hunter_births": 36.833333333333336,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 22.0,
+    "food_energy": 0.24263333333333328,
+    "sugar_energy": 0.03936666666666667,
+    "chem_energy": 0.04605,
+    "toxin_bound": 2.8688833333333332,
+    "grazer_lifespan": 245.1274666666667
+   },
+   "abilities": {
+    "intact": {
+     "food": 175.82222222222222,
+     "eaten": 0.09444444444444444,
+     "kills": 0.22666666666666668
+    },
+    "grazers without memory": {
+     "food": 182.4,
+     "eaten": 0.044444444444444446,
+     "kills": 0.10666666666666667
+    },
+    "hunters without memory": {
+     "food": 184.44444444444443,
+     "eaten": 0.022222222222222223,
+     "kills": 0.05333333333333334
+    },
+    "grazers without learning": {
+     "food": 201.42222222222222,
+     "eaten": 0.049999999999999996,
+     "kills": 0.12
+    },
+    "hunters without learning": {
+     "food": 192.75555555555556,
+     "eaten": 0.03888888888888889,
+     "kills": 0.09333333333333334
+    },
+    "grazers deaf": {
+     "food": 175.82222222222222,
+     "eaten": 0.09444444444444444,
+     "kills": 0.22666666666666668
+    },
+    "hunters deaf": {
+     "food": 175.82222222222222,
+     "eaten": 0.09444444444444444,
+     "kills": 0.22666666666666668
+    }
+   }
+  },
+  {
+   "condition": "no learning",
+   "seed": 1,
+   "late": {
+    "step": 9500.0,
+    "grazers": 493.1666666666667,
+    "grazer_generation": 48.93508333333333,
+    "grazer_neurons": 4.62475,
+    "grazer_speed": 1.0368333333333333,
+    "grazer_spike": 0.18613333333333335,
+    "grazer_armour": 0.27458333333333335,
+    "grazer_learning": -0.03568333333333333,
+    "grazer_toxin_left": 0.15546666666666667,
+    "grazer_toxin_energy": 7.6192833333333345,
+    "grazer_starved": 662.6666666666666,
+    "grazer_poisoned": 37.166666666666664,
+    "grazer_burned": 370.3333333333333,
+    "grazer_eaten": 71.33333333333333,
+    "grazer_speared": 0.0,
+    "grazer_structure": 449.4945333333333,
+    "grazer_deposits": 598.5909833333334,
+    "grazer_torn": 15.496649999999997,
+    "grazer_shared": 0.8053666666666667,
+    "grazer_inside": 0.42678333333333335,
+    "grazer_at_home": 0.22891666666666666,
+    "grazer_call": 0.11125,
+    "grazer_births": 1425.0,
+    "grazer_displaced": 277.6666666666667,
+    "grazer_rescued": 0.0,
+    "hunters": 13.166666666666666,
+    "hunter_generation": 24.3861,
+    "hunter_neurons": 3.1885166666666667,
+    "hunter_speed": 0.5647833333333333,
+    "hunter_spike": 0.9069666666666666,
+    "hunter_armour": 0.1259333333333333,
+    "hunter_learning": 0.40148333333333336,
+    "hunter_toxin_left": 0.47795000000000004,
+    "hunter_toxin_energy": 3.0864166666666666,
+    "hunter_starved": 23.666666666666668,
+    "hunter_poisoned": 0.6666666666666666,
+    "hunter_burned": 1.8333333333333333,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 0.8333333333333334,
+    "hunter_structure": 155.90508333333332,
+    "hunter_deposits": 213.75075,
+    "hunter_torn": 30.797250000000002,
+    "hunter_shared": 0.6341166666666667,
+    "hunter_inside": 0.7294166666666667,
+    "hunter_at_home": 0.6505166666666666,
+    "hunter_call": 0.7849,
+    "hunter_births": 22.333333333333332,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 4.666666666666667,
+    "food_energy": 0.11845,
+    "sugar_energy": 0.01875,
+    "chem_energy": 0.11881666666666667,
+    "toxin_bound": 1.3073333333333332,
+    "grazer_lifespan": 336.1382833333334
+   },
+   "abilities": {
+    "intact": {
+     "food": 69.33333333333333,
+     "eaten": 0.06666666666666667,
+     "kills": 0.16
+    },
+    "grazers without memory": {
+     "food": 60.48888888888889,
+     "eaten": 0.10555555555555556,
+     "kills": 0.25333333333333335
+    },
+    "hunters without memory": {
+     "food": 62.666666666666664,
+     "eaten": 0.10555555555555556,
+     "kills": 0.25333333333333335
+    },
+    "grazers without learning": {
+     "food": 69.33333333333333,
+     "eaten": 0.06666666666666667,
+     "kills": 0.16
+    },
+    "hunters without learning": {
+     "food": 69.33333333333333,
+     "eaten": 0.06666666666666667,
+     "kills": 0.16
+    },
+    "grazers deaf": {
+     "food": 75.1111111111111,
+     "eaten": 0.10555555555555556,
+     "kills": 0.25333333333333335
+    },
+    "hunters deaf": {
+     "food": 70.17777777777778,
+     "eaten": 0.08888888888888889,
+     "kills": 0.21333333333333335
+    }
+   }
+  },
+  {
+   "condition": "no learning",
+   "seed": 2,
+   "late": {
+    "step": 9500.0,
+    "grazers": 147.83333333333334,
+    "grazer_generation": 59.56001666666666,
+    "grazer_neurons": 4.140216666666667,
+    "grazer_speed": 1.4753,
+    "grazer_spike": 0.23638333333333336,
+    "grazer_armour": 0.10236666666666668,
+    "grazer_learning": 0.6635333333333333,
+    "grazer_toxin_left": 0.17736666666666667,
+    "grazer_toxin_energy": 4.457483333333333,
+    "grazer_starved": 325.6666666666667,
+    "grazer_poisoned": 19.0,
+    "grazer_burned": 192.33333333333334,
+    "grazer_eaten": 451.0,
+    "grazer_speared": 0.0,
+    "grazer_structure": 30.34166666666667,
+    "grazer_deposits": 46.44958333333333,
+    "grazer_torn": 12.515516666666668,
+    "grazer_shared": 0.2601833333333333,
+    "grazer_inside": 0.01185,
+    "grazer_at_home": 0.005466666666666666,
+    "grazer_call": 0.31185,
+    "grazer_births": 970.1666666666666,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 0.0,
+    "hunters": 54.5,
+    "hunter_generation": 44.46611666666667,
+    "hunter_neurons": 5.5113666666666665,
+    "hunter_speed": 1.3911999999999998,
+    "hunter_spike": 0.9306000000000001,
+    "hunter_armour": 0.13746666666666665,
+    "hunter_learning": 0.5761666666666667,
+    "hunter_toxin_left": 0.4714833333333333,
+    "hunter_toxin_energy": 2.4726833333333333,
+    "hunter_starved": 94.5,
+    "hunter_poisoned": 41.666666666666664,
+    "hunter_burned": 22.833333333333332,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 1.6666666666666667,
+    "hunter_structure": 564.9971333333333,
+    "hunter_deposits": 754.02565,
+    "hunter_torn": 13.435449999999998,
+    "hunter_shared": 0.5640833333333334,
+    "hunter_inside": 0.3367,
+    "hunter_at_home": 0.26465,
+    "hunter_call": 0.4697166666666666,
+    "hunter_births": 176.16666666666666,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.34095000000000003,
+    "sugar_energy": 0.05821666666666666,
+    "chem_energy": 0.050550000000000005,
+    "toxin_bound": 1.34045,
+    "grazer_lifespan": 166.63148333333334
+   },
+   "abilities": {
+    "intact": {
+     "food": 142.17777777777778,
+     "eaten": 0.3055555555555555,
+     "kills": 0.7333333333333334
+    },
+    "grazers without memory": {
+     "food": 161.7777777777778,
+     "eaten": 0.28888888888888886,
+     "kills": 0.6933333333333334
+    },
+    "hunters without memory": {
+     "food": 136.75555555555556,
+     "eaten": 0.24444444444444446,
+     "kills": 0.5866666666666668
+    },
+    "grazers without learning": {
+     "food": 142.17777777777778,
+     "eaten": 0.3055555555555555,
+     "kills": 0.7333333333333334
+    },
+    "hunters without learning": {
+     "food": 142.17777777777778,
+     "eaten": 0.3055555555555555,
+     "kills": 0.7333333333333334
+    },
+    "grazers deaf": {
+     "food": 143.68888888888887,
+     "eaten": 0.3055555555555555,
+     "kills": 0.7333333333333334
+    },
+    "hunters deaf": {
+     "food": 132.17777777777778,
+     "eaten": 0.3444444444444445,
+     "kills": 0.8266666666666667
+    }
+   }
+  },
+  {
+   "condition": "no learning",
+   "seed": 3,
+   "late": {
+    "step": 9500.0,
+    "grazers": 250.33333333333334,
+    "grazer_generation": 64.8624,
+    "grazer_neurons": 5.098633333333333,
+    "grazer_speed": 1.2316333333333334,
+    "grazer_spike": 0.11826666666666664,
+    "grazer_armour": 0.17341666666666666,
+    "grazer_learning": -0.07458333333333335,
+    "grazer_toxin_left": 0.10305000000000002,
+    "grazer_toxin_energy": 6.110916666666667,
+    "grazer_starved": 410.3333333333333,
+    "grazer_poisoned": 16.333333333333332,
+    "grazer_burned": 331.3333333333333,
+    "grazer_eaten": 306.0,
+    "grazer_speared": 0.0,
+    "grazer_structure": 2689.4456166666664,
+    "grazer_deposits": 3648.267416666667,
+    "grazer_torn": 173.1007,
+    "grazer_shared": 0.9853833333333334,
+    "grazer_inside": 0.70655,
+    "grazer_at_home": 0.4979,
+    "grazer_call": 0.18183333333333332,
+    "grazer_births": 1074.5,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 0.0,
+    "hunters": 46.333333333333336,
+    "hunter_generation": 30.511983333333333,
+    "hunter_neurons": 3.0385833333333334,
+    "hunter_speed": 0.8164333333333333,
+    "hunter_spike": 1.0706833333333334,
+    "hunter_armour": 0.14343333333333333,
+    "hunter_learning": 0.057466666666666666,
+    "hunter_toxin_left": 0.1075,
+    "hunter_toxin_energy": 3.8013166666666667,
+    "hunter_starved": 100.0,
+    "hunter_poisoned": 6.5,
+    "hunter_burned": 25.333333333333332,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 0.0,
+    "hunter_structure": 127.11678333333332,
+    "hunter_deposits": 320.9337,
+    "hunter_torn": 136.28375,
+    "hunter_shared": 0.62605,
+    "hunter_inside": 0.20210000000000003,
+    "hunter_at_home": 0.15008333333333335,
+    "hunter_call": 0.21421666666666664,
+    "hunter_births": 125.0,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.24158333333333334,
+    "sugar_energy": 0.03845,
+    "chem_energy": 0.08323333333333334,
+    "toxin_bound": 5.702883333333333,
+    "grazer_lifespan": 217.87431666666666
+   },
+   "abilities": {
+    "intact": {
+     "food": 144.4,
+     "eaten": 0.2611111111111111,
+     "kills": 0.6266666666666667
+    },
+    "grazers without memory": {
+     "food": 106.4888888888889,
+     "eaten": 0.24444444444444446,
+     "kills": 0.5866666666666667
+    },
+    "hunters without memory": {
+     "food": 135.0666666666667,
+     "eaten": 0.29444444444444445,
+     "kills": 0.7066666666666667
+    },
+    "grazers without learning": {
+     "food": 144.4,
+     "eaten": 0.2611111111111111,
+     "kills": 0.6266666666666667
+    },
+    "hunters without learning": {
+     "food": 144.4,
+     "eaten": 0.2611111111111111,
+     "kills": 0.6266666666666667
+    },
+    "grazers deaf": {
+     "food": 119.1111111111111,
+     "eaten": 0.2611111111111111,
+     "kills": 0.6266666666666668
+    },
+    "hunters deaf": {
+     "food": 124.71111111111111,
+     "eaten": 0.2111111111111111,
+     "kills": 0.5066666666666667
+    }
+   }
+  },
+  {
+   "condition": "no learning",
+   "seed": 4,
+   "late": {
+    "step": 9500.0,
+    "grazers": 88.33333333333333,
+    "grazer_generation": 100.94613333333332,
+    "grazer_neurons": 2.382616666666667,
+    "grazer_speed": 1.5521666666666667,
+    "grazer_spike": 0.15686666666666668,
+    "grazer_armour": 0.11309999999999999,
+    "grazer_learning": 0.13973333333333335,
+    "grazer_toxin_left": 0.16148333333333334,
+    "grazer_toxin_energy": 4.421433333333333,
+    "grazer_starved": 200.33333333333334,
+    "grazer_poisoned": 9.0,
+    "grazer_burned": 124.83333333333333,
+    "grazer_eaten": 645.3333333333334,
+    "grazer_speared": 0.0,
+    "grazer_structure": 19.5051,
+    "grazer_deposits": 39.46913333333333,
+    "grazer_torn": 16.57155,
+    "grazer_shared": 0.08800000000000001,
+    "grazer_inside": 0.0050999999999999995,
+    "grazer_at_home": 0.0034000000000000002,
+    "grazer_call": 0.5966,
+    "grazer_births": 979.8333333333334,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 0.8333333333333334,
+    "hunters": 105.83333333333333,
+    "hunter_generation": 31.42025,
+    "hunter_neurons": 4.0594833333333336,
+    "hunter_speed": 0.6953,
+    "hunter_spike": 0.9811166666666667,
+    "hunter_armour": 0.143,
+    "hunter_learning": -0.2852666666666666,
+    "hunter_toxin_left": 0.14885,
+    "hunter_toxin_energy": 3.6552666666666673,
+    "hunter_starved": 172.5,
+    "hunter_poisoned": 6.0,
+    "hunter_burned": 59.0,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 1.6666666666666667,
+    "hunter_structure": 1053.2612,
+    "hunter_deposits": 1308.07775,
+    "hunter_torn": 17.43326666666667,
+    "hunter_shared": 0.7541333333333333,
+    "hunter_inside": 0.49135,
+    "hunter_at_home": 0.3530666666666667,
+    "hunter_call": 0.23218333333333332,
+    "hunter_births": 248.0,
+    "hunter_displaced": 0.0,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.5148499999999999,
+    "sugar_energy": 0.08666666666666667,
+    "chem_energy": 0.03601666666666667,
+    "toxin_bound": 1.893066666666667,
+    "grazer_lifespan": 98.07159999999999
+   },
+   "abilities": {
+    "intact": {
+     "food": 185.0666666666667,
+     "eaten": 0.20555555555555557,
+     "kills": 0.49333333333333335
+    },
+    "grazers without memory": {
+     "food": 217.64444444444447,
+     "eaten": 0.22777777777777777,
+     "kills": 0.5466666666666667
+    },
+    "hunters without memory": {
+     "food": 177.0222222222222,
+     "eaten": 0.22777777777777777,
+     "kills": 0.5466666666666667
+    },
+    "grazers without learning": {
+     "food": 185.0666666666667,
+     "eaten": 0.20555555555555557,
+     "kills": 0.49333333333333335
+    },
+    "hunters without learning": {
+     "food": 185.0666666666667,
+     "eaten": 0.20555555555555557,
+     "kills": 0.49333333333333335
+    },
+    "grazers deaf": {
+     "food": 192.4888888888889,
+     "eaten": 0.20000000000000004,
+     "kills": 0.48
+    },
+    "hunters deaf": {
+     "food": 191.6,
+     "eaten": 0.1722222222222222,
+     "kills": 0.41333333333333333
+    }
+   }
+  },
+  {
+   "condition": "no learning",
+   "seed": 5,
+   "late": {
+    "step": 9500.0,
+    "grazers": 116.5,
+    "grazer_generation": 88.45483333333334,
+    "grazer_neurons": 3.808483333333333,
+    "grazer_speed": 1.6396666666666666,
+    "grazer_spike": 0.24631666666666666,
+    "grazer_armour": 0.1089,
+    "grazer_learning": -0.6328666666666666,
+    "grazer_toxin_left": 0.29388333333333333,
+    "grazer_toxin_energy": 4.706616666666666,
+    "grazer_starved": 405.8333333333333,
+    "grazer_poisoned": 8.666666666666666,
+    "grazer_burned": 208.5,
+    "grazer_eaten": 259.6666666666667,
+    "grazer_speared": 0.0,
+    "grazer_structure": 23.432983333333336,
+    "grazer_deposits": 32.2586,
+    "grazer_torn": 3.343833333333334,
+    "grazer_shared": 0.3141,
+    "grazer_inside": 0.0013166666666666667,
+    "grazer_at_home": 0.0013166666666666667,
+    "grazer_call": 0.11441666666666667,
+    "grazer_births": 878.3333333333334,
+    "grazer_displaced": 0.0,
+    "grazer_rescued": 0.0,
+    "hunters": 163.0,
+    "hunter_generation": 33.34503333333333,
+    "hunter_neurons": 3.267916666666667,
+    "hunter_speed": 0.9513666666666666,
+    "hunter_spike": 0.5215666666666666,
+    "hunter_armour": 0.10851666666666666,
+    "hunter_learning": 0.36945,
+    "hunter_toxin_left": 0.019049999999999997,
+    "hunter_toxin_energy": 6.572399999999999,
+    "hunter_starved": 133.16666666666666,
+    "hunter_poisoned": 7.0,
+    "hunter_burned": 45.5,
+    "hunter_eaten": 0.0,
+    "hunter_speared": 3.0,
+    "hunter_structure": 144.33691666666664,
+    "hunter_deposits": 177.83313333333334,
+    "hunter_torn": 2.1104666666666665,
+    "hunter_shared": 0.49731666666666663,
+    "hunter_inside": 0.04663333333333333,
+    "hunter_at_home": 0.03065,
+    "hunter_call": 0.7099500000000001,
+    "hunter_births": 340.5,
+    "hunter_displaced": 143.16666666666666,
+    "hunter_rescued": 0.0,
+    "food_energy": 0.44839999999999997,
+    "sugar_energy": 0.07248333333333333,
+    "chem_energy": 0.01338333333333333,
+    "toxin_bound": 0.6495833333333333,
+    "grazer_lifespan": 137.21219999999997
+   },
+   "abilities": {
+    "intact": {
+     "food": 147.82222222222222,
+     "eaten": 0.11666666666666665,
+     "kills": 0.28
+    },
+    "grazers without memory": {
+     "food": 154.35555555555558,
+     "eaten": 0.20555555555555557,
+     "kills": 0.49333333333333335
+    },
+    "hunters without memory": {
+     "food": 165.33333333333334,
+     "eaten": 0.16666666666666666,
+     "kills": 0.4000000000000001
+    },
+    "grazers without learning": {
+     "food": 147.82222222222222,
+     "eaten": 0.11666666666666665,
+     "kills": 0.28
+    },
+    "hunters without learning": {
+     "food": 147.82222222222222,
+     "eaten": 0.11666666666666665,
+     "kills": 0.28
+    },
+    "grazers deaf": {
+     "food": 152.53333333333333,
+     "eaten": 0.18333333333333335,
+     "kills": 0.44
+    },
+    "hunters deaf": {
+     "food": 123.15555555555555,
+     "eaten": 0.20555555555555557,
+     "kills": 0.49333333333333335
+    }
+   }
+  }
+ ]
+}
