@@ -9,19 +9,26 @@ import numpy as np
 
 from .chemistry import N_MOL, RELEASED, TOXICITY, metabolise
 from .config import EcoConfig
-from .genome import (ARMOUR, LEARNING, N_IN, N_OUT, SPEED, SPIKE, empty, mutate, random_genomes, think)
+from .genome import (ARMOUR, LEARNING, N_IN, N_OUT, SENSORS, SPEED, SPIKE, empty, mutate, random_genomes, think)
 from .water import FOOD, GRAZER, GRAZER_CALL, HUNTER, HUNTER_CALL, SUGAR, Water
 
 CAUSES = ["starved", "poisoned", "burned", "eaten", "speared"]
 STARVED, POISONED, BURNED, EATEN, SPEARED = range(5)
 SPECIES = ["grazer", "hunter"]
+ABILITIES = ["nothing", "memory", "learning", "hearing calls", "calling", "building"]
+
+CALLS = [k for k, name in enumerate(SENSORS) if "call" in name]
 
 
 class World:
     def __init__(self, cfg: EcoConfig, seed: int, founders=None, reproduce: bool = True,
-                 blocked=((), ())):
+                 blocked=((), ()), handicap: str = "nothing"):
         """founders: optional [grazer genomes, hunter genomes].
-        blocked: sensor numbers forced to zero, for each species."""
+        blocked: sensor numbers forced to zero, for each species.
+        handicap: the ability that cells with the handicap gene lack."""
+        if handicap not in ABILITIES:
+            raise ValueError(handicap)
+        self.lacking = handicap
         self.cfg, self.rng = cfg, np.random.default_rng(seed)
         self.water = Water(cfg, self.rng)
         self.reproduce, self.blocked = reproduce, [list(b) for b in blocked]
@@ -128,6 +135,10 @@ class World:
         if cause != EATEN:
             self.water.leave_remains(self.pos[slots])
 
+    def _lack(self, i, ability: str) -> np.ndarray:
+        """Which of the cells i lack this ability."""
+        return self.genes.handicap[i] & (self.lacking == ability)
+
     # ---- senses -----------------------------------------------------------------
     def _rivals(self):
         """Gaps from each living grazer to each living hunter."""
@@ -191,6 +202,7 @@ class World:
             if self.blocked[species]:
                 rows = np.flatnonzero(hunter == species)
                 s[np.ix_(rows, self.blocked[species])] = 0
+        s[np.ix_(np.flatnonzero(self._lack(i, "hearing calls")), CALLS)] = 0
         self.sensors[i] = s
         return s
 
@@ -214,7 +226,8 @@ class World:
         """The build motor: positive deposits carried material just ahead of the cell,
         negative picks up loose material underneath and tears down rival structure ahead."""
         cfg, water, signal = self.cfg, self.water, self.motors[i, 3]
-        effort = np.where(np.abs(signal) > cfg.work_threshold, signal, 0)
+        works = (np.abs(signal) > cfg.work_threshold) & ~self._lack(i, "building")
+        effort = np.where(works, signal, 0)
         a = self.angle[i]
         ahead = water.tiles(self.pos[i] + 1.5 * np.stack([np.cos(a), np.sin(a)], 1))
         here = water.tiles(self.pos[i])
@@ -266,6 +279,7 @@ class World:
     def _explore(self, i):
         """Vary the motors a little. Cells with learning rate 0 do not vary."""
         size = self.cfg.exploration * np.abs(self.genes.body[i, LEARNING]) * self.cfg.learning
+        size = size * ~self._lack(i, "learning")
         variation = size[:, None] * self.rng.normal(0, 1, (len(i), N_OUT))
         self.trace[i] = (self.cfg.trace_decay * self.trace[i]
                          + variation[:, :, None] * self.hidden[i][:, None, :])
@@ -295,6 +309,7 @@ class World:
         if not len(i):
             return
         genes, hunter = self.genes[i], self.is_hunter[i]
+        self.hidden[i[self._lack(i, "memory")]] = 0
         self.hidden[i], self.motors[i] = think(genes, self._sense(i), self.hidden[i],
                                                self.learned[i])
         self._explore(i)
@@ -313,7 +328,7 @@ class World:
         self.pos[i] = (self.pos[i] + push[:, None] * np.stack([np.cos(a), np.sin(a)], 1)
                        + water.drift(self.pos[i])) % cfg.size
         work = self._build(i)
-        call = np.maximum(self.motors[i, 4], 0) * cfg.signals
+        call = np.maximum(self.motors[i, 4], 0) * cfg.signals * ~self._lack(i, "calling")
         for s in (0, 1):
             k = hunter == s
             water.call(s, self.pos[i[k]], call[k])

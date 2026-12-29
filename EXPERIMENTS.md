@@ -98,3 +98,11 @@ A prediction counts as supported only if it holds in at least four of five seeds
 The comparison itself is weak: within one condition the number of grazers ranges from 91 to 499,
 depending on whether hunters happened to establish. Such swings hide moderate effects. The next
 test therefore puts both kinds of cell in the same world.
+
+## Round 7: selection test in a shared world
+Half of each species inherits the loss of one ability, chosen at random, and both halves then
+live, compete and reproduce in one world for 1,500 steps (`python -m ecosystem selection`).
+The share that still has the ability measures what it is worth; "nothing" is a placebo.
+Six new lineages, six worlds each. Set in advance: an ability counts as useful (or harmful)
+if the share is on the same side of 0.5 in at least five of six lineages and its mean is more
+than two standard errors from 0.5. With ten comparisons, one borderline hit may be chance.

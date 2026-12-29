@@ -35,7 +35,8 @@ class Genomes:
     active: np.ndarray      # [n, neurons]: which neurons exist
     body: np.ndarray        # [n, 4]: speed, spike length, armour, learning rate
     enzymes: np.ndarray     # [n, molecule, site]: activity 0..1
-    hue: np.ndarray         # [n]: family colour, no effect
+    hue: np.ndarray         # [n]: family colour, also the mark on structures
+    handicap: np.ndarray    # [n]: inherited loss of one ability, used only in selection tests
 
     def __getitem__(self, i) -> "Genomes":
         return Genomes(*(getattr(self, f.name)[i] for f in fields(self)))
@@ -58,7 +59,7 @@ class Genomes:
 def empty(n: int, cfg: EcoConfig) -> Genomes:
     h, z = cfg.max_neurons, lambda *s: np.zeros(s, np.float32)
     return Genomes(z(n, h, N_IN + 1), z(n, h, h), z(n, N_OUT, h + 1), np.zeros((n, h), bool),
-                   z(n, 4), z(n, N_MOL, N_SITES), z(n))
+                   z(n, 4), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool))
 
 
 def _silence_missing(g: Genomes):

@@ -11,8 +11,8 @@ import numpy as np
 
 from .arena import contest
 from .config import EcoConfig
-from .genome import LEARNING, SENSORS, Genomes
-from .world import World
+from .genome import LEARNING, Genomes
+from .world import ABILITIES, CALLS, SPECIES, World
 
 log = logging.getLogger("ecosystem")
 CONDITIONS = {
@@ -23,7 +23,6 @@ CONDITIONS = {
     "mute": {"signals": False},
     "no learning": {"learning": False},
 }
-CALLS = [k for k, name in enumerate(SENSORS) if "call" in name]
 
 
 def without(g: Genomes, what: str) -> Genomes:
@@ -117,3 +116,50 @@ def report(runs: list) -> list:
             lines.append(f"  {condition:14s} mean {v.mean():8.2f}   seeds "
                          + " ".join(f"{x:8.2f}" for x in v))
     return lines
+
+
+# ---- selection test ---------------------------------------------------------------
+def _evolve(job):
+    condition, seed, steps = job
+    world = World(replace(EcoConfig(), **CONDITIONS[condition]), seed)
+    while world.t < steps:
+        world.step()
+    return [world.genes[r[world.alive[r]]] for r in world.ranges]
+
+
+def _compete(job) -> list:
+    """Half of each species loses an ability, at random. Returns the share of cells that
+    still have it after some generations in a normal, reproducing world."""
+    condition, seed, founders, ability, steps = job
+    rng = np.random.default_rng(seed)
+    mixed = []
+    for g in founders:
+        half = rng.permutation(len(g)) < len(g) / 2
+        mixed.append(replace(g, handicap=half))
+    world = World(replace(EcoConfig(), **CONDITIONS[condition]), 90_000 + seed, mixed,
+                  handicap=ability)
+    for _ in range(steps):
+        world.step()
+    return [float(1 - world.genes.handicap[r[world.alive[r]]].mean()) for r in world.ranges]
+
+
+def selection(condition, seeds, steps, n_worlds, test_steps, workers) -> dict:
+    """ability -> species -> share per lineage. 0.5 means the ability does not matter."""
+    with ProcessPoolExecutor(workers) as pool:
+        lineages = list(pool.map(_evolve, [(condition, s, steps) for s in seeds]))
+        log.info("Evolved %d lineages", len(lineages))
+        keys = [(a, k, w) for a in ABILITIES for k in range(len(lineages))
+                for w in range(n_worlds)]
+        shares = pool.map(_compete, [(condition, 1000 * k + w, lineages[k], a, test_steps)
+                                     for a, k, w in keys])
+        table = np.array(list(shares)).reshape(len(ABILITIES), len(lineages), n_worlds, 2)
+    out = {}
+    for a, ability in enumerate(ABILITIES):
+        out[ability] = {}
+        for s, species in enumerate(SPECIES):
+            per_lineage = table[a, :, :, s].mean(1)
+            error = per_lineage.std(ddof=1) / np.sqrt(len(lineages))
+            out[ability][species] = [round(float(x), 3) for x in per_lineage]
+            log.info("%-14s %-7s share %.2f ±%.2f   lineages %s", ability, species,
+                     per_lineage.mean(), error, " ".join(f"{x:.2f}" for x in per_lineage))
+    return out

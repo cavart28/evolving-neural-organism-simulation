@@ -44,3 +44,4 @@ runs/inert[1-4]/*
 !runs/exp*/
 runs/exp*/*
 !runs/exp*/experiment.json
+!runs/exp*/selection_*.json

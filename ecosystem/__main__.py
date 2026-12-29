@@ -12,7 +12,7 @@ import numpy as np
 from .arena import tournament
 from .chemistry import ENERGY, NAMES, TOXICITY
 from .config import EcoConfig
-from .experiment import CONDITIONS, experiment, report, without
+from .experiment import CONDITIONS, experiment, report, selection, without
 from .genome import MOTORS, SENSORS, Genomes
 from .recorder import EcoClip
 from .world import SPECIES, World
@@ -91,6 +91,18 @@ def run_experiment(args):
         {"steps": args.steps, "worlds": args.worlds, "runs": rows}, indent=1))
     log.info("Saved %d runs to %s", len(rows), out / "experiment.json")
     run_report(args)
+
+
+def run_selection(args):
+    """Cells with and without each ability compete in the same world."""
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    seeds = range(args.first_seed, args.first_seed + args.seeds)
+    shares = selection(args.condition, seeds, args.steps, args.worlds, args.test_steps,
+                       args.workers)
+    (out / f"selection {args.condition}.json".replace(" ", "_")).write_text(
+        json.dumps({"steps": args.steps, "worlds": args.worlds, "test_steps": args.test_steps,
+                    "share_with_ability": shares}, indent=1))
 
 
 def run_report(args):
@@ -189,6 +201,15 @@ def main():
     x.add_argument("--worlds", type=int, default=3)
     x.add_argument("--workers", type=int, default=4)
     x.set_defaults(run=run_experiment)
+    s = sub.add_parser("selection", help="do cells with an ability outcompete cells without?")
+    s.add_argument("--condition", choices=CONDITIONS, default="everything")
+    s.add_argument("--seeds", type=int, default=6)
+    s.add_argument("--first-seed", type=int, default=11)
+    s.add_argument("--steps", type=int, default=12_000)
+    s.add_argument("--test-steps", type=int, default=1500)
+    s.add_argument("--worlds", type=int, default=6)
+    s.add_argument("--workers", type=int, default=4)
+    s.set_defaults(run=run_selection)
     sub.add_parser("report", help="summarise an experiment").set_defaults(run=run_report)
     v = sub.add_parser("view", help="build the HTML viewer")
     v.set_defaults(run=view)

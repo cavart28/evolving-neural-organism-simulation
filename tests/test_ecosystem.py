@@ -191,3 +191,20 @@ def test_learning_moves_behaviour_towards_reward(rng, rate, better):
         assert (planned == 0).all()
     else:
         assert (planned.mean() > 0.2) if better else (planned.mean() < -0.2)
+
+
+def test_handicap_is_inherited_and_removes_only_that_ability(rng):
+    g = [random_genomes(rng, 60, CFG, False), random_genomes(rng, 20, CFG, True)]
+    for x in g:
+        x.handicap[::2] = True
+    assert mutate(rng, g[0][np.arange(60)], CFG).handicap.tolist() == g[0].handicap.tolist()
+    w = World(CFG, 0, g, reproduce=False, handicap="memory")
+    for _ in range(3):
+        w.step()
+    assert (w.lacking == "memory") and not w._lack(np.arange(60), "calling").any()
+    same = World(CFG, 0, g, reproduce=False, handicap="nothing")
+    plain = World(CFG, 0, [replace(x, handicap=np.zeros(len(x), bool)) for x in g],
+                  reproduce=False)
+    for _ in range(50):
+        same.step(), plain.step()
+    np.testing.assert_array_equal(same.pos, plain.pos)      # the placebo does nothing
