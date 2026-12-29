@@ -97,3 +97,40 @@ def test_crowded_cells_cannot_create_molecules_or_energy(rng):
     after = water.chem[:N_MOL].sum((1, 2))
     assert after.sum() == pytest.approx(before.sum(), rel=1e-4)
     assert (share * energy).sum() == pytest.approx((before - after) @ ENERGY, rel=1e-3)
+
+
+def _material(w):
+    return w.water.loose.sum() + w.water.built.sum() + w.load.sum()
+
+
+def test_building_material_is_conserved():
+    w = World(CFG, 5)
+    before = _material(w)
+    for _ in range(300):
+        w.step()
+    assert w.water.built.sum() > 1
+    assert _material(w) == pytest.approx(before, rel=1e-3)
+
+
+def test_structures_hinder_rivals_shelter_owners_and_trap_toxin(rng):
+    s = CFG.max_grazers
+    open_wound = _duel(rng, 1, 0)[1][0][0]
+    w, _ = _duel(rng, 1, 0)
+    w.water.built[0] = 1                                    # mud everywhere
+    assert w._fight()[0][0] == pytest.approx(open_wound / (1 + CFG.shelter), rel=1e-4)
+    both = np.array([0, s])
+    assert w._structure_at(w.pos[both], False, both).tolist() == pytest.approx([0, 1])
+    toxin = w.water.chem[7].sum()
+    w.water._update_structures()
+    assert w.water.bound[7].sum() == pytest.approx(CFG.binding / 2 * toxin, rel=1e-3)
+    assert w.water.bound[7].sum() + w.water.chem[7].sum() == pytest.approx(toxin, rel=1e-3)
+
+
+def test_shared_structures_need_two_builders(rng):
+    w, _ = _duel(rng, 1, 0)
+    tile = np.array([10])
+    w.water.add(0, tile, np.array([0.5]), np.array([1]))
+    w.water.add(0, tile, np.array([0.5]), np.array([1]))
+    assert not w.water.shared.any()
+    w.water.add(0, tile, np.array([0.5]), np.array([2]))
+    assert w.water.shared.sum() == 1

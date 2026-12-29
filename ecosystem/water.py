@@ -3,7 +3,7 @@ import numpy as np
 
 from microbe.environment import Environment
 
-from .chemistry import N_MOL, VENT
+from .chemistry import N_MOL, TOXICITY, VENT
 
 FOOD, SUGAR, GRAZER, HUNTER = range(N_MOL, N_MOL + 4)       # field numbers after the molecules
 N_FIELDS = N_MOL + 4
@@ -12,6 +12,65 @@ DECAY = np.array([0.012] * N_MOL + [0.03, 0.02, 0.04, 0.04], np.float32)[:, None
 
 
 class Water(Environment):
+    def __init__(self, cfg, rng):
+        g = cfg.grid
+        # Structures: built[0] is mud made by grazers, built[1] is web made by hunters.
+        # Loose + built + carried material is constant.
+        self.built = np.zeros((2, g, g), np.float32)
+        self.bound = np.zeros((N_MOL, g, g), np.float32)        # toxin caught in structures
+        self.builder = np.full((2, g, g), -1)                   # last cell that built here
+        self.shared = np.zeros((2, g, g), bool)                 # built by more than one cell
+        super().__init__(cfg, rng)
+        patchy = rng.gamma(1.0, 1.0, (g, g))
+        self.loose = (patchy / patchy.mean() * cfg.material).astype(np.float32)
+
+    # ---- structures ---------------------------------------------------------
+    def drift(self, pos):
+        """Structures hold things in place against the current."""
+        hold = 1 + 6 * self.cfg.structure_effect * self.sample(self.built, pos).sum(0)
+        return super().drift(pos) / hold[:, None]
+
+    def tiles(self, pos: np.ndarray) -> np.ndarray:
+        g = self.cfg.grid
+        ij = np.rint(pos / self.tile).astype(int) % g
+        return ij[:, 1] * g + ij[:, 0]
+
+    def remove(self, field: np.ndarray, tile: np.ndarray, wanted: np.ndarray) -> np.ndarray:
+        """Take material from a [g, g] field. If a tile is short, takers share what is there."""
+        flat = field.reshape(-1)
+        total = np.bincount(tile, wanted, flat.size)
+        got = wanted * np.minimum(1, flat[tile] / np.maximum(total[tile], 1e-9))
+        flat -= np.bincount(tile, got, flat.size).astype(np.float32)
+        np.maximum(flat, 0, out=flat)
+        return got
+
+    def add(self, species: int, tile: np.ndarray, amount: np.ndarray, who: np.ndarray):
+        flat = self.built[species].reshape(-1)
+        last, shared = self.builder[species].reshape(-1), self.shared[species].reshape(-1)
+        real = amount > 0
+        tile, amount, who = tile[real], amount[real], who[real]
+        shared[tile] |= (last[tile] >= 0) & (last[tile] != who)
+        last[tile] = who
+        flat += np.bincount(tile, amount, flat.size).astype(np.float32)
+
+    def _update_structures(self):
+        cfg = self.cfg
+        crumbs = cfg.erosion * self.built
+        self.built -= crumbs
+        self.loose += crumbs.sum(0)
+        gone = self.built < 0.05
+        self.builder[gone], self.shared[gone] = -1, False
+        loose = self.loose
+        self.loose = loose + 0.01 * (np.roll(loose, 1, 0) + np.roll(loose, -1, 0)
+                                     + np.roll(loose, 1, 1) + np.roll(loose, -1, 1) - 4 * loose)
+        density = self.built.sum(0)
+        rate = cfg.structure_effect * cfg.binding * density / (1 + density)
+        for m in np.flatnonzero(TOXICITY):
+            caught = rate * self.chem[m]
+            freed = np.where(density < 0.05, 1, cfg.leak) * self.bound[m]
+            self.chem[m] += freed - caught
+            self.bound[m] += caught - freed
+
     def _update_chemicals(self, scents):
         """scents: (grazer positions, hunter positions)."""
         cfg, c = self.cfg, self.chem
@@ -28,6 +87,8 @@ class Water(Environment):
             c[GRAZER] += self._deposit(scents[0], 0.1)
             c[HUNTER] += self._deposit(scents[1], 0.3)
         self.chem = c.astype(np.float32)
+        if len(scents):
+            self._update_structures()
 
     def take_in(self, pos: np.ndarray):
         """Molecules around each cell. Returns (tile numbers, concentrations [n, 8], share).
@@ -35,10 +96,8 @@ class Water(Environment):
         share is the part of the tile's molecules each cell can process this step. Cells in
         a crowded tile split its content, so together they never use more than is there.
         """
-        g = self.cfg.grid
-        ij = np.rint(pos / self.tile).astype(int) % g
-        tile = ij[:, 1] * g + ij[:, 0]
-        crowd = np.bincount(tile, minlength=g * g)[tile]
+        tile = self.tiles(pos)
+        crowd = np.bincount(tile, minlength=self.cfg.grid**2)[tile]
         share = np.minimum(self.cfg.uptake, 1 / crowd).astype(np.float32)
         return tile, self.chem[:N_MOL].reshape(N_MOL, -1)[:, tile].T, share
 

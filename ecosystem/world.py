@@ -40,6 +40,7 @@ class World:
         self.age = np.zeros(n, np.int64)
         self.generation = np.zeros(n, np.int64)
         self.kills = np.zeros(n, np.int64)
+        self.load = np.zeros(n, np.float32)             # building material carried
         self.hidden = np.zeros((n, cfg.max_neurons), np.float32)
         self.learned = np.zeros((n, N_OUT, cfg.max_neurons), np.float32)
         self.trace = np.zeros_like(self.learned)        # recent actions, awaiting their outcome
@@ -54,6 +55,7 @@ class World:
     # ---- birth and death ------------------------------------------------------
     def _place(self, slots, genes, pos, energy, generation):
         n = len(slots)
+        self._drop_load(slots)          # when a newborn pushes out another cell
         self.genes[slots] = genes
         self.alive[slots] = True
         self.id[slots] = np.arange(self.next_id, self.next_id + n)
@@ -64,6 +66,11 @@ class World:
         for a in (self.age, self.kills, self.hidden, self.motors, self.pain, self.before,
                   self.learned, self.trace):
             a[slots] = 0
+
+    def _drop_load(self, slots):
+        flat, tile = self.water.loose.reshape(-1), self.water.tiles(self.pos[slots])
+        flat += np.bincount(tile, self.load[slots], flat.size).astype(np.float32)
+        self.load[slots] = 0
 
     def _free(self, species):
         r = self.ranges[species]
@@ -112,6 +119,7 @@ class World:
         if not len(slots):
             return
         self.alive[slots] = False
+        self._drop_load(slots)
         for s in (0, 1):
             n = int((self.is_hunter[slots] == s).sum())
             self.tally[f"{SPECIES[s]}_{CAUSES[cause]}"] += n
@@ -147,15 +155,19 @@ class World:
         reach = 1.5 * self.cfg.cell_radius
         points = np.concatenate([self.pos[i] + reach * np.stack([np.cos(a + s), np.sin(a + s)], 1)
                                  for s in (0.8, -0.8)])
-        raw = water.sample(np.concatenate([water.chem, water.light[None]]), points)
+        raw = water.sample(np.concatenate([water.chem, water.light[None], water.loose[None],
+                                           water.built]), points)
         # Receptors for molecules are tied to the cell's own enzymes: it tastes what it can use
         taste = (self.genes.enzymes[i] * np.maximum(RELEASED, 0)).sum(2).T / 4
         molecules = raw[:N_MOL]
         hunter = self.is_hunter[i]
         rival = np.where(np.tile(hunter, 2), raw[GRAZER], raw[HUNTER])
         kin = np.where(np.tile(hunter, 2), raw[HUNTER], raw[GRAZER])
+        both = np.tile(hunter, 2)
+        own, other = np.where(both, raw[-1], raw[-2]), np.where(both, raw[-2], raw[-1])
         smell = np.stack([raw[FOOD], raw[SUGAR], TOXICITY @ molecules,
-                          (molecules * np.tile(taste, 2)).sum(0), rival, kin, raw[-1]])
+                          (molecules * np.tile(taste, 2)).sum(0), rival, kin, raw[-4],
+                          raw[-3] / 4, own / 4, other / 4])
         smell = np.log1p(8 * smell)
         level = (smell[:, :n] + smell[:, n:]) / 2
         side = 4 * (smell[:, :n] - smell[:, n:])
@@ -167,7 +179,9 @@ class World:
         s = np.stack([level[0], side[0], change[:, 0], level[1], side[1], level[2], side[2],
                       level[3], side[3], level[4], side[4], change[:, 1], level[5], side[5],
                       level[6], side[6], feel[:, 0], feel[:, 1], spin,
-                      self.energy[i] / self.divide_at[i], self.pain[i]], 1)
+                      self.energy[i] / self.divide_at[i], self.pain[i],
+                      level[7], side[7], level[8], side[8], level[9], side[9],
+                      2 * self.load[i] / self.cfg.carry_max], 1)
         s = np.clip(s, -3, 3).astype(np.float32)
         for species in (0, 1):
             if self.blocked[species]:
@@ -176,6 +190,32 @@ class World:
         self.sensors[i] = s
         return s
 
+    # ---- building -----------------------------------------------------------------
+    def _structure_at(self, pos, own: bool, slots=slice(None)):
+        """Density of the own (or the rival) species' structure at each position."""
+        mud, web = self.water.sample(self.water.built, pos)
+        return np.where(self.is_hunter[slots] == own, web, mud)
+
+    def _build(self, i):
+        """The build motor: positive deposits carried material just ahead of the cell,
+        negative picks up loose material underneath and tears down rival structure ahead."""
+        cfg, water, effort = self.cfg, self.water, self.motors[i, 3]
+        a = self.angle[i]
+        ahead = water.tiles(self.pos[i] + 1.5 * np.stack([np.cos(a), np.sin(a)], 1))
+        here = water.tiles(self.pos[i])
+        put = np.minimum(np.maximum(effort, 0) * cfg.work_rate, self.load[i])
+        room = cfg.carry_max - self.load[i]
+        want = np.minimum(np.maximum(-effort, 0) * cfg.work_rate, room)
+        got = water.remove(water.loose, here, want * 0.5)
+        for s in (0, 1):
+            k = np.flatnonzero(self.is_hunter[i] == s)
+            torn = water.remove(water.built[1 - s], ahead[k], want[k] * 0.5)
+            self.tally[f"{SPECIES[s]}_torn"] += float(torn.sum())
+            got[k] += torn
+            water.add(s, ahead[k], put[k], self.id[i[k]])
+            self.tally[f"{SPECIES[s]}_built"] += float(put[k].sum())
+        self.load[i] += got - put
+
     # ---- fighting -----------------------------------------------------------------
     def _fight(self):
         """Both species can strike the nearest rival in front of them, within spike reach.
@@ -183,6 +223,7 @@ class World:
         cfg = self.cfg
         g, h, gap, dist = self._rivals()
         wound = np.zeros(len(self.alive), np.float32)
+        cover = self._structure_at(self.pos, own=True) * cfg.shelter * cfg.structure_effect
         gain = np.zeros(len(self.alive), np.float32)
         killer = np.full(len(self.alive), -1)
         if not (len(g) and len(h)):
@@ -195,7 +236,7 @@ class World:
             spike = self.genes.body[me, SPIKE]
             hit = (d < 2.8 + spike) & (facing > 0.3 * d)
             force = (cfg.bite_power * np.maximum(self.motors[me, 2], 0) * spike
-                     * (1 - 0.8 * self.genes.body[target, ARMOUR])) * hit
+                     * (1 - 0.8 * self.genes.body[target, ARMOUR]) / (1 + cover[target])) * hit
             wound += np.bincount(target, force, len(wound)).astype(np.float32)
             killer[target[force > 0]] = me[force > 0]
             if sign == -1:
@@ -236,14 +277,18 @@ class World:
                           + self.rng.normal(0, cfg.turn_noise, len(i)))
         a = self.angle[i]
         push = cfg.max_speed * np.where(hunter, cfg.hunter_speed, 1) * thrust * speed / (1 + 0.4 * armour + 0.1 * spike)
+        push /= 1 + cfg.load_drag * self.load[i]
+        push /= 1 + cfg.structure_effect * cfg.hinder * self._structure_at(self.pos[i], False, i)
         self.pos[i] = (self.pos[i] + push[:, None] * np.stack([np.cos(a), np.sin(a)], 1)
-                       + water.sample(water.flow, self.pos[i]).T) % cfg.size
+                       + water.drift(self.pos[i])) % cfg.size
+        self._build(i)
 
         # Costs of living
         base = np.where(hunter, cfg.hunter_base_cost, cfg.base_cost)
         upkeep = (base * (1 + self.age[i] / cfg.old_age) + cfg.move_cost * (thrust * speed)**2
                   + cfg.neuron_cost * genes.size + cfg.spike_cost * spike
                   + cfg.armour_cost * armour + cfg.strike_cost * strike * spike
+                  + cfg.work_cost * np.abs(self.motors[i, 3])
                   + cfg.enzyme_cost * genes.enzymes.sum((1, 2)))
 
         # Feeding (grazers) and chemistry (everyone)
@@ -304,11 +349,19 @@ class World:
             row[f"{name}_toxin_energy"] = energy.mean() if len(live) else 0
             for cause in CAUSES:
                 row[f"{name}_{cause}"] = t[f"{name}_{cause}"]
+            built, solid = self.water.built[s], self.water.built[s] >= 0.3
+            row[f"{name}_structure"] = built.sum()
+            row[f"{name}_deposits"] = t[f"{name}_built"]
+            row[f"{name}_torn"] = t[f"{name}_torn"]
+            row[f"{name}_shared"] = self.water.shared[s][solid].mean() if solid.any() else 0
+            inside = self._structure_at(self.pos[live], True, live) >= 0.3
+            row[f"{name}_inside"] = inside.mean() if len(live) else 0
             row[f"{name}_births"] = t[f"{name}_births"]
             row[f"{name}_displaced"] = t[f"{name}_displaced"]
             row[f"{name}_rescued"] = t[f"{name}_rescued"]
         for k in ("food_energy", "sugar_energy", "chem_energy"):
             row[k] = t[k] / max(t["grazer_steps"], 1)
+        row["toxin_bound"] = self.water.bound.sum() / max(self.water.chem[7].sum(), 1e-6)
         deaths = sum(t[f"grazer_{c}"] for c in CAUSES)
         row["grazer_lifespan"] = t["grazer_lifespan"] / max(deaths, 1)
         t.clear()

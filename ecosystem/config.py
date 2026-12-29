@@ -50,6 +50,19 @@ class EcoConfig(Config):
     vibration_range: float = 6.0    # how far movement of the rival species is felt
     body_sd: float = 0.05           # mutation size for speed, spike and armour
 
+    # Building: cells collect loose material and turn it into structures
+    material: float = 1.0           # average loose material per tile; the total never changes
+    carry_max: float = 3.0
+    work_rate: float = 0.3          # material picked up or deposited per step at full effort
+    work_cost: float = 0.01
+    load_drag: float = 0.1          # slowing per unit carried
+    erosion: float = 1 / 800        # share of every structure that crumbles per step
+    structure_effect: float = 1.0   # 0 makes structures inert, for control experiments
+    hinder: float = 1.5             # slowing by the rival species' structures
+    shelter: float = 1.0            # weakening of bites on a cell inside its own kind's structure
+    binding: float = 0.04           # share of toxin caught per step by dense structure
+    leak: float = 0.002             # share of caught toxin that escapes per step
+
     # Chemistry
     vent_rate: float = 1.0          # toxin molecules released per vent and step
     uptake: float = 0.10            # share of local molecules that pass through a cell per step

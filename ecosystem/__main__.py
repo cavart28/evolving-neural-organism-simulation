@@ -23,7 +23,11 @@ def train(args):
     """Let the world run, saving history, genome snapshots and short clips."""
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    cfg = replace(EcoConfig(), neuron_change=0.0) if args.fixed_brains else EcoConfig()
+    cfg = EcoConfig()
+    if args.fixed_brains:
+        cfg = replace(cfg, neuron_change=0.0)
+    if args.inert_structures:
+        cfg = replace(cfg, structure_effect=0.0)
     world = World(cfg, args.seed)
     marks = {0, args.steps // 4, args.steps // 2, args.steps}
     snapshots, clips, clip, rows = {}, [], None, []
@@ -149,6 +153,8 @@ def main():
     t.add_argument("--frames", type=int, default=240, help="frames per recorded clip")
     t.add_argument("--log-every", type=int, default=1000)
     t.add_argument("--fixed-brains", action="store_true", help="brain size cannot evolve")
+    t.add_argument("--inert-structures", action="store_true",
+                   help="control: cells can build, but structures do nothing")
     t.set_defaults(run=train)
     e = sub.add_parser("evaluate", help="contests between brains from different moments")
     e.add_argument("--worlds", type=int, default=12)

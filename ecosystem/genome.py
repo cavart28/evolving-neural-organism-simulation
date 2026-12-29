@@ -16,8 +16,11 @@ SENSORS = [
     "light level", "light left-right",
     "vibration left-right", "vibration ahead",
     "water spin", "own energy", "pain",
+    "loose material", "material left-right",
+    "own structure", "own structure left-right",
+    "rival structure", "rival structure left-right", "load",
 ]
-MOTORS = ["thrust", "turn", "strike"]
+MOTORS = ["thrust", "turn", "strike", "build"]
 N_IN, N_OUT = len(SENSORS), len(MOTORS)
 SPEED, SPIKE, ARMOUR, LEARNING = 0, 1, 2, 3
 

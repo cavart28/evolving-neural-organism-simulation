@@ -14,7 +14,7 @@ class EcoClip:
         self.w, self.n_frames, self.start = world, n_frames, world.t
         self.index, self.info = {}, []
         self.counts = []
-        self.data = {k: [] for k in ("cells", "energy", "nets", "food", "sweet", "fields", "flow")}
+        self.data = {k: [] for k in ("cells", "energy", "nets", "food", "sweet", "fields", "flow", "load")}
 
     def _number(self, slot: int) -> int:
         """Number of this cell within the clip; its genome is stored the first time."""
@@ -41,6 +41,7 @@ class EcoClip:
         d["energy"].append(np.clip(w.energy[i] / w.divide_at[i] * 255, 0, 255).astype(np.uint8))
         d["nets"].append(np.concatenate([_i8(w.sensors[i] / 3), _i8(w.hidden[i]),
                                          _i8(w.motors[i])], 1))
+        d["load"].append(np.clip(w.load[i] / w.cfg.carry_max * 255, 0, 255).astype(np.uint8))
         food = _u16(w.water.food_pos, size)
         food[~w.water.food_alive] = 65535
         d["food"].append(food)
@@ -49,7 +50,7 @@ class EcoClip:
             chem = w.water.chem
             toxin = np.tensordot(TOXICITY, chem[:N_MOL], 1)
             products = chem[1:6].sum(0)             # everything between toxin and spent
-            image = np.sqrt(np.clip(np.stack([toxin / 3, products / 3]), 0, 1))
+            image = np.sqrt(np.clip(np.stack([toxin / 3, products / 3, *w.water.built / 4]), 0, 1))
             d["fields"].append((np.concatenate([w.water.light[None], image]) * 255)
                                .astype(np.uint8))
             d["flow"].append(_i8(w.water.flow[:, ::5, ::5] / (3 * w.cfg.flow_speed)))
@@ -58,7 +59,7 @@ class EcoClip:
     def export(self) -> dict:
         wiring, enzymes, body, hue, generation, hunter, active = zip(*self.info)
         cfg = self.w.cfg
-        out = {k: pack(np.concatenate(v) if k in ("cells", "energy", "nets") else np.stack(v))
+        out = {k: pack(np.concatenate(v) if k in ("cells", "energy", "nets", "load") else np.stack(v))
                for k, v in self.data.items()}
         return out | {
             "start": self.start, "every": self.EVERY, "fieldEvery": self.FIELD_EVERY,

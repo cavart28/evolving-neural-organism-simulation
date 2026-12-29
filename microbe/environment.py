@@ -86,6 +86,10 @@ class Environment:
         flat = fields.reshape(len(fields), -1)
         return (flat[:, index] * weight).sum(1)
 
+    def drift(self, pos: np.ndarray) -> np.ndarray:
+        """How far the current moves things at pos [n, 2] in one step."""
+        return self.sample(self.flow, pos).T
+
     def _deposit(self, pos: np.ndarray, amount: float) -> np.ndarray:
         g = self.cfg.grid
         ij = np.rint(pos / self.tile).astype(int) % g
@@ -163,5 +167,5 @@ class Environment:
         self._grow(rng.poisson(cfg.sugar_growth), sugar=True)
         alive = self.food_alive
         self.food_pos[alive] = (self.food_pos[alive]
-                                + self.sample(self.flow, self.food_pos[alive]).T) % cfg.size
+                                + self.drift(self.food_pos[alive])) % cfg.size
         self._update_chemicals(predator_pos)
