@@ -12,7 +12,7 @@ import numpy as np
 from .arena import tournament
 from .chemistry import ENERGY, NAMES, TOXICITY
 from .config import EcoConfig
-from .experiment import CONDITIONS, experiment, without
+from .experiment import CONDITIONS, experiment, report, without
 from .genome import MOTORS, SENSORS, Genomes
 from .recorder import EcoClip
 from .world import SPECIES, World
@@ -90,6 +90,13 @@ def run_experiment(args):
     (out / "experiment.json").write_text(json.dumps(
         {"steps": args.steps, "worlds": args.worlds, "runs": rows}, indent=1))
     log.info("Saved %d runs to %s", len(rows), out / "experiment.json")
+    run_report(args)
+
+
+def run_report(args):
+    runs = json.loads((Path(args.out) / "experiment.json").read_text())["runs"]
+    for line in report(runs):
+        log.info(line)
 
 
 def evaluate(args):
@@ -182,6 +189,7 @@ def main():
     x.add_argument("--worlds", type=int, default=3)
     x.add_argument("--workers", type=int, default=4)
     x.set_defaults(run=run_experiment)
+    sub.add_parser("report", help="summarise an experiment").set_defaults(run=run_report)
     v = sub.add_parser("view", help="build the HTML viewer")
     v.set_defaults(run=view)
     args = p.parse_args()

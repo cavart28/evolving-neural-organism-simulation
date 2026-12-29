@@ -80,3 +80,40 @@ def experiment(conditions, seeds, steps, n_worlds, workers) -> list:
             log.info("%d of %d: %s, seed %d", len(done), len(jobs), done[-1]["condition"],
                      done[-1]["seed"])
     return sorted(done, key=lambda r: (conditions.index(r["condition"]), r["seed"]))
+
+
+def _cost(run: dict, removed: str, measure: str) -> float:
+    """Relative loss when an ability is removed: 0.3 means 30% worse without it."""
+    intact = run["abilities"]["intact"][measure]
+    return 1 - run["abilities"][removed][measure] / max(intact, 1e-6)
+
+
+def report(runs: list) -> list:
+    """Lines of text: each condition's outcome per seed, with the mean."""
+    late = lambda key: lambda r: r["late"][key]
+    measures = {
+        "grazers": late("grazers"), "hunters": late("hunters"),
+        "hunters added by guard": late("hunter_rescued"),
+        "grazer neurons": late("grazer_neurons"), "hunter neurons": late("hunter_neurons"),
+        "mud built": late("grazer_structure"), "grazers inside mud": late("grazer_inside"),
+        "web built": late("hunter_structure"),
+        "grazer calling": late("grazer_call"), "hunter calling": late("hunter_call"),
+        "grazer learning gene": late("grazer_learning"),
+        "hunter learning gene": late("hunter_learning"),
+        "brain test: food": lambda r: r["abilities"]["intact"]["food"],
+        "brain test: kills": lambda r: r["abilities"]["intact"]["kills"],
+        "food lost without memory": lambda r: _cost(r, "grazers without memory", "food"),
+        "food lost without learning": lambda r: _cost(r, "grazers without learning", "food"),
+        "food lost when deaf": lambda r: _cost(r, "grazers deaf", "food"),
+        "kills lost without memory": lambda r: _cost(r, "hunters without memory", "kills"),
+        "kills lost without learning": lambda r: _cost(r, "hunters without learning", "kills"),
+        "kills lost when deaf": lambda r: _cost(r, "hunters deaf", "kills"),
+    }
+    lines = []
+    for name, get in measures.items():
+        lines.append(name)
+        for condition in dict.fromkeys(r["condition"] for r in runs):
+            v = np.array([get(r) for r in runs if r["condition"] == condition])
+            lines.append(f"  {condition:14s} mean {v.mean():8.2f}   seeds "
+                         + " ".join(f"{x:8.2f}" for x in v))
+    return lines

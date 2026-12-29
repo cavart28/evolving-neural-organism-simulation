@@ -72,3 +72,16 @@ Building should pay more when the builder or its relatives are the ones who bene
 Full runs `harsh1` to `harsh3`, 60,000 steps, toxin made harmless for the test. Toxin met,
 relative to the average in the water: random 1.29; evolved 0.54, 0.47, 0.46; evolved with the
 toxin sense blocked 0.90, 0.95, 0.97.
+
+## Round 6: family nests, pulsing scent, calls, learning by trial and error
+Five seeds, 12,000 steps, the full world against controls that each lack one feature
+(`runs/exp1`). Predictions, written down before the results were seen:
+
+1. **Family nests:** more mud and more grazers inside it than with public or inert walls.
+2. **Pulsing scent:** removing memory costs grazers more food than it does with steady scent.
+3. **Calls:** deafening the final cells makes them worse. Otherwise calls carry no useful
+   information.
+4. **Learning:** the learning gene becomes positive in most runs, and removing learning no
+   longer raises food as it did with the old rule.
+
+A prediction counts as supported only if it holds in at least four of five seeds.
