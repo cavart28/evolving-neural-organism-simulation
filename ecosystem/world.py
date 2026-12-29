@@ -199,7 +199,8 @@ class World:
     def _build(self, i):
         """The build motor: positive deposits carried material just ahead of the cell,
         negative picks up loose material underneath and tears down rival structure ahead."""
-        cfg, water, effort = self.cfg, self.water, self.motors[i, 3]
+        cfg, water, signal = self.cfg, self.water, self.motors[i, 3]
+        effort = np.where(np.abs(signal) > cfg.work_threshold, signal, 0)
         a = self.angle[i]
         ahead = water.tiles(self.pos[i] + 1.5 * np.stack([np.cos(a), np.sin(a)], 1))
         here = water.tiles(self.pos[i])
@@ -215,6 +216,7 @@ class World:
             water.add(s, ahead[k], put[k], self.id[i[k]])
             self.tally[f"{SPECIES[s]}_built"] += float(put[k].sum())
         self.load[i] += got - put
+        return cfg.work_cost * (got + put)
 
     # ---- fighting -----------------------------------------------------------------
     def _fight(self):
@@ -281,14 +283,14 @@ class World:
         push /= 1 + cfg.structure_effect * cfg.hinder * self._structure_at(self.pos[i], False, i)
         self.pos[i] = (self.pos[i] + push[:, None] * np.stack([np.cos(a), np.sin(a)], 1)
                        + water.drift(self.pos[i])) % cfg.size
-        self._build(i)
+        work = self._build(i)
 
         # Costs of living
         base = np.where(hunter, cfg.hunter_base_cost, cfg.base_cost)
         upkeep = (base * (1 + self.age[i] / cfg.old_age) + cfg.move_cost * (thrust * speed)**2
                   + cfg.neuron_cost * genes.size + cfg.spike_cost * spike
                   + cfg.armour_cost * armour + cfg.strike_cost * strike * spike
-                  + cfg.work_cost * np.abs(self.motors[i, 3])
+                  + work
                   + cfg.enzyme_cost * genes.enzymes.sum((1, 2)))
 
         # Feeding (grazers) and chemistry (everyone)

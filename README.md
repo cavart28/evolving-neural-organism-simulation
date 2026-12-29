@@ -32,8 +32,21 @@ Open `runs/mine/viewer.html` in any browser.
 * A cell divides at 40 energy, sharing it with its offspring. Upkeep rises with age.
 * Below 30 cells an *extinction guard* adds new ones. `rescued` in `history.csv` counts them.
 
+## The ecosystem: two species in an arms race
+`ecosystem/` builds on the same water. Grazers and hunters both evolve their brain (including
+its size), body (speed, spike, armour) and enzymes that can turn toxin into food step by step.
+Both can collect material and build structures. Results, including failures, are in
+[EXPERIMENTS.md](EXPERIMENTS.md).
+
+    python -m ecosystem --out runs/eco train --steps 12000 --seed 1
+    python -m ecosystem --out runs/eco evaluate
+    python -m ecosystem --out runs/eco view                          # writes viewer.html
+    python -m ecosystem --out runs/cmp compare runs/a runs/b         # contests between runs
+
+Controls: `train --fixed-brains` (brain size cannot evolve) and `train --inert-structures`.
+
 ## Files
-`config.py` every parameter · `brain.py` network and mutation · `environment.py` water, food,
+In `microbe/`: `config.py` every parameter · `brain.py` network and mutation · `environment.py` water, food,
 chemicals · `simulation.py` senses, life, death · `evaluate.py` controlled tests ·
 `recorder.py`, `viewer.html` replay
 

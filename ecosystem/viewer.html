@@ -209,7 +209,7 @@ function drawNet(i) {
   const node = ([x,y],a) => { b.beginPath(); b.arc(x,y,4+7*Math.abs(a),0,TAU); b.fillStyle = a>=0?POS:NEG; b.fill(); b.strokeStyle = '#0d3038'; b.lineWidth = 2; b.stroke(); };
   I.forEach((p,k) => { b.textAlign = 'right'; b.fillStyle = INK; b.fillText(D.sensors[k],p[0]-16,p[1]); node(p,act(k)); });
   Hd.forEach((p,k) => node(p,act(nIn+live[k])));
-  O.forEach((p,k) => { const a = act(nIn+nH+k); node(p,a); b.textAlign = 'left'; b.fillStyle = INK; b.fillText(D.motors[k],p[0]+15,p[1]); b.fillStyle = DIM; b.fillText(k===1 ? (Math.abs(a)<.1?'straight':a>0?'left':'right') : k===3 ? (Math.abs(a)<.1?'idle':a>0?'deposit':'pick up') : Math.round(100*Math.max(0,a))+'%',p[0]+15,p[1]+18); });
+  O.forEach((p,k) => { const a = act(nIn+nH+k); node(p,a); b.textAlign = 'left'; b.fillStyle = INK; b.fillText(D.motors[k],p[0]+15,p[1]); b.fillStyle = DIM; b.fillText(k===1 ? (Math.abs(a)<.1?'straight':a>0?'left':'right') : k===3 ? (Math.abs(a)<.4?'idle':a>0?'deposit':'pick up') : Math.round(100*Math.max(0,a))+'%',p[0]+15,p[1]+18); });
 }
 let factsAt = 0, shown = '';
 function drawMolecules() {                   // reactions between the eight structures, by number of groups

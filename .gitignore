@@ -25,3 +25,18 @@ runs/fixed[1-4]/*
 !runs/fixed[1-4]/history.csv
 !runs/fixed[1-4]/config.json
 !runs/comparison/
+# Reference run and controls for building
+!runs/structures1/
+!runs/build[1-4]/
+!runs/inert[1-4]/
+runs/structures1/*
+runs/build[1-4]/*
+runs/inert[1-4]/*
+!runs/structures1/genomes.npz
+!runs/structures1/evaluation.json
+!runs/structures1/history.csv
+!runs/structures1/config.json
+!runs/build[1-4]/history.csv
+!runs/build[1-4]/config.json
+!runs/inert[1-4]/history.csv
+!runs/inert[1-4]/config.json

@@ -54,7 +54,8 @@ class EcoConfig(Config):
     material: float = 1.0           # average loose material per tile; the total never changes
     carry_max: float = 3.0
     work_rate: float = 0.3          # material picked up or deposited per step at full effort
-    work_cost: float = 0.01
+    work_threshold: float = 0.4     # weaker build signals do nothing, so building is a decision
+    work_cost: float = 0.15         # energy per unit of material moved
     load_drag: float = 0.1          # slowing per unit carried
     erosion: float = 1 / 800        # share of every structure that crumbles per step
     structure_effect: float = 1.0   # 0 makes structures inert, for control experiments

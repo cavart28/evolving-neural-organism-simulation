@@ -34,3 +34,41 @@ Four lineages with evolving brain size and four locked at 3 neurons, 40,000 step
 
 Likely reason: the senses already point left or right to everything important, so a cell can
 react well with very few neurons. Smarter cells need problems that a reflex cannot solve.
+
+## Do cells build structures because it helps them? Hinted at, not shown
+Both species can collect material and build: grazers mud walls, hunters webs. Each world was
+paired with a control in which structures are *inert*: they can be built but do nothing.
+Four seeds per condition.
+
+| Test | Mud when structures work | Mud when inert |
+|---|---|---|
+| Building nearly free, 24,000 steps (mean of last 12,000) | 2068, 955, 3100, 641 | 2778, 2917, 2506, 184 |
+| Cost on the strength of the build signal, 12,000 steps | 1276, 1387, 2918, 1403 | 2348, 2627, 1723, 1939 |
+| Weak signals ignored, cost per unit moved, 12,000 steps | 2009, 833, 1635, 8 | 417, 480, 2253, 401 |
+
+* A first look at one seed after 4,000 steps suggested strong selection for building (2221
+  against 522). With more seeds and steps that disappeared: a reminder not to trust one run.
+* In the first two tests most mud came from jittery motor signals, not from decisions.
+* With the final rules, three of four working worlds build a lot, against one of four inert
+  ones, and 51% of grazers against 25% live inside mud. That points the right way, but four
+  seeds are too few to call it.
+* Nearly all mud has several builders, in both conditions, so that is not evidence of teamwork.
+* Webs stay rare. There is no sign yet that hunters use them to hunt.
+
+Structures belong to nobody, so a cell that pays to build shelters its competitors as well.
+Building should pay more when the builder or its relatives are the ones who benefit.
+
+## Reference run with structures (`runs/structures1`, seed 1, 12,000 steps)
+* Grazers grew to about 10 neurons and hunters to about 7.
+* Brain-only, removing the grazers' memory cuts their food from 188 to 107 (standard errors
+  12 and 9). In the four earlier growable lineages it made little difference. This is one
+  lineage, so it is a lead to follow up, not a result.
+* Switching off lifetime learning again raises grazer food (258). The learning rule needs
+  rethinking: it seems to disturb good inherited behaviour.
+* Hunter brains were best at step 3,000 (0.81 kills against the final grazers) and got worse
+  after that (0.34).
+
+## Is toxin really avoided in the one-species world? Yes
+Full runs `harsh1` to `harsh3`, 60,000 steps, toxin made harmless for the test. Toxin met,
+relative to the average in the water: random 1.29; evolved 0.54, 0.47, 0.46; evolved with the
+toxin sense blocked 0.90, 0.95, 0.97.
