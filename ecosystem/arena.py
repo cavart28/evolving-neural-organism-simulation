@@ -34,7 +34,9 @@ def contest(job) -> tuple:
     w = World(cfg, 50_000 + seed, founders, reproduce=False, blocked=blocked)
     for _ in range(N_STEPS):
         w.step()
-    food = (w.tally["food_energy"] + w.tally["sugar_energy"]) / N_GRAZERS
+    t, cfg = w.tally, w.cfg
+    berries = t["good_berries"] * cfg.berry_energy - t["bad_berries"] * cfg.berry_harm
+    food = (t["food_energy"] + t["sugar_energy"] + berries) / N_GRAZERS
     return food, w.tally["grazer_eaten"] / N_GRAZERS, w.tally["grazer_eaten"] / N_HUNTERS
 
 

@@ -44,8 +44,13 @@ class EcoClip:
         d["load"].append(np.clip(w.load[i] / w.cfg.carry_max * 255, 0, 255).astype(np.uint8))
         food = _u16(w.water.food_pos, size)
         food[~w.water.food_alive] = 65535
-        d["food"].append(food)
-        d["sweet"].append(w.water.is_sugar.astype(np.uint8))
+        berries = _u16(w.water.berry_pos, size)
+        berries[~w.water.berry_alive] = 65535
+        d["food"].append(np.concatenate([food, berries]))
+        # 0 food, 1 sugar, 2 and 3 the berry kinds, 4 and 5 the same while poisonous
+        kind = w.water.berry_kind
+        berry = 2 + kind + 2 * (kind != w.water.good_kind)
+        d["sweet"].append(np.concatenate([w.water.is_sugar, berry]).astype(np.uint8))
         if (len(self.counts) - 1) % self.FIELD_EVERY == 0:
             chem = w.water.chem
             toxin = np.tensordot(TOXICITY, chem[:N_MOL], 1)
@@ -63,7 +68,7 @@ class EcoClip:
                for k, v in self.data.items()}
         return out | {
             "start": self.start, "every": self.EVERY, "fieldEvery": self.FIELD_EVERY,
-            "counts": self.counts, "maxFood": cfg.max_food, "grid": cfg.grid,
+            "counts": self.counts, "maxFood": cfg.max_food + cfg.n_berries, "grid": cfg.grid,
             "wiring": pack(np.stack(wiring)), "enzymes": np.round(enzymes, 2).tolist(),
             "body": np.round(np.array(body, dtype=float), 2).tolist(),
             "hue": np.round(hue, 3).tolist(), "gen": generation, "hunter": hunter,

@@ -6,10 +6,12 @@ from microbe.environment import Environment
 from .chemistry import N_MOL, TOXICITY, VENT
 
 # Field numbers after the molecules. The calls are the signals of grazers and hunters.
-FOOD, SUGAR, GRAZER, HUNTER, GRAZER_CALL, HUNTER_CALL = range(N_MOL, N_MOL + 6)
-N_FIELDS = N_MOL + 6
-DIFFUSION = np.array([0.16] * N_MOL + [0.2] * 6, np.float32)[:, None, None]
-DECAY = np.array([0.012] * N_MOL + [0.03, 0.02, 0.04, 0.04, 0.12, 0.12], np.float32)[:, None, None]
+FOOD, SUGAR, GRAZER, HUNTER, GRAZER_CALL, HUNTER_CALL, BERRY_A, BERRY_B = \
+    range(N_MOL, N_MOL + 8)
+N_FIELDS = N_MOL + 8
+DIFFUSION = np.array([0.16] * N_MOL + [0.2] * 8, np.float32)[:, None, None]
+DECAY = np.array([0.012] * N_MOL + [0.03, 0.02, 0.04, 0.04, 0.12, 0.12, 0.02, 0.02],
+                 np.float32)[:, None, None]
 
 
 class Water(Environment):
@@ -24,6 +26,11 @@ class Water(Environment):
         self.shared = np.zeros((2, g, g), bool)                 # built by more than one cell
         # Family mark of each structure: average of its builders' marks, as points on a circle
         self.mark = np.zeros((2, g * g, 2), np.float32)
+        self.patch = rng.uniform(0, cfg.size, (cfg.berry_patches, 2))     # even: A, odd: B
+        self.berry_kind = np.arange(cfg.n_berries) % 2
+        self.berry_pos = self._near_patch(rng, cfg, self.berry_kind)
+        self.berry_alive = rng.random(cfg.n_berries) < 0.5
+        self.good_kind = int(rng.integers(2))
         super().__init__(cfg, rng)
         patchy = rng.gamma(1.0, 1.0, (g, g))
         self.loose = (patchy / patchy.mean() * cfg.material).astype(np.float32)
@@ -89,6 +96,35 @@ class Water(Environment):
             self.chem[m] += freed - caught
             self.bound[m] += caught - freed
 
+    def _near_patch(self, rng, cfg, kind: np.ndarray) -> np.ndarray:
+        patch = 2 * rng.integers(0, cfg.berry_patches // 2, len(kind)) + kind
+        return (self.patch[patch] + rng.normal(0, cfg.patch_radius, (len(kind), 2))) % cfg.size
+
+    def _update_berries(self):
+        cfg, rng = self.cfg, self.rng
+        if cfg.berry_swap and rng.random() < 1 / cfg.berry_swap:
+            self.good_kind = 1 - self.good_kind
+        empty = np.flatnonzero(~self.berry_alive)
+        new = rng.permutation(empty)[:rng.poisson(cfg.berry_growth)]
+        self.berry_alive[new] = True
+        self.berry_pos[new] = self._near_patch(rng, cfg, self.berry_kind[new])
+        self.patch = (self.patch + rng.normal(0, 0.2, self.patch.shape)) % cfg.size
+
+    def eat_berries(self, pos: np.ndarray, reach: float) -> np.ndarray:
+        """Cells swallow the berries they touch; the nearest cell gets it. Returns [n, 2]
+        berries of each kind per cell."""
+        out, live = np.zeros((len(pos), 2)), np.flatnonzero(self.berry_alive)
+        if not len(live) or not len(pos):
+            return out
+        size = self.cfg.size
+        gap = (self.berry_pos[live][:, None] - pos[None] + size / 2) % size - size / 2
+        far = (gap**2).sum(2)
+        who = far.argmin(1)
+        hit = far[np.arange(len(live)), who] < reach**2
+        np.add.at(out, (who[hit], self.berry_kind[live[hit]]), 1)
+        self.berry_alive[live[hit]] = False
+        return out
+
     def smelling(self, pos: np.ndarray) -> np.ndarray:
         """Scent strength of food at pos. Pulses average to 1 over time, like steady scent."""
         cfg = self.cfg
@@ -123,12 +159,16 @@ class Water(Environment):
         c[VENT] += self._deposit(self.toxin_pos, cfg.vent_rate)
         c[FOOD] += self._scent(self.food_pos[self.food_alive & ~self.is_sugar], 0.1)
         c[SUGAR] += self._scent(self.food_pos[self.food_alive & self.is_sugar], 0.3)
+        for kind in (0, 1):
+            ripe = self.berry_alive & (self.berry_kind == kind)
+            c[BERRY_A + kind] += self._deposit(self.berry_pos[ripe], 0.1)
         if len(scents):
             c[GRAZER] += self._deposit(scents[0], 0.1)
             c[HUNTER] += self._deposit(scents[1], 0.3)
         self.chem = c.astype(np.float32)
         if len(scents):
             self._update_structures()
+            self._update_berries()
 
     def take_in(self, pos: np.ndarray):
         """Molecules around each cell. Returns (tile numbers, concentrations [n, 8], share).

@@ -10,7 +10,7 @@ import numpy as np
 from .chemistry import N_MOL, RELEASED, TOXICITY, metabolise
 from .config import EcoConfig
 from .genome import (ARMOUR, LEARNING, N_IN, N_OUT, SENSORS, SPEED, SPIKE, empty, mutate, random_genomes, think)
-from .water import FOOD, GRAZER, GRAZER_CALL, HUNTER, HUNTER_CALL, SUGAR, Water
+from .water import BERRY_A, BERRY_B, FOOD, GRAZER, GRAZER_CALL, HUNTER, HUNTER_CALL, SUGAR, Water
 
 CAUSES = ["starved", "poisoned", "burned", "eaten", "speared"]
 STARVED, POISONED, BURNED, EATEN, SPEARED = range(5)
@@ -49,9 +49,7 @@ class World:
         self.kills = np.zeros(n, np.int64)
         self.load = np.zeros(n, np.float32)             # building material carried
         self.hidden = np.zeros((n, cfg.max_neurons), np.float32)
-        self.learned = np.zeros((n, N_OUT, cfg.max_neurons), np.float32)
-        self.trace = np.zeros_like(self.learned)        # recent actions, awaiting their outcome
-        self.expected = np.zeros(n, np.float32)         # running average of outcomes
+        self.learned = np.zeros((n, 2), np.float32)     # -1..1: experience with each berry
         self.sensors = np.zeros((n, N_IN), np.float32)
         self.motors = np.zeros((n, N_OUT), np.float32)
         self.before = np.zeros((n, 2), np.float32)      # last food and rival scent levels
@@ -72,7 +70,7 @@ class World:
         self.generation[slots] = generation
         self.angle[slots] = self.rng.uniform(-np.pi, np.pi, n)
         for a in (self.age, self.kills, self.hidden, self.motors, self.pain, self.before,
-                  self.learned, self.trace, self.expected):
+                  self.learned):
             a[slots] = 0
 
     def _drop_load(self, slots):
@@ -181,11 +179,12 @@ class World:
                           (molecules * np.tile(taste, 2)).sum(0), rival, kin, raw[-4],
                           raw[-3] / 4, own / 4, other / 4,
                           np.where(both, raw[HUNTER_CALL], raw[GRAZER_CALL]),
-                          np.where(both, raw[GRAZER_CALL], raw[HUNTER_CALL])])
+                          np.where(both, raw[GRAZER_CALL], raw[HUNTER_CALL]),
+                          raw[BERRY_A], raw[BERRY_B]])
         smell = np.log1p(8 * smell)
         level = (smell[:, :n] + smell[:, n:]) / 2
         side = 4 * (smell[:, :n] - smell[:, n:])
-        now = level[[0, 4]].T
+        now, learnt = level[[0, 4]].T, self.learned[i].T
         change = 10 * (now - self.before[i]) * (self.age[i] > 0)[:, None]
         self.before[i] = now
         spin = 40 * water.sample(water.spin[None], self.pos[i])[0]
@@ -196,7 +195,10 @@ class World:
                       self.energy[i] / self.divide_at[i], self.pain[i],
                       level[7], side[7], level[8], side[8], level[9], side[9],
                       2 * self.load[i] / self.cfg.carry_max,
-                      level[10], side[10], level[11]], 1)
+                      level[10], side[10], level[11],
+                      level[12], side[12], level[13], side[13],
+                      learnt[0] * level[12] + learnt[1] * level[13],
+                      learnt[0] * side[12] + learnt[1] * side[13]], 1)
         s = np.clip(s, -3, 3).astype(np.float32)
         for species in (0, 1):
             if self.blocked[species]:
@@ -276,26 +278,13 @@ class World:
         gain[hunters] = cfg.digest * bites * scale
         return wound, gain, killer
 
-    def _explore(self, i):
-        """Vary the motors a little. Cells with learning rate 0 do not vary."""
-        size = self.cfg.exploration * np.abs(self.genes.body[i, LEARNING]) * self.cfg.learning
-        size = size * ~self._lack(i, "learning")
-        variation = size[:, None] * self.rng.normal(0, 1, (len(i), N_OUT))
-        self.trace[i] = (self.cfg.trace_decay * self.trace[i]
-                         + variation[:, :, None] * self.hidden[i][:, None, :])
-        self.motors[i] = np.clip(self.motors[i] + variation, -1, 1)
-
-    def _learn(self, i, outcome):
-        """Reinforce recent variations if things went better than expected, weaken them if
-        worse. The heritable learning rate starts at 0 and may become positive or negative."""
-        cfg = self.cfg
-        if not cfg.learning:
-            return
-        surprise = outcome - self.expected[i]
-        self.expected[i] += cfg.expectation_rate * surprise
-        rate = cfg.learning_step * self.genes.body[i, LEARNING] * surprise
-        self.learned[i] = np.clip(cfg.forgetting * self.learned[i]
-                                  + rate[:, None, None] * self.trace[i], -2, 2)
+    def _learn(self, i, berries):
+        """Remember how each kind of berry turned out: +1 for good, -1 for bad."""
+        rate = self.genes.body[i, LEARNING] * self.cfg.learning * ~self._lack(i, "learning")
+        for kind in (0, 1):
+            outcome = 1 if kind == self.water.good_kind else -1
+            step = rate * (berries[:, kind] > 0)
+            self.learned[i, kind] += step * (outcome - self.learned[i, kind])
 
     # ---- one tick --------------------------------------------------------------------
     def step(self):
@@ -310,9 +299,7 @@ class World:
             return
         genes, hunter = self.genes[i], self.is_hunter[i]
         self.hidden[i[self._lack(i, "memory")]] = 0
-        self.hidden[i], self.motors[i] = think(genes, self._sense(i), self.hidden[i],
-                                               self.learned[i])
-        self._explore(i)
+        self.hidden[i], self.motors[i] = think(genes, self._sense(i), self.hidden[i])
         thrust, strike = np.maximum(self.motors[i, 0], 0), np.maximum(self.motors[i, 2], 0)
         speed, spike, armour, _ = genes.body.T
         spin = water.sample(water.spin[None], self.pos[i])[0]
@@ -345,10 +332,18 @@ class World:
 
         # Feeding (grazers) and chemistry (everyone)
         eaters = np.flatnonzero(~hunter)
-        food = np.zeros(len(i), np.float32)
+        food, sick = np.zeros((2, len(i)), np.float32)
         if len(eaters):
             particles, sugars = water.eat(self.pos[i[eaters]], cfg.cell_radius + 0.4)
             food[eaters] = particles * cfg.food_energy + sugars * cfg.sugar_energy
+            picked = np.zeros((len(i), 2))
+            picked[eaters] = water.eat_berries(self.pos[i[eaters]], cfg.cell_radius + 0.4)
+            self._learn(i, picked)
+            good, bad = picked[:, water.good_kind], picked[:, 1 - water.good_kind]
+            food += good * cfg.berry_energy
+            sick += bad * cfg.berry_harm
+            self.tally["good_berries"] += int(good.sum())
+            self.tally["bad_berries"] += int(bad.sum())
             self.tally["food_energy"] += float(particles.sum() * cfg.food_energy)
             self.tally["sugar_energy"] += float(sugars.sum() * cfg.sugar_energy)
         tile, outside, share = water.take_in(self.pos[i])
@@ -357,7 +352,7 @@ class World:
         water.give_back(tile, share[:, None] * (left - outside))
         self.tally["chem_energy"] += float(released[~hunter].sum())
         toxin = left @ TOXICITY                     # what the enzymes could not deal with
-        poison = cfg.toxin_damage * toxin**2 / (toxin**2 + cfg.toxin_half**2)
+        poison = cfg.toxin_damage * toxin**2 / (toxin**2 + cfg.toxin_half**2) + sick
         light = water.sample(water.light[None], self.pos[i])[0]
         burn = cfg.burn_damage * np.maximum(light - cfg.burn_from, 0) / (1 - cfg.burn_from)
 
@@ -366,7 +361,6 @@ class World:
         if not self.reproduce:
             self.energy[i] = np.minimum(self.energy[i], self.divide_at[i])
         self.pain[i] = 2 * (poison + burn + wound[i])
-        self._learn(i, np.tanh((food + released + meat[i]) / 8 - poison - burn - wound[i]))
         self.age[i] += 1
         self.tally["grazer_steps"] += int((~hunter).sum())
         dead = self.energy[i] <= 0
@@ -416,6 +410,9 @@ class World:
             row[f"{name}_rescued"] = t[f"{name}_rescued"]
         for k in ("food_energy", "sugar_energy", "chem_energy"):
             row[k] = t[k] / max(t["grazer_steps"], 1)
+        berries = t["good_berries"] + t["bad_berries"]
+        row["berries"] = 1000 * berries / max(t["grazer_steps"], 1)
+        row["berries_good"] = t["good_berries"] / max(berries, 1)
         row["toxin_bound"] = self.water.bound.sum() / max(self.water.chem[7].sum(), 1e-6)
         deaths = sum(t[f"grazer_{c}"] for c in CAUSES)
         row["grazer_lifespan"] = t["grazer_lifespan"] / max(deaths, 1)

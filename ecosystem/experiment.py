@@ -22,6 +22,7 @@ CONDITIONS = {
     "steady scent": {"pulse_period": 0},
     "mute": {"signals": False},
     "no learning": {"learning": False},
+    "constant berries": {"berry_swap": 0.0},
 }
 
 
@@ -143,18 +144,19 @@ def _compete(job) -> list:
     return [float(1 - world.genes.handicap[r[world.alive[r]]].mean()) for r in world.ranges]
 
 
-def selection(condition, seeds, steps, n_worlds, test_steps, workers) -> dict:
+def selection(condition, seeds, steps, n_worlds, test_steps, workers,
+              abilities=ABILITIES) -> dict:
     """ability -> species -> share per lineage. 0.5 means the ability does not matter."""
     with ProcessPoolExecutor(workers) as pool:
         lineages = list(pool.map(_evolve, [(condition, s, steps) for s in seeds]))
         log.info("Evolved %d lineages", len(lineages))
-        keys = [(a, k, w) for a in ABILITIES for k in range(len(lineages))
+        keys = [(a, k, w) for a in abilities for k in range(len(lineages))
                 for w in range(n_worlds)]
         shares = pool.map(_compete, [(condition, 1000 * k + w, lineages[k], a, test_steps)
                                      for a, k, w in keys])
-        table = np.array(list(shares)).reshape(len(ABILITIES), len(lineages), n_worlds, 2)
+        table = np.array(list(shares)).reshape(len(abilities), len(lineages), n_worlds, 2)
     out = {}
-    for a, ability in enumerate(ABILITIES):
+    for a, ability in enumerate(abilities):
         out[ability] = {}
         for s, species in enumerate(SPECIES):
             per_lineage = table[a, :, :, s].mean(1)

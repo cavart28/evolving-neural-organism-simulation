@@ -174,23 +174,26 @@ def test_calls_are_heard_by_both_species(rng):
     assert heard[1, SENSORS.index("own kind call")] == 0
 
 
-@pytest.mark.parametrize("rate, better", [(0.5, True), (-0.5, False), (0.0, None)])
-def test_learning_moves_behaviour_towards_reward(rng, rate, better):
-    """Reward turning left: positive learners turn left more, negative ones less."""
-    from ecosystem.genome import LEARNING
-    w = World(CFG, 0, [random_genomes(rng, 100, CFG, False), random_genomes(rng, 1, CFG, True)])
-    i = np.arange(100)
-    w.genes.body[i, LEARNING], w.genes.w_out[i] = rate, 0
-    x = rng.normal(size=(100, N_IN)).astype(np.float32)
-    for _ in range(400):
-        w.hidden[i], w.motors[i] = think(w.genes[i], x, w.hidden[i], w.learned[i])
-        planned = w.motors[i, 1].copy()
-        w._explore(i)
-        w._learn(i, w.motors[i, 1])
-    if better is None:
-        assert (planned == 0).all()
-    else:
-        assert (planned.mean() > 0.2) if better else (planned.mean() < -0.2)
+def test_cells_learn_which_berry_is_good_and_relearn_after_a_swap(rng):
+    from ecosystem.genome import LEARNING, SENSORS
+    from ecosystem.water import BERRY_A
+    w, _ = _duel(rng, 1, 0)
+    me, scent = np.array([0]), SENSORS.index("learnt scent level")
+    w.genes.body[0, LEARNING] = 0.8
+    w.water.chem[BERRY_A] = 1
+    assert w._sense(me)[0, scent] == 0                      # newborns know nothing
+    for w.water.good_kind, sign in ((0, 1), (1, -1)):
+        for _ in range(3):
+            w._learn(me, np.array([[1, 0]]))
+        assert sign * w._sense(me)[0, scent] > 0.5
+
+
+def test_berries_feed_or_poison(rng):
+    w, _ = _duel(rng, 1, 0)
+    w.water.berry_alive[:] = False
+    w.water.berry_pos[0], w.water.berry_alive[0] = w.pos[0] + 0.5, True
+    assert w.water.eat_berries(w.pos[[0]], 2.0).tolist() == [[1, 0]]
+    assert not w.water.berry_alive[0]
 
 
 def test_handicap_is_inherited_and_removes_only_that_ability(rng):

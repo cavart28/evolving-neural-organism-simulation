@@ -20,6 +20,8 @@ SENSORS = [
     "own structure", "own structure left-right",
     "rival structure", "rival structure left-right", "load",
     "own kind call", "own kind call left-right", "rival call",
+    "berry A level", "berry A left-right", "berry B level", "berry B left-right",
+    "learnt scent level", "learnt scent left-right",
 ]
 MOTORS = ["thrust", "turn", "strike", "build", "call"]
 N_IN, N_OUT = len(SENSORS), len(MOTORS)
@@ -77,6 +79,7 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
     g.w_out[:] = rng.normal(0, 0.7, g.w_out.shape)
     g.active[:, :cfg.start_neurons] = True
     g.body[:] = (1.0, 0.7, 0.0, 0.0) if hunter else (1.0, 0.0, 0.0, 0.0)
+    g.body[:, LEARNING] = rng.random(n)
     g.hue[:] = rng.random(n)
     _silence_missing(g)
     return g
@@ -109,7 +112,7 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
     _silence_missing(g)
 
     g.body += rng.normal(0, cfg.body_sd, g.body.shape)
-    np.clip(g.body, (0.4, 0, 0, -1), (1.8, cfg.max_spike, 1, 1), out=g.body)
+    np.clip(g.body, (0.4, 0, 0, 0), (1.8, cfg.max_spike, 1, 1), out=g.body)
     e = g.enzymes
     e += (e > 0) * rng.normal(0, cfg.enzyme_sd, e.shape)
     new = (e <= 0) & (rng.random(e.shape) < cfg.enzyme_gain)
@@ -120,15 +123,13 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
     return g
 
 
-def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray, learned=0.0):
-    """Run every brain once. learned: changes to the output weights [n, motors, neurons]
-    acquired during life. Returns (new hidden state, motors), in [-1, 1]."""
+def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray):
+    """Run every brain once. Returns (new hidden state, motors), in [-1, 1]."""
     used = np.flatnonzero(g.active.any(0))
     k = used[-1] + 1 if len(used) else 1            # skip slots that nobody uses
     drive = (g.w_in[:, :k, :-1] @ sensors[:, :, None])[:, :, 0] + g.w_in[:, :k, -1]
     drive += (g.w_rec[:, :k, :k] @ hidden[:, :k, None])[:, :, 0]
     now = np.zeros_like(hidden)
     now[:, :k] = np.tanh(drive)
-    out = g.w_out[:, :, :-1] + learned
-    motors = np.tanh((out[:, :, :k] @ now[:, :k, None])[:, :, 0] + g.w_out[:, :, -1])
+    motors = np.tanh((g.w_out[:, :, :k] @ now[:, :k, None])[:, :, 0] + g.w_out[:, :, -1])
     return now, motors

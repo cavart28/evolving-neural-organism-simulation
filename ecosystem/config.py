@@ -10,7 +10,7 @@ class EcoConfig(Config):
     size: float = 160.0
     grid: int = 80
     max_food: int = 1600
-    food_growth: float = 5.5
+    food_growth: float = 4.5
     sugar_growth: float = 0.4
     n_lights: int = 4
     n_toxin: int = 7
@@ -37,14 +37,19 @@ class EcoConfig(Config):
     neuron_change: float = 0.05     # chance of gaining, and of losing, one per division
     neuron_cost: float = 0.0008     # energy per neuron per step
 
-    # Learning during life, by trial and error: a cell varies its actions slightly and keeps
-    # the variations that turned out better than what it has come to expect
+    # Berries: two kinds with their own scents. At any time one kind feeds and the other
+    # poisons, and they swap roles at random moments, so no inborn preference is right for long
+    n_berries: int = 800            # places for berries, half for each kind
+    berry_growth: float = 8.0       # new berries per step
+    berry_patches: int = 12         # wandering patches where they grow, half for each kind
+    patch_radius: float = 7.0
+    berry_energy: float = 5.0
+    berry_harm: float = 5.0
+    berry_swap: float = 1000.0      # mean steps between swaps; 0 = never, a control
+
+    # Learning during life: a cell remembers how each kind of berry turned out, and senses the
+    # scents weighted by that experience. The learning gene (0..1) is how much one taste counts.
     learning: bool = True           # False: nobody learns, for control experiments
-    learning_step: float = 1.0
-    exploration: float = 0.3        # size of the variations at learning rate 1
-    trace_decay: float = 0.9        # how long an action stays linked to what follows
-    expectation_rate: float = 0.02  # how fast the expected outcome adapts
-    forgetting: float = 0.9995
 
     # Body
     move_cost: float = 0.10
