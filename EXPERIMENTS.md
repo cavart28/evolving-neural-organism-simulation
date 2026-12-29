@@ -106,3 +106,26 @@ The share that still has the ability measures what it is worth; "nothing" is a p
 Six new lineages, six worlds each. Set in advance: an ability counts as useful (or harmful)
 if the share is on the same side of 0.5 in at least five of six lineages and its mean is more
 than two standard errors from 0.5. With ten comparisons, one borderline hit may be chance.
+
+### Outcome of round 7 (`runs/exp2`)
+Share of cells that still have the ability after 1,500 steps, mean of six lineages ± standard
+error. 0.5 means it makes no difference.
+
+| Ability | Grazers | Hunters |
+|---|---|---|
+| nothing (placebo) | 0.52 ±0.05 | 0.52 ±0.04 |
+| memory | **0.67 ±0.07, useful** | **0.33 ±0.05, harmful** |
+| learning | **0.30 ±0.03, harmful** | 0.47 ±0.05 |
+| hearing calls | 0.59 ±0.07 | 0.42 ±0.06 |
+| calling | 0.60 ±0.06 | 0.50 ±0.03 |
+| building | 0.45 ±0.05 | 0.48 ±0.03 |
+
+Bold results meet the criterion set in advance. Grazers use their memory. The harm from
+learning is the clearest result of all (six of six lineages). The value of hearing calls seen
+in round 6 was not confirmed, and building still does not pay.
+
+## Round 8: why does learning hurt?
+Exploratory (`python -m ecosystem.tune_learning`, `runs/exp3`): brains evolved without learning
+get several versions of the rule. "Variation only" varies the actions without learning from
+them, which separates the cost of trying things out from the effect of what is learnt. The best
+version must be confirmed on new lineages before it counts.
