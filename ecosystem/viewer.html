@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Microbe arms race</title>
+<meta name="claude:search" content="Artificial life replay of two rival microbe species, grazers and hunters, whose neural networks, bodies and enzymes all evolve. Compare moments of the arms race, scrub and zoom the dish, click a cell to see its brain and which molecules it can digest. Deep petrol microscope look, with charts of brain size, contests and chemistry.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d3038;--deep:#092329;--ink:#eef6ee;--dim:#a9c6c1;--rule:#2a555c;--food:#c5e86c;--pos:#7cc7ff;--neg:#ff9a7a;--g:#4aa3e8;--h:#e8705a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,44px) max(4vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.deep{background:var(--deep)}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.05;font-weight:600;margin:0 0 6px}
+h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 8px}h3{font-size:18px;font-weight:600;margin:0}
+p{margin:0 0 14px;max-width:68ch}.dim{color:var(--dim)}small{font-size:14px;color:var(--dim)}
+button,select{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+select{background:var(--bg)}button:hover{border-color:var(--dim)}button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--food);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.5vw,36px);align-items:start}
+.stage>div{display:grid;gap:12px}
+#dish{width:100%;aspect-ratio:1;display:block;border-radius:18px;cursor:pointer;background:#123f49}
+#net{width:100%;height:470px;display:block}
+input[type=range]{flex:1 1 160px;accent-color:var(--food);height:44px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--dim)}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;margin:0}#mol{width:100%;height:230px;display:block}#mol text{fill:var(--ink);font-size:13px}dt{font-size:14px;color:var(--dim)}dd{margin:0;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.2em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.bar b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}.bar u{display:block;height:14px;background:var(--dim);border-radius:0 4px 4px 0}.bar.on u{background:var(--food)}
+.chart{position:relative}.chart svg{width:100%;height:190px;display:block;overflow:visible}.chart text{fill:var(--dim);font-size:13px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--deep);padding:3px 9px;border-radius:8px;font-size:14px;white-space:nowrap;display:none}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:5px 10px;text-align:right;border-bottom:1px solid var(--rule);font-weight:400}summary{cursor:pointer;min-height:44px;padding-top:10px}
+@media(max-width:820px){.stage,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.bar{grid-template-columns:7.5em minmax(0,1fr) 5.6em;font-size:14px}dd{font-size:19px}}
+</style></head><body>
+<header class="band" style="padding-bottom:0"><h1>Microbe arms race</h1>
+<p class="dim">Grazers eat, hunters eat grazers. Brains, bodies and enzymes of both evolve, and nothing scores them: cells that gather enough energy divide, with small mutations.</p>
+<div class="row" id="stages" role="group" aria-label="Moment in evolution"></div></header>
+<main>
+<section class="band"><div class="stage">
+<div><canvas id="dish" role="img" aria-label="Replay of cells, food, toxin and predators in the dish. Click a cell to inspect it."></canvas>
+<div class="row"><button id="play" aria-pressed="false">Pause</button><input type="range" id="scrub" min="0" value="0" aria-label="Position in clip">
+<select id="rate" aria-label="Playback speed"><option value="0.3">Slow</option><option value="1" selected>Normal</option><option value="2.5">Fast</option></select></div>
+<div class="row"><button id="follow" aria-pressed="false">Follow cell</button><button id="flow" aria-pressed="true">Currents</button><button id="scent" aria-pressed="true">Toxin products</button></div>
+<div class="key"><span><i style="background:#57c98a"></i>Grazer, green to violet by family</span><span><i style="background:#ff7a5c"></i>Hunter</span><span><i style="background:#fffbe0"></i>Food</span><span><i style="background:#fffbe0;border-radius:0;transform:rotate(45deg) scale(.8)"></i>Sugar</span><span><i style="background:#b04bd0"></i>Toxin</span><span><i style="background:#35d0d8"></i>Half-digested toxin</span><span><i style="background:#eee68f"></i>Burning light</span><span>Front spine: spike. Thick rim: armour</span></div>
+<div><h3>What its enzymes can do</h3><svg id="mol" role="img" aria-label="Molecules and the reactions this cell can perform"></svg><small>Each molecule is a ring with up to three groups. Vents release the full one. Arrows are this cell’s enzymes, thicker when stronger. <span style="color:#d58bee">Violet</span> molecules are toxic.</small></div></div>
+<div><div><h3 id="who">Cell</h3><small id="note" aria-live="polite"></small></div>
+<dl id="facts"></dl>
+<canvas id="net" role="img" aria-label="The selected cell's neural network: sensors, hidden neurons and motors, with live activity"></canvas>
+<small>Click any cell to inspect it. Dot size shows how active a neuron is; <span style="color:var(--pos)">blue</span> is positive, <span style="color:var(--neg)">orange</span> negative. Lines light up when a signal is passing. Links among hidden neurons (memory) are not drawn.</small></div>
+</div></section>
+<section class="band deep"><h2>Are the brains getting smarter?</h2>
+<p class="dim">Contests in new worlds. Every cell gets the same body and no enzymes, so only the brain can make a difference. Grazers from each moment face the final hunters, and hunters from each moment face the final grazers. ± is the standard error.</p>
+<div class="two"><div><h3>Grazers: food energy per cell</h3><div id="meals"></div></div><div><h3>Hunters: kills per cell</h3><div id="kills"></div></div></div></section>
+<section class="band"><h2>During evolution</h2><div class="key" style="margin-bottom:14px"><span><i style="background:var(--g)"></i>Grazers</span><span><i style="background:var(--h)"></i>Hunters</span></div>
+<div class="two"><div><h3>Neurons per brain</h3><div class="chart" id="c1"></div></div><div><h3>Living cells</h3><div class="chart" id="c2"></div></div>
+<div><h3>Toxicity left after a cell’s enzymes worked on vent toxin</h3><div class="chart" id="c3"></div></div><div><h3>Spike length</h3><div class="chart" id="c4"></div></div></div>
+<details><summary>Numbers behind the charts</summary><div class="scroll"><table id="table"></table></div></details></section>
+</main>
+<script type="module">
+async function download() {            // only used when the data sits beside the page
+  const reader = (await fetch('data.json')).body.getReader(), parts = []; let n = 0;
+  for (let x; !(x = await reader.read()).done;) { parts.push(x.value); n += x.value.length; document.getElementById('who').textContent = `Loading replay, ${(n/1e6).toFixed(1)} MB`; }
+  return JSON.parse(await new Blob(parts).text());
+}
+const D = /*DATA*/null ?? await download();
+const $ = id => document.getElementById(id), S = D.size, TAU = Math.PI*2;
+const nIn = D.sensors.length, nH = D.hidden, nOut = D.motors.length, nAct = nIn+nH+nOut;
+const wrap = d => d - S*Math.round(d/S);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const POS = css('--pos'), NEG = css('--neg'), INK = css('--ink'), DIM = css('--dim');
+
+// ---- data -----------------------------------------------------------------
+async function unpack(s, T) {
+  const raw = Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new T(await new Response(stream).arrayBuffer());
+}
+const cache = [];
+async function load(k) {
+  if (cache[k]) return cache[k];
+  const c = {...D.clips[k]}, types = {cells:Uint16Array, energy:Uint8Array, nets:Int8Array, wiring:Int8Array,
+    food:Uint16Array, sweet:Uint8Array, fields:Uint8Array, flow:Int8Array};
+  await Promise.all(Object.keys(types).map(async f => c[f] = await unpack(c[f], types[f])));
+  c.off = [0]; c.counts.forEach(n => c.off.push(c.off.at(-1)+n));
+  c.index = c.counts.map((n,f) => { const m = new Map(); for (let i=c.off[f]; i<c.off[f]+n; i++) m.set(c.cells[i*4], i); return m; });
+  c.images = [];
+  return cache[k] = c;
+}
+
+// ---- state ----------------------------------------------------------------
+let clip, stage = -1, time = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sel = null, follow = false, showFlow = true, showScent = true, cam = {x:S/2, y:S/2, view:S}, last = 0, wave = 0;
+const U = S/65535, A = TAU/65535;
+
+function pickCell(f) {                       // the best-fed cell that lives longest from here
+  let best = null, score = -1;
+  for (const [id,i] of clip.index[f]) {
+    let g = f; while (g+20 < clip.counts.length && clip.index[g+20].has(id)) g += 20;
+    const s = g*1000 + clip.energy[i] - 1e6*clip.hunter[id]; if (s > score) { score = s; best = id; }
+  }
+  return best;
+}
+async function setStage(k) {
+  const c = await load(k); clip = c; stage = k; time = 0; sel = pickCell(0); $('note').textContent = '';
+  $('scrub').max = c.counts.length-2;
+  [...$('stages').children].forEach((b,i) => b.setAttribute('aria-pressed', i===k));
+}
+
+// ---- dish -----------------------------------------------------------------
+const dish = $('dish'), g = dish.getContext('2d');
+function background(f) {
+  const k = Math.floor(f/clip.fieldEvery), key = k+(showScent?'s':'');
+  if (clip.images[key]) return clip.images[key];
+  const n = clip.grid, c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d'), im = x.createImageData(n,n), o = k*3*n*n, F = clip.fields;
+  for (let i=0; i<n*n; i++) {
+    const l = F[o+i]/255, t = Math.min(1,(F[o+n*n+i]/255)**1.5*1.15), p = showScent ? (F[o+2*n*n+i]/255)**1.5*.8 : 0;
+    const lit = F[o+i]/255, b = Math.max(0,(lit-.6)/.4)*.75, base = [18+110*l+110*b, 63+115*l+50*b, 73+72*l], tox = [150,52,190], pr = [53,208,216];
+    for (let j=0; j<3; j++) { let v = base[j]+(tox[j]-base[j])*t; v += (pr[j]-v)*p; im.data[i*4+j] = v; }
+    im.data[i*4+3] = 255;
+  }
+  x.putImageData(im,0,0); return clip.images[key] = c;
+}
+const tint = id => clip.hunter[id] ? (345+45*clip.hue[id])%360 : 85+190*clip.hue[id];
+function drawCell(x, y, a, id, energy, thrust, turn, strike, alpha, on) {
+  const [, spike, armour] = clip.body[id], hunter = clip.hunter[id], h = tint(id);
+  g.save(); g.translate(x,y); g.rotate(a); g.globalAlpha = alpha; if (hunter) g.scale(1.45,1.45);
+  const beat = wave*(2+10*thrust)+clip.hue[id]*40, amp = .15+.5*thrust;
+  g.beginPath(); g.moveTo(-1.5,0);
+  for (let s=1; s<=8; s++) g.lineTo(-1.5-s*.42, Math.sin(beat-s*.9)*amp*s/6 - turn*s*s*.018);
+  g.strokeStyle = `hsl(${h} 70% 82%)`; g.lineWidth = .22; g.stroke();
+  if (spike > .15) { const l = 1.6+spike*(1+.25*strike); g.beginPath(); g.moveTo(1.3,.42); g.lineTo(l,0); g.lineTo(1.3,-.42); g.fillStyle = strike>.1 ? '#fff' : '#d9e4dc'; g.fill(); }
+  g.beginPath(); g.ellipse(0,0,1.75,1.12,0,0,TAU);
+  g.fillStyle = `hsl(${h} ${hunter?85:55}% ${40+20*energy}%)`; g.fill();
+  g.strokeStyle = `hsl(${h} 70% 88%)`; g.lineWidth = .15+.55*armour; g.stroke();
+  g.beginPath(); g.arc(-.3,0,.2+.5*energy,0,TAU); g.fillStyle = `hsl(${h} 60% 20%)`; g.fill();
+  if (on) { g.beginPath(); g.arc(0,0,3.8,0,TAU); g.strokeStyle = '#fff'; g.lineWidth = .3; g.stroke(); }
+  g.restore();
+}
+function drawDish() {
+  const f = Math.floor(time), t = time-f, W = dish.width, k = W/cam.view;
+  const at = (x,y) => [cam.x+wrap(x-cam.x), cam.y+wrap(y-cam.y)], R = cam.view/2+5;
+  const seen = (x,y) => Math.abs(x-cam.x)<R && Math.abs(y-cam.y)<R;
+  g.setTransform(k,0,0,-k,W/2-cam.x*k,W/2+cam.y*k);      // y points up, so "left" is left
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  const im = background(f), h = S/clip.grid/2;
+  for (const dx of [-S,0,S]) for (const dy of [-S,0,S]) if (Math.abs(dx+S/2-cam.x)<S/2+R && Math.abs(dy+S/2-cam.y)<S/2+R) g.drawImage(im,dx-h,dy-h,S+.05,S+.05);
+  if (showFlow) {
+    const n = clip.grid/5, o = Math.floor(f/clip.fieldEvery)*2*n*n, st = S/n;
+    g.strokeStyle = 'rgba(238,246,238,.3)'; g.lineWidth = .22; g.beginPath();
+    for (let i=0; i<n*n; i++) {
+      const u = clip.flow[o+i]/127*9, v = clip.flow[o+n*n+i]/127*9, [x,y] = at((i%n+.5)*st,(Math.floor(i/n)+.5)*st), a = Math.atan2(v,u);
+      g.moveTo(x-u/2,y-v/2); g.lineTo(x+u/2,y+v/2);
+      for (const s of [2.6,-2.6]) { g.moveTo(x+u/2,y+v/2); g.lineTo(x+u/2+.9*Math.cos(a+s),y+v/2+.9*Math.sin(a+s)); }
+    }
+    g.stroke();
+  }
+  const M = clip.maxFood, F = clip.food; g.fillStyle = '#fffbe0'; g.strokeStyle = 'rgba(10,40,40,.8)'; g.lineWidth = .15; g.beginPath();
+  for (let i=0; i<M; i++) {
+    const p = (f*M+i)*2, q = p+M*2; if (F[p]===65535 && F[p+1]===65535) continue;
+    let x = F[p]*U, y = F[p+1]*U; const dx = wrap(F[q]*U-x), dy = wrap(F[q+1]*U-y);
+    if (Math.abs(dx)+Math.abs(dy)<3) { x += dx*t; y += dy*t; } else if (t>.5) continue;
+    [x,y] = at(x,y); if (!seen(x,y)) continue;
+    if (clip.sweet[f*M+i]) { g.moveTo(x+1.2,y); g.lineTo(x,y+1.2); g.lineTo(x-1.2,y); g.lineTo(x,y-1.2); g.closePath(); }
+    else { g.moveTo(x+.5,y); g.arc(x,y,.5,0,TAU); }
+  }
+  g.fill(); g.stroke();
+  const C = clip.cells, next = clip.index[f+1];
+  for (const [id,i] of clip.index[f]) {
+    const [x,y,a,al] = pose(id,i,next,t), [px,py] = at(x,y); if (!seen(px,py)) continue;
+    const m = i*nAct+nIn+nH; drawCell(px,py,a,id,clip.energy[i]/255,Math.max(0,clip.nets[m]/127),clip.nets[m+1]/127,Math.max(0,clip.nets[m+2]/127),al,id===sel);
+  }
+}
+function pose(id, i, next, t) {
+  const C = clip.cells, p = i*4, j = next.get(id); let x = C[p+1]*U, y = C[p+2]*U, a = C[p+3]*A;
+  if (j===undefined) return [x,y,a,1-t];
+  const q = j*4, da = (C[q+3]-C[p+3])*A;
+  return [x+wrap(C[q+1]*U-x)*t, y+wrap(C[q+2]*U-y)*t, a+(da-TAU*Math.round(da/TAU))*t, 1];
+}
+
+// ---- brain ----------------------------------------------------------------
+const net = $('net'), b = net.getContext('2d');
+function drawNet(i) {
+  const W = net.clientWidth, H = net.clientHeight, r = net.width/W; b.setTransform(r,0,0,r,0,0); b.clearRect(0,0,W,H);
+  const act = j => clip.nets[i*nAct+j]/127, len = clip.wiring.length/clip.hue.length, w = j => clip.wiring[sel*len+j]/127, live = [...Array(nH).keys()].filter(h => clip.active[sel]>>h&1);
+  const col = (n,x) => Array.from({length:n},(_,k) => [x, (k+.5)*H/n]);
+  const I = col(nIn,158), Hd = col(live.length,(158+W-72)/2), O = col(nOut,W-72);
+  const edge = (p,q,wt,a) => { const s = wt*a; b.beginPath(); b.moveTo(...p); b.lineTo(...q); b.strokeStyle = s>0?POS:NEG; b.globalAlpha = Math.min(1,.07+1.5*Math.abs(s)); b.lineWidth = .5+3*Math.abs(wt); b.stroke(); };
+  live.forEach((h,q) => {
+    for (let k=0; k<nIn; k++) edge(I[k],Hd[q],w(h*(nIn+1)+k),act(k));
+    for (let o=0; o<nOut; o++) edge(Hd[q],O[o],w(nH*(nIn+1)+o*(nH+1)+h),act(nIn+h));
+  });
+  b.globalAlpha = 1; b.font = '14px Outfit,system-ui,sans-serif'; b.textBaseline = 'middle';
+  const node = ([x,y],a) => { b.beginPath(); b.arc(x,y,4+7*Math.abs(a),0,TAU); b.fillStyle = a>=0?POS:NEG; b.fill(); b.strokeStyle = '#0d3038'; b.lineWidth = 2; b.stroke(); };
+  I.forEach((p,k) => { b.textAlign = 'right'; b.fillStyle = INK; b.fillText(D.sensors[k],p[0]-16,p[1]); node(p,act(k)); });
+  Hd.forEach((p,k) => node(p,act(nIn+live[k])));
+  O.forEach((p,k) => { const a = act(nIn+nH+k); node(p,a); b.textAlign = 'left'; b.fillStyle = INK; b.fillText(D.motors[k],p[0]+15,p[1]); b.fillStyle = DIM; b.fillText(k===1 ? (Math.abs(a)<.1?'straight':a>0?'left':'right') : Math.round(100*Math.max(0,a))+'%',p[0]+15,p[1]+18); });
+}
+let factsAt = 0, shown = '';
+function drawMolecules() {                   // reactions between the eight structures, by number of groups
+  const svg = $('mol'), W = svg.clientWidth, H = 230, E = clip.enzymes[sel], bits = m => (m&1)+(m>>1&1)+(m>>2&1);
+  const rows = [[3],[1,2,4].map(b => 7^b),[1,2,4],[0]]; rows[0] = [7];
+  const at = {}; rows.forEach((r,x) => r.forEach((m,y) => at[m] = [30+x*(W-76)/3, H/2+(y-(r.length-1)/2)*78]));
+  let out = '<defs><marker id="tipm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c5e86c"/></marker></defs>';
+  for (let m=0; m<8; m++) for (let k=0; k<3; k++) {
+    const q = m^(1<<k), [x1,y1] = at[m], [x2,y2] = at[q], e = E[m*3+k], L = Math.hypot(x2-x1,y2-y1), ux = (x2-x1)/L, uy = (y2-y1)/L;
+    if (m>q) out += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2a555c"/>`;
+    if (e>.03) out += `<line x1="${x1+ux*21-uy*4}" y1="${y1+uy*21+ux*4}" x2="${x2-ux*22-uy*4}" y2="${y2-uy*22+ux*4}" stroke="#c5e86c" stroke-width="${1+5*e}" marker-end="url(#tipm)"><title>Strength ${e}</title></line>`;
+  }
+  for (let m=0; m<8; m++) {
+    const [x,y] = at[m], tox = D.toxicity[m], ring = [0,1,2,3,4,5].map(i => [x+10*Math.cos(i*TAU/6), y+10*Math.sin(i*TAU/6)].map(v => v.toFixed(1)).join()).join(' ');
+    out += `<circle cx="${x}" cy="${y}" r="18" fill="#0d3038"/><polygon points="${ring}" fill="${tox ? `rgba(176,75,208,${.3+.45*tox})` : '#2f7f78'}" stroke="#eef6ee" stroke-width="1.5"><title>${D.molecules[m]}: energy ${D.energy[m]}, toxicity ${tox.toFixed(1)}</title></polygon>`;
+    for (let k=0; k<3; k++) if (m>>k&1) { const a = TAU*(k/3-.25); out += `<circle cx="${x+15*Math.cos(a)}" cy="${y+15*Math.sin(a)}" r="4" fill="#fffbe0"/>`; }
+  }
+  svg.innerHTML = out + `<text x="8" y="${H/2+38}">Vent toxin</text><text x="${W-8}" y="${H/2+38}" text-anchor="end">Spent</text>`;
+}
+function drawPanel(now) {
+  const f = Math.floor(time); let i = clip.index[f].get(sel);
+  if (i===undefined) { const had = sel!==null; sel = pickCell(f); i = clip.index[f].get(sel); if (had && i!==undefined) $('note').textContent = 'The previous cell is gone. Showing another one.'; }
+  if (i===undefined) return;
+  drawNet(i);
+  if (now-factsAt < 150) return; factsAt = now;
+  const [spd,spk,arm,lrn] = clip.body[sel]; $('who').textContent = (clip.hunter[sel] ? 'Hunter ' : 'Grazer ')+sel;
+  if (shown !== stage+'/'+sel) { shown = stage+'/'+sel; drawMolecules(); }
+  const v = [['Generation',clip.gen[sel]],['Energy',Math.round(clip.energy[i]/2.55)+'%'],['Neurons',[...Array(nH).keys()].filter(h => clip.active[sel]>>h&1).length],['Step',(clip.start+f*clip.every).toLocaleString('en')],['Speed',spd.toFixed(2)],['Spike',spk.toFixed(2)],['Armour',arm.toFixed(2)],['Learning',lrn.toFixed(2)]];
+  $('facts').innerHTML = v.map(([k,x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('');
+}
+
+// ---- loop and controls ----------------------------------------------------
+function resize() { shown = ''; const r = Math.min(devicePixelRatio||1,2); dish.width = dish.height = Math.round(dish.clientWidth*r); net.width = Math.round(net.clientWidth*r); net.height = Math.round(net.clientHeight*r); }
+const sizer = new ResizeObserver(resize); sizer.observe(dish); sizer.observe(net); sizer.observe($('mol')); resize();
+function frame(now) {
+  const dt = Math.min(.1,(now-last)/1000); last = now;
+  if (clip) {
+    if (playing) { time += dt*14*+$('rate').value; wave += dt*+$('rate').value; if (time >= clip.counts.length-1) { time = 0; sel = pickCell(0); $('note').textContent = ''; } $('scrub').value = Math.floor(time); }
+    const f = Math.floor(time), i = clip.index[f].get(sel);
+    if (follow && i!==undefined) { const [x,y] = pose(sel,i,clip.index[f+1],time-f); cam = {x, y, view:cam.view+(38-cam.view)*Math.min(1,dt*5)}; }
+    else if (!follow) cam = {x:S/2, y:S/2, view:S};
+    drawPanel(now); drawDish();
+  }
+  requestAnimationFrame(frame);
+}
+const toggle = (id,fn) => $(id).onclick = e => e.currentTarget.setAttribute('aria-pressed', fn());
+const playLabel = () => { $('play').textContent = playing ? 'Pause' : 'Play'; };
+$('play').onclick = () => { playing = !playing; playLabel(); };
+$('scrub').oninput = e => { time = +e.target.value; playing = false; playLabel(); };
+toggle('follow',() => follow = !follow); toggle('flow',() => showFlow = !showFlow); toggle('scent',() => showScent = !showScent);
+dish.onclick = e => {
+  if (!clip) return;
+  const r = dish.getBoundingClientRect(), x = cam.x+((e.clientX-r.left)/r.width-.5)*cam.view, y = cam.y-((e.clientY-r.top)/r.height-.5)*cam.view, f = Math.floor(time);
+  let best = 8; for (const [id,i] of clip.index[f]) { const d = Math.hypot(wrap(clip.cells[i*4+1]*U-x),wrap(clip.cells[i*4+2]*U-y)); if (d<best) { best = d; sel = id; $('note').textContent = ''; } }
+};
+$('stages').innerHTML = D.clips.map((c,i) => `<button id="stage-${i}" aria-pressed="false">${c.start ? 'Step '+c.start.toLocaleString('en') : 'Random brains'}</button>`).join('');
+[...$('stages').children].forEach((x,i) => x.onclick = () => setStage(i));
+
+// ---- results ----------------------------------------------------------------
+{
+  const E = D.evaluation, bars = (id,who,key,dp) => {
+    const rows = Object.keys(E).filter(k => k.startsWith(who)).map(k => [k.slice(who.length+1),E[k][key]]), last = rows.filter(r => !r[0].startsWith('without')).at(-1)[0], top = Math.max(...rows.map(r => r[1][0]));
+    const name = k => k==='0' ? 'Random brains' : k.startsWith('without') ? 'Final, '+k.replace('without','no') : 'Step '+(+k).toLocaleString('en');
+    $(id).innerHTML = rows.map(([k,[m,e]]) => `<div class="bar${k===last?' on':''}"><span>${name(k)}</span><span><u style="width:${100*m/top}%"></u></span><b>${m.toFixed(dp)} ±${e.toFixed(dp)}</b></div>`).join('');
+  };
+  bars('meals','grazers','food',0); bars('kills','hunters','kills',2);
+  const line = (id,keys,dp) => {
+    const box = $(id), H = D.history, top = Math.max(...H.flatMap(r => keys.map(k => r[k])))*1.1, hue = ['#4aa3e8','#e8705a'];
+    box.innerHTML = '<svg></svg><div class="tip"></div>'; const [svg,tip] = box.children;
+    const draw = () => {
+      const w = svg.clientWidth, h = 190, l = 34, X = r => l+(w-l-6)*r.step/H.at(-1).step, Y = v => 160-150*v/top;
+      const st = 10**Math.floor(Math.log10(top)), tick = top/st>4 ? st*2 : top/st>2 ? st : st/2, ys = []; for (let v=0; v<=top; v+=tick) ys.push(v);
+      svg.innerHTML = ys.map(v => `<line x1="${l}" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a555c"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${+v.toFixed(2)}</text>`).join('')
+        + `<text x="${l}" y="182">Step 0</text><text x="${w}" y="182" text-anchor="end">Step ${H.at(-1).step.toLocaleString('en')}</text>`
+        + keys.map((k,n) => `<polyline fill="none" stroke="${hue[n]}" stroke-width="2" stroke-linejoin="round" points="${H.map(r => X(r)+','+Y(r[k])).join(' ')}"/>`).join('')
+        + keys.map((k,n) => `<circle r="4" fill="${hue[n]}" stroke="#0d3038" stroke-width="2" visibility="hidden"/>`).join('');
+      svg.onpointermove = e => { const x = e.clientX-svg.getBoundingClientRect().left, r = H.reduce((a,c) => Math.abs(X(c)-x)<Math.abs(X(a)-x)?c:a);
+        svg.querySelectorAll('circle').forEach((c,n) => { c.setAttribute('cx',X(r)); c.setAttribute('cy',Y(r[keys[n]])); c.setAttribute('visibility','visible'); });
+        tip.style.display = 'block'; tip.textContent = `Step ${r.step.toLocaleString('en')}: grazers ${r[keys[0]].toFixed(dp)}, hunters ${r[keys[1]].toFixed(dp)}`; tip.style.left = Math.min(Math.max(0,X(r)-130),Math.max(0,w-280))+'px'; };
+      svg.onpointerleave = () => { tip.style.display = 'none'; svg.querySelectorAll('circle').forEach(c => c.setAttribute('visibility','hidden')); };
+    };
+    const ro = new ResizeObserver(draw); ro.observe(svg);
+  };
+  const both = k => ['grazer'+k,'hunter'+k];
+  line('c1',both('_neurons'),1); line('c2',both('s'),0); line('c3',both('_toxin_left'),2); line('c4',both('_spike'),2);
+  const cols = ['step','grazers','hunters','grazer_generation','hunter_generation','grazer_neurons','hunter_neurons','grazer_speed','hunter_speed','grazer_armour','hunter_armour','food_energy','chem_energy','grazer_eaten','grazer_rescued','hunter_rescued'];
+  $('table').innerHTML = '<tr>'+cols.map(c => `<th>${(c[0].toUpperCase()+c.slice(1)).replace('_',' ')}</th>`).join('')+'</tr>'+D.history.map(r => '<tr>'+cols.map(c => `<td>${Math.round(r[c]*100)/100}</td>`).join('')+'</tr>').join('');
+}
+playLabel(); await setStage(D.clips.length-1); requestAnimationFrame(frame);
+</script></body></html>

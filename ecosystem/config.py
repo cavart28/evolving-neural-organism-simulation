@@ -1,0 +1,58 @@
+"""Parameters of the ecosystem. World settings not listed here come from microbe.config."""
+from dataclasses import dataclass
+
+from microbe.config import Config
+
+
+@dataclass(frozen=True)
+class EcoConfig(Config):
+    # A larger world than microbe's, at the same density
+    size: float = 160.0
+    grid: int = 80
+    max_food: int = 1600
+    food_growth: float = 5.5
+    sugar_growth: float = 0.4
+    n_lights: int = 4
+    n_toxin: int = 7
+
+    # Populations: grazers eat food, sugar and molecules; hunters eat grazers
+    max_grazers: int = 500
+    max_hunters: int = 180
+    start_grazers: int = 380
+    start_hunters: int = 80
+    min_grazers: int = 30       # below these the extinction guard adds cells
+    min_hunters: int = 10
+    hunter_start_energy: float = 40.0
+    hunter_divide_energy: float = 60.0
+    hunter_base_cost: float = 0.07
+
+    # Brain: the number of neurons evolves. Gain and loss are equally likely mutations.
+    start_neurons: int = 3
+    max_neurons: int = 24
+    neuron_change: float = 0.05     # chance of gaining, and of losing, one per division
+    neuron_cost: float = 0.0008     # energy per neuron per step
+
+    # Learning during life: output weights shift after rewards and pain
+    learning_step: float = 0.1
+    trace_decay: float = 0.9        # how long an action stays linked to what follows
+    forgetting: float = 0.998
+
+    # Body
+    move_cost: float = 0.10
+    hunter_speed: float = 1.15      # hunters are bigger and swim faster for the same effort
+    bite_power: float = 6.0         # energy torn out per step at spike length 1
+    digest: float = 0.85            # share of torn-out energy a hunter keeps
+    corpse_energy: float = 12.0     # extra energy in the body of a killed grazer
+    strike_cost: float = 0.02       # effort of striking, times spike length
+    spike_cost: float = 0.02        # upkeep per unit of spike length
+    armour_cost: float = 0.06
+    max_spike: float = 3.0
+    vibration_range: float = 6.0    # how far movement of the rival species is felt
+    body_sd: float = 0.05           # mutation size for speed, spike and armour
+
+    # Chemistry
+    vent_rate: float = 1.0          # toxin molecules released per vent and step
+    uptake: float = 0.10            # share of local molecules that pass through a cell per step
+    enzyme_gain: float = 0.015      # chance per possible reaction of a new weak enzyme
+    enzyme_sd: float = 0.08
+    enzyme_cost: float = 0.012      # upkeep per unit of enzyme activity

@@ -1,0 +1,169 @@
+"""Command line:  python -m ecosystem train | evaluate | compare | view"""
+import argparse
+import csv
+import json
+import logging
+import time
+from dataclasses import asdict, replace
+from pathlib import Path
+
+import numpy as np
+
+from .arena import tournament
+from .chemistry import ENERGY, NAMES, TOXICITY
+from .config import EcoConfig
+from .genome import MOTORS, SENSORS, Genomes
+from .recorder import EcoClip
+from .world import SPECIES, World
+
+log = logging.getLogger("ecosystem")
+
+
+def train(args):
+    """Let the world run, saving history, genome snapshots and short clips."""
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    cfg = replace(EcoConfig(), neuron_change=0.0) if args.fixed_brains else EcoConfig()
+    world = World(cfg, args.seed)
+    marks = {0, args.steps // 4, args.steps // 2, args.steps}
+    snapshots, clips, clip, rows = {}, [], None, []
+    t0 = time.time()
+    while world.t <= args.steps or clip:
+        if world.t in marks:
+            for name, r in zip(SPECIES, world.ranges):
+                for part, value in world.genes[r[world.alive[r]]].as_dict().items():
+                    snapshots[f"{world.t}/{name}/{part}"] = value.astype(
+                        bool if part == "active" else np.float16)
+            if world.t != args.steps // 4:
+                clip = EcoClip(world, args.frames)
+                clip.observe()
+        world.step()
+        if clip and clip.observe():
+            clips.append(clip.export())
+            clip = None
+        if world.t % args.log_every == 0 and world.t <= args.steps:
+            r = world.summary()
+            rows.append(r)
+            log.info("step %6d  grazers %3d hunters %3d  generation %3.0f/%3.0f  neurons %4.1f/%4.1f"
+                     "  toxin left %.2f/%.2f  rescued %d/%d  (%.0fs)", r["step"], r["grazers"],
+                     r["hunters"], r["grazer_generation"], r["hunter_generation"],
+                     r["grazer_neurons"], r["hunter_neurons"], r["grazer_toxin_left"],
+                     r["hunter_toxin_left"], r["grazer_rescued"], r["hunter_rescued"],
+                     time.time() - t0)
+    np.savez_compressed(out / "genomes.npz", **snapshots)
+    with open(out / "history.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+    (out / "clips.json").write_text(json.dumps(clips))
+    (out / "config.json").write_text(json.dumps({"seed": args.seed, **asdict(cfg)}, indent=2))
+    log.info("Saved run to %s", out)
+
+
+def load_snapshots(path: Path) -> dict:
+    """step -> [grazer genomes, hunter genomes]"""
+    data = np.load(path)
+    steps = sorted({int(k.split("/")[0]) for k in data})
+    parts = Genomes.__dataclass_fields__
+    return {s: [Genomes(**{p: data[f"{s}/{name}/{p}"].astype(
+        bool if p == "active" else np.float32) for p in parts}) for name in SPECIES]
+        for s in steps}
+
+
+def without(g: Genomes, what: str) -> Genomes:
+    """The same genomes with one ability removed."""
+    if what == "memory":
+        return replace(g, w_rec=np.zeros_like(g.w_rec))
+    if what == "learning":
+        return replace(g, body=g.body * np.array([1, 1, 1, 0], np.float32))
+    raise ValueError(what)
+
+
+def evaluate(args):
+    """Brains only: every cell gets the same body, so what differs is behaviour."""
+    out = Path(args.out)
+    snaps = load_snapshots(out / "genomes.npz")
+    final = max(snaps)
+    grazers, hunters = snaps[final]
+    pairs = {f"grazers {s}": (g, hunters) for s, (g, _) in snaps.items()}
+    pairs |= {f"hunters {s}": (grazers, h) for s, (_, h) in snaps.items()}
+    for ability in ("memory", "learning"):
+        pairs[f"grazers without {ability}"] = (without(grazers, ability), hunters)
+        pairs[f"hunters without {ability}"] = (grazers, without(hunters, ability))
+    result = tournament(EcoConfig(), pairs, args.worlds, args.workers)
+    names = ("food", "eaten", "kills")
+    for k, (m, e) in result.items():
+        log.info("%-26s food per grazer %5.1f ±%.1f   grazers eaten %3.0f%%   "
+                 "kills per hunter %.2f ±%.2f", k, m[0], e[0], 100 * m[1], m[2], e[2])
+    (out / "evaluation.json").write_text(json.dumps(
+        {k: {n: [round(float(a), 4), round(float(b), 4)] for n, a, b in zip(names, m, e)}
+         for k, (m, e) in result.items()}, indent=2))
+
+
+def compare(args):
+    """Every final grazer lineage meets every final hunter lineage, with equal bodies."""
+    final = {}
+    for run in args.runs:
+        snaps = load_snapshots(Path(run) / "genomes.npz")
+        final[Path(run).name] = snaps[max(snaps)]
+    pairs = {(a, b): (final[a][0], final[b][1]) for a in final for b in final}
+    result = tournament(EcoConfig(), pairs, args.worlds, args.workers)
+    rows = {}
+    for name, (g, h) in final.items():
+        as_grazer = np.mean([result[name, b][0] for b in final], 0)
+        as_hunter = np.mean([result[a, name][0] for a in final], 0)
+        rows[name] = {"grazer_neurons": float(g.size.mean()), "food": float(as_grazer[0]),
+                      "eaten": float(as_grazer[1]), "hunter_neurons": float(h.size.mean()),
+                      "kills": float(as_hunter[2])}
+        log.info("%-10s grazers: %4.1f neurons, food %5.1f, eaten %2.0f%%   "
+                 "hunters: %4.1f neurons, kills %.2f", name, *list(rows[name].values())[:2],
+                 100 * rows[name]["eaten"], *list(rows[name].values())[3:])
+    Path(args.out).mkdir(parents=True, exist_ok=True)
+    (Path(args.out) / "comparison.json").write_text(json.dumps(rows, indent=2))
+
+
+def view(args):
+    """Combine the run and the viewer template into one self-contained HTML file."""
+    out, cfg = Path(args.out), EcoConfig()
+    with open(out / "history.csv") as f:
+        history = [{k: float(v) for k, v in row.items()} for row in csv.DictReader(f)]
+    data = {"size": cfg.size, "sensors": SENSORS, "motors": MOTORS, "hidden": cfg.max_neurons,
+            "molecules": NAMES, "energy": ENERGY.tolist(), "toxicity": TOXICITY.tolist(),
+            "history": history, "evaluation": json.loads((out / "evaluation.json").read_text()),
+            "clips": json.loads((out / "clips.json").read_text())}
+    (out / "data.json").write_text(json.dumps(data, separators=(",", ":")))
+    template = (Path(__file__).parent / "viewer.html").read_text()
+    page = out / "viewer.html"
+    page.write_text(template.replace("/*DATA*/null", (out / "data.json").read_text()))
+    log.info("Open %s in a browser (%.1f MB)", page, page.stat().st_size / 1e6)
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
+    p = argparse.ArgumentParser(prog="ecosystem", description=__doc__)
+    p.add_argument("--out", default="runs/eco", help="folder for this run")
+    sub = p.add_subparsers(required=True)
+    t = sub.add_parser("train", help="run evolution")
+    t.add_argument("--steps", type=int, default=40_000)
+    t.add_argument("--seed", type=int, default=1)
+    t.add_argument("--frames", type=int, default=240, help="frames per recorded clip")
+    t.add_argument("--log-every", type=int, default=1000)
+    t.add_argument("--fixed-brains", action="store_true", help="brain size cannot evolve")
+    t.set_defaults(run=train)
+    e = sub.add_parser("evaluate", help="contests between brains from different moments")
+    e.add_argument("--worlds", type=int, default=12)
+    e.add_argument("--workers", type=int, default=4)
+    e.set_defaults(run=evaluate)
+    c = sub.add_parser("compare", help="contests between lineages from several runs")
+    c.add_argument("runs", nargs="+", help="run folders")
+    c.add_argument("--worlds", type=int, default=3)
+    c.add_argument("--workers", type=int, default=4)
+    c.set_defaults(run=compare)
+    v = sub.add_parser("view", help="build the HTML viewer")
+    v.set_defaults(run=view)
+    args = p.parse_args()
+    args.run(args)
+
+
+if __name__ == "__main__":
+    main()

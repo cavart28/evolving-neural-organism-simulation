@@ -1,0 +1,315 @@
+"""Grazers and hunters living, fighting, digesting and dividing.
+
+Slots 0..max_grazers-1 hold grazers, the rest hold hunters. Both use the same kind of
+genome. As before there is no fitness score, only survival and division.
+"""
+from collections import Counter
+
+import numpy as np
+
+from .chemistry import N_MOL, RELEASED, TOXICITY, metabolise
+from .config import EcoConfig
+from .genome import (ARMOUR, LEARNING, N_IN, N_OUT, SPEED, SPIKE, empty, mutate, random_genomes, think)
+from .water import FOOD, GRAZER, HUNTER, SUGAR, Water
+
+CAUSES = ["starved", "poisoned", "burned", "eaten", "speared"]
+STARVED, POISONED, BURNED, EATEN, SPEARED = range(5)
+SPECIES = ["grazer", "hunter"]
+
+
+class World:
+    def __init__(self, cfg: EcoConfig, seed: int, founders=None, reproduce: bool = True,
+                 blocked=((), ())):
+        """founders: optional [grazer genomes, hunter genomes].
+        blocked: sensor numbers forced to zero, for each species."""
+        self.cfg, self.rng = cfg, np.random.default_rng(seed)
+        self.water = Water(cfg, self.rng)
+        self.reproduce, self.blocked = reproduce, [list(b) for b in blocked]
+        self.t = self.next_id = 0
+        self.tally = Counter()          # events since the last reset, for the log
+        n = cfg.max_grazers + cfg.max_hunters
+        self.is_hunter = np.arange(n) >= cfg.max_grazers
+        self.ranges = [np.arange(cfg.max_grazers), np.arange(cfg.max_grazers, n)]
+        self.genes = empty(n, cfg)
+        self.alive = np.zeros(n, bool)
+        self.id = np.zeros(n, np.int64)
+        self.pos = np.zeros((n, 2), np.float32)
+        self.angle = np.zeros(n, np.float32)
+        self.energy = np.zeros(n, np.float32)
+        self.pain = np.zeros(n, np.float32)
+        self.age = np.zeros(n, np.int64)
+        self.generation = np.zeros(n, np.int64)
+        self.kills = np.zeros(n, np.int64)
+        self.hidden = np.zeros((n, cfg.max_neurons), np.float32)
+        self.learned = np.zeros((n, N_OUT, cfg.max_neurons), np.float32)
+        self.trace = np.zeros_like(self.learned)        # recent actions, awaiting their outcome
+        self.sensors = np.zeros((n, N_IN), np.float32)
+        self.motors = np.zeros((n, N_OUT), np.float32)
+        self.before = np.zeros((n, 2), np.float32)      # last food and rival scent levels
+        self.divide_at = np.where(self.is_hunter, cfg.hunter_divide_energy, cfg.divide_energy)
+        for s, count in enumerate((cfg.start_grazers, cfg.start_hunters)):
+            g = founders[s] if founders else random_genomes(self.rng, count, cfg, bool(s))
+            self._found(s, g)
+
+    # ---- birth and death ------------------------------------------------------
+    def _place(self, slots, genes, pos, energy, generation):
+        n = len(slots)
+        self.genes[slots] = genes
+        self.alive[slots] = True
+        self.id[slots] = np.arange(self.next_id, self.next_id + n)
+        self.next_id += n
+        self.pos[slots], self.energy[slots] = pos % self.cfg.size, energy
+        self.generation[slots] = generation
+        self.angle[slots] = self.rng.uniform(-np.pi, np.pi, n)
+        for a in (self.age, self.kills, self.hidden, self.motors, self.pain, self.before,
+                  self.learned, self.trace):
+            a[slots] = 0
+
+    def _free(self, species):
+        r = self.ranges[species]
+        return r[~self.alive[r]]
+
+    def _found(self, species, genes, generation=0):
+        slots = self._free(species)[:len(genes)]
+        energy = self.cfg.hunter_start_energy if species else self.cfg.start_energy
+        self._place(slots, genes[np.arange(len(slots))],
+                    self.rng.uniform(0, self.cfg.size, (len(slots), 2)), energy, generation)
+
+    def _guard_against_extinction(self):
+        for s, minimum in enumerate((self.cfg.min_grazers, self.cfg.min_hunters)):
+            live = self.ranges[s][self.alive[self.ranges[s]]]
+            missing = minimum - len(live)
+            if missing <= 0:
+                continue
+            self.tally[f"{SPECIES[s]}_rescued"] += missing
+            copies = missing if len(live) else 0
+            if copies:
+                p = self.rng.choice(live, copies)
+                self._found(s, mutate(self.rng, self.genes[p], self.cfg), self.generation[p] + 1)
+            else:
+                self._found(s, random_genomes(self.rng, missing, self.cfg, bool(s)))
+
+    def _divide(self):
+        for s in (0, 1):
+            r = self.ranges[s]
+            parents = r[self.alive[r] & (self.energy[r] >= self.divide_at[r])]
+            slots = self._free(s)[:len(parents)]
+            crowded = len(parents) - len(slots)
+            if crowded:             # full: a newborn takes the place of a random other cell
+                others = r[self.alive[r] & (self.energy[r] < self.divide_at[r])]
+                pushed_out = self.rng.choice(others, min(crowded, len(others)), replace=False)
+                self.tally[f"{SPECIES[s]}_displaced"] += len(pushed_out)
+                slots = np.concatenate([slots, pushed_out])
+            parents = parents[:len(slots)]
+            if len(parents):
+                self.tally[f"{SPECIES[s]}_births"] += len(parents)
+                self.energy[parents] /= 2
+                self._place(slots, mutate(self.rng, self.genes[parents], self.cfg),
+                            self.pos[parents] + self.rng.normal(0, 1, (len(parents), 2)),
+                            self.energy[parents], self.generation[parents] + 1)
+
+    def _kill(self, slots, cause):
+        if not len(slots):
+            return
+        self.alive[slots] = False
+        for s in (0, 1):
+            n = int((self.is_hunter[slots] == s).sum())
+            self.tally[f"{SPECIES[s]}_{CAUSES[cause]}"] += n
+        self.tally["grazer_lifespan"] += int(self.age[slots][~self.is_hunter[slots]].sum())
+        if cause != EATEN:
+            self.water.leave_remains(self.pos[slots])
+
+    # ---- senses -----------------------------------------------------------------
+    def _rivals(self):
+        """Gaps from each living grazer to each living hunter."""
+        g, h = (r[self.alive[r]] for r in self.ranges)
+        size = self.cfg.size
+        gap = (self.pos[h][None] - self.pos[g][:, None] + size / 2) % size - size / 2
+        return g, h, gap, np.hypot(gap[..., 0], gap[..., 1])
+
+    def _feel_vibration(self):
+        """Direction and closeness of the nearest rival, in the cell's own frame."""
+        out = np.zeros((len(self.alive), 2), np.float32)
+        g, h, gap, dist = self._rivals()
+        if len(g) and len(h):
+            for me, near, sign, axis in ((g, dist.argmin(1), 1, 0), (h, dist.argmin(0), -1, 1)):
+                k = np.arange(len(me))
+                pick = (k, near) if axis == 0 else (near, k)
+                d, v = dist[pick], sign * gap[pick]
+                bearing = np.arctan2(v[:, 1], v[:, 0]) - self.angle[me]
+                close = 3 * np.exp(-d / self.cfg.vibration_range)
+                out[me] = np.stack([close * np.sin(bearing), close * np.cos(bearing)], 1)
+        return out
+
+    def _sense(self, i):
+        water, n = self.water, len(i)
+        a = self.angle[i]
+        reach = 1.5 * self.cfg.cell_radius
+        points = np.concatenate([self.pos[i] + reach * np.stack([np.cos(a + s), np.sin(a + s)], 1)
+                                 for s in (0.8, -0.8)])
+        raw = water.sample(np.concatenate([water.chem, water.light[None]]), points)
+        # Receptors for molecules are tied to the cell's own enzymes: it tastes what it can use
+        taste = (self.genes.enzymes[i] * np.maximum(RELEASED, 0)).sum(2).T / 4
+        molecules = raw[:N_MOL]
+        hunter = self.is_hunter[i]
+        rival = np.where(np.tile(hunter, 2), raw[GRAZER], raw[HUNTER])
+        kin = np.where(np.tile(hunter, 2), raw[HUNTER], raw[GRAZER])
+        smell = np.stack([raw[FOOD], raw[SUGAR], TOXICITY @ molecules,
+                          (molecules * np.tile(taste, 2)).sum(0), rival, kin, raw[-1]])
+        smell = np.log1p(8 * smell)
+        level = (smell[:, :n] + smell[:, n:]) / 2
+        side = 4 * (smell[:, :n] - smell[:, n:])
+        now = level[[0, 4]].T
+        change = 10 * (now - self.before[i]) * (self.age[i] > 0)[:, None]
+        self.before[i] = now
+        spin = 40 * water.sample(water.spin[None], self.pos[i])[0]
+        feel = self._feel_vibration()[i]
+        s = np.stack([level[0], side[0], change[:, 0], level[1], side[1], level[2], side[2],
+                      level[3], side[3], level[4], side[4], change[:, 1], level[5], side[5],
+                      level[6], side[6], feel[:, 0], feel[:, 1], spin,
+                      self.energy[i] / self.divide_at[i], self.pain[i]], 1)
+        s = np.clip(s, -3, 3).astype(np.float32)
+        for species in (0, 1):
+            if self.blocked[species]:
+                rows = np.flatnonzero(hunter == species)
+                s[np.ix_(rows, self.blocked[species])] = 0
+        self.sensors[i] = s
+        return s
+
+    # ---- fighting -----------------------------------------------------------------
+    def _fight(self):
+        """Both species can strike the nearest rival in front of them, within spike reach.
+        Hunters feed on what they tear out. For grazers a spike is only a weapon."""
+        cfg = self.cfg
+        g, h, gap, dist = self._rivals()
+        wound = np.zeros(len(self.alive), np.float32)
+        gain = np.zeros(len(self.alive), np.float32)
+        killer = np.full(len(self.alive), -1)
+        if not (len(g) and len(h)):
+            return wound, gain, killer
+        for me, other, near, sign in ((g, h, dist.argmin(1), 1), (h, g, dist.argmin(0), -1)):
+            k = np.arange(len(me))
+            pick = (k, near) if sign == 1 else (near, k)
+            d, v, target = dist[pick], sign * gap[pick], other[near]
+            facing = (v * np.stack([np.cos(self.angle[me]), np.sin(self.angle[me])], 1)).sum(1)
+            spike = self.genes.body[me, SPIKE]
+            hit = (d < 2.8 + spike) & (facing > 0.3 * d)
+            force = (cfg.bite_power * np.maximum(self.motors[me, 2], 0) * spike
+                     * (1 - 0.8 * self.genes.body[target, ARMOUR])) * hit
+            wound += np.bincount(target, force, len(wound)).astype(np.float32)
+            killer[target[force > 0]] = me[force > 0]
+            if sign == -1:
+                hunters, victims, bites = me, target, force
+        # Nobody can take more than the victim has
+        scale = np.minimum(1, self.energy[victims] / np.maximum(wound[victims], 1e-6))
+        gain[hunters] = cfg.digest * bites * scale
+        return wound, gain, killer
+
+    def _learn(self, i, outcome):
+        """Strengthen (or weaken) the output weights behind recent actions, by their outcome.
+        The heritable learning rate starts at 0 and may become positive or negative."""
+        cfg = self.cfg
+        self.trace[i] = (cfg.trace_decay * self.trace[i]
+                         + self.motors[i][:, :, None] * self.hidden[i][:, None, :])
+        rate = cfg.learning_step * self.genes.body[i, LEARNING] * outcome
+        self.learned[i] = np.clip(cfg.forgetting * self.learned[i]
+                                  + rate[:, None, None] * self.trace[i], -2, 2)
+
+    # ---- one tick --------------------------------------------------------------------
+    def step(self):
+        cfg, water = self.cfg, self.water
+        if self.reproduce:
+            self._guard_against_extinction()
+        g, h = (r[self.alive[r]] for r in self.ranges)
+        water.step(self.t, (self.pos[g], self.pos[h]))
+        i = np.flatnonzero(self.alive)
+        self.t += 1
+        if not len(i):
+            return
+        genes, hunter = self.genes[i], self.is_hunter[i]
+        self.hidden[i], self.motors[i] = think(genes, self._sense(i), self.hidden[i],
+                                               self.learned[i])
+        thrust, strike = np.maximum(self.motors[i, 0], 0), np.maximum(self.motors[i, 2], 0)
+        speed, spike, armour, _ = genes.body.T
+        spin = water.sample(water.spin[None], self.pos[i])[0]
+        self.angle[i] += (cfg.max_turn * self.motors[i, 1] + spin / 2
+                          + self.rng.normal(0, cfg.turn_noise, len(i)))
+        a = self.angle[i]
+        push = cfg.max_speed * np.where(hunter, cfg.hunter_speed, 1) * thrust * speed / (1 + 0.4 * armour + 0.1 * spike)
+        self.pos[i] = (self.pos[i] + push[:, None] * np.stack([np.cos(a), np.sin(a)], 1)
+                       + water.sample(water.flow, self.pos[i]).T) % cfg.size
+
+        # Costs of living
+        base = np.where(hunter, cfg.hunter_base_cost, cfg.base_cost)
+        upkeep = (base * (1 + self.age[i] / cfg.old_age) + cfg.move_cost * (thrust * speed)**2
+                  + cfg.neuron_cost * genes.size + cfg.spike_cost * spike
+                  + cfg.armour_cost * armour + cfg.strike_cost * strike * spike
+                  + cfg.enzyme_cost * genes.enzymes.sum((1, 2)))
+
+        # Feeding (grazers) and chemistry (everyone)
+        eaters = np.flatnonzero(~hunter)
+        food = np.zeros(len(i), np.float32)
+        if len(eaters):
+            particles, sugars = water.eat(self.pos[i[eaters]], cfg.cell_radius + 0.4)
+            food[eaters] = particles * cfg.food_energy + sugars * cfg.sugar_energy
+            self.tally["food_energy"] += float(particles.sum() * cfg.food_energy)
+            self.tally["sugar_energy"] += float(sugars.sum() * cfg.sugar_energy)
+        tile, outside, share = water.take_in(self.pos[i])
+        left, released = metabolise(outside, genes.enzymes)
+        released = share * released
+        water.give_back(tile, share[:, None] * (left - outside))
+        self.tally["chem_energy"] += float(released[~hunter].sum())
+        toxin = left @ TOXICITY                     # what the enzymes could not deal with
+        poison = cfg.toxin_damage * toxin**2 / (toxin**2 + cfg.toxin_half**2)
+        light = water.sample(water.light[None], self.pos[i])[0]
+        burn = cfg.burn_damage * np.maximum(light - cfg.burn_from, 0) / (1 - cfg.burn_from)
+
+        wound, meat, killer = self._fight()
+        self.energy[i] += food + released + meat[i] - upkeep - poison - burn - wound[i]
+        if not self.reproduce:
+            self.energy[i] = np.minimum(self.energy[i], self.divide_at[i])
+        self.pain[i] = 2 * (poison + burn + wound[i])
+        self._learn(i, np.tanh((food + released + meat[i]) / 8 - poison - burn - wound[i]))
+        self.age[i] += 1
+        self.tally["grazer_steps"] += int((~hunter).sum())
+        dead = self.energy[i] <= 0
+        worst = np.argmax([upkeep, poison, burn, wound[i]], 0)
+        for cause in (STARVED, POISONED, BURNED):
+            self._kill(i[dead & (worst == cause)], cause)
+        slain = i[dead & (worst == 3)]
+        self._kill(slain[~self.is_hunter[slain]], EATEN)
+        self._kill(slain[self.is_hunter[slain]], SPEARED)
+        eaten_by = killer[slain[~self.is_hunter[slain]]]
+        self.energy += cfg.corpse_energy * np.bincount(eaten_by[eaten_by >= 0],
+                                                       minlength=len(self.energy))
+        self.kills += np.bincount(killer[slain][killer[slain] >= 0], minlength=len(self.kills))
+        if self.reproduce:
+            self._divide()
+
+    def summary(self) -> dict:
+        """State of both species and events since the last call."""
+        t, row = self.tally, {"step": self.t}
+        for s, r in enumerate(self.ranges):
+            live, name = r[self.alive[r]], SPECIES[s]
+            g = self.genes[live]
+            row[f"{name}s"] = len(live)
+            row[f"{name}_generation"] = self.generation[live].mean() if len(live) else 0
+            row[f"{name}_neurons"] = g.size.mean() if len(live) else 0
+            for k, trait in enumerate(("speed", "spike", "armour", "learning")):
+                row[f"{name}_{trait}"] = g.body[:, k].mean() if len(live) else 0
+            pure = np.zeros((len(live), N_MOL), np.float32)
+            pure[:, 7] = 1
+            left, energy = metabolise(pure, g.enzymes)
+            row[f"{name}_toxin_left"] = (left @ TOXICITY).mean() if len(live) else 1
+            row[f"{name}_toxin_energy"] = energy.mean() if len(live) else 0
+            for cause in CAUSES:
+                row[f"{name}_{cause}"] = t[f"{name}_{cause}"]
+            row[f"{name}_births"] = t[f"{name}_births"]
+            row[f"{name}_displaced"] = t[f"{name}_displaced"]
+            row[f"{name}_rescued"] = t[f"{name}_rescued"]
+        for k in ("food_energy", "sugar_energy", "chem_energy"):
+            row[k] = t[k] / max(t["grazer_steps"], 1)
+        deaths = sum(t[f"grazer_{c}"] for c in CAUSES)
+        row["grazer_lifespan"] = t["grazer_lifespan"] / max(deaths, 1)
+        t.clear()
+        return {k: round(float(v), 4) for k, v in row.items()}

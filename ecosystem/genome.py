@@ -1,0 +1,129 @@
+"""Heritable traits: a brain of variable size, a body and a set of enzymes."""
+from dataclasses import dataclass, fields
+
+import numpy as np
+
+from .chemistry import N_MOL, N_SITES
+from .config import EcoConfig
+
+SENSORS = [
+    "food level", "food left-right", "food change",
+    "sugar level", "sugar left-right",
+    "toxin level", "toxin left-right",
+    "digestible level", "digestible left-right",
+    "rival scent", "rival left-right", "rival change",
+    "own kind scent", "own kind left-right",
+    "light level", "light left-right",
+    "vibration left-right", "vibration ahead",
+    "water spin", "own energy", "pain",
+]
+MOTORS = ["thrust", "turn", "strike"]
+N_IN, N_OUT = len(SENSORS), len(MOTORS)
+SPEED, SPIKE, ARMOUR, LEARNING = 0, 1, 2, 3
+
+
+@dataclass
+class Genomes:
+    """Arrays with one row per cell."""
+    w_in: np.ndarray        # [n, neurons, sensors + 1]
+    w_rec: np.ndarray       # [n, neurons, neurons]: memory
+    w_out: np.ndarray       # [n, motors, neurons + 1]
+    active: np.ndarray      # [n, neurons]: which neurons exist
+    body: np.ndarray        # [n, 4]: speed, spike length, armour, learning rate
+    enzymes: np.ndarray     # [n, molecule, site]: activity 0..1
+    hue: np.ndarray         # [n]: family colour, no effect
+
+    def __getitem__(self, i) -> "Genomes":
+        return Genomes(*(getattr(self, f.name)[i] for f in fields(self)))
+
+    def __setitem__(self, i, other: "Genomes"):
+        for f in fields(self):
+            getattr(self, f.name)[i] = getattr(other, f.name)
+
+    def __len__(self):
+        return len(self.hue)
+
+    def as_dict(self) -> dict:
+        return {f.name: getattr(self, f.name).copy() for f in fields(self)}
+
+    @property
+    def size(self) -> np.ndarray:
+        return self.active.sum(1)
+
+
+def empty(n: int, cfg: EcoConfig) -> Genomes:
+    h, z = cfg.max_neurons, lambda *s: np.zeros(s, np.float32)
+    return Genomes(z(n, h, N_IN + 1), z(n, h, h), z(n, N_OUT, h + 1), np.zeros((n, h), bool),
+                   z(n, 4), z(n, N_MOL, N_SITES), z(n))
+
+
+def _silence_missing(g: Genomes):
+    """Weights to and from neurons that do not exist are zero."""
+    a = g.active
+    g.w_in *= a[:, :, None]
+    g.w_rec *= a[:, :, None] & a[:, None, :]
+    g.w_out[:, :, :-1] *= a[:, None, :]
+
+
+def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: bool) -> Genomes:
+    g = empty(n, cfg)
+    g.w_in[:] = rng.normal(0, 0.7, g.w_in.shape)
+    g.w_rec[:] = rng.normal(0, 0.7, g.w_rec.shape)
+    g.w_out[:] = rng.normal(0, 0.7, g.w_out.shape)
+    g.active[:, :cfg.start_neurons] = True
+    g.body[:] = (1.0, 0.7, 0.0, 0.0) if hunter else (1.0, 0.0, 0.0, 0.0)
+    g.hue[:] = rng.random(n)
+    _silence_missing(g)
+    return g
+
+
+def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genomes:
+    """parents must already be a copy (indexing with an array makes one)."""
+    g, n = parents, len(parents)
+    for w in (g.w_in, g.w_rec, g.w_out):
+        w += (rng.random(w.shape) < cfg.mutation_rate) * rng.normal(0, cfg.mutation_sd, w.shape)
+
+    # One neuron more or one fewer, with equal probability
+    dice = rng.random(n)
+    for i in np.flatnonzero(dice < cfg.neuron_change):
+        free = np.flatnonzero(~g.active[i])
+        if len(free):
+            k = free[0]
+            # Copy a neuron and split its output, so behaviour is unchanged at first
+            j = rng.choice(np.flatnonzero(g.active[i]))
+            g.active[i, k] = True
+            g.w_in[i, k] = g.w_in[i, j]
+            g.w_rec[i, k] = g.w_rec[i, j]
+            for w in (g.w_rec[i], g.w_out[i]):
+                w[:, j] /= 2
+                w[:, k] = w[:, j]
+    for i in np.flatnonzero(dice > 1 - cfg.neuron_change):
+        have = np.flatnonzero(g.active[i])
+        if len(have) > 1:
+            g.active[i, rng.choice(have)] = False
+    _silence_missing(g)
+
+    g.body += rng.normal(0, cfg.body_sd, g.body.shape)
+    np.clip(g.body, (0.4, 0, 0, -1), (1.8, cfg.max_spike, 1, 1), out=g.body)
+    e = g.enzymes
+    e += (e > 0) * rng.normal(0, cfg.enzyme_sd, e.shape)
+    new = (e <= 0) & (rng.random(e.shape) < cfg.enzyme_gain)
+    e[new] = rng.uniform(0.05, 0.25, new.sum())
+    np.clip(e, 0, 1, out=e)
+    g.hue += rng.normal(0, 0.015, n)
+    g.hue %= 1
+    return g
+
+
+def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray, learned=0.0):
+    """Run every brain once. learned: changes to the output weights [n, motors, neurons]
+    acquired during life. Returns (new hidden state, motors), in [-1, 1]."""
+    used = np.flatnonzero(g.active.any(0))
+    k = used[-1] + 1 if len(used) else 1            # skip slots that nobody uses
+    drive = (g.w_in[:, :k, :-1] @ sensors[:, :, None])[:, :, 0] + g.w_in[:, :k, -1]
+    drive += (g.w_rec[:, :k, :k] @ hidden[:, :k, None])[:, :, 0]
+    now = np.zeros_like(hidden)
+    now[:, :k] = np.tanh(drive)
+    out = g.w_out[:, :, :-1] + learned
+    motors = np.tanh((out[:, :, :k] @ now[:, :k, None])[:, :, 0] + g.w_out[:, :, -1])
+    return now, motors

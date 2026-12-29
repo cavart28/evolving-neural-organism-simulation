@@ -1,0 +1,99 @@
+from dataclasses import replace
+
+import numpy as np
+import pytest
+
+from ecosystem.chemistry import ENERGY, N_MOL, N_SITES, TOXICITY, metabolise
+from ecosystem.config import EcoConfig
+from ecosystem.genome import ARMOUR, N_IN, SPIKE, mutate, random_genomes, think
+from ecosystem.world import World
+
+CFG = EcoConfig()
+
+
+@pytest.fixture
+def rng():
+    return np.random.default_rng(0)
+
+
+def test_molecules_and_energy_are_conserved(rng):
+    inside = rng.random((20, N_MOL)).astype(np.float32)
+    enzymes = rng.random((20, N_MOL, N_SITES)) * (rng.random((20, N_MOL, N_SITES)) < 0.3)
+    left, energy = metabolise(inside, enzymes)
+    assert (left >= -1e-6).all()
+    np.testing.assert_allclose(left.sum(1), inside.sum(1), rtol=1e-4)
+    np.testing.assert_allclose(left @ ENERGY + energy, inside @ ENERGY, rtol=1e-4)
+
+
+def test_enzyme_chain_turns_toxin_into_food():
+    toxin = np.eye(N_MOL, dtype=np.float32)[[7]]
+    chain = np.zeros((1, N_MOL, N_SITES))
+    assert metabolise(toxin, chain)[0] @ TOXICITY == pytest.approx(1)
+    chain[0, 0b111, 1] = 1                                  # 111 -> 101
+    left, first = metabolise(toxin, chain)
+    assert left @ TOXICITY == pytest.approx(0)
+    chain[0, 0b101, 2] = chain[0, 0b001, 0] = 1             # -> 001 -> 000
+    assert metabolise(toxin, chain)[1] == pytest.approx(12) and first == pytest.approx(4)
+
+
+def test_new_neuron_does_not_change_behaviour(rng):
+    cfg = replace(CFG, neuron_change=0.5, mutation_rate=0)
+    parents = random_genomes(rng, 60, cfg, False)
+    children = mutate(rng, parents[np.arange(60)], cfg)
+    grown = children.size == cfg.start_neurons + 1
+    assert grown.any()
+    x, a, b = rng.normal(size=(60, N_IN)), *np.zeros((2, 60, cfg.max_neurons))
+    for _ in range(4):
+        a, before = think(parents, x, a)
+        b, after = think(children, x, b)
+    np.testing.assert_allclose(before[grown], after[grown], atol=1e-6)
+
+
+def _duel(rng, spike, armour):
+    """One hunter right behind one grazer, striking as hard as it can."""
+    g, h = random_genomes(rng, 1, CFG, False), random_genomes(rng, 1, CFG, True)
+    g.body[:, ARMOUR], h.body[:, SPIKE] = armour, spike
+    w = World(CFG, 0, [g, h], reproduce=False)
+    s = CFG.max_grazers
+    w.pos[0], w.pos[s], w.angle[s] = (50, 50), (48, 50), 0
+    w.motors[s, 2] = 1
+    return w, w._fight()
+
+
+def test_spikes_hurt_and_armour_protects(rng):
+    s = CFG.max_grazers
+    wounds = {k: _duel(rng, *k)[1] for k in ((0, 0), (1, 0), (1, 1))}
+    assert wounds[0, 0][0][0] == 0
+    assert wounds[1, 0][0][0] > wounds[1, 1][0][0] > 0
+    assert wounds[1, 0][1][s] == pytest.approx(CFG.digest * wounds[1, 0][0][0])
+    assert wounds[1, 0][2][0] == s
+
+
+def test_hunter_feels_prey_on_its_left(rng):
+    w, _ = _duel(rng, 1, 0)
+    w.pos[0] = (48, 53)
+    side, ahead = w._feel_vibration()[CFG.max_grazers]
+    assert side > 0 and abs(ahead) < 1e-5
+
+
+def test_world_is_reproducible_and_finite():
+    a, b = World(CFG, 3), World(CFG, 3)
+    for _ in range(120):
+        a.step(), b.step()
+    np.testing.assert_array_equal(a.energy, b.energy)
+    assert np.isfinite(a.energy).all() and np.isfinite(a.water.chem).all()
+    assert (~a.genes.active[a.alive]).sum() == (a.alive.sum() * CFG.max_neurons
+                                                - a.genes.size[a.alive].sum())
+
+
+def test_crowded_cells_cannot_create_molecules_or_energy(rng):
+    from ecosystem.water import Water
+    water = Water(CFG, rng)
+    pos = np.full((40, 2), water.toxin_pos[0])          # 40 cells on one vent
+    before = water.chem[:N_MOL].sum((1, 2))
+    tile, outside, share = water.take_in(pos)
+    left, energy = metabolise(outside, np.full((40, N_MOL, N_SITES), 0.33))
+    water.give_back(tile, share[:, None] * (left - outside))
+    after = water.chem[:N_MOL].sum((1, 2))
+    assert after.sum() == pytest.approx(before.sum(), rel=1e-4)
+    assert (share * energy).sum() == pytest.approx((before - after) @ ENERGY, rel=1e-3)
