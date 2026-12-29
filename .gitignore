@@ -1,3 +1,10 @@
-runs/
+# Runs are generated; only the small results of the three reference runs are kept
+runs/*
+!runs/seed[123]/
+runs/seed[123]/*
+!runs/seed[123]/genomes.npz
+!runs/seed[123]/history.csv
+!runs/seed[123]/evaluation.json
+!runs/seed[123]/config.json
 __pycache__/
 .pytest_cache/

@@ -33,3 +33,14 @@ Open `runs/mine/viewer.html` in any browser.
 `config.py` every parameter · `brain.py` network and mutation · `environment.py` water, food,
 chemicals · `simulation.py` senses, life, death · `evaluate.py` controlled tests ·
 `recorder.py`, `viewer.html` replay
+
+## Reference results
+`runs/seed1` to `runs/seed3` hold three finished runs of 40,000 steps:
+
+* `genomes.npz` brains and top speeds of all living cells at steps 0, 2,000, 10,000 and 40,000
+* `history.csv` population, lifespan, meals and causes of death over time
+* `evaluation.json` controlled tests, as [mean, standard error]
+* `config.json` seed and settings
+
+`evaluate` works on these directly. `view` also needs the recorded clips, which are too
+large to keep here: recreate them with `train --seed 1` (or 2, 3) into the same folder.
