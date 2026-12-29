@@ -211,3 +211,29 @@ time. Its predictions 1 and 2 are tested together with round 11, in the world wi
 senses, on the same eight lineages. An ability counts with at least seven of eight lineages on
 the same side and a mean more than two standard errors from 0.5. Prediction 3 of round 10 is
 only tested if building turns out to pay.
+
+Result: most predictions failed (`runs/exp6`, seeds 51-58, 12,000 steps).
+
+| Ability | Grazers: share after 1,500 steps | Hunters |
+|---|---|---|
+| nothing (placebo) | 0.43 ± 0.06 | 0.51 ± 0.03 |
+| perfect knowledge of the berries | 0.58 ± 0.06 | 0.49 ± 0.05 |
+| learning | 0.47 ± 0.06 | 0.55 ± 0.07 |
+| feeling pain | 0.46 ± 0.03 | 0.47 ± 0.05 |
+| building | 0.48 ± 0.05 | 0.50 ± 0.05 |
+| calling | 0.52 ± 0.05 | 0.44 ± 0.04 |
+| hearing calls | **0.58 ± 0.02** | 0.57 ± 0.05 |
+| memory | 0.47 ± 0.03 | 0.50 ± 0.02 |
+
+- Prediction 1 failed. No sense met the criterion in either species. The best grazer sense, food
+  left-right, was sharper than every phantom in 4 of 8 lineages, and so were the best hunter senses.
+- Prediction 2 failed, because no sense was kept on purpose at all.
+- Prediction 3 failed. Knowing the good berry won in 6 of 8 lineages, but not clearly.
+- Feeling pain and building do not pay either.
+- Only hearing calls in grazers met the criterion, in 8 of 8 lineages. One hit among 14 tests
+  could be luck, but rounds 7 and 9 pointed the same way (9 of 12 lineages).
+- Calling, which just met the criterion in round 9, did not do so again.
+
+Two readings are possible, and this round cannot tell them apart. Either brains barely use their
+senses in this world, or acuity is a poor measure: a dull sense is noisy but still works, so there
+may be little pressure to sharpen it. A direct test is to blind half of the cells.
