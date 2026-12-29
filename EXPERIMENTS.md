@@ -188,3 +188,20 @@ written down before the run:
 1. Grazers that feel pain outcompete grazers that do not.
 2. Building pays for grazers now that nests keep them warm.
 3. Without cold ("no cold"), building pays less than with it.
+
+## Round 11: senses that evolve
+Until now every cell had every sense for free. Now a cell has only some of the senses, each
+with a heritable acuity. Sharp senses are less noisy but cost energy. Senses can be gained and
+lost. Four phantom senses carry only noise and show what evolution keeps by accident.
+A sense counts as kept on purpose in a species if it is sharper than the sharpest phantom of the
+same lineage in at least seven of eight lineages (`runs/exp6`, `python -m ecosystem senses`).
+
+Why does learning not pay? In the same world, half of the cells are born knowing which berry is
+good at every moment ("perfect knowledge"), at no cost, and compete with cells that must learn.
+
+Predictions, written down before the run:
+
+1. Grazers keep a food sense (food level or left-right) on purpose, and hunters a sense of prey.
+2. At least one sense is kept by one species and not by the other.
+3. Perfect knowledge wins clearly in grazers. If it does not, the brains fail to use what they
+   know, and the problem is not the learning.

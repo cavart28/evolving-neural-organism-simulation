@@ -12,10 +12,10 @@ import numpy as np
 from .arena import tournament
 from .chemistry import ENERGY, NAMES, TOXICITY
 from .config import EcoConfig
-from .experiment import CONDITIONS, experiment, report, selection, without
+from .experiment import CONDITIONS, experiment, report, selection, senses, without
 from .genome import MOTORS, SENSORS, Genomes
 from .recorder import EcoClip
-from .world import ABILITIES, SPECIES, World
+from .world import ABILITIES, NATURAL, SPECIES, World
 
 log = logging.getLogger("ecosystem")
 
@@ -103,6 +103,16 @@ def run_selection(args):
     (out / f"selection {args.condition}.json".replace(" ", "_")).write_text(
         json.dumps({"steps": args.steps, "worlds": args.worlds, "test_steps": args.test_steps,
                     "share_with_ability": shares}, indent=1))
+
+
+def run_senses(args):
+    """Which senses does evolution keep, compared with senses that carry only noise?"""
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    seeds = range(args.first_seed, args.first_seed + args.seeds)
+    kept = senses(args.condition, seeds, args.steps, args.workers)
+    (out / f"senses {args.condition}.json".replace(" ", "_")).write_text(
+        json.dumps({"steps": args.steps, "acuity": kept}, indent=1))
 
 
 def run_report(args):
@@ -203,7 +213,7 @@ def main():
     x.set_defaults(run=run_experiment)
     s = sub.add_parser("selection", help="do cells with an ability outcompete cells without?")
     s.add_argument("--condition", choices=CONDITIONS, default="everything")
-    s.add_argument("--abilities", nargs="+", choices=ABILITIES, default=ABILITIES)
+    s.add_argument("--abilities", nargs="+", choices=ABILITIES, default=NATURAL)
     s.add_argument("--seeds", type=int, default=6)
     s.add_argument("--first-seed", type=int, default=11)
     s.add_argument("--steps", type=int, default=12_000)
@@ -211,6 +221,13 @@ def main():
     s.add_argument("--worlds", type=int, default=6)
     s.add_argument("--workers", type=int, default=4)
     s.set_defaults(run=run_selection)
+    k = sub.add_parser("senses", help="which senses does evolution keep?")
+    k.add_argument("--condition", choices=CONDITIONS, default="everything")
+    k.add_argument("--seeds", type=int, default=8)
+    k.add_argument("--first-seed", type=int, default=51)
+    k.add_argument("--steps", type=int, default=12_000)
+    k.add_argument("--workers", type=int, default=4)
+    k.set_defaults(run=run_senses)
     sub.add_parser("report", help="summarise an experiment").set_defaults(run=run_report)
     v = sub.add_parser("view", help="build the HTML viewer")
     v.set_defaults(run=view)

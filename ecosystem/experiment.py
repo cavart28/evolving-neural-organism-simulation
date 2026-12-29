@@ -11,8 +11,8 @@ import numpy as np
 
 from .arena import contest
 from .config import EcoConfig
-from .genome import LEARNING, Genomes
-from .world import ABILITIES, CALLS, SPECIES, World
+from .genome import LEARNING, PHANTOMS, SENSORS, Genomes
+from .world import CALLS, NATURAL, SPECIES, World
 
 log = logging.getLogger("ecosystem")
 CONDITIONS = {
@@ -25,6 +25,7 @@ CONDITIONS = {
     "constant berries": {"berry_swap": 0.0},
     "no cold": {"cold_drain": 0.0},
     "no pain": {"pain": False},
+    "all senses": {"evolving_senses": False},
 }
 
 
@@ -147,7 +148,7 @@ def _compete(job) -> list:
 
 
 def selection(condition, seeds, steps, n_worlds, test_steps, workers,
-              abilities=ABILITIES) -> dict:
+              abilities=NATURAL) -> dict:
     """ability -> species -> share per lineage. 0.5 means the ability does not matter."""
     with ProcessPoolExecutor(workers) as pool:
         lineages = list(pool.map(_evolve, [(condition, s, steps) for s in seeds]))
@@ -166,4 +167,23 @@ def selection(condition, seeds, steps, n_worlds, test_steps, workers,
             out[ability][species] = [round(float(x), 3) for x in per_lineage]
             log.info("%-14s %-7s share %.2f ±%.2f   lineages %s", ability, species,
                      per_lineage.mean(), error, " ".join(f"{x:.2f}" for x in per_lineage))
+    return out
+
+
+# ---- which senses are worth having? -------------------------------------------------
+def senses(condition, seeds, steps, workers) -> dict:
+    """species -> sense -> mean acuity in each lineage. A sense counts as kept on purpose if it
+    is sharper than the sharpest phantom of the same lineage in most lineages."""
+    with ProcessPoolExecutor(workers) as pool:
+        lineages = list(pool.map(_evolve, [(condition, s, steps) for s in seeds]))
+    out = {}
+    for s, species in enumerate(SPECIES):
+        acuity = np.array([pair[s].acuity.mean(0) for pair in lineages])      # [lineage, sense]
+        best_phantom = acuity[:, PHANTOMS].max(1)
+        out[species] = {name: [round(float(x), 3) for x in acuity[:, k]]
+                        for k, name in enumerate(SENSORS)}
+        for k in np.argsort(-acuity.mean(0)):
+            log.info("%-7s %-28s acuity %.2f   sharper than every phantom in %d of %d", species,
+                     SENSORS[k], acuity[:, k].mean(), (acuity[:, k] > best_phantom).sum(),
+                     len(lineages))
     return out

@@ -9,14 +9,15 @@ import numpy as np
 
 from .chemistry import N_MOL, RELEASED, TOXICITY, metabolise
 from .config import EcoConfig
-from .genome import (ARMOUR, LEARNING, N_IN, N_OUT, PAIN, SENSORS, SPEED, SPIKE, empty, mutate, random_genomes, think)
+from .genome import (ARMOUR, LEARNING, N_IN, N_OUT, PAIN, PHANTOMS, SENSORS, SPEED, SPIKE, empty, mutate, random_genomes, think)
 from .water import BERRY_A, BERRY_B, FOOD, GRAZER, GRAZER_CALL, HUNTER, HUNTER_CALL, SUGAR, Water
 
 CAUSES = ["starved", "poisoned", "burned", "eaten", "speared", "frozen"]
 STARVED, POISONED, BURNED, EATEN, SPEARED, FROZEN = range(6)
 SPECIES = ["grazer", "hunter"]
-ABILITIES = ["nothing", "memory", "learning", "hearing calls", "calling", "building", "pain"]
+ABILITIES = ["nothing", "memory", "learning", "hearing calls", "calling", "building", "pain", "perfect knowledge"]
 
+NATURAL = ABILITIES[:-1]       # the last one exists only as a test
 CALLS = [k for k, name in enumerate(SENSORS) if "call" in name]
 
 
@@ -200,8 +201,14 @@ class World:
                       level[12], side[12], level[13], side[13],
                       learnt[0] * level[12] + learnt[1] * level[13],
                       learnt[0] * side[12] + learnt[1] * side[13],
-                      2 * (warmth[:n] + warmth[n:]) / 2, 8 * (warmth[:n] - warmth[n:])], 1)
+                      2 * (warmth[:n] + warmth[n:]) / 2, 8 * (warmth[:n] - warmth[n:]),
+                      *np.zeros((len(PHANTOMS), n))], 1)
         s = np.clip(s, -3, 3).astype(np.float32)
+        s[:, PHANTOMS] = self.rng.normal(0, 1, (n, len(PHANTOMS)))
+        if self.cfg.evolving_senses:
+            acuity = self.genes.acuity[i]
+            noise = self.rng.normal(0, self.cfg.sense_noise, s.shape).astype(np.float32)
+            s = (acuity > 0) * (s + (1 - acuity) * noise)
         for species in (0, 1):
             if self.blocked[species]:
                 rows = np.flatnonzero(hunter == species)
@@ -296,6 +303,9 @@ class World:
             outcome = 1 if kind == self.water.good_kind else -self._sensitivity(i)
             step = rate * (berries[:, kind] > 0)
             self.learned[i, kind] += step * (outcome - self.learned[i, kind])
+            if self.lacking == "perfect knowledge":     # test: half the cells are born knowing
+                knows = i[~self.genes.handicap[i]]
+                self.learned[knows, kind] = 1 if kind == self.water.good_kind else -1
 
     # ---- one tick --------------------------------------------------------------------
     def step(self):
@@ -339,6 +349,7 @@ class World:
                   + cfg.neuron_cost * genes.size + cfg.spike_cost * spike
                   + cfg.armour_cost * armour + cfg.strike_cost * strike * spike
                   + work + cfg.call_cost * call
+                  + cfg.evolving_senses * cfg.sense_cost * genes.acuity.sum(1)
                   + cfg.enzyme_cost * genes.enzymes.sum((1, 2)))
 
         # Feeding (grazers) and chemistry (everyone)
@@ -401,6 +412,7 @@ class World:
             row[f"{name}s"] = len(live)
             row[f"{name}_generation"] = self.generation[live].mean() if len(live) else 0
             row[f"{name}_neurons"] = g.size.mean() if len(live) else 0
+            row[f"{name}_senses"] = (g.acuity > 0).sum(1).mean() if len(live) else 0
             for k, trait in enumerate(("speed", "spike", "armour", "learning", "pain")):
                 row[f"{name}_{trait}"] = g.body[:, k].mean() if len(live) else 0
             pure = np.zeros((len(live), N_MOL), np.float32)

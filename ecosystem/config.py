@@ -47,6 +47,15 @@ class EcoConfig(Config):
     berry_harm: float = 5.0
     berry_swap: float = 1000.0      # mean steps between swaps; 0 = never, a control
 
+    # Senses: each cell has only some of them. A sense has an acuity (0 = missing, 1 = perfect):
+    # sharper senses are less noisy but cost more energy.
+    evolving_senses: bool = True    # False: every cell has every sense, perfect and free
+    start_senses: float = 0.3       # share of the senses that the first cells have
+    sense_cost: float = 0.0015      # energy per step for a perfect sense
+    sense_noise: float = 0.7        # noise of a sense with acuity near 0
+    sense_gain: float = 0.01        # chance per missing sense of gaining it, per division
+    sense_sd: float = 0.08          # mutation size of acuity
+
     # Learning during life: a cell remembers how each kind of berry turned out, and senses the
     # scents weighted by that experience. The learning gene (0..1) is how much one taste counts.
     learning: bool = True           # False: nobody learns, for control experiments

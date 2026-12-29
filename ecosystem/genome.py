@@ -23,7 +23,10 @@ SENSORS = [
     "berry A level", "berry A left-right", "berry B level", "berry B left-right",
     "learnt scent level", "learnt scent left-right",
     "warmth", "warmth left-right",
+    # Phantom senses carry nothing but noise. They show what evolution keeps by accident.
+    "phantom 1", "phantom 2", "phantom 3", "phantom 4",
 ]
+PHANTOMS = [k for k, name in enumerate(SENSORS) if name.startswith("phantom")]
 MOTORS = ["thrust", "turn", "strike", "build", "call"]
 N_IN, N_OUT = len(SENSORS), len(MOTORS)
 SPEED, SPIKE, ARMOUR, LEARNING, PAIN = 0, 1, 2, 3, 4
@@ -37,6 +40,7 @@ class Genomes:
     w_out: np.ndarray       # [n, motors, neurons + 1]
     active: np.ndarray      # [n, neurons]: which neurons exist
     body: np.ndarray        # [n, 5]: speed, spike length, armour, learning rate, pain sensitivity
+    acuity: np.ndarray      # [n, sensors]: 0 = lacks this sense .. 1 = perfect
     enzymes: np.ndarray     # [n, molecule, site]: activity 0..1
     hue: np.ndarray         # [n]: family colour, also the mark on structures
     handicap: np.ndarray    # [n]: inherited loss of one ability, used only in selection tests
@@ -62,7 +66,7 @@ class Genomes:
 def empty(n: int, cfg: EcoConfig) -> Genomes:
     h, z = cfg.max_neurons, lambda *s: np.zeros(s, np.float32)
     return Genomes(z(n, h, N_IN + 1), z(n, h, h), z(n, N_OUT, h + 1), np.zeros((n, h), bool),
-                   z(n, 5), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool))
+                   z(n, 5), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool))
 
 
 def _silence_missing(g: Genomes):
@@ -81,6 +85,8 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
     g.active[:, :cfg.start_neurons] = True
     g.body[:] = (1.0, 0.7, 0, 0, 0) if hunter else (1.0, 0, 0, 0, 0)
     g.body[:, [LEARNING, PAIN]] = rng.random((n, 2))
+    has = rng.random(g.acuity.shape) < cfg.start_senses
+    g.acuity[:] = has * rng.uniform(0.2, 1, g.acuity.shape)
     g.hue[:] = rng.random(n)
     _silence_missing(g)
     return g
@@ -114,6 +120,11 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
 
     g.body += rng.normal(0, cfg.body_sd, g.body.shape)
     np.clip(g.body, (0.4, 0, 0, 0, 0), (1.8, cfg.max_spike, 1, 1, 1), out=g.body)
+    a = g.acuity
+    a += (a > 0) * rng.normal(0, cfg.sense_sd, a.shape)
+    new = (a <= 0) & (rng.random(a.shape) < cfg.sense_gain)
+    a[new] = 0.2
+    np.clip(a, 0, 1, out=a)
     e = g.enzymes
     e += (e > 0) * rng.normal(0, cfg.enzyme_sd, e.shape)
     new = (e <= 0) & (rng.random(e.shape) < cfg.enzyme_gain)

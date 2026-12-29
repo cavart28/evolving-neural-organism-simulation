@@ -57,6 +57,7 @@ def _duel(rng, spike, armour):
     s = CFG.max_grazers
     w.pos[0], w.pos[s], w.angle[s] = (50, 50), (48, 50), 0
     w.motors[s, 2] = 1
+    w.genes.acuity[:] = 1                                   # perfect senses
     return w, w._fight()
 
 
@@ -243,3 +244,26 @@ def test_pain_lingers_and_is_needed_to_learn_what_is_bad(rng):
     w.water.good_kind = 1
     w._learn(i, np.array([[1, 0], [1, 0]]))
     assert w.learned[0, 0] == -1 and w.learned[1, 0] == 0
+
+
+def test_missing_senses_are_silent_and_dull_ones_noisy(rng):
+    from ecosystem.genome import SENSORS
+    w = World(CFG, 0, [random_genomes(rng, 300, CFG, False), random_genomes(rng, 1, CFG, True)])
+    i, k = np.arange(300), SENSORS.index("own energy")
+    w.genes.acuity[i] = 0
+    assert (w._sense(i) == 0).all()
+    spread = []
+    for acuity in (1.0, 0.2):
+        w.genes.acuity[i, k] = acuity
+        spread.append(w._sense(i)[:, k].std())
+    assert spread[0] < 1e-6 < 0.3 < spread[1]
+
+
+def test_senses_can_be_gained_and_lost(rng):
+    g = random_genomes(rng, 400, CFG, False)
+    before = g.acuity > 0
+    for _ in range(10):
+        g = mutate(rng, g[np.arange(400)], CFG)
+    after = g.acuity > 0
+    assert (before & ~after).any() and (~before & after).any()
+    assert g.acuity.min() >= 0 and g.acuity.max() <= 1

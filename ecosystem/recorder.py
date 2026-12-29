@@ -25,7 +25,9 @@ class EcoClip:
             wiring = np.concatenate([g.w_in[slot].ravel(), g.w_out[slot].ravel()])
             self.info.append((_i8(np.clip(wiring / 4, -1, 1)), g.enzymes[slot].ravel().copy(),
                               g.body[slot].copy(), float(g.hue[slot]), int(w.generation[slot]),
-                              int(w.is_hunter[slot]), int(g.active[slot] @ (1 << np.arange(24)))))
+                              int(w.is_hunter[slot]), int(g.active[slot] @ (1 << np.arange(24))),
+                              g.acuity[slot].copy() if w.cfg.evolving_senses
+                              else np.ones_like(g.acuity[slot])))
         return self.index[key]
 
     def observe(self) -> bool:
@@ -63,7 +65,7 @@ class EcoClip:
         return len(self.counts) >= self.n_frames
 
     def export(self) -> dict:
-        wiring, enzymes, body, hue, generation, hunter, active = zip(*self.info)
+        wiring, enzymes, body, hue, generation, hunter, active, acuity = zip(*self.info)
         cfg = self.w.cfg
         out = {k: pack(np.concatenate(v) if k in ("cells", "energy", "nets", "load") else np.stack(v))
                for k, v in self.data.items()}
@@ -73,4 +75,4 @@ class EcoClip:
             "wiring": pack(np.stack(wiring)), "enzymes": np.round(enzymes, 2).tolist(),
             "body": np.round(np.array(body, dtype=float), 2).tolist(),
             "hue": np.round(hue, 3).tolist(), "gen": generation, "hunter": hunter,
-            "active": active}
+            "active": active, "acuity": np.round(np.array(acuity, dtype=float), 2).tolist()}
