@@ -153,6 +153,28 @@ new lineages (`runs/exp4`). Predictions:
    can then build the preference in.
 3. Hunters eat no berries, so learning makes no difference to them.
 
+### Outcome of round 9 (`runs/exp4`)
+| Ability | Grazers | Hunters |
+|---|---|---|
+| nothing (placebo) | 0.47 ±0.06 | 0.47 ±0.05 |
+| memory | 0.58 ±0.07 | 0.56 ±0.07 |
+| learning | 0.51 ±0.06 | 0.48 ±0.05 |
+| hearing calls | **0.62 ±0.05, useful** | 0.48 ±0.02 |
+| calling | **0.63 ±0.06, useful** (just) | 0.46 ±0.06 |
+| building | 0.46 ±0.04 | 0.40 ±0.05 |
+| learning, berries never swap | 0.53 ±0.06 | 0.50 ±0.03 |
+
+1. **Not supported:** learning no longer harms grazers (0.30 before, 0.51 now), but it does not
+   help them either.
+2. **Not supported:** learning is worth the same whether berries swap or not.
+3. Consistent: learning makes no measurable difference to hunters.
+
+Not predicted: grazers profit from calling and from hearing calls. Round 7 showed the same
+direction in a different world without reaching the criterion. As both hits only just pass, and
+many abilities were compared, this needs one more confirmation. Neither the benefit of memory to
+grazers nor its harm to hunters from round 7 reached the criterion here.
+
+The placebo varies between 0.33 and 0.68 per lineage, so this test only finds large effects.
 ## Round 10: cold and pain
 Temperature varies from place to place (drifting warm springs) and with the seasons. Cold
 drains energy, and nests of the own family keep cells warm. Pain is no longer a mere reading
