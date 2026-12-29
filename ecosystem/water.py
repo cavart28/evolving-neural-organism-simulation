@@ -20,6 +20,8 @@ class Water(Environment):
         self.bound = np.zeros((N_MOL, g, g), np.float32)        # toxin caught in structures
         self.builder = np.full((2, g, g), -1)                   # last cell that built here
         self.shared = np.zeros((2, g, g), bool)                 # built by more than one cell
+        # Family mark of each structure: average of its builders' marks, as points on a circle
+        self.mark = np.zeros((2, g * g, 2), np.float32)
         super().__init__(cfg, rng)
         patchy = rng.gamma(1.0, 1.0, (g, g))
         self.loose = (patchy / patchy.mean() * cfg.material).astype(np.float32)
@@ -44,14 +46,28 @@ class Water(Environment):
         np.maximum(flat, 0, out=flat)
         return got
 
-    def add(self, species: int, tile: np.ndarray, amount: np.ndarray, who: np.ndarray):
+    def add(self, species: int, tile: np.ndarray, amount: np.ndarray, who: np.ndarray,
+            hue: np.ndarray):
         flat = self.built[species].reshape(-1)
         last, shared = self.builder[species].reshape(-1), self.shared[species].reshape(-1)
         real = amount > 0
-        tile, amount, who = tile[real], amount[real], who[real]
+        tile, amount, who, hue = tile[real], amount[real], who[real], hue[real]
         shared[tile] |= (last[tile] >= 0) & (last[tile] != who)
         last[tile] = who
-        flat += np.bincount(tile, amount, flat.size).astype(np.float32)
+        angle = 2 * np.pi * hue
+        added = np.bincount(tile, amount, flat.size).astype(np.float32)
+        weight = np.maximum(flat + added, 1e-6)
+        for k, part in enumerate((np.cos(angle), np.sin(angle))):
+            mark = self.mark[species, :, k]
+            mark[:] = (mark * flat + np.bincount(tile, amount * part, flat.size)) / weight
+        flat += added
+
+    def kinship(self, species: int, tile: np.ndarray, hue: np.ndarray) -> np.ndarray:
+        """0..1: how closely the family mark of the structures in these tiles matches hue."""
+        x, y = self.mark[species, tile].T
+        gap = np.arctan2(y, x) / (2 * np.pi) - hue
+        gap = (gap + 0.5) % 1 - 0.5
+        return np.hypot(x, y) * np.exp(-(gap / self.cfg.kin_width)**2)
 
     def _update_structures(self):
         cfg = self.cfg

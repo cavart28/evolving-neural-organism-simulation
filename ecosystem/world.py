@@ -196,6 +196,16 @@ class World:
         mud, web = self.water.sample(self.water.built, pos)
         return np.where(self.is_hunter[slots] == own, web, mud)
 
+    def _kin_share(self, slots):
+        """How far the own species' structure at each cell belongs to its family (0..1)."""
+        if not self.cfg.family_nests:
+            return np.ones(len(slots), np.float32)
+        tile, share = self.water.tiles(self.pos[slots]), np.zeros(len(slots), np.float32)
+        for s in (0, 1):
+            k = np.flatnonzero(self.is_hunter[slots] == s)
+            share[k] = self.water.kinship(s, tile[k], self.genes.hue[slots[k]])
+        return share
+
     def _build(self, i):
         """The build motor: positive deposits carried material just ahead of the cell,
         negative picks up loose material underneath and tears down rival structure ahead."""
@@ -213,7 +223,7 @@ class World:
             torn = water.remove(water.built[1 - s], ahead[k], want[k] * 0.5)
             self.tally[f"{SPECIES[s]}_torn"] += float(torn.sum())
             got[k] += torn
-            water.add(s, ahead[k], put[k], self.id[i[k]])
+            water.add(s, ahead[k], put[k], self.id[i[k]], self.genes.hue[i[k]])
             self.tally[f"{SPECIES[s]}_built"] += float(put[k].sum())
         self.load[i] += got - put
         return cfg.work_cost * (got + put)
@@ -225,7 +235,8 @@ class World:
         cfg = self.cfg
         g, h, gap, dist = self._rivals()
         wound = np.zeros(len(self.alive), np.float32)
-        cover = self._structure_at(self.pos, own=True) * cfg.shelter * cfg.structure_effect
+        cover = (self._structure_at(self.pos, own=True) * cfg.shelter * cfg.structure_effect
+                 * self._kin_share(np.arange(len(self.alive))))
         gain = np.zeros(len(self.alive), np.float32)
         killer = np.full(len(self.alive), -1)
         if not (len(g) and len(h)):
@@ -280,7 +291,10 @@ class World:
         a = self.angle[i]
         push = cfg.max_speed * np.where(hunter, cfg.hunter_speed, 1) * thrust * speed / (1 + 0.4 * armour + 0.1 * spike)
         push /= 1 + cfg.load_drag * self.load[i]
-        push /= 1 + cfg.structure_effect * cfg.hinder * self._structure_at(self.pos[i], False, i)
+        family = self._kin_share(i)
+        foreign = (cfg.hinder * self._structure_at(self.pos[i], False, i)
+                   + cfg.stranger_hinder * (1 - family) * self._structure_at(self.pos[i], True, i))
+        push /= 1 + cfg.structure_effect * foreign
         self.pos[i] = (self.pos[i] + push[:, None] * np.stack([np.cos(a), np.sin(a)], 1)
                        + water.drift(self.pos[i])) % cfg.size
         work = self._build(i)
@@ -358,6 +372,8 @@ class World:
             row[f"{name}_shared"] = self.water.shared[s][solid].mean() if solid.any() else 0
             inside = self._structure_at(self.pos[live], True, live) >= 0.3
             row[f"{name}_inside"] = inside.mean() if len(live) else 0
+            home = inside & (self._kin_share(live) > 0.5)
+            row[f"{name}_at_home"] = home.mean() if len(live) else 0
             row[f"{name}_births"] = t[f"{name}_births"]
             row[f"{name}_displaced"] = t[f"{name}_displaced"]
             row[f"{name}_rescued"] = t[f"{name}_rescued"]

@@ -60,7 +60,10 @@ class EcoConfig(Config):
     erosion: float = 1 / 800        # share of every structure that crumbles per step
     structure_effect: float = 1.0   # 0 makes structures inert, for control experiments
     hinder: float = 1.5             # slowing by the rival species' structures
-    shelter: float = 1.0            # weakening of bites on a cell inside its own kind's structure
+    shelter: float = 3.0            # weakening of bites on a cell inside its own family's structure
+    kin_width: float = 0.04         # how similar the family mark must be to count as family
+    stranger_hinder: float = 1.0    # slowing by structures of another family of the own species
+    family_nests: bool = True       # False: structures serve every cell of the species alike
     binding: float = 0.04           # share of toxin caught per step by dense structure
     leak: float = 0.002             # share of caught toxin that escapes per step
 

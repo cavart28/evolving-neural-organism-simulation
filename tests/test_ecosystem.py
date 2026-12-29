@@ -116,7 +116,9 @@ def test_structures_hinder_rivals_shelter_owners_and_trap_toxin(rng):
     s = CFG.max_grazers
     open_wound = _duel(rng, 1, 0)[1][0][0]
     w, _ = _duel(rng, 1, 0)
-    w.water.built[0] = 1                                    # mud everywhere
+    w.water.built[0] = 1                                    # mud everywhere, by its family
+    angle = 2 * np.pi * w.genes.hue[0]
+    w.water.mark[0] = np.cos(angle), np.sin(angle)
     assert w._fight()[0][0] == pytest.approx(open_wound / (1 + CFG.shelter), rel=1e-4)
     both = np.array([0, s])
     assert w._structure_at(w.pos[both], False, both).tolist() == pytest.approx([0, 1])
@@ -129,8 +131,22 @@ def test_structures_hinder_rivals_shelter_owners_and_trap_toxin(rng):
 def test_shared_structures_need_two_builders(rng):
     w, _ = _duel(rng, 1, 0)
     tile = np.array([10])
-    w.water.add(0, tile, np.array([0.5]), np.array([1]))
-    w.water.add(0, tile, np.array([0.5]), np.array([1]))
+    w.water.add(0, tile, np.array([0.5]), np.array([1]), np.array([0.3]))
+    w.water.add(0, tile, np.array([0.5]), np.array([1]), np.array([0.3]))
     assert not w.water.shared.any()
-    w.water.add(0, tile, np.array([0.5]), np.array([2]))
+    w.water.add(0, tile, np.array([0.5]), np.array([2]), np.array([0.3]))
     assert w.water.shared.sum() == 1
+
+
+def test_nests_serve_the_family_only(rng):
+    w, _ = _duel(rng, 1, 0)
+    tile = np.array([10, 10])
+    w.water.add(0, tile, np.array([0.5, 0.5]), np.array([1, 2]), np.array([0.99, 0.01]))
+    near, far = w.water.kinship(0, tile, np.array([0.0, 0.5]))      # marks wrap around at 1
+    assert near > 0.95 and far < 0.01
+    w.water.built[0], wounds = 1, []
+    for family in (0.0, 0.5):
+        w.water.mark[0] = np.cos(2 * np.pi * family), np.sin(2 * np.pi * family)
+        w.genes.hue[0] = 0.0
+        wounds.append(w._fight()[0][0])
+    assert wounds[0] < wounds[1] / 2
