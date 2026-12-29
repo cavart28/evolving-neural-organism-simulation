@@ -42,7 +42,7 @@ dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;margin
 <div class="row"><button id="play" aria-pressed="false">Pause</button><input type="range" id="scrub" min="0" value="0" aria-label="Position in clip">
 <select id="rate" aria-label="Playback speed"><option value="0.3">Slow</option><option value="1" selected>Normal</option><option value="2.5">Fast</option></select></div>
 <div class="row"><button id="follow" aria-pressed="false">Follow cell</button><button id="flow" aria-pressed="true">Currents</button><button id="scent" aria-pressed="true">Toxin products</button></div>
-<div class="key"><span><i style="background:#57c98a"></i>Grazer, green to violet by family</span><span><i style="background:#ff7a5c"></i>Hunter</span><span><i style="background:#fffbe0"></i>Food</span><span><i style="background:#fffbe0;border-radius:0;transform:rotate(45deg) scale(.8)"></i>Sugar</span><span><i style="background:#b04bd0"></i>Toxin</span><span><i style="background:#35d0d8"></i>Half-digested toxin</span><span><i style="background:#eee68f"></i>Burning light</span><span><i style="background:#8a5a3c;border-radius:0"></i>Mud wall, by grazers</span><span><i style="border:2px solid #ffd3c4"></i>Web, by hunters</span><span>Brown pellet: carried material.</span><span>White ring: calling.</span><span>Front spine: spike. Thick rim: armour</span></div>
+<div class="key"><span><i style="background:#57c98a"></i>Grazer, green to violet by family</span><span><i style="background:#ff7a5c"></i>Hunter</span><span><i style="background:#fffbe0"></i>Food</span><span><i style="background:#fffbe0;border-radius:0;transform:rotate(45deg) scale(.8)"></i>Sugar</span><span><i style="background:#b04bd0"></i>Toxin</span><span><i style="background:#35d0d8"></i>Half-digested toxin</span><span><i style="background:#eee68f"></i>Burning light</span><span><i style="background:#8a5a3c;border-radius:0"></i>Mud wall, by grazers</span><span><i style="border:2px solid #ffd3c4"></i>Web, by hunters</span><span><i style="background:#7a9ccd"></i>Cold water</span><span><i style="background:#ffb347"></i><i style="background:#ff9ed8"></i>Berries, crossed while poisonous</span><span>Brown pellet: carried material.</span><span>White ring: calling.</span><span>Front spine: spike. Thick rim: armour</span></div>
 <div><h3>What its enzymes can do</h3><svg id="mol" role="img" aria-label="Molecules and the reactions this cell can perform"></svg><small>Each molecule is a ring with up to three groups. Vents release the full one. Arrows are this cell’s enzymes, thicker when stronger. <span style="color:#d58bee">Violet</span> molecules are toxic.</small></div></div>
 <div><div><h3 id="who">Cell</h3><small id="note" aria-live="polite"></small></div>
 <dl id="facts"></dl>
@@ -111,20 +111,20 @@ async function setStage(k) {
 // ---- dish -----------------------------------------------------------------
 const dish = $('dish'), g = dish.getContext('2d');
 function background(f) {
-  const N = 5, k = Math.floor(f/clip.fieldEvery), key = k+(showScent?'s':'');
+  const N = 6, k = Math.floor(f/clip.fieldEvery), key = k+(showScent?'s':'');
   if (clip.images[key]) return clip.images[key];
   const n = clip.grid, c = document.createElement('canvas'); c.width = c.height = n;
   const x = c.getContext('2d'), im = x.createImageData(n,n), o = k*N*n*n, F = clip.fields;
   for (let i=0; i<n*n; i++) {
     const l = F[o+i]/255, t = Math.min(1,(F[o+n*n+i]/255)**1.5*1.15), p = showScent ? (F[o+2*n*n+i]/255)**1.5*.8 : 0;
-    const lit = F[o+i]/255, b = Math.max(0,(lit-.6)/.4)*.75, base = [18+110*l+110*b, 63+115*l+50*b, 73+72*l], tox = [150,52,190], pr = [53,208,216];
+    const lit = F[o+i]/255, b = Math.max(0,(lit-.6)/.4)*.75, cold = Math.max(0,1-F[o+5*n*n+i]/127)*.85, warm = [18+110*l+110*b, 63+115*l+50*b, 73+72*l], base = warm.map((v,j) => v+([96,140,205][j]-v)*cold*.6), tox = [150,52,190], pr = [53,208,216];
     for (let j=0; j<3; j++) { let v = base[j]+(tox[j]-base[j])*t; v += (pr[j]-v)*p; im.data[i*4+j] = v; }
     im.data[i*4+3] = 255;
   }
   x.putImageData(im,0,0); return clip.images[key] = c;
 }
 function drawStructures(f, at, seen) {        // mud: solid brown blocks; web: pale threads
-  const n = clip.grid, st = S/n, k = Math.floor(f/clip.fieldEvery)*5*n*n;
+  const n = clip.grid, st = S/n, k = Math.floor(f/clip.fieldEvery)*6*n*n;
   for (let i=0; i<n*n; i++) {
     const mud = (clip.fields[k+3*n*n+i]/255)**2*4, web = (clip.fields[k+4*n*n+i]/255)**2*4;
     if (mud<.12 && web<.12) continue;
@@ -171,16 +171,18 @@ function drawDish() {
     }
     g.stroke();
   }
-  const M = clip.maxFood, F = clip.food; g.fillStyle = '#fffbe0'; g.strokeStyle = 'rgba(10,40,40,.8)'; g.lineWidth = .15; g.beginPath();
+  const M = clip.maxFood, F = clip.food; g.fillStyle = '#fffbe0'; g.strokeStyle = 'rgba(10,40,40,.8)'; g.lineWidth = .15; const dots = new Path2D();
   for (let i=0; i<M; i++) {
     const p = (f*M+i)*2, q = p+M*2; if (F[p]===65535 && F[p+1]===65535) continue;
     let x = F[p]*U, y = F[p+1]*U; const dx = wrap(F[q]*U-x), dy = wrap(F[q+1]*U-y);
     if (Math.abs(dx)+Math.abs(dy)<3) { x += dx*t; y += dy*t; } else if (t>.5) continue;
     [x,y] = at(x,y); if (!seen(x,y)) continue;
-    if (clip.sweet[f*M+i]) { g.moveTo(x+1.2,y); g.lineTo(x,y+1.2); g.lineTo(x-1.2,y); g.lineTo(x,y-1.2); g.closePath(); }
-    else { g.moveTo(x+.5,y); g.arc(x,y,.5,0,TAU); }
+    const kind = clip.sweet[f*M+i];
+    if (kind>1) { g.save(); g.beginPath(); g.arc(x,y,.8,0,TAU); g.fillStyle = kind%2 ? '#ff9ed8' : '#ffb347'; g.fill(); g.stroke(); if (kind>3) { g.strokeStyle = '#1c0f1f'; g.lineWidth = .3; g.beginPath(); g.moveTo(x-.5,y-.5); g.lineTo(x+.5,y+.5); g.moveTo(x+.5,y-.5); g.lineTo(x-.5,y+.5); g.stroke(); } g.restore(); continue; }
+    if (kind) { dots.moveTo(x+1.2,y); dots.lineTo(x,y+1.2); dots.lineTo(x-1.2,y); dots.lineTo(x,y-1.2); dots.closePath(); }
+    else { dots.moveTo(x+.5,y); dots.arc(x,y,.5,0,TAU); }
   }
-  g.fill(); g.stroke();
+  g.fill(dots); g.stroke(dots);
   const C = clip.cells, next = clip.index[f+1];
   for (const [id,i] of clip.index[f]) {
     const [x,y,a,al] = pose(id,i,next,t), [px,py] = at(x,y); if (!seen(px,py)) continue;
@@ -236,9 +238,9 @@ function drawPanel(now) {
   if (i===undefined) return;
   drawNet(i);
   if (now-factsAt < 150) return; factsAt = now;
-  const [spd,spk,arm,lrn] = clip.body[sel]; $('who').textContent = (clip.hunter[sel] ? 'Hunter ' : 'Grazer ')+sel;
+  const [spd,spk,arm,lrn,hurt] = clip.body[sel]; $('who').textContent = (clip.hunter[sel] ? 'Hunter ' : 'Grazer ')+sel;
   if (shown !== stage+'/'+sel) { shown = stage+'/'+sel; drawMolecules(); }
-  const v = [['Generation',clip.gen[sel]],['Energy',Math.round(clip.energy[i]/2.55)+'%'],['Neurons',[...Array(nH).keys()].filter(h => clip.active[sel]>>h&1).length],['Step',(clip.start+f*clip.every).toLocaleString('en')],['Speed',spd.toFixed(2)],['Spike',spk.toFixed(2)],['Armour',arm.toFixed(2)],['Learning',lrn.toFixed(2)]];
+  const v = [['Generation',clip.gen[sel]],['Energy',Math.round(clip.energy[i]/2.55)+'%'],['Neurons',[...Array(nH).keys()].filter(h => clip.active[sel]>>h&1).length],['Step',(clip.start+f*clip.every).toLocaleString('en')],['Speed',spd.toFixed(2)],['Spike',spk.toFixed(2)],['Armour',arm.toFixed(2)],['Learning',lrn.toFixed(2)],['Pain felt',hurt.toFixed(2)]];
   $('facts').innerHTML = v.map(([k,x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('');
 }
 

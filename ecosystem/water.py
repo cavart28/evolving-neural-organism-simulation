@@ -31,7 +31,9 @@ class Water(Environment):
         self.berry_pos = self._near_patch(rng, cfg, self.berry_kind)
         self.berry_alive = rng.random(cfg.n_berries) < 0.5
         self.good_kind = int(rng.integers(2))
+        self.warm_pos = rng.uniform(0, cfg.size, (cfg.n_warm, 2))
         super().__init__(cfg, rng)
+        self._update_temperature()
         patchy = rng.gamma(1.0, 1.0, (g, g))
         self.loose = (patchy / patchy.mean() * cfg.material).astype(np.float32)
 
@@ -95,6 +97,16 @@ class Water(Environment):
             freed = np.where(density < 0.05, 1, cfg.leak) * self.bound[m]
             self.chem[m] += freed - caught
             self.bound[m] += caught - freed
+
+    def _update_temperature(self):
+        """0 (icy) to 1 (warm) for every tile."""
+        cfg = self.cfg
+        self.warm_pos = (self.warm_pos + self.rng.normal(0, 0.3, self.warm_pos.shape)) % cfg.size
+        x = np.arange(cfg.grid) * self.tile
+        gap = (x[None] - self.warm_pos.T[:, :, None] + cfg.size / 2) % cfg.size - cfg.size / 2
+        ex, ey = np.exp(-gap**2 / (2 * cfg.warm_radius**2))
+        season = cfg.season * np.sin(2 * np.pi * self.clock / cfg.season_length)
+        self.warmth = np.clip(ey.T @ ex + season, 0, 1).astype(np.float32)
 
     def _near_patch(self, rng, cfg, kind: np.ndarray) -> np.ndarray:
         patch = 2 * rng.integers(0, cfg.berry_patches // 2, len(kind)) + kind
@@ -169,6 +181,7 @@ class Water(Environment):
         if len(scents):
             self._update_structures()
             self._update_berries()
+            self._update_temperature()
 
     def take_in(self, pos: np.ndarray):
         """Molecules around each cell. Returns (tile numbers, concentrations [n, 8], share).

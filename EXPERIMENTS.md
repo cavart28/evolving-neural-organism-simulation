@@ -152,3 +152,17 @@ new lineages (`runs/exp4`). Predictions:
 2. Their advantage is smaller when berries never swap ("constant berries"), because evolution
    can then build the preference in.
 3. Hunters eat no berries, so learning makes no difference to them.
+
+## Round 10: cold and pain
+Temperature varies from place to place (drifting warm springs) and with the seasons. Cold
+drains energy, and nests of the own family keep cells warm. Pain is no longer a mere reading
+of the damage: it rises steeply with harm, lingers, and is the "punishment" in learning. A cell
+that feels no pain remembers which berry was good, but not which was bad. Sensitivity to pain
+is heritable and free.
+
+Selection test with the criterion of round 7, six new lineages (`runs/exp5`). Predictions,
+written down before the run:
+
+1. Grazers that feel pain outcompete grazers that do not.
+2. Building pays for grazers now that nests keep them warm.
+3. Without cold ("no cold"), building pays less than with it.

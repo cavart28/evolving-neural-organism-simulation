@@ -51,6 +51,19 @@ class EcoConfig(Config):
     # scents weighted by that experience. The learning gene (0..1) is how much one taste counts.
     learning: bool = True           # False: nobody learns, for control experiments
 
+    # Temperature: drifting warm springs in cold water, plus summers and winters
+    n_warm: int = 4
+    warm_radius: float = 24.0
+    season: float = 0.25            # how much warmer summers and colder winters are
+    season_length: int = 3000
+    cold_from: float = 0.5          # below this temperature (0..1) cold drains energy
+    cold_drain: float = 0.12        # energy per step at temperature 0
+
+    # Pain: harm is felt at once, lingers, and teaches. How strongly is heritable (0..1).
+    pain: bool = True               # False: nobody feels anything, for control experiments
+    pain_half: float = 0.3          # energy loss per step that is felt half as strongly as possible
+    pain_decay: float = 0.9         # share of the pain left after each step
+
     # Body
     move_cost: float = 0.10
     hunter_speed: float = 1.15      # hunters are bigger and swim faster for the same effort

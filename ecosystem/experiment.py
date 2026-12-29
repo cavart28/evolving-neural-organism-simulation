@@ -23,6 +23,8 @@ CONDITIONS = {
     "mute": {"signals": False},
     "no learning": {"learning": False},
     "constant berries": {"berry_swap": 0.0},
+    "no cold": {"cold_drain": 0.0},
+    "no pain": {"pain": False},
 }
 
 

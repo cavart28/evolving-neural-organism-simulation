@@ -9,13 +9,13 @@ import numpy as np
 
 from .chemistry import N_MOL, RELEASED, TOXICITY, metabolise
 from .config import EcoConfig
-from .genome import (ARMOUR, LEARNING, N_IN, N_OUT, SENSORS, SPEED, SPIKE, empty, mutate, random_genomes, think)
+from .genome import (ARMOUR, LEARNING, N_IN, N_OUT, PAIN, SENSORS, SPEED, SPIKE, empty, mutate, random_genomes, think)
 from .water import BERRY_A, BERRY_B, FOOD, GRAZER, GRAZER_CALL, HUNTER, HUNTER_CALL, SUGAR, Water
 
-CAUSES = ["starved", "poisoned", "burned", "eaten", "speared"]
-STARVED, POISONED, BURNED, EATEN, SPEARED = range(5)
+CAUSES = ["starved", "poisoned", "burned", "eaten", "speared", "frozen"]
+STARVED, POISONED, BURNED, EATEN, SPEARED, FROZEN = range(6)
 SPECIES = ["grazer", "hunter"]
-ABILITIES = ["nothing", "memory", "learning", "hearing calls", "calling", "building"]
+ABILITIES = ["nothing", "memory", "learning", "hearing calls", "calling", "building", "pain"]
 
 CALLS = [k for k, name in enumerate(SENSORS) if "call" in name]
 
@@ -165,7 +165,7 @@ class World:
         reach = 1.5 * self.cfg.cell_radius
         points = np.concatenate([self.pos[i] + reach * np.stack([np.cos(a + s), np.sin(a + s)], 1)
                                  for s in (0.8, -0.8)])
-        raw = water.sample(np.concatenate([water.chem, water.light[None], water.loose[None],
+        raw = water.sample(np.concatenate([water.chem, water.light[None], water.warmth[None], water.loose[None],
                                            water.built]), points)
         # Receptors for molecules are tied to the cell's own enzymes: it tastes what it can use
         taste = (self.genes.enzymes[i] * np.maximum(RELEASED, 0)).sum(2).T / 4
@@ -176,11 +176,12 @@ class World:
         both = np.tile(hunter, 2)
         own, other = np.where(both, raw[-1], raw[-2]), np.where(both, raw[-2], raw[-1])
         smell = np.stack([raw[FOOD], raw[SUGAR], TOXICITY @ molecules,
-                          (molecules * np.tile(taste, 2)).sum(0), rival, kin, raw[-4],
+                          (molecules * np.tile(taste, 2)).sum(0), rival, kin, raw[-5],
                           raw[-3] / 4, own / 4, other / 4,
                           np.where(both, raw[HUNTER_CALL], raw[GRAZER_CALL]),
                           np.where(both, raw[GRAZER_CALL], raw[HUNTER_CALL]),
                           raw[BERRY_A], raw[BERRY_B]])
+        warmth = raw[-4]
         smell = np.log1p(8 * smell)
         level = (smell[:, :n] + smell[:, n:]) / 2
         side = 4 * (smell[:, :n] - smell[:, n:])
@@ -198,7 +199,8 @@ class World:
                       level[10], side[10], level[11],
                       level[12], side[12], level[13], side[13],
                       learnt[0] * level[12] + learnt[1] * level[13],
-                      learnt[0] * side[12] + learnt[1] * side[13]], 1)
+                      learnt[0] * side[12] + learnt[1] * side[13],
+                      2 * (warmth[:n] + warmth[n:]) / 2, 8 * (warmth[:n] - warmth[n:])], 1)
         s = np.clip(s, -3, 3).astype(np.float32)
         for species in (0, 1):
             if self.blocked[species]:
@@ -278,11 +280,20 @@ class World:
         gain[hunters] = cfg.digest * bites * scale
         return wound, gain, killer
 
+    def _sensitivity(self, i) -> np.ndarray:
+        return self.genes.body[i, PAIN] * self.cfg.pain * ~self._lack(i, "pain")
+
+    def _feel(self, i, harm):
+        """Pain rises at once with harm, more steeply for small harm, and fades slowly."""
+        felt = self._sensitivity(i) * harm / (harm + self.cfg.pain_half)
+        self.pain[i] = np.maximum(self.cfg.pain_decay * self.pain[i], felt)
+
     def _learn(self, i, berries):
-        """Remember how each kind of berry turned out: +1 for good, -1 for bad."""
+        """Remember how each kind of berry turned out: +1 for good, and for bad minus the
+        sensitivity to pain. A cell that feels no pain cannot learn what is bad for it."""
         rate = self.genes.body[i, LEARNING] * self.cfg.learning * ~self._lack(i, "learning")
         for kind in (0, 1):
-            outcome = 1 if kind == self.water.good_kind else -1
+            outcome = 1 if kind == self.water.good_kind else -self._sensitivity(i)
             step = rate * (berries[:, kind] > 0)
             self.learned[i, kind] += step * (outcome - self.learned[i, kind])
 
@@ -301,7 +312,7 @@ class World:
         self.hidden[i[self._lack(i, "memory")]] = 0
         self.hidden[i], self.motors[i] = think(genes, self._sense(i), self.hidden[i])
         thrust, strike = np.maximum(self.motors[i, 0], 0), np.maximum(self.motors[i, 2], 0)
-        speed, spike, armour, _ = genes.body.T
+        speed, spike, armour = genes.body.T[:3]
         spin = water.sample(water.spin[None], self.pos[i])[0]
         self.angle[i] += (cfg.max_turn * self.motors[i, 1] + spin / 2
                           + self.rng.normal(0, cfg.turn_noise, len(i)))
@@ -356,17 +367,21 @@ class World:
         light = water.sample(water.light[None], self.pos[i])[0]
         burn = cfg.burn_damage * np.maximum(light - cfg.burn_from, 0) / (1 - cfg.burn_from)
 
+        cold = np.maximum(cfg.cold_from - water.sample(water.warmth[None], self.pos[i])[0], 0)
+        nest = self._structure_at(self.pos[i], True, i) * family * cfg.structure_effect
+        chill = cfg.cold_drain * cold / cfg.cold_from / (1 + cfg.shelter * nest)
+
         wound, meat, killer = self._fight()
-        self.energy[i] += food + released + meat[i] - upkeep - poison - burn - wound[i]
+        self.energy[i] += food + released + meat[i] - upkeep - poison - burn - chill - wound[i]
         if not self.reproduce:
             self.energy[i] = np.minimum(self.energy[i], self.divide_at[i])
-        self.pain[i] = 2 * (poison + burn + wound[i])
+        self._feel(i, poison + burn + chill + wound[i])
         self.age[i] += 1
         self.tally["grazer_steps"] += int((~hunter).sum())
         dead = self.energy[i] <= 0
-        worst = np.argmax([upkeep, poison, burn, wound[i]], 0)
-        for cause in (STARVED, POISONED, BURNED):
-            self._kill(i[dead & (worst == cause)], cause)
+        worst = np.argmax([upkeep, poison, burn, wound[i], chill], 0)
+        for cause, column in ((STARVED, 0), (POISONED, 1), (BURNED, 2), (FROZEN, 4)):
+            self._kill(i[dead & (worst == column)], cause)
         slain = i[dead & (worst == 3)]
         self._kill(slain[~self.is_hunter[slain]], EATEN)
         self._kill(slain[self.is_hunter[slain]], SPEARED)
@@ -386,7 +401,7 @@ class World:
             row[f"{name}s"] = len(live)
             row[f"{name}_generation"] = self.generation[live].mean() if len(live) else 0
             row[f"{name}_neurons"] = g.size.mean() if len(live) else 0
-            for k, trait in enumerate(("speed", "spike", "armour", "learning")):
+            for k, trait in enumerate(("speed", "spike", "armour", "learning", "pain")):
                 row[f"{name}_{trait}"] = g.body[:, k].mean() if len(live) else 0
             pure = np.zeros((len(live), N_MOL), np.float32)
             pure[:, 7] = 1
@@ -413,6 +428,11 @@ class World:
         berries = t["good_berries"] + t["bad_berries"]
         row["berries"] = 1000 * berries / max(t["grazer_steps"], 1)
         row["berries_good"] = t["good_berries"] / max(berries, 1)
+        live = np.flatnonzero(self.alive)
+        warmth = self.water.warmth
+        row["warmth"], row["cell_warmth"] = warmth.mean(), 0
+        if len(live):
+            row["cell_warmth"] = self.water.sample(warmth[None], self.pos[live])[0].mean()
         row["toxin_bound"] = self.water.bound.sum() / max(self.water.chem[7].sum(), 1e-6)
         deaths = sum(t[f"grazer_{c}"] for c in CAUSES)
         row["grazer_lifespan"] = t["grazer_lifespan"] / max(deaths, 1)

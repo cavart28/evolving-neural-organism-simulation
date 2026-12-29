@@ -175,11 +175,11 @@ def test_calls_are_heard_by_both_species(rng):
 
 
 def test_cells_learn_which_berry_is_good_and_relearn_after_a_swap(rng):
-    from ecosystem.genome import LEARNING, SENSORS
+    from ecosystem.genome import LEARNING, PAIN, SENSORS
     from ecosystem.water import BERRY_A
     w, _ = _duel(rng, 1, 0)
     me, scent = np.array([0]), SENSORS.index("learnt scent level")
-    w.genes.body[0, LEARNING] = 0.8
+    w.genes.body[0, LEARNING], w.genes.body[0, PAIN] = 0.8, 1.0
     w.water.chem[BERRY_A] = 1
     assert w._sense(me)[0, scent] == 0                      # newborns know nothing
     for w.water.good_kind, sign in ((0, 1), (1, -1)):
@@ -211,3 +211,35 @@ def test_handicap_is_inherited_and_removes_only_that_ability(rng):
     for _ in range(50):
         same.step(), plain.step()
     np.testing.assert_array_equal(same.pos, plain.pos)      # the placebo does nothing
+
+
+def test_cold_drains_energy_and_nests_keep_warm(rng):
+    lost = []
+    for warmth, mud in ((1.0, 0), (0.0, 0), (0.0, 1)):
+        w, _ = _duel(np.random.default_rng(1), 1, 0)
+        w.alive[1:] = False
+        w.genes.w_out[:] = 0
+        w.water._update_temperature = lambda: None
+        w.water.warmth[:] = warmth
+        w.water.built[0] = mud
+        angle = 2 * np.pi * w.genes.hue[0]
+        w.water.mark[0] = np.cos(angle), np.sin(angle)
+        for a in (w.water.food_alive, w.water.berry_alive, w.water.chem, w.water.light):
+            a[...] = 0
+        before = w.energy[0]
+        w.step()
+        lost.append(before - w.energy[0])
+    assert lost[0] < lost[2] < lost[1]
+
+
+def test_pain_lingers_and_is_needed_to_learn_what_is_bad(rng):
+    from ecosystem.genome import LEARNING, PAIN
+    w = World(CFG, 0, [random_genomes(rng, 2, CFG, False), random_genomes(rng, 1, CFG, True)])
+    i = np.arange(2)
+    w.genes.body[i, LEARNING], w.genes.body[i, PAIN] = 1.0, (1.0, 0.0)
+    w._feel(i, np.array([0.5, 0.5]))
+    w._feel(i, np.zeros(2))
+    assert w.pain[0] > 0.4 and w.pain[1] == 0
+    w.water.good_kind = 1
+    w._learn(i, np.array([[1, 0], [1, 0]]))
+    assert w.learned[0, 0] == -1 and w.learned[1, 0] == 0

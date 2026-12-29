@@ -55,7 +55,8 @@ class EcoClip:
             chem = w.water.chem
             toxin = np.tensordot(TOXICITY, chem[:N_MOL], 1)
             products = chem[1:6].sum(0)             # everything between toxin and spent
-            image = np.sqrt(np.clip(np.stack([toxin / 3, products / 3, *w.water.built / 4]), 0, 1))
+            image = np.sqrt(np.clip(np.stack([toxin / 3, products / 3, *w.water.built / 4,
+                                             w.water.warmth**2]), 0, 1))
             d["fields"].append((np.concatenate([w.water.light[None], image]) * 255)
                                .astype(np.uint8))
             d["flow"].append(_i8(w.water.flow[:, ::5, ::5] / (3 * w.cfg.flow_speed)))

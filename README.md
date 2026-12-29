@@ -44,7 +44,8 @@ Both can collect material and build structures. Results, including failures, are
     python -m ecosystem --out runs/cmp compare runs/a runs/b         # contests between runs
 
 Cells also shelter in nests that only serve their family, call to each other, and can learn by
-taste, since two kinds of berries keep swapping between food and poison. Food scent comes and goes. To test whether each of these matters:
+taste, since two kinds of berries keep swapping between food and poison. Cold water drains
+energy, nests keep cells warm, and pain lingers and teaches. Food scent comes and goes. To test whether each of these matters:
 
     python -m ecosystem --out runs/exp experiment                    # full world and controls
 
