@@ -351,3 +351,15 @@ world, but its selection test moves to the new one, with eight new lineages (see
 predictions stay the same. The groups "all senses" and "danger senses" are added, to see
 whether hunters need their senses once they are numerous enough for selection to work.
 Added prediction: blind hunters now lose clearly.
+
+Result of the rivalry (`runs/exp8/rivalry.json`), share of the lineages with mixing:
+
+| Species | Share | Pairs won by mixing |
+|---|---|---|
+| grazers | 0.39 ± 0.06 | 9 of 24 |
+| hunters | **0.69 ± 0.08** | 18 of 24 |
+
+Prediction 1 held for hunters, who just met the criterion, and failed for grazers, who did rather worse
+with mixing, though not enough to count. A possible reason, not tested: hunters were few in the
+old world, and small populations gain most from combining the few good genes they have. Mixing can
+also break up combinations that work together, and grazers may have had more of those to lose.
