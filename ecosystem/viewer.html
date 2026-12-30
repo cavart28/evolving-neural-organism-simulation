@@ -42,7 +42,7 @@ dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;margin
 <div><canvas id="dish" role="img" aria-label="Replay of cells, food, toxin and predators in the dish. Click a cell to inspect it."></canvas>
 <div class="row"><button id="play" aria-pressed="false">Pause</button><input type="range" id="scrub" min="0" value="0" aria-label="Position in clip">
 <select id="rate" aria-label="Playback speed"><option value="0.3">Slow</option><option value="1" selected>Normal</option><option value="2.5">Fast</option></select></div>
-<div class="row"><button id="follow" aria-pressed="false">Follow cell</button><button id="flow" aria-pressed="true">Currents</button><button id="scent" aria-pressed="true">Toxin products</button></div>
+<div class="row"><button id="hunter">Pick a hunter</button><button id="grazer">Pick a grazer</button><button id="follow" aria-pressed="false">Follow cell</button><button id="flow" aria-pressed="true">Currents</button><button id="scent" aria-pressed="true">Toxin products</button></div>
 <div class="key"><span><i style="background:#57c98a"></i>Grazer, green to violet by family</span><span><i style="background:#ff7a5c"></i>Hunter</span><span><i style="background:#fffbe0"></i>Food</span><span><i style="background:#fffbe0;border-radius:0;transform:rotate(45deg) scale(.8)"></i>Sugar</span><span><i style="background:#b04bd0"></i>Toxin</span><span><i style="background:#35d0d8"></i>Half-digested toxin</span><span><i style="background:#eee68f"></i>Burning light</span><span><i style="background:#8a5a3c;border-radius:0"></i>Mud wall, by grazers</span><span><i style="border:2px solid #ffd3c4"></i>Web, by hunters</span><span><i style="background:#7a9ccd"></i>Cold water</span><span><i style="background:#ffb347"></i><i style="background:#ff9ed8"></i>Berries, crossed while poisonous</span><span>Brown pellet: carried material.</span><span>White ring: calling.</span><span>Front spine: spike. Thick rim: armour</span></div>
 <div><h3>What its enzymes can do</h3><svg id="mol" role="img" aria-label="Molecules and the reactions this cell can perform"></svg><small>Each molecule is a ring with up to three groups. Vents release the full one. Arrows are this cell’s enzymes, thicker when stronger. <span style="color:#d58bee">Violet</span> molecules are toxic.</small></div></div>
 <div><div><h3 id="who">Cell</h3><small id="note" aria-live="polite"></small></div>
@@ -95,11 +95,13 @@ let clip, stage = -1, time = 0, playing = !matchMedia('(prefers-reduced-motion: 
 let sel = null, follow = false, showFlow = true, showScent = true, cam = {x:S/2, y:S/2, view:S}, last = 0, wave = 0;
 const U = S/65535, A = TAU/65535;
 
-function pickCell(f) {                       // the best-fed cell that lives longest from here
+let want = 1;                                // 1: show hunters first, 0: grazers
+function pickCell(f, not) {                  // the best-fed cell that lives longest from here
   let best = null, score = -1;
   for (const [id,i] of clip.index[f]) {
+    if (id === not) continue;
     let g = f; while (g+20 < clip.counts.length && clip.index[g+20].has(id)) g += 20;
-    const s = g*1000 + clip.energy[i] - 1e6*clip.hunter[id]; if (s > score) { score = s; best = id; }
+    const s = g*1000 + clip.energy[i] - 1e6*(clip.hunter[id] !== want); if (s > score) { score = s; best = id; }
   }
   return best;
 }
@@ -271,6 +273,7 @@ dish.onclick = e => {
   let best = 8; for (const [id,i] of clip.index[f]) { const d = Math.hypot(wrap(clip.cells[i*4+1]*U-x),wrap(clip.cells[i*4+2]*U-y)); if (d<best) { best = d; sel = id; $('note').textContent = ''; } }
 };
 $('stages').innerHTML = D.clips.map((c,i) => `<button id="stage-${i}" aria-pressed="false">${c.start ? 'Step '+c.start.toLocaleString('en') : 'Random brains'}</button>`).join('');
+for (const [id,k] of [['hunter',1],['grazer',0]]) $(id).onclick = () => { want = k; sel = pickCell(Math.floor(time), sel); $('note').textContent = ''; };
 [...$('stages').children].forEach((x,i) => x.onclick = () => setStage(i));
 
 // ---- results ----------------------------------------------------------------

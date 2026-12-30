@@ -603,3 +603,18 @@ seeds and moments, with half of the added cells strangers (`runs/exp12`). Contro
 
 Prediction, written down before the run: at least five of eight lineages hunt after 30,000 steps
 (control 4), and at least four after 12,000 (control 2).
+
+(Added while round 18 was running.) **A run to look at, `runs/hunt1`**: seed 225 of round 17 again, with recording. It was picked
+because its hunters learnt to hunt, so it is not typical. Hunters from each moment against the final grazers:
+
+| Moment | Kills per hunter |
+|---|---|
+| first cells | 0.05 ± 0.01 |
+| step 7,500 | 0.09 ± 0.02 |
+| step 15,000 | 0.23 ± 0.03 |
+| step 30,000 | **1.14 ± 0.06** |
+| step 30,000, without brain | 0.11 ± 0.01 |
+
+The strongest link to the hunters' turn motor is a reflex from "vibration left-right" (mean strength 1.38, the
+next one 0.25): the same link that made the hand-wired hunter work. Grazers turn by a reflex from "food left-right"
+(0.72). These links are the skill. Removing memory costs neither species much (hunters 1.04 against 1.14).
