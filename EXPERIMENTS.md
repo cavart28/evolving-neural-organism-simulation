@@ -618,3 +618,21 @@ because its hunters learnt to hunt, so it is not typical. Hunters from each mome
 The strongest link to the hunters' turn motor is a reflex from "vibration left-right" (mean strength 1.38, the
 next one 0.25): the same link that made the hand-wired hunter work. Grazers turn by a reflex from "food left-right"
 (0.72). These links are the skill. Removing memory costs neither species much (hunters 1.04 against 1.14).
+
+Result of round 18 (`runs/exp12`), kills with / without brain, equal bodies:
+
+| Step | With immigrants | Real hunting | Control (round 17) |
+|---|---|---|---|
+| 12,000 | 0.23 / 0.09 | 1 of 8 | 0.24 / 0.11, 2 of 8 |
+| 30,000 | 0.34 / 0.09 | 3 of 8 | 0.58 / 0.12, 4 of 8 |
+
+The prediction failed at both moments. Immigrants stay off. In lineage 227 hunters became so good that grazers
+no longer found more food with their brain than without (37 against 39).
+
+## Round 19: a larger reserve of hunters
+The guard keeps only 10 hunters alive. In so small a population a good mutant is easily lost by accident, and few
+mutants are born. Here the guard keeps 40 (`min_hunters`), nothing else changes. Same seeds and moments
+(`runs/exp13`), control: round 17. Copies of poor hunters are kept alive longer too, which could weaken selection.
+
+Prediction, written down before the run: at least four of eight lineages hunt after 12,000 steps (control 2) and at
+least six after 30,000 (control 4).
