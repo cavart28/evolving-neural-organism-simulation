@@ -91,6 +91,7 @@ class EcoConfig(Config):
     # Body
     move_cost: float = 0.10
     hunter_speed: float = 1.15      # hunters are bigger and swim faster for the same effort
+    strike_arc: float = 0.3         # a bite hits only prey ahead: cosine of the largest angle
     bite_power: float = 6.0         # energy torn out per step at spike length 1
     digest: float = 0.85            # share of torn-out energy a hunter keeps
     corpse_energy: float = 20.0     # extra energy in the body of a killed grazer

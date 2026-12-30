@@ -387,3 +387,52 @@ gave them 7 % of their energy at step 10,000, 72 % at 20,000 and 78 % at the end
 depended on prey. From now on hunters can still neutralise toxin, but gain no energy from it
 (`hunter_chemistry`). Round 14's selection test had already started in the world with the loophole.
 Its lineages are 12,000 steps old, when toxin mattered less.
+
+## Round 14, selection test with swapped halves
+Share of cells with the ability after 1,500 steps, eight lineages (`runs/exp8`). Nine abilities in
+two species make 18 tests, so a single hit near the criterion would mean little.
+
+| Ability | Grazers | Hunters |
+|---|---|---|
+| all senses | 0.59 ± 0.12 | **0.87 ± 0.06** (8 of 8) |
+| food senses | 0.60 ± 0.08 | 0.56 ± 0.06 |
+| danger senses | 0.58 ± 0.08 | 0.66 ± 0.09 |
+| hearing calls | 0.51 ± 0.05 | 0.58 ± 0.07 |
+| gene exchange | 0.59 ± 0.06 | 0.49 ± 0.05 |
+| memory | 0.56 ± 0.07 | 0.46 ± 0.03 |
+| learning | 0.57 ± 0.07 | 0.46 ± 0.04 |
+| pain | 0.44 ± 0.07 | 0.56 ± 0.05 |
+| perfect knowledge | 0.41 ± 0.07 | 0.49 ± 0.05 |
+
+- Prediction 2 held: gene exchange is neutral over this short time.
+- Prediction 3 failed twice. Hearing calls no longer helps grazers, and food senses no longer
+  harm hunters. Both earlier findings are withdrawn.
+- Prediction 4 held: memory, learning and pain show no clear benefit.
+- The added prediction held: blind hunters lose clearly.
+- Even perfect knowledge of the berries does not help grazers, so better learning cannot help either.
+
+## Do brains matter? A long run with hunters that need prey, and brains removed
+`runs/long2`: as `long1`, but hunters gain no energy from toxin. Numbers of hunters and grazers now rise
+and fall in turn. Grazers often fell so low that the extinction guard added some. Brains reached 15
+neurons in grazers and 12 in hunters. Three checks show that this is not a sign of cleverness:
+
+1. **Chance alone makes brains grow.** Gains and losses are equally likely, but a brain cannot have fewer
+   than one neuron, so the average drifts upwards. A simulation without any selection gives 6.1 neurons
+   after 418 generations (80 % of cells between 1 and 12) and 7.5 after 718 (2 to 15). `long1` had 6.0
+   and 10.5, `long2` 15.4 and 12.1: within or close to that range. The remark in the section on `long1`
+   that growth came although gains and losses are equally likely was misleading.
+2. **Most neurons of hunters are not connected.** In `long2`, 1.8 of 12.1 reach a motor.
+3. **Brains removed in contests with equal bodies:**
+
+| | Grazers: food per cell | Hunters: kills per cell |
+|---|---|---|
+| `long1`, whole brain | 141 ± 18 | 0.075 ± 0.018 |
+| `long1`, no neurons | 29 ± 5 | 0.085 ± 0.016 |
+| `long2`, whole brain | 110 ± 8 | 0.177 ± 0.021 |
+| `long2`, no neurons | 77 ± 5 | 0.160 ± 0.020 |
+
+A cell without neurons can only do one thing all the time. For a hunter that is enough: swim straight
+ahead and bite. Any grazer within reach and less than about 73 degrees off course is hit, and the bite
+finds the nearest one by itself. Hunting needs no skill, so nothing rewards a hunter's brain. Grazers
+use their brains, but in `long2` much less than in `long1`. From now on `evaluate` also tests cells
+without a brain: the gap between "final" and "no brain" is the measure of how much brains matter.

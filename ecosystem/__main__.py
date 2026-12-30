@@ -147,7 +147,7 @@ def evaluate(args):
     grazers, hunters = snaps[final]
     pairs = {f"grazers {s}": (g, hunters) for s, (g, _) in snaps.items()}
     pairs |= {f"hunters {s}": (grazers, h) for s, (_, h) in snaps.items()}
-    for ability in ("memory", "learning"):
+    for ability in ("brain", "memory", "learning"):
         pairs[f"grazers without {ability}"] = (without(grazers, ability), hunters)
         pairs[f"hunters without {ability}"] = (grazers, without(hunters, ability))
     result = tournament(load_config(out), pairs, args.worlds, args.workers)

@@ -42,6 +42,10 @@ def without(g: Genomes, what: str) -> Genomes:
         body = g.body.copy()
         body[:, LEARNING] = 0
         return replace(g, body=body)
+    if what == "brain":         # only the constant resting level of each motor is left
+        return replace(g, active=np.zeros_like(g.active), w_in=np.zeros_like(g.w_in),
+                       w_rec=np.zeros_like(g.w_rec),
+                       w_out=g.w_out * (np.arange(g.w_out.shape[2]) == g.w_out.shape[2] - 1))
     raise ValueError(what)
 
 
