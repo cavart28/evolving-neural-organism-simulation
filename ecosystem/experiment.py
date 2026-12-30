@@ -33,6 +33,9 @@ CONDITIONS = {
     "fast neurons": {"evolving_pace": False},
     "all senses": {"evolving_senses": False},
     "no mixing": {"mixing": False},
+    "immigrants": {"immigrants": 0.5},
+    "wired senses": {"wired_senses": True},
+    "immigrants and wired senses": {"immigrants": 0.5, "wired_senses": True},
 }
 
 

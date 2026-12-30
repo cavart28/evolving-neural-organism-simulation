@@ -194,6 +194,11 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
     a += (a > 0) * rng.normal(0, cfg.sense_sd, a.shape)
     new = (a <= 0) & (rng.random(a.shape) < cfg.sense_gain)
     a[new] = 0.2
+    if cfg.wired_senses:
+        for i, k in np.argwhere(new):
+            j = rng.choice(np.flatnonzero(g.active[i]))
+            if g.w_in[i, j, k] == 0:
+                g.w_in[i, j, k] = rng.normal(0, 0.5)
     np.clip(a, 0, 1, out=a)
     e = g.enzymes
     e += (e > 0) * rng.normal(0, cfg.enzyme_sd, e.shape)

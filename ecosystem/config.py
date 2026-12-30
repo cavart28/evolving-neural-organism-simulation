@@ -34,6 +34,8 @@ class EcoConfig(Config):
     start_hunters: int = 80
     min_grazers: int = 30       # below these the extinction guard adds cells
     min_hunters: int = 10
+    immigrants: float = 0.0     # share of the added cells that are strangers with random genes. The
+                                # others are mutated copies of the survivors
     hunter_start_energy: float = 30.0
     hunter_divide_energy: float = 45.0
     hunter_base_cost: float = 0.07
@@ -76,6 +78,7 @@ class EcoConfig(Config):
     sense_cost: float = 0.0015      # energy per step for a perfect sense
     sense_noise: float = 0.7        # noise of a sense with acuity near 0
     sense_gain: float = 0.01        # chance per missing sense of gaining it, per division
+    wired_senses: bool = False      # True: a new sense comes connected to one random neuron
     sense_sd: float = 0.08          # mutation size of acuity
 
     # Learning during life: a cell remembers how each kind of berry turned out, and senses the

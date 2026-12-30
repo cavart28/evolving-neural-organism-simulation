@@ -495,3 +495,43 @@ least twice as much with its brain as without. Predictions, written down before 
 1. Grazers find more food with their brain than without in all eight lineages, at both moments.
 2. More hunter lineages have discovered hunting after 30,000 steps than after 12,000, and at least
    five of eight after 30,000.
+
+Result (`runs/exp9`), mean of eight lineages, with / without brain:
+
+| Step | Food per grazer | Kills per hunter | Hunting discovered | Hunters added by the guard |
+|---|---|---|---|---|
+| 12,000 | 236 / 47, better in 8 of 8 | 0.127 / 0.123 | 0 of 8 | 48-286 |
+| 30,000 | 232 / 44, better in 8 of 8 | 0.215 / 0.128 | 1 of 8 (0.80 / 0.12) | 6-257 more |
+
+Prediction 1 held. Prediction 2 failed: more time brought one discovery, not five. Hunters also needed
+much more help than in the trial with seeds 209-212.
+
+### Is hunting not worth learning, or just hard to find?
+A hunter was wired by hand: it always swims and bites, and one neuron turns it towards the movement it
+feels ("vibration left-right"). It met the evolved grazers of four lineages, six contests each:
+
+| Hunter | Kills per hunter |
+|---|---|
+| evolved | 0.14 ± 0.02 |
+| evolved, without brain | 0.15 ± 0.01 |
+| hand-wired, feels vibration | **1.39 ± 0.04** |
+| the same with a dull sense (acuity 0.2) | 1.21 ± 0.04 |
+| the same with a weak connection | 0.75 ± 0.05 |
+| hand-wired, follows scent | 0.58 ± 0.04 |
+
+So skill pays tenfold, and even a poor version pays well. Evolution does not find it: the sense, its
+connection to a neuron and that neuron's connection to the turn motor, with the right sign, must come
+together, and only about ten hunters are searching.
+
+## Round 16: more novelty for the search
+Two changes, alone and together, on the lineages (seeds) of round 15, which serve as the control:
+
+- *Immigrants*: when the guard adds cells, half are strangers with random genes instead of
+  copies of the survivors. Help then brings new ideas, and only while a species is in trouble.
+- *Wired senses*: a new sense comes connected to one random neuron. Before, it started unconnected.
+
+Test after 12,000 steps (`runs/exp10`). Discovered means at least twice as many kills with brain as
+without. Predictions, written down before the run:
+
+1. With immigrants at least five of eight lineages discover hunting (control: 0 of 8).
+2. Wired senses alone help less than immigrants.

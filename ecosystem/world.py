@@ -113,12 +113,14 @@ class World:
             if missing <= 0:
                 continue
             self.tally[f"{SPECIES[s]}_rescued"] += missing
-            copies = missing if len(live) else 0
-            if copies:
-                p = self.rng.choice(live, copies)
+            strangers = missing             # an extinct species starts again from random cells
+            if len(live):
+                strangers = self.rng.binomial(missing, self.cfg.immigrants)
+            if strangers < missing:
+                p = self.rng.choice(live, missing - strangers)
                 self._found(s, mutate(self.rng, self.genes[p], self.cfg), self.generation[p] + 1)
-            else:
-                self._found(s, random_genomes(self.rng, missing, self.cfg, bool(s)))
+            if strangers:
+                self._found(s, random_genomes(self.rng, strangers, self.cfg, bool(s)))
 
     def _conceive(self, parents, species) -> Genomes:
         """Genes of the children, before mutation. Some mix theirs with the nearest neighbour's."""

@@ -372,3 +372,24 @@ def test_a_well_aimed_bite_is_stronger(rng):
         w.angle[CFG.max_grazers] = turn
         wounds.append(w._fight()[0][0])
     assert wounds[0] > wounds[1] > wounds[2] > 2 * wounds[3] == 0
+
+
+def test_immigrants_are_strangers_and_copies_are_not(rng):
+    for share in (0.0, 1.0):
+        w = World(replace(CFG, immigrants=share), 0, [random_genomes(rng, 40, CFG, False),
+                                                      random_genomes(rng, 1, CFG, True)])
+        w.genes.hue[w.ranges[1]] = 0.5
+        w._guard_against_extinction()
+        hue = w.genes.hue[w.ranges[1]][w.alive[w.ranges[1]]]
+        assert len(hue) == CFG.min_hunters
+        assert (np.abs(hue - 0.5) < 0.1).all() == (share == 0)
+
+
+def test_new_senses_can_come_connected(rng):
+    for wired in (False, True):
+        cfg = replace(CFG, sense_gain=1.0, wire_change=0.0, wired_senses=wired)
+        g = random_genomes(rng, 20, cfg, False)
+        g.acuity[:], g.w_in[:] = 0, 0
+        child = mutate(rng, g, cfg)
+        connected = (child.w_in[:, :, :-1] != 0).any(1)
+        assert (child.acuity > 0).all() and connected.all() == wired == connected.any()
