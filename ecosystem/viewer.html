@@ -35,6 +35,7 @@ dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;margin
 </style></head><body>
 <header class="band" style="padding-bottom:0"><h1>Microbe arms race</h1>
 <p class="dim">Grazers eat, hunters eat grazers. Both can build. Their brains, bodies and enzymes evolve, and nothing scores them: cells that gather enough energy divide, with small mutations.</p>
+<p class="dim" id="about" hidden></p>
 <div class="row" id="stages" role="group" aria-label="Moment in evolution"></div></header>
 <main>
 <section class="band"><div class="stage">
@@ -302,5 +303,6 @@ $('stages').innerHTML = D.clips.map((c,i) => `<button id="stage-${i}" aria-press
   const cols = ['step','grazers','hunters','grazer_generation','hunter_generation','grazer_neurons','hunter_neurons','grazer_speed','hunter_speed','grazer_armour','hunter_armour','food_energy','chem_energy','grazer_eaten','grazer_rescued','hunter_rescued'];
   $('table').innerHTML = '<tr>'+cols.map(c => `<th>${(c[0].toUpperCase()+c.slice(1)).replace('_',' ')}</th>`).join('')+'</tr>'+D.history.map(r => '<tr>'+cols.map(c => `<td>${Math.round(r[c]*100)/100}</td>`).join('')+'</tr>').join('');
 }
+if (D.note) { $('about').textContent = D.note; $('about').hidden = false; }
 playLabel(); await setStage(D.clips.length-1); requestAnimationFrame(frame);
 </script></body></html>

@@ -581,3 +581,25 @@ bodies, and twice as many as without brain (control: 0 of 8 at 12,000 and 1 of 8
 1. At least three of eight lineages hunt after 12,000 steps, and at least five after 30,000.
 2. In their own bodies, hunters kill more with their brain than without in at least seven of eight
    lineages after 30,000 steps.
+
+Result (`runs/exp11`), eight lineages, with / without brain:
+
+| Step | Kills, equal bodies | Kills, own bodies | Real hunting | Control: kills, hunting |
+|---|---|---|---|---|
+| 12,000 | 0.24 / 0.11 | 0.28 / 0.17 | 2 of 8 | 0.13 / 0.12, 0 of 8 |
+| 30,000 | **0.58 / 0.12** | **0.74 / 0.26** | 4 of 8 | 0.22 / 0.13, 1 of 8 |
+
+- Prediction 1 was missed by one lineage at each moment (2 instead of 3, 4 instead of 5). Reflexes still seem
+  to help: hunting appeared more often at both moments. With eight lineages, 4 against 1 can be chance.
+- Prediction 2 held: hunters in their own bodies killed more with their brain in 7 of 8 lineages, though in
+  three of those by very little.
+- The four hunting lineages made 0.78 to 1.23 kills, close to the hand-wired hunter (1.39, against other grazers).
+- Grazers found five to six times as much food with their brain in all lineages, on average.
+- Hunters still often need the guard (15-262 added between 12,000 and 30,000 steps).
+
+## Round 18: immigrants again, now with reflexes
+Good random hunters should be more common now, so strangers should bring more than in round 16. Same
+seeds and moments, with half of the added cells strangers (`runs/exp12`). Control: round 17.
+
+Prediction, written down before the run: at least five of eight lineages hunt after 30,000 steps
+(control 4), and at least four after 12,000 (control 2).

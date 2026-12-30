@@ -1,0 +1,186 @@
+[
+ {
+  "seed": 221,
+  "12000": {
+   "food": 247.81944444444443,
+   "food without brain": 45.819444444444436,
+   "kills": 0.19000000000000003,
+   "kills without brain": 0.13,
+   "kills in own body": 0.21333333333333337,
+   "kills in own body without brain": 0.19000000000000003,
+   "hunter spike": 1.3910596370697021,
+   "hunters rescued": 209.0
+  },
+  "30000": {
+   "food": 300.06944444444446,
+   "food without brain": 48.14027777777778,
+   "kills": 0.8933333333333334,
+   "kills without brain": 0.06333333333333334,
+   "kills in own body": 1.13,
+   "kills in own body without brain": 0.17666666666666667,
+   "hunter spike": 2.1116507053375244,
+   "hunters rescued": 29.0
+  }
+ },
+ {
+  "seed": 222,
+  "12000": {
+   "food": 333.6958333333333,
+   "food without brain": 55.554166666666674,
+   "kills": 0.07333333333333332,
+   "kills without brain": 0.02,
+   "kills in own body": 0.04666666666666667,
+   "kills in own body without brain": 0.016666666666666666,
+   "hunter spike": 0.7839245796203613,
+   "hunters rescued": 374.0
+  },
+  "30000": {
+   "food": 278.44027777777774,
+   "food without brain": 45.07361111111112,
+   "kills": 0.15666666666666665,
+   "kills without brain": 0.13666666666666666,
+   "kills in own body": 0.18666666666666668,
+   "kills in own body without brain": 0.15,
+   "hunter spike": 1.5878771543502808,
+   "hunters rescued": 117.0
+  }
+ },
+ {
+  "seed": 223,
+  "12000": {
+   "food": 304.8722222222222,
+   "food without brain": 61.074999999999996,
+   "kills": 0.4033333333333333,
+   "kills without brain": 0.08333333333333333,
+   "kills in own body": 0.5466666666666667,
+   "kills in own body without brain": 0.19333333333333336,
+   "hunter spike": 1.6337890625,
+   "hunters rescued": 34.0
+  },
+  "30000": {
+   "food": 232.79444444444445,
+   "food without brain": 28.284722222222218,
+   "kills": 0.7799999999999999,
+   "kills without brain": 0.10000000000000002,
+   "kills in own body": 1.3466666666666667,
+   "kills in own body without brain": 0.5099999999999999,
+   "hunter spike": 2.68924617767334,
+   "hunters rescued": 122.0
+  }
+ },
+ {
+  "seed": 224,
+  "12000": {
+   "food": 231.5236111111111,
+   "food without brain": 54.637499999999996,
+   "kills": 0.63,
+   "kills without brain": 0.09666666666666668,
+   "kills in own body": 0.4566666666666666,
+   "kills in own body without brain": 0.16666666666666666,
+   "hunter spike": 1.2040483951568604,
+   "hunters rescued": 110.0
+  },
+  "30000": {
+   "food": 130.46527777777777,
+   "food without brain": 29.259722222222223,
+   "kills": 1.2333333333333334,
+   "kills without brain": 0.11,
+   "kills in own body": 0.9733333333333333,
+   "kills in own body without brain": 0.07666666666666667,
+   "hunter spike": 1.0668079853057861,
+   "hunters rescued": 262.0
+  }
+ },
+ {
+  "seed": 225,
+  "12000": {
+   "food": 209.62222222222218,
+   "food without brain": 38.80277777777778,
+   "kills": 0.24,
+   "kills without brain": 0.1466666666666667,
+   "kills in own body": 0.49000000000000005,
+   "kills in own body without brain": 0.3133333333333333,
+   "hunter spike": 1.67780339717865,
+   "hunters rescued": 140.0
+  },
+  "30000": {
+   "food": 176.64305555555555,
+   "food without brain": 22.305555555555554,
+   "kills": 1.1333333333333333,
+   "kills without brain": 0.10333333333333335,
+   "kills in own body": 1.413333333333333,
+   "kills in own body without brain": 0.30333333333333334,
+   "hunter spike": 2.0293240547180176,
+   "hunters rescued": 15.0
+  }
+ },
+ {
+  "seed": 226,
+  "12000": {
+   "food": 240.43749999999997,
+   "food without brain": 52.77777777777778,
+   "kills": 0.13333333333333333,
+   "kills without brain": 0.13333333333333333,
+   "kills in own body": 0.21333333333333337,
+   "kills in own body without brain": 0.2266666666666666,
+   "hunter spike": 1.8072010278701782,
+   "hunters rescued": 68.0
+  },
+  "30000": {
+   "food": 284.55694444444447,
+   "food without brain": 54.406944444444456,
+   "kills": 0.16,
+   "kills without brain": 0.16,
+   "kills in own body": 0.24333333333333332,
+   "kills in own body without brain": 0.25666666666666665,
+   "hunter spike": 1.9136366844177246,
+   "hunters rescued": 220.0
+  }
+ },
+ {
+  "seed": 227,
+  "12000": {
+   "food": 218.03055555555557,
+   "food without brain": 31.369444444444444,
+   "kills": 0.08333333333333333,
+   "kills without brain": 0.10333333333333335,
+   "kills in own body": 0.13,
+   "kills in own body without brain": 0.11666666666666668,
+   "hunter spike": 1.0458582639694214,
+   "hunters rescued": 196.0
+  },
+  "30000": {
+   "food": 220.15555555555557,
+   "food without brain": 28.766666666666666,
+   "kills": 0.10333333333333333,
+   "kills without brain": 0.11333333333333336,
+   "kills in own body": 0.2866666666666667,
+   "kills in own body without brain": 0.27999999999999997,
+   "hunter spike": 2.346846103668213,
+   "hunters rescued": 130.0
+  }
+ },
+ {
+  "seed": 228,
+  "12000": {
+   "food": 244.1388888888889,
+   "food without brain": 26.063888888888886,
+   "kills": 0.15666666666666665,
+   "kills without brain": 0.1566666666666667,
+   "kills in own body": 0.16,
+   "kills in own body without brain": 0.11000000000000003,
+   "hunter spike": 0.8605878949165344,
+   "hunters rescued": 277.0
+  },
+  "30000": {
+   "food": 171.96805555555557,
+   "food without brain": 34.586111111111116,
+   "kills": 0.17333333333333334,
+   "kills without brain": 0.15333333333333332,
+   "kills in own body": 0.31666666666666665,
+   "kills in own body without brain": 0.2966666666666666,
+   "hunter spike": 1.8413183689117432,
+   "hunters rescued": 171.0
+  }
+ }
+]

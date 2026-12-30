@@ -200,7 +200,7 @@ def view(args):
         history = [{k: float(v) for k, v in row.items()} for row in csv.DictReader(f)]
     data = {"size": cfg.size, "sensors": SENSORS, "motors": MOTORS, "hidden": cfg.max_neurons,
             "molecules": NAMES, "energy": ENERGY.tolist(), "toxicity": TOXICITY.tolist(),
-            "history": history, "evaluation": json.loads((out / "evaluation.json").read_text()),
+            "history": history, "note": args.note, "evaluation": json.loads((out / "evaluation.json").read_text()),
             "clips": json.loads((out / "clips.json").read_text())}
     (out / "data.json").write_text(json.dumps(data, separators=(",", ":")))
     template = (Path(__file__).parent / "viewer.html").read_text()
@@ -276,6 +276,7 @@ def main():
     b.set_defaults(run=run_brains)
     sub.add_parser("report", help="summarise an experiment").set_defaults(run=run_report)
     v = sub.add_parser("view", help="build the HTML viewer")
+    v.add_argument("--note", default="", help="a sentence about this run, shown at the top")
     v.set_defaults(run=view)
     args = p.parse_args()
     args.run(args)
