@@ -30,6 +30,7 @@ CONDITIONS = {
     "full wiring": {"evolving_wiring": False},
     "fast neurons": {"evolving_pace": False},
     "all senses": {"evolving_senses": False},
+    "no mixing": {"mixing": False},
 }
 
 
@@ -151,12 +152,13 @@ def _evolve(job):
 
 def _compete(job) -> list:
     """Half of each species loses an ability, at random. Returns the share of cells that
-    still have it after some generations in a normal, reproducing world."""
-    condition, seed, founders, ability, steps = job
+    still have it after some generations in a normal, reproducing world. With `swap` the other
+    half loses it, in the same world: the mean of both runs is free of luck in the halves."""
+    condition, seed, founders, ability, steps, swap = job
     rng = np.random.default_rng(seed)
     mixed = []
     for g in founders:
-        half = rng.permutation(len(g)) < len(g) / 2
+        half = (rng.permutation(len(g)) < len(g) / 2) ^ swap
         mixed.append(replace(g, handicap=half))
     world = World(replace(EcoConfig(), **CONDITIONS[condition]), 90_000 + seed, mixed,
                   handicap=ability)
@@ -167,13 +169,16 @@ def _compete(job) -> list:
 
 def selection(condition, seeds, steps, n_worlds, test_steps, workers,
               abilities=NATURAL, save=lambda table: None) -> dict:
-    """ability -> species -> share per lineage. 0.5 means the ability does not matter."""
+    """ability -> species -> share per lineage. 0.5 means the ability does not matter.
+    Every world is run twice, with the halves swapped, so n_worlds must be even."""
+    if n_worlds % 2:
+        raise ValueError("n_worlds must be even")
     with ProcessPoolExecutor(workers) as pool:
         lineages = list(pool.map(_evolve, [(condition, s, steps) for s in seeds]))
         log.info("Evolved %d lineages", len(lineages))
         out = {}
         for ability in abilities:
-            jobs = [(condition, 1000 * k + w, lineages[k], ability, test_steps)
+            jobs = [(condition, 1000 * k + w // 2, lineages[k], ability, test_steps, bool(w % 2))
                     for k in range(len(lineages)) for w in range(n_worlds)]
             table = np.array(list(pool.map(_compete, jobs))).reshape(len(lineages), n_worlds, 2)
             out[ability] = {}
@@ -221,7 +226,8 @@ def _rival(job) -> list:
                          for f in fields(Genomes)))
         both.handicap[:] = np.arange(n) >= n // 2       # used only as a label here
         mixed.append(both)
-    world = World(EcoConfig(), 30_000 + seed, mixed)
+    # Without mixing, so that the label keeps marking the genes of a lineage
+    world = World(replace(EcoConfig(), mixing=False), 30_000 + seed, mixed)
     for _ in range(steps):
         world.step()
     return [float(1 - world.genes.handicap[r[world.alive[r]]].mean()) for r in world.ranges]

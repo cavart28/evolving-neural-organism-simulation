@@ -9,13 +9,15 @@ import numpy as np
 
 from .chemistry import N_MOL, RELEASED, TOXICITY, metabolise
 from .config import EcoConfig
-from .genome import (ARMOUR, LEARNING, N_IN, N_OUT, PAIN, PHANTOMS, SENSORS, SPEED, SPIKE, empty, mutate, random_genomes, think)
+from .genome import (ARMOUR, LEARNING, MIXING, N_IN, N_OUT, PAIN, PHANTOMS, SENSORS, SPIKE, Genomes,
+                     empty, mix, mutate, random_genomes, think)
 from .water import BERRY_A, BERRY_B, FOOD, GRAZER, GRAZER_CALL, HUNTER, HUNTER_CALL, SUGAR, Water
 
 CAUSES = ["starved", "poisoned", "burned", "eaten", "speared", "frozen"]
 STARVED, POISONED, BURNED, EATEN, SPEARED, FROZEN = range(6)
 SPECIES = ["grazer", "hunter"]
-ABILITIES = ["nothing", "memory", "learning", "hearing calls", "calling", "building", "pain", "perfect knowledge"]
+ABILITIES = ["nothing", "memory", "learning", "hearing calls", "calling", "building", "pain", "mixing",
+             "perfect knowledge"]
 NATURAL = ABILITIES[:-1]       # the last one exists only as a test
 CALLS = [k for k, name in enumerate(SENSORS) if "call" in name]
 
@@ -118,6 +120,28 @@ class World:
             else:
                 self._found(s, random_genomes(self.rng, missing, self.cfg, bool(s)))
 
+    def _conceive(self, parents, species) -> Genomes:
+        """Genes of the children, before mutation. Some mix theirs with the nearest neighbour's."""
+        genes, cfg = self.genes[parents], self.cfg
+        if not cfg.mixing:
+            return genes
+        keen = ((self.rng.random(len(parents)) < genes.body[:, MIXING])
+                & ~self._lack(parents, "mixing"))
+        others = species[self.alive[species]]
+        if not keen.any() or len(others) < 2:
+            return genes
+        k = np.flatnonzero(keen)
+        gap = (self.pos[others][None] - self.pos[parents[k]][:, None] + cfg.size / 2) % cfg.size
+        dist = np.hypot(*(gap - cfg.size / 2).transpose(2, 0, 1))
+        dist[others[None] == parents[k][:, None]] = np.inf
+        near = dist.argmin(1)
+        close = dist[np.arange(len(k)), near] <= cfg.mate_range
+        k, near = k[close], near[close]
+        if len(k):
+            genes[k] = mix(self.rng, genes[k], self.genes[others[near]])
+            self.tally[f"{SPECIES[int(self.is_hunter[parents[0]])]}_mixed"] += len(k)
+        return genes
+
     def _divide(self):
         for s in (0, 1):
             r = self.ranges[s]
@@ -133,7 +157,7 @@ class World:
             if len(parents):
                 self.tally[f"{SPECIES[s]}_births"] += len(parents)
                 self.energy[parents] /= 2
-                self._place(slots, mutate(self.rng, self.genes[parents], self.cfg),
+                self._place(slots, mutate(self.rng, self._conceive(parents, r), self.cfg),
                             self.pos[parents] + self.rng.normal(0, 1, (len(parents), 2)),
                             self.energy[parents], self.generation[parents] + 1)
 
@@ -434,7 +458,7 @@ class World:
             row[f"{name}_wires"] = g.wires.mean() if len(live) else 0
             row[f"{name}_pace"] = g.pace[g.active].mean() if len(live) else 0
             row[f"{name}_senses"] = (g.acuity > 0).sum(1).mean() if len(live) else 0
-            for k, trait in enumerate(("speed", "spike", "armour", "learning", "pain")):
+            for k, trait in enumerate(("speed", "spike", "armour", "learning", "pain", "mixing")):
                 row[f"{name}_{trait}"] = g.body[:, k].mean() if len(live) else 0
             pure = np.zeros((len(live), N_MOL), np.float32)
             pure[:, 7] = 1
@@ -453,6 +477,7 @@ class World:
             home = inside & (self._kin_share(live) > 0.5)
             row[f"{name}_at_home"] = home.mean() if len(live) else 0
             row[f"{name}_call"] = t[f"{name}_call"] / max(t[f"{name}_time"], 1)
+            row[f"{name}_mixed"] = t[f"{name}_mixed"] / max(t[f"{name}_births"], 1)
             row[f"{name}_births"] = t[f"{name}_births"]
             row[f"{name}_displaced"] = t[f"{name}_displaced"]
             row[f"{name}_rescued"] = t[f"{name}_rescued"]

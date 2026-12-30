@@ -5,7 +5,7 @@ import pytest
 
 from ecosystem.chemistry import ENERGY, N_MOL, N_SITES, TOXICITY, metabolise
 from ecosystem.config import EcoConfig
-from ecosystem.genome import ARMOUR, N_IN, SPIKE, mutate, random_genomes, think
+from ecosystem.genome import ARMOUR, MIXING, N_IN, SPIKE, mix, mutate, random_genomes, think
 from ecosystem.world import World
 
 CFG = EcoConfig()
@@ -303,3 +303,32 @@ def test_losing_a_group_of_senses_silences_only_that_group(rng):
     assert not seen[lost][:, group].any()
     assert seen[~lost][:, group].any()
     assert (seen[lost][:, others].any(0) == seen[~lost][:, others].any(0)).all()
+
+
+def test_mixed_children_have_whole_neurons_from_both_parents(rng):
+    a, b = random_genomes(rng, 50, CFG, False), random_genomes(rng, 50, CFG, False)
+    a.active[:], b.active[:] = False, False
+    a.active[:, 0], b.active[:, 1] = True, True
+    before, child = a.as_dict(), mix(rng, a, b)
+    for k, v in before.items():                                 # the mother is unchanged
+        np.testing.assert_array_equal(getattr(a, k), v)
+    assert (child.size >= 1).all() and set(child.size.tolist()) == {1, 2}
+    has = child.active[:, 1]
+    np.testing.assert_array_equal(child.w_in[has, 1], b.w_in[has, 1])
+    np.testing.assert_array_equal(child.w_out[has, :, 1], b.w_out[has, :, 1])
+    assert not child.w_in[~has, 1].any()
+    from_b = (child.acuity == b.acuity) & (a.acuity != b.acuity)
+    assert 0.3 < from_b.sum() / (a.acuity != b.acuity).sum() < 0.7
+    np.testing.assert_array_equal(child.hue, a.hue)
+    np.testing.assert_array_equal(child.body[:, MIXING], a.body[:, MIXING])
+
+
+@pytest.mark.parametrize("gap, gene, cfg, mixed", [
+    (2, 1, CFG, 1), (20, 1, CFG, 0), (2, 0, CFG, 0), (2, 1, replace(CFG, mixing=False), 0)])
+def test_only_willing_cells_mix_with_near_neighbours(rng, gap, gene, cfg, mixed):
+    w = World(cfg, 0, [random_genomes(rng, 2, cfg, False), random_genomes(rng, 1, cfg, True)],
+              reproduce=False)
+    w.pos[0], w.pos[1] = (159, 50), ((159 + gap) % 160, 50)     # across the edge of the world
+    w.genes.body[0, MIXING] = gene
+    w._conceive(np.array([0]), w.ranges[0])
+    assert w.tally["grazer_mixed"] == mixed

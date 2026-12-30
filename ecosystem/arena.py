@@ -19,7 +19,7 @@ def pick(g: Genomes, n: int, rng, same_body: bool, hunter: bool) -> Genomes:
     out = g[rng.choice(len(g), n)]
     if same_body:
         mind = out.body[:, [LEARNING, PAIN]]        # these belong to the brain
-        out.body[:] = (1.2, 1.0, 0, 0, 0) if hunter else (1.2, 0, 0, 0, 0)
+        out.body[:] = (1.2, 1.0, 0, 0, 0, 0) if hunter else (1.2, 0, 0, 0, 0, 0)
         out.body[:, [LEARNING, PAIN]] = mind
         out.enzymes[:] = 0
     return out

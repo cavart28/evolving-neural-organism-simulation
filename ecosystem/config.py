@@ -57,6 +57,11 @@ class EcoConfig(Config):
     pace_sd: float = 0.15           # mutation size of the pace, relative
     slowest_pace: float = 0.02      # share of its activity that the slowest neuron renews per step
 
+    # Gene exchange: a dividing cell can give its child genes of a neighbour of its species. How
+    # often it does so is heritable (0..1).
+    mixing: bool = True             # False: every child has one parent only
+    mate_range: float = 5.0         # how near the neighbour must be
+
     # Senses: each cell has only some of them. A sense has an acuity (0 = missing, 1 = perfect):
     # sharper senses are less noisy but cost more energy.
     evolving_senses: bool = True    # False: every cell has every sense, perfect and free

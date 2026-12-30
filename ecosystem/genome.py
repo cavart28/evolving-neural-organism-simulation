@@ -29,7 +29,7 @@ SENSORS = [
 PHANTOMS = [k for k, name in enumerate(SENSORS) if name.startswith("phantom")]
 MOTORS = ["thrust", "turn", "strike", "build", "call"]
 N_IN, N_OUT = len(SENSORS), len(MOTORS)
-SPEED, SPIKE, ARMOUR, LEARNING, PAIN = 0, 1, 2, 3, 4
+SPEED, SPIKE, ARMOUR, LEARNING, PAIN, MIXING = range(6)
 
 
 @dataclass
@@ -40,7 +40,7 @@ class Genomes:
     w_out: np.ndarray       # [n, motors, neurons + 1]
     active: np.ndarray      # [n, neurons]: which neurons exist
     pace: np.ndarray        # [n, neurons]: 1 = reacts at once .. 0.02 = slow, holds on to the past
-    body: np.ndarray        # [n, 5]: speed, spike length, armour, learning rate, pain sensitivity
+    body: np.ndarray        # [n, 6]: speed, spike, armour, learning rate, pain, gene mixing
     acuity: np.ndarray      # [n, sensors]: 0 = lacks this sense .. 1 = perfect
     enzymes: np.ndarray     # [n, molecule, site]: activity 0..1
     hue: np.ndarray         # [n]: family colour, also the mark on structures
@@ -75,7 +75,7 @@ def empty(n: int, cfg: EcoConfig) -> Genomes:
     h, z = cfg.max_neurons, lambda *s: np.zeros(s, np.float32)
     return Genomes(z(n, h, N_IN + 1), z(n, h, h), z(n, N_OUT, h + 1), np.zeros((n, h), bool),
                    np.ones((n, h), np.float32),
-                   z(n, 5), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool))
+                   z(n, 6), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool))
 
 
 def _silence_missing(g: Genomes):
@@ -97,8 +97,8 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
     if cfg.evolving_pace:
         g.pace[:] = np.exp(rng.uniform(np.log(0.1), 0, g.pace.shape))
     g.active[:, :cfg.start_neurons] = True
-    g.body[:] = (1.0, 0.7, 0, 0, 0) if hunter else (1.0, 0, 0, 0, 0)
-    g.body[:, [LEARNING, PAIN]] = rng.random((n, 2))
+    g.body[:] = (1.0, 0.7, 0, 0, 0, 0) if hunter else (1.0, 0, 0, 0, 0, 0)
+    g.body[:, [LEARNING, PAIN, MIXING]] = rng.random((n, 3))
     has = rng.random(g.acuity.shape) < cfg.start_senses
     g.acuity[:] = has * rng.uniform(0.2, 1, g.acuity.shape)
     g.hue[:] = rng.random(n)
@@ -123,6 +123,30 @@ def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
         w[old & (dice < lose)] = 0
         new = free & (dice < gain)
         w[new] = rng.normal(0, 0.5, new.sum())
+
+
+def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genomes:
+    """Children with each trait from one of two parents, at random. A neuron is passed on whole,
+    with its connections and pace. The family colour, the mixing gene and the handicap always come
+    from the mother: genes that decide about mixing are then not diluted by it, so selection
+    on them shows whether mixed children do better."""
+    g, n = mothers[np.arange(len(mothers))], len(mothers)
+    swap = rng.random(g.active.shape) < 0.5
+    swap[~np.where(swap, partners.active, g.active).any(1)] = False     # a child needs a neuron
+    for name in ("w_in", "w_rec", "active", "pace"):
+        mine, other = getattr(g, name), getattr(partners, name)
+        mine[swap] = other[swap]
+    g.w_out[:, :, :-1] = np.where(swap[:, None], partners.w_out[:, :, :-1], g.w_out[:, :, :-1])
+    motors = rng.random((n, N_OUT)) < 0.5
+    g.w_out[:, :, -1][motors] = partners.w_out[:, :, -1][motors]
+    for name in ("acuity", "enzymes", "body"):
+        mine, other = getattr(g, name), getattr(partners, name)
+        take = rng.random(mine.shape) < 0.5
+        if name == "body":
+            take[:, MIXING] = False
+        mine[take] = other[take]
+    _silence_missing(g)
+    return g
 
 
 def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genomes:
@@ -165,7 +189,7 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
         np.clip(g.pace, cfg.slowest_pace, 1, out=g.pace)
 
     g.body += rng.normal(0, cfg.body_sd, g.body.shape)
-    np.clip(g.body, (0.4, 0, 0, 0, 0), (1.8, cfg.max_spike, 1, 1, 1), out=g.body)
+    np.clip(g.body, (0.4, 0, 0, 0, 0, 0), (1.8, cfg.max_spike, 1, 1, 1, 1), out=g.body)
     a = g.acuity
     a += (a > 0) * rng.normal(0, cfg.sense_sd, a.shape)
     new = (a <= 0) & (rng.random(a.shape) < cfg.sense_gain)

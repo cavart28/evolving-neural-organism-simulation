@@ -238,9 +238,9 @@ function drawPanel(now) {
   if (i===undefined) return;
   drawNet(i);
   if (now-factsAt < 150) return; factsAt = now;
-  const [spd,spk,arm,lrn,hurt] = clip.body[sel]; $('who').textContent = (clip.hunter[sel] ? 'Hunter ' : 'Grazer ')+sel;
+  const [spd,spk,arm,lrn,hurt,mixes] = clip.body[sel]; $('who').textContent = (clip.hunter[sel] ? 'Hunter ' : 'Grazer ')+sel;
   if (shown !== stage+'/'+sel) { shown = stage+'/'+sel; drawMolecules(); }
-  const v = [['Generation',clip.gen[sel]],['Energy',Math.round(clip.energy[i]/2.55)+'%'],['Neurons',[...Array(nH).keys()].filter(h => clip.active[sel]>>h&1).length],['Wires',clip.wires[sel]],['Senses',clip.acuity[sel].filter(q => q).length],['Step',(clip.start+f*clip.every).toLocaleString('en')],['Speed',spd.toFixed(2)],['Spike',spk.toFixed(2)],['Armour',arm.toFixed(2)],['Learning',lrn.toFixed(2)],['Pain felt',hurt.toFixed(2)]];
+  const v = [['Generation',clip.gen[sel]],['Energy',Math.round(clip.energy[i]/2.55)+'%'],['Neurons',[...Array(nH).keys()].filter(h => clip.active[sel]>>h&1).length],['Wires',clip.wires[sel]],['Senses',clip.acuity[sel].filter(q => q).length],['Step',(clip.start+f*clip.every).toLocaleString('en')],['Speed',spd.toFixed(2)],['Spike',spk.toFixed(2)],['Armour',arm.toFixed(2)],['Learning',lrn.toFixed(2)],['Pain felt',hurt.toFixed(2)],['Gene mixing',Math.round(mixes*100)+'%']];
   $('facts').innerHTML = v.map(([k,x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('');
 }
 

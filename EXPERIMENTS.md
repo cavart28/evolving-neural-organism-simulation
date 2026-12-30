@@ -309,3 +309,23 @@ the test is not biased. But the founders that happen to be in one half decide mu
 seeds for every ability. Errors were therefore shared between the abilities of a round, and between
 rounds 11 and 13 in part. From now on every world is run twice with the halves swapped, which
 cancels most of this luck. Results near the criterion in rounds 7 to 13 should be read with care.
+
+## Round 14: gene exchange, and the main tests again without founder luck
+Round 12 showed that lineages differ enormously: good solutions arise in one line and die out in
+others. Until now two good traits in different cells could never come together. Now a dividing
+cell can give its child genes of the nearest neighbour of its species: every neuron (whole, with its
+connections), sense, enzyme and body trait comes from either parent. How often a cell does
+so is heritable and free. The mixing gene itself always comes from the mother, so it spreads only
+if mixed children do better.
+
+Two tests (`runs/exp8`). Rivalry: 24 pairs of lineages, evolved with and without mixing (seeds
+71-94). Nobody mixes during the contest, so it compares what evolution has made. A win needs
+18 of 24 pairs on one side and a mean more than two standard errors from 0.5. Selection: eight of
+these lineages, every world run twice with the halves swapped, criterion as in round 11.
+
+Predictions, written down before the run:
+
+1. Lineages that evolved with mixing beat lineages without it, in both species.
+2. In the selection test, mixing itself is neutral: 1,500 steps are too short for its benefit.
+3. Hearing calls still helps grazers, and food senses still harm hunters, with smaller errors.
+4. Memory, learning and pain still show no clear benefit.
