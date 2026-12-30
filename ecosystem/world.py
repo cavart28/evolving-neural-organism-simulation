@@ -11,7 +11,7 @@ from .chemistry import N_MOL, RELEASED, TOXICITY, metabolise
 from .config import EcoConfig
 from .genome import (ARMOUR, LEARNING, MIXING, N_IN, N_OUT, PAIN, PHANTOMS, SENSORS, SPIKE, Genomes,
                      empty, mix, mutate, random_genomes, think)
-from .water import BERRY_A, BERRY_B, FOOD, GRAZER, GRAZER_CALL, HUNTER, HUNTER_CALL, SUGAR, Water
+from .water import BERRY_A, BERRY_B, FOOD, GRAZER, GRAZER_CALL, HUNTER, HUNTER_CALL, SHELL, SUGAR, Water
 
 CAUSES = ["starved", "poisoned", "burned", "eaten", "speared", "frozen"]
 STARVED, POISONED, BURNED, EATEN, SPEARED, FROZEN = range(6)
@@ -30,7 +30,7 @@ def _senses(*starts) -> list:
 SENSE_GROUPS = {
     "hearing calls": CALLS,
     "all senses": list(range(N_IN)),
-    "food senses": _senses("food", "sugar", "digestible", "berry", "learnt"),
+    "food senses": _senses("food", "sugar", "digestible", "berry", "learnt", "shell"),
     "danger senses": _senses("rival scent", "rival left", "rival change", "vibration", "toxin",
                              "light", "warmth", "pain"),
     "company senses": _senses("own kind", "own structure", "rival structure", "rival call"),
@@ -236,7 +236,7 @@ class World:
                           raw[-3] / 4, own / 4, other / 4,
                           np.where(both, raw[HUNTER_CALL], raw[GRAZER_CALL]),
                           np.where(both, raw[GRAZER_CALL], raw[HUNTER_CALL]),
-                          raw[BERRY_A], raw[BERRY_B]])
+                          raw[BERRY_A], raw[BERRY_B], raw[SHELL]])
         warmth = raw[-4]
         smell = np.log1p(8 * smell)
         level = (smell[:, :n] + smell[:, n:]) / 2
@@ -257,6 +257,7 @@ class World:
                       learnt[0] * level[12] + learnt[1] * level[13],
                       learnt[0] * side[12] + learnt[1] * side[13],
                       2 * (warmth[:n] + warmth[n:]) / 2, 8 * (warmth[:n] - warmth[n:]),
+                      level[14], side[14], water.shell_feel(self.pos[i]),
                       *np.zeros((len(PHANTOMS), n))], 1)
         s = np.clip(s, -3, 3).astype(np.float32)
         s[:, PHANTOMS] = self.rng.normal(0, 1, (n, len(PHANTOMS)))
@@ -427,6 +428,13 @@ class World:
             good, bad = picked[:, water.good_kind], picked[:, 1 - water.good_kind]
             food += good * cfg.berry_energy
             sick += bad * cfg.berry_harm
+            if cfg.n_shells:
+                effort = strike[eaters]
+                inside, at = water.hammer(self.pos[i[eaters]], effort)
+                food[eaters] += inside
+                upkeep[eaters] += cfg.hammer_cost * effort * at
+                self.tally["shells"] += int((inside > 0).sum())
+                self.tally["shell_energy"] += float(inside.sum())
             self.tally["good_berries"] += int(good.sum())
             self.tally["bad_berries"] += int(bad.sum())
             self.tally["food_energy"] += float(particles.sum() * cfg.food_energy)
@@ -505,6 +513,7 @@ class World:
             row[k] = t[k] / max(t["grazer_steps"], 1)
         berries = t["good_berries"] + t["bad_berries"]
         row["berries"] = 1000 * berries / max(t["grazer_steps"], 1)
+        row["shell_energy"] = t["shell_energy"] / max(t["grazer_steps"], 1)
         row["berries_good"] = t["good_berries"] / max(berries, 1)
         live = np.flatnonzero(self.alive)
         warmth = self.water.warmth

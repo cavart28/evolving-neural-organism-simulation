@@ -23,6 +23,7 @@ SENSORS = [
     "berry A level", "berry A left-right", "berry B level", "berry B left-right",
     "learnt scent level", "learnt scent left-right",
     "warmth", "warmth left-right",
+    "shell level", "shell left-right", "shell touch",
     # Phantom senses carry nothing but noise. They show what evolution keeps by accident.
     "phantom 1", "phantom 2", "phantom 3", "phantom 4",
 ]

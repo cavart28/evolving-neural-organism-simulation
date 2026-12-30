@@ -56,6 +56,16 @@ class EcoConfig(Config):
     berry_harm: float = 5.0
     berry_swap: float = 1000.0      # mean steps between swaps; 0 = never, a control
 
+    # Shells: rich food that must be hammered open with the strike motor. A shell heals, so a cell has
+    # to stay and keep at it. The content is shared by all grazers that touch it, workers or not.
+    n_shells: int = 0               # places for shells; 0 = none
+    shell_growth: float = 1.0       # new shells per step
+    shell_energy: float = 30.0      # energy inside
+    shell_strength: float = 8.0     # damage needed; one cell at full effort does 1 per step
+    shell_healing: float = 0.3      # damage repaired per step
+    shell_reach: float = 2.5        # how near a cell must be
+    hammer_cost: float = 0.02       # energy per step at full effort
+
     # Wiring: which neurons, senses and motors are connected evolves too. On average as many
     # connections are gained as lost, so brains only get complex if that pays.
     evolving_wiring: bool = True    # False: everything is connected to everything, for free

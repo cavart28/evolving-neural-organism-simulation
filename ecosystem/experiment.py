@@ -40,6 +40,7 @@ CONDITIONS = {
     "berry world": {"food_growth": 1.5, "berry_growth": 16.0, "n_berries": 1600},
     "berry world, kept experience": {"food_growth": 1.5, "berry_growth": 16.0, "n_berries": 1600,
                                      "keep_experience": True},
+    "shells": {"food_growth": 2.5, "n_shells": 120},
     "few hunters": {"min_hunters": 10},
     "immigrants": {"immigrants": 0.5},
     "wired senses": {"wired_senses": True},
@@ -75,7 +76,7 @@ def _abilities(cfg, g, h, n_worlds) -> dict:
     }
     out = {}
     for name, (a, b, blocked) in tests.items():
-        food, eaten, kills = np.mean([contest((cfg, s, a, b, True, blocked))
+        food, eaten, kills, _ = np.mean([contest((cfg, s, a, b, True, blocked))
                                       for s in range(n_worlds)], 0)
         out[name] = {"food": float(food), "eaten": float(eaten), "kills": float(kills)}
     return out
@@ -292,6 +293,7 @@ def _worth(job) -> dict:
             "kills": whole[2], "kills without brain": world_mean(g, without(h, "brain"))[2],
             "food without memory": world_mean(without(g, "memory"), h)[0],
             "kills without memory": world_mean(g, without(h, "memory"))[2],
+            "shell food": whole[3], "shell food without brain": world_mean(without(g, "brain"), h)[3],
             "food without learning": world_mean(without(g, "learning"), h)[0],
             "kills in own body": world_mean(g, h, False)[2],
             "kills in own body without brain": world_mean(g, without(h, "brain"), False)[2],
@@ -307,7 +309,7 @@ def brain_worth(condition, seeds, moments, n_worlds, workers, save) -> list:
             done.append(f.result())
             save(sorted(done, key=lambda r: r["seed"]))
     for moment in map(str, sorted(moments)):
-        for measure in ("food", "kills", "kills in own body"):
+        for measure in ("food", "shell food", "kills", "kills in own body"):
             a, b = (np.array([r[moment][k] for r in done])
                     for k in (measure, f"{measure} without brain"))
             log.info("step %s  %-17s with brain %.3g, without %.3g, better in %d of %d", moment,

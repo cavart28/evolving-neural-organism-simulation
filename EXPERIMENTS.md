@@ -792,3 +792,31 @@ Predictions, written down before the run:
 1. With kept experience, losing the learning gene costs grazers at least 15 % of their food in at least five of
    eight lineages after 30,000 steps.
 2. The mean loss is larger with kept experience than without.
+
+## Round 23: food that must be worked for
+Until now food was swallowed by touching it, so there was nothing clever to do with it. In the world "shells", less than
+half of the usual food grows, but 120 places hold hard shells with 30 energy inside. A shell opens under
+repeated blows of the strike motor and heals if left alone: one cell needs 11 steps at full effort, two need 5. The
+content is shared by all grazers that touch it, also by those who did not help. New senses: scent of shells (level and
+left-right) and touch, which grows as the shell is about to open.
+
+Check without evolution, hand-wired grazers, 8 worlds of 600 steps, food per grazer:
+
+| Grazer | From shells | All food |
+|---|---|---|
+| Ignores shells | 0 | 198 ± 12 |
+| Swims to shells | 0 | 191 ± 8 |
+| Also strikes in passing | 35 | 234 ± 9 |
+| Also stops until it is open | 81 | **275 ± 10** |
+
+Unlike memory and learning, this skill can be found in small steps: each part added to the strike pays by itself.
+Because of the lesson of round 21b, the skill is also tested in living populations
+(`python3 -m ecosystem.implant --conditions shells --out runs/exp17`), and evolution runs with seeds 261-268
+(`brains --condition shells`, `runs/exp17`).
+
+Predictions, written down before both runs:
+
+1. Implanted shell openers end above the cells that ignore shells in at least three of four lineages.
+2. After 30,000 steps grazers get at least a fifth of their food from shells in at least five of eight lineages. (New
+   measure: food from shells.)
+3. Hunters gather at shells, because prey stops there: at least five of eight lineages hunt after 30,000 steps.

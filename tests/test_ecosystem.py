@@ -466,3 +466,21 @@ def test_implanted_brains_replace_only_the_mind(rng):
             assert (g.reflex[marked] == new.reflex[0]).all() and (g.pace[marked] == new.pace[0]).all()
             assert (g.reflex[~marked] == natives.reflex[~marked]).all()
             assert (g.enzymes == natives.enzymes).all() and (g.body[:, :3] == natives.body[:, :3]).all()
+
+
+def test_shells_open_only_for_persistent_or_joint_work(rng):
+    cfg = replace(CFG, n_shells=1, shell_growth=0.0)
+    steps = {}
+    for workers, effort in ((1, 1.0), (2, 1.0), (1, 0.2)):
+        water = Water(cfg, np.random.default_rng(0))
+        water.shell_alive[:] = True
+        pos = np.repeat(water.shell_pos, 3, 0)
+        pos[2] += 10                                        # too far away to work or to share
+        gained, t = np.zeros(3), 0
+        while not gained.any() and t < 60:
+            water._update_shells()
+            gained, t = water.hammer(pos, np.array([effort, effort * (workers == 2), 1]))[0], t + 1
+        steps[workers, effort] = t
+        if gained.any():
+            assert gained.tolist() == [15, 15, 0]           # the idle neighbour shares too
+    assert steps[2, 1.0] < steps[1, 1.0] < 20 and steps[1, 0.2] == 60

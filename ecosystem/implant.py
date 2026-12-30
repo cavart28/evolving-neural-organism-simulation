@@ -17,7 +17,7 @@ import numpy as np
 
 from .config import EcoConfig
 from .experiment import CONDITIONS, _evolve
-from .genome import LEARNING, PAIN, SENSORS, Genomes, empty
+from .genome import LEARNING, MOTORS, PAIN, SENSORS, Genomes, empty
 from .handmade import grazer
 from .nose_replay import CELLS
 from .world import World
@@ -30,6 +30,7 @@ TESTS = {
     "no side senses": ("one nose, reflex", "one nose, memory"),
     "berry world": ("ignores berries", "learns berries"),
     "berry world, kept experience": ("ignores berries", "learns berries"),
+    "shells": ("ignores shells", "opens shells"),
 }
 
 
@@ -48,9 +49,22 @@ def berry_grazer(cfg: EcoConfig, learns: bool) -> Genomes:
     return g
 
 
+def shell_grazer(cfg: EcoConfig, opens: bool) -> Genomes:
+    """Steers to food by reflex. If it opens shells, it also steers to them, stops and hammers."""
+    g = berry_grazer(cfg, learns=False)
+    if opens:
+        for motor, sense, weight in (("turn", "shell left-right", 1.0), ("thrust", "shell touch", -2.0),
+                                     ("strike", "shell touch", 3.0)):
+            g.acuity[:, SENSORS.index(sense)] = 1
+            g.reflex[:, MOTORS.index(motor), SENSORS.index(sense)] = weight
+    return g
+
+
 def brain(kind: str, cfg: EcoConfig) -> Genomes:
     if "nose" in kind:
         return grazer(CELLS["memory" if "memory" in kind else "reflex"], cfg)[[0]]
+    if "shells" in kind:
+        return shell_grazer(cfg, opens=kind.startswith("opens"))
     return berry_grazer(cfg, learns=kind.startswith("learns"))
 
 
@@ -84,6 +98,7 @@ def follow(job) -> dict:
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", default="runs/implant")
+    p.add_argument("--conditions", nargs="+", choices=TESTS, default=list(TESTS))
     p.add_argument("--seeds", type=int, default=4)
     p.add_argument("--first-seed", type=int, default=251)
     p.add_argument("--evolve-steps", type=int, default=6000)
@@ -91,17 +106,18 @@ def main():
     p.add_argument("--worlds", type=int, default=2)
     a = p.parse_args()
     seeds, done = range(a.first_seed, a.first_seed + a.seeds), []
+    tests = {c: TESTS[c] for c in a.conditions}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(4) as pool:
-        list(pool.map(_evolve, [(c, s, a.evolve_steps) for s in seeds for c in TESTS]))
+        list(pool.map(_evolve, [(c, s, a.evolve_steps) for s in seeds for c in tests]))
         log.info("Evolved the native populations")
         jobs = [(c, kind, s, a.evolve_steps, a.steps, 100 * s + w)
-                for s in seeds for w in range(a.worlds) for c, kinds in TESTS.items() for kind in kinds]
+                for s in seeds for w in range(a.worlds) for c, kinds in tests.items() for kind in kinds]
         for f in as_completed([pool.submit(follow, j) for j in jobs]):
             done.append(f.result())
             (out / "implant.json").write_text(json.dumps(done, indent=1))
-    for c, kinds in TESTS.items():
+    for c, kinds in tests.items():
         for kind in kinds:
             rows = [r for r in done if (r["condition"], r["brain"]) == (c, kind)]
             by_seed = [np.mean([r["share"] for r in rows if r["seed"] == s], 0) for s in seeds]

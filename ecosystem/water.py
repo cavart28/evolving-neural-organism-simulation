@@ -6,11 +6,11 @@ from microbe.environment import Environment
 from .chemistry import N_MOL, TOXICITY, VENT
 
 # Field numbers after the molecules. The calls are the signals of grazers and hunters.
-FOOD, SUGAR, GRAZER, HUNTER, GRAZER_CALL, HUNTER_CALL, BERRY_A, BERRY_B = \
-    range(N_MOL, N_MOL + 8)
-N_FIELDS = N_MOL + 8
-DIFFUSION = np.array([0.16] * N_MOL + [0.2] * 8, np.float32)[:, None, None]
-DECAY = np.array([0.012] * N_MOL + [0.03, 0.02, 0.04, 0.04, 0.12, 0.12, 0.02, 0.02],
+FOOD, SUGAR, GRAZER, HUNTER, GRAZER_CALL, HUNTER_CALL, BERRY_A, BERRY_B, SHELL = \
+    range(N_MOL, N_MOL + 9)
+N_FIELDS = N_MOL + 9
+DIFFUSION = np.array([0.16] * N_MOL + [0.2] * 9, np.float32)[:, None, None]
+DECAY = np.array([0.012] * N_MOL + [0.03, 0.02, 0.04, 0.04, 0.12, 0.12, 0.02, 0.02, 0.03],
                  np.float32)[:, None, None]
 
 
@@ -32,6 +32,9 @@ class Water(Environment):
         self.berry_alive = rng.random(cfg.n_berries) < 0.5
         self.good_kind = int(rng.integers(2))
         self.warm_pos = rng.uniform(0, cfg.size, (cfg.n_warm, 2))
+        self.shell_pos = rng.uniform(0, cfg.size, (cfg.n_shells, 2))
+        self.shell_alive = rng.random(cfg.n_shells) < 0.5
+        self.shell_left = np.full(cfg.n_shells, cfg.shell_strength)     # damage it still resists
         super().__init__(cfg, rng)
         self._update_temperature()
         patchy = rng.gamma(1.0, 1.0, (g, g))
@@ -156,6 +159,45 @@ class Water(Environment):
         self.berry_alive[live[hit]] = False
         return out
 
+    def _update_shells(self):
+        cfg, rng = self.cfg, self.rng
+        self.shell_left = np.minimum(self.shell_left + cfg.shell_healing, cfg.shell_strength)
+        new = rng.permutation(np.flatnonzero(~self.shell_alive))[:rng.poisson(cfg.shell_growth)]
+        self.shell_alive[new], self.shell_left[new] = True, cfg.shell_strength
+        self.shell_pos[new] = rng.uniform(0, cfg.size, (len(new), 2))
+
+    def touched_shell(self, pos: np.ndarray) -> np.ndarray:
+        """Number of the nearest shell within reach of each position, or -1."""
+        live = np.flatnonzero(self.shell_alive)
+        if not len(live) or not len(pos):
+            return np.full(len(pos), -1)
+        size = self.cfg.size
+        gap = (self.shell_pos[live][None] - pos[:, None] + size / 2) % size - size / 2
+        far = (gap**2).sum(2)
+        near = far.argmin(1)
+        return np.where(far[np.arange(len(pos)), near] < self.cfg.shell_reach**2, live[near], -1)
+
+    def shell_feel(self, pos: np.ndarray) -> np.ndarray:
+        """0 without contact, 1 at an intact shell, rising to 2 as it is about to open."""
+        shell = self.touched_shell(pos)
+        if not len(self.shell_left):
+            return np.zeros(len(pos), np.float32)
+        return np.where(shell >= 0, 2 - self.shell_left[shell] / self.cfg.shell_strength, 0)
+
+    def hammer(self, pos: np.ndarray, effort: np.ndarray):
+        """Cells hammer at the shell they touch. Returns (energy per cell, who touches a shell)."""
+        shell = self.touched_shell(pos)
+        at, gain = shell >= 0, np.zeros(len(pos))
+        if not at.any():
+            return gain, at
+        n = len(self.shell_left)
+        self.shell_left -= np.bincount(shell[at], effort[at], n)
+        open_now = self.shell_alive & (self.shell_left <= 0)
+        share = open_now * self.cfg.shell_energy / np.maximum(np.bincount(shell[at], minlength=n), 1)
+        gain[at] = share[shell[at]]
+        self.shell_alive[open_now] = False
+        return gain, at
+
     def smelling(self, pos: np.ndarray) -> np.ndarray:
         """Scent strength of food at pos. Pulses average to 1 over time, like steady scent."""
         cfg = self.cfg
@@ -193,6 +235,8 @@ class Water(Environment):
         for kind in (0, 1):
             ripe = self.berry_alive & (self.berry_kind == kind)
             c[BERRY_A + kind] += self._deposit(self.berry_pos[ripe], 0.1)
+        if self.cfg.n_shells:
+            c[SHELL] += self._deposit(self.shell_pos[self.shell_alive], 0.6)
         if len(scents):
             c[GRAZER] += self._deposit(scents[0], 0.1)
             c[HUNTER] += self._deposit(scents[1], 0.3)
@@ -200,6 +244,8 @@ class Water(Environment):
         if len(scents):
             self._update_structures()
             self._update_berries()
+            if cfg.n_shells:
+                self._update_shells()
             self._update_temperature()
 
     def take_in(self, pos: np.ndarray):
