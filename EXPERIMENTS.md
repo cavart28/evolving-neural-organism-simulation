@@ -436,3 +436,22 @@ ahead and bite. Any grazer within reach and less than about 73 degrees off cours
 finds the nearest one by itself. Hunting needs no skill, so nothing rewards a hunter's brain. Grazers
 use their brains, but in `long2` much less than in `long1`. From now on `evaluate` also tests cells
 without a brain: the gap between "final" and "no brain" is the measure of how much brains matter.
+
+## Making skill pay: aiming
+The bite was narrowed so that a hunter must head for its prey. Four settings, four lineages each (seeds
+201-204, 12,000 steps), final cells against the same cells without neurons, equal bodies:
+
+| Bite hits within | Energy of a kill | Kills per hunter with / without brain, per lineage | Brain clearly better |
+|---|---|---|---|
+| 73 degrees (before) | 20 | 0.35/0.29, 0.27/0.28, 1.07/0.22, 0.32/0.33 | 1 of 4 |
+| 26 degrees | 20 | 0.16/0.13, 0.32/0.12, 0.76/0.08, 0.19/0.05 | 3 of 4 |
+| 26 degrees | 30 | 0.80/0.12, 0.15/0.10, 0.11/0.14, 0.06/0.09 | 1 of 4 |
+| 14 degrees | 30 | 0.03/0.08, 0.12/0.08, 0.07/0.06, 0.08/0.07 | 0 of 4 |
+
+26 degrees with 20 energy was chosen. Hunters are fewer there (means 23, 54, 70, 98) and two or
+three of four lineages needed some help from the extinction guard. This choice was made by looking at the
+outcome, so it needs a test on new lineages.
+
+Grazers barely gained from their brains in most of these worlds: food lies everywhere, and swimming
+straight finds it too. So food can now grow in small dense blooms (`n_blooms`), with the same total
+amount. First a comparison of 16 and 8 blooms, and of 8 blooms with steady scent, with even food.

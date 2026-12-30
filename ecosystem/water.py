@@ -108,6 +108,25 @@ class Water(Environment):
         season = cfg.season * np.sin(2 * np.pi * self.clock / cfg.season_length)
         self.warmth = np.clip(ey.T @ ex + season, 0, 1).astype(np.float32)
 
+    def _grow(self, n: int, sugar: bool = False):
+        cfg, rng = self.cfg, self.rng
+        if sugar or not cfg.n_blooms:
+            return super()._grow(n, sugar)
+        if not hasattr(self, "bloom"):
+            self.bloom = self._lit_spots(cfg.n_blooms)
+        over = np.flatnonzero(rng.random(cfg.n_blooms) < 1 / cfg.bloom_life)
+        self.bloom[over] = self._lit_spots(len(over))
+        free = np.flatnonzero(~self.food_alive)[:n]
+        centre = self.bloom[rng.integers(0, cfg.n_blooms, len(free))]
+        self.food_pos[free] = (centre + rng.normal(0, cfg.bloom_radius, centre.shape)) % cfg.size
+        self.food_alive[free], self.is_sugar[free] = True, False
+
+    def _lit_spots(self, n: int) -> np.ndarray:
+        """Random places, more often in the light, by the same rule as evenly spread food."""
+        tile = np.searchsorted(self.growth_cdf, self.rng.random(n))
+        tile = np.minimum(tile, self.cfg.grid**2 - 1)
+        return np.stack([tile % self.cfg.grid, tile // self.cfg.grid], 1) * self.tile
+
     def _near_patch(self, rng, cfg, kind: np.ndarray) -> np.ndarray:
         patch = 2 * rng.integers(0, cfg.berry_patches // 2, len(kind)) + kind
         return (self.patch[patch] + rng.normal(0, cfg.patch_radius, (len(kind), 2))) % cfg.size

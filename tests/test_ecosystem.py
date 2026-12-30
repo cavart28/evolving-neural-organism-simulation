@@ -6,6 +6,7 @@ import pytest
 from ecosystem.chemistry import ENERGY, N_MOL, N_SITES, TOXICITY, metabolise
 from ecosystem.config import EcoConfig
 from ecosystem.genome import ARMOUR, MIXING, N_IN, SPIKE, mix, mutate, random_genomes, think
+from ecosystem.water import Water
 from ecosystem.world import World
 
 CFG = EcoConfig()
@@ -347,3 +348,25 @@ def test_hunters_break_down_toxin_but_do_not_feed_on_it(rng):
     more = gained[1] - gained[0]
     np.testing.assert_allclose(more[:5], 0, atol=1e-5)          # grazers: no difference
     assert (more[5:] > 0).all()
+
+
+def test_blooms_make_food_clumped_but_not_scarcer():
+    alive, crowding = [], []
+    for n in (0, 8):
+        cfg = replace(CFG, n_blooms=n, food_decay=0.0)
+        w = Water(cfg, np.random.default_rng(0))
+        w.food_alive[:] = False
+        w._grow(400)
+        spots = w.food_pos[w.food_alive]
+        alive.append(len(spots))
+        crowding.append(np.bincount(w.tiles(spots), minlength=cfg.grid**2).max())
+    assert alive == [400, 400] and crowding[1] > 3 * crowding[0]
+
+
+def test_a_bite_hits_only_what_is_ahead(rng):
+    wounds = []
+    for turn in (0.0, 0.3, 0.8, np.pi):
+        w, _ = _duel(rng, 1, 0)
+        w.angle[CFG.max_grazers] = turn
+        wounds.append(w._fight()[0][0] > 0)
+    assert wounds == [True, True, False, False]
