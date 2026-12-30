@@ -42,6 +42,7 @@ runs/inert[1-4]/*
 !runs/inert[1-4]/config.json
 # Experiment tables
 !runs/exp*/
+!runs/implant/
 runs/exp*/*
 !runs/exp*/experiment.json
 !runs/exp*/selection_*.json

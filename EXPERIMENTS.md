@@ -706,6 +706,37 @@ Predictions, written down before the run:
 2. The loss is larger after 30,000 steps than after 12,000.
 3. Hunters lose the sense they steer by, so at most two of eight lineages hunt after 30,000 steps.
 
+Result: memory did not evolve, and worse, hardly any brain did.
+
+| Mean of eight lineages | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Food with brain / without brain | 53.5 / 53.4 | 54.7 / 51.9 |
+| Food without memory | 54.3 | 54.9 |
+| Lineages that hunt | 0 | 0 |
+
+1. Wrong: the largest loss without memory is 13 %, and the mean is zero.
+2. Wrong: there is no loss to grow.
+3. Right: no lineage hunts.
+
+With side senses, the same seeds get 4 to 30 times more food with their brain than without after 30,000 steps. With one
+nose even the simple reflex that gives 89 in the hand test was not found. So having something to find is not enough.
+Either evolution cannot find it, or it does pay in a contest and not in a living population. The next test tells
+these apart.
+
+## Round 21b: would evolution keep a clever brain if it had one?
+`python3 -m ecosystem.implant` evolves natives for 6,000 steps, gives a tenth of the grazers a hand-made brain in
+the body they have, and follows the share of their descendants for 3,000 steps (`runs/implant`, seeds 251-254, two worlds each).
+A brain that makes no difference stays near 0.10. The same is done for the hand-made berry learners of round 22.
+
+Predictions, written down before the run:
+
+1. One nose: the remembering brain ends above 0.5 in at least three of four lineages, and above the reflex brain.
+2. Berry world: the learner ends above the cell that ignores berries in at least three of four lineages.
+3. The learner spreads further when children keep their mother's experience.
+
+If 1 and 2 hold, the world rewards clever cells and the search is what fails: mutations arrive one at a time, and a slow
+neuron, a learning gene or a sense alone gives nothing.
+
 ## Round 22: learning during life, with something to lose
 Earlier rounds found no benefit from learning. Two suspects: grazers live far too short to learn (46 steps on average
 in `runs/hunt1`), and a child started blank. Real cells do not: when a cell splits, both halves keep its inner state. With

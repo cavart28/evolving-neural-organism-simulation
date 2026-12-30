@@ -452,3 +452,17 @@ def test_children_keep_experience_only_if_asked(rng):
         assert len(child) == 1
         assert (w.learned[child[0]] == ((1, -1) if keep else (0, 0))).all()
         assert (np.abs(w.hidden[child[0]]).sum() > 0) == (keep and bool(w.genes.active[child[0], 0]))
+
+
+def test_implanted_brains_replace_only_the_mind(rng):
+    from ecosystem.implant import SHARE, TESTS, brain, implant
+    natives = random_genomes(rng, 50, CFG, False)
+    for kinds in TESTS.values():
+        for kind in kinds:
+            new = brain(kind, CFG)
+            g = implant(rng, natives, new)
+            marked = g.handicap
+            assert marked.sum() == round(SHARE * 50)
+            assert (g.reflex[marked] == new.reflex[0]).all() and (g.pace[marked] == new.pace[0]).all()
+            assert (g.reflex[~marked] == natives.reflex[~marked]).all()
+            assert (g.enzymes == natives.enzymes).all() and (g.body[:, :3] == natives.body[:, :3]).all()
