@@ -33,7 +33,7 @@ class EcoConfig(Config):
     start_grazers: int = 380
     start_hunters: int = 80
     min_grazers: int = 30       # below these the extinction guard adds cells
-    min_hunters: int = 10
+    min_hunters: int = 40       # with 10, good mutants were often lost by accident
     immigrants: float = 0.0     # share of the added cells that are strangers with random genes. The
                                 # others are mutated copies of the survivors
     hunter_start_energy: float = 30.0
