@@ -793,6 +793,20 @@ Predictions, written down before the run:
    eight lineages after 30,000 steps.
 2. The mean loss is larger with kept experience than without.
 
+Result of "berry world, kept experience" (`runs/exp16`):
+
+| Mean of eight lineages | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Food with brain / without brain | 129 / 37 | 80 / 35 |
+| **Food without the learning gene** | **106**, worse in 8 of 8 | 79, worse in 4 of 8 |
+| Food lost without learning, per lineage (seeds 241-248) | 35 7 0 4 5 21 12 37 % | 8 5 0 -8 -2 0 -5 11 % |
+| Lineages that hunt | 6 of 8 | 6 of 8 |
+
+For the first time learning evolved by itself: after 12,000 steps grazers of three lineages lose 21 to 37 % of their food
+without it. But it does not last. After 30,000 steps no lineage loses 15 %, so prediction 1 is wrong, and grazers find less
+food in general. Why is open. Hunting did not become more common, so better hunters alone do not explain it. The control
+"berry world" is measured after 21,000 steps too, with the same seeds and the same simulation code.
+
 ## Round 23: food that must be worked for
 Until now food was swallowed by touching it, so there was nothing clever to do with it. In the world "shells", less than
 half of the usual food grows, but 120 places hold hard shells with 30 energy inside. A shell opens under
