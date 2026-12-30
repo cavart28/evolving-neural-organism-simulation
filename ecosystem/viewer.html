@@ -47,7 +47,7 @@ dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;margin
 <div><div><h3 id="who">Cell</h3><small id="note" aria-live="polite"></small></div>
 <dl id="facts"></dl>
 <canvas id="net" role="img" aria-label="The selected cell's neural network: sensors, hidden neurons and motors, with live activity"></canvas>
-<small>Click any cell to inspect it. Faint names are senses it lacks. Phantom senses carry only noise, to show what evolution keeps by accident. A longer white arc means a slower neuron, which holds on to the past. Dot size shows how active a neuron is; <span style="color:var(--pos)">blue</span> is positive, <span style="color:var(--neg)">orange</span> negative. Lines light up when a signal is passing. Links among hidden neurons (memory) are not drawn.</small></div>
+<small>Click any cell to inspect it. Faint names are senses it lacks. Phantom senses carry only noise, to show what evolution keeps by accident. A longer white arc means a slower neuron, which holds on to the past. Dot size shows how active a neuron is; <span style="color:var(--pos)">blue</span> is positive, <span style="color:var(--neg)">orange</span> negative. Lines light up when a signal is passing. Lines that skip the neurons are reflexes. Links among hidden neurons (memory) are not drawn.</small></div>
 </div></section>
 <section class="band deep"><h2>Are the brains getting smarter?</h2>
 <p class="dim">Contests in new worlds. Every cell gets the same body and no enzymes, so only the brain can make a difference. Grazers from each moment face the final hunters, and hunters from each moment face the final grazers. ± is the standard error.</p>
@@ -208,6 +208,7 @@ function drawNet(i) {
     for (let k=0; k<nIn; k++) if (clip.acuity[sel][k]) edge(I[k],Hd[q],w(h*(nIn+1)+k),act(k));
     for (let o=0; o<nOut; o++) edge(Hd[q],O[o],w(nH*(nIn+1)+o*(nH+1)+h),act(nIn+h));
   });
+  for (let o=0; o<nOut; o++) for (let k=0; k<nIn; k++) if (clip.acuity[sel][k]) edge(I[k],O[o],w(nH*(nIn+1)+nOut*(nH+1)+o*nIn+k),act(k));
   b.globalAlpha = 1; b.font = '14px Outfit,system-ui,sans-serif'; b.textBaseline = 'middle';
   const node = ([x,y],a) => { b.beginPath(); b.arc(x,y,4+7*Math.abs(a),0,TAU); b.fillStyle = a>=0?POS:NEG; b.fill(); b.strokeStyle = '#0d3038'; b.lineWidth = 2; b.stroke(); };
   I.forEach((p,k) => { const q = clip.acuity[sel][k]; b.textAlign = 'right'; b.fillStyle = INK; b.globalAlpha = q ? .55+.45*q : .22; b.fillText(D.sensors[k],p[0]-16,p[1]); if (q) node(p,act(k)); b.globalAlpha = 1; });

@@ -38,6 +38,7 @@ class Genomes:
     w_in: np.ndarray        # [n, neurons, sensors + 1]
     w_rec: np.ndarray       # [n, neurons, neurons]: memory
     w_out: np.ndarray       # [n, motors, neurons + 1]
+    reflex: np.ndarray      # [n, motors, sensors]: connections that skip the neurons
     active: np.ndarray      # [n, neurons]: which neurons exist
     pace: np.ndarray        # [n, neurons]: 1 = reacts at once .. 0.02 = slow, holds on to the past
     body: np.ndarray        # [n, 6]: speed, spike, armour, learning rate, pain, gene mixing
@@ -63,7 +64,8 @@ class Genomes:
     def wires(self) -> np.ndarray:
         """Working connections per cell. A connection to a missing sense does not count."""
         senses = (self.w_in[:, :, :-1] != 0) & (self.acuity[:, None, :] > 0)
-        return (senses.sum((1, 2)) + (self.w_rec != 0).sum((1, 2))
+        reflexes = (self.reflex != 0) & (self.acuity[:, None, :] > 0)
+        return (senses.sum((1, 2)) + reflexes.sum((1, 2)) + (self.w_rec != 0).sum((1, 2))
                 + (self.w_out[:, :, :-1] != 0).sum((1, 2)))
 
     @property
@@ -73,7 +75,8 @@ class Genomes:
 
 def empty(n: int, cfg: EcoConfig) -> Genomes:
     h, z = cfg.max_neurons, lambda *s: np.zeros(s, np.float32)
-    return Genomes(z(n, h, N_IN + 1), z(n, h, h), z(n, N_OUT, h + 1), np.zeros((n, h), bool),
+    return Genomes(z(n, h, N_IN + 1), z(n, h, h), z(n, N_OUT, h + 1), z(n, N_OUT, N_IN),
+                   np.zeros((n, h), bool),
                    np.ones((n, h), np.float32),
                    z(n, 6), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool))
 
@@ -94,6 +97,9 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
     if cfg.evolving_wiring:                 # a weight of exactly 0 means: not connected
         for w in (g.w_in[:, :, :-1], g.w_rec, g.w_out[:, :, :-1]):
             w *= rng.random(w.shape) < cfg.start_wiring
+    if cfg.reflexes:
+        there = rng.random(g.reflex.shape) < cfg.start_reflexes
+        g.reflex[:] = there * rng.normal(0, 0.7, g.reflex.shape)
     if cfg.evolving_pace:
         g.pace[:] = np.exp(rng.uniform(np.log(0.1), 0, g.pace.shape))
     g.active[:, :cfg.start_neurons] = True
@@ -111,6 +117,8 @@ def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
     a = g.active
     parts = [(g.w_in[:, :, :-1], a[:, :, None]), (g.w_rec, a[:, :, None] & a[:, None, :]),
              (g.w_out[:, :, :-1], a[:, None, :])]
+    if cfg.reflexes:
+        parts.append((g.reflex, np.True_))
     there = [w != 0 for w, _ in parts]
     absent = [(w == 0) & allowed for w, allowed in parts]
     n_there = sum(x.sum((1, 2)) for x in there)
@@ -144,6 +152,8 @@ def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genome
         take = rng.random(mine.shape) < 0.5
         if name == "body":
             take[:, MIXING] = False
+        elif name == "acuity":          # a sense keeps its reflexes
+            g.reflex[:] = np.where(take[:, None], partners.reflex, g.reflex)
         mine[take] = other[take]
     _silence_missing(g)
     return g
@@ -152,11 +162,11 @@ def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genome
 def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genomes:
     """parents must already be a copy (indexing with an array makes one)."""
     g, n = parents, len(parents)
-    for w in (g.w_in, g.w_rec, g.w_out):
+    for w in (g.w_in, g.w_rec, g.w_out, g.reflex):
         change = rng.random(w.shape) < cfg.mutation_rate
-        if cfg.evolving_wiring:                         # missing connections stay missing
+        if cfg.evolving_wiring or w is g.reflex:        # missing connections stay missing
             keep = w != 0
-            if w is not g.w_rec:
+            if w is g.w_in or w is g.w_out:
                 keep[:, :, -1] = True                   # the last column is the resting level
             change &= keep
         w += change * rng.normal(0, cfg.mutation_sd, w.shape)
@@ -218,5 +228,6 @@ def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray):
     drive += (g.w_rec[:, :k, :k] @ hidden[:, :k, None])[:, :, 0]
     now = np.zeros_like(hidden)
     now[:, :k] = hidden[:, :k] + g.pace[:, :k] * (np.tanh(drive) - hidden[:, :k])
-    motors = np.tanh((g.w_out[:, :, :k] @ now[:, :k, None])[:, :, 0] + g.w_out[:, :, -1])
+    motors = np.tanh((g.w_out[:, :, :k] @ now[:, :k, None])[:, :, 0] + g.w_out[:, :, -1]
+                     + (g.reflex @ sensors[:, :, None])[:, :, 0])
     return now, motors

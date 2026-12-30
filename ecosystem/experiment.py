@@ -13,7 +13,7 @@ import numpy as np
 
 from .arena import contest
 from .config import EcoConfig
-from .genome import LEARNING, PHANTOMS, SENSORS, Genomes
+from .genome import LEARNING, PHANTOMS, SENSORS, SPIKE, Genomes
 from .world import CALLS, NATURAL, SPECIES, World
 
 log = logging.getLogger("ecosystem")
@@ -33,6 +33,7 @@ CONDITIONS = {
     "fast neurons": {"evolving_pace": False},
     "all senses": {"evolving_senses": False},
     "no mixing": {"mixing": False},
+    "no reflexes": {"reflexes": False},
     "immigrants": {"immigrants": 0.5},
     "wired senses": {"wired_senses": True},
     "immigrants and wired senses": {"immigrants": 0.5, "wired_senses": True},
@@ -49,7 +50,7 @@ def without(g: Genomes, what: str) -> Genomes:
         return replace(g, body=body)
     if what == "brain":         # only the constant resting level of each motor is left
         return replace(g, active=np.zeros_like(g.active), w_in=np.zeros_like(g.w_in),
-                       w_rec=np.zeros_like(g.w_rec),
+                       w_rec=np.zeros_like(g.w_rec), reflex=np.zeros_like(g.reflex),
                        w_out=g.w_out * (np.arange(g.w_out.shape[2]) == g.w_out.shape[2] - 1))
     raise ValueError(what)
 
@@ -269,8 +270,8 @@ def _worth(job) -> dict:
     condition, seed, moments, n_worlds = job
     cfg = replace(EcoConfig(), **CONDITIONS[condition])
     world, out = World(cfg, seed), {"seed": seed}
-    world_mean = lambda g, h: np.mean([contest((cfg, k, g, h, True, ((), ())))
-                                       for k in range(n_worlds)], 0)
+    world_mean = lambda g, h, same_body=True: np.mean(
+        [contest((cfg, k, g, h, same_body, ((), ()))) for k in range(n_worlds)], 0)
     for moment in moments:
         rescued = 0
         while world.t < moment:
@@ -282,7 +283,9 @@ def _worth(job) -> dict:
         out[str(moment)] = {
             "food": whole[0], "food without brain": world_mean(without(g, "brain"), h)[0],
             "kills": whole[2], "kills without brain": world_mean(g, without(h, "brain"))[2],
-            "hunters rescued": rescued}
+            "kills in own body": world_mean(g, h, False)[2],
+            "kills in own body without brain": world_mean(g, without(h, "brain"), False)[2],
+            "hunter spike": float(h.body[:, SPIKE].mean()), "hunters rescued": rescued}
     return out
 
 
@@ -294,9 +297,9 @@ def brain_worth(condition, seeds, moments, n_worlds, workers, save) -> list:
             done.append(f.result())
             save(sorted(done, key=lambda r: r["seed"]))
     for moment in map(str, sorted(moments)):
-        for measure in ("food", "kills"):
+        for measure in ("food", "kills", "kills in own body"):
             a, b = (np.array([r[moment][k] for r in done])
                     for k in (measure, f"{measure} without brain"))
-            log.info("step %s  %-5s with brain %.3g, without %.3g, better in %d of %d", moment,
+            log.info("step %s  %-17s with brain %.3g, without %.3g, better in %d of %d", moment,
                      measure, a.mean(), b.mean(), (a > b).sum(), len(a))
     return done

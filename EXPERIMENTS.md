@@ -535,3 +535,49 @@ without. Predictions, written down before the run:
 
 1. With immigrants at least five of eight lineages discover hunting (control: 0 of 8).
 2. Wired senses alone help less than immigrants.
+
+Result (`runs/exp10`), after 12,000 steps, kills with / without brain:
+
+| | Mean of eight lineages | Real hunting (at least 0.3 kills and twice as many as without brain) |
+|---|---|---|
+| control (round 15) | 0.127 / 0.123 | 0 of 8 |
+| immigrants | 0.198 / 0.101 | 1 of 8 |
+| wired senses | 0.150 / 0.092 | 1 of 8 |
+| both | 0.130 / 0.112 | 0 of 8 |
+
+Prediction 1 failed clearly. Prediction 2 cannot be judged: both changes gave one discovery. The rule written down
+before, "twice as many as without brain", also counted three lineages with few kills: 0.07 against 0.03,
+0.12 against 0, and even 0 against 0. The lower limit of 0.3 kills was added after seeing this.
+
+### Why the search fails
+All in worlds with 300 evolved grazers, 300 steps, four lineages of round 15:
+
+- Of 1,200 random hunters 0.2 % made at least three kills. Of hand-wired ones it was 64 %.
+- One hand-wired hunter among ten evolved ones took over in 3 of 8 worlds, five of them in 4 of 8.
+  So it takes over a thousand strangers for one success. Lineages received dozens to hundreds.
+- More frequent mutations of senses or connections, or wired senses, did not make good mutants
+  more common within five generations (10-11 % with three kills in all versions, 12 % for the parents).
+- Hunters did improve, but with their bodies:
+
+| Hunter | Kills |
+|---|---|
+| first body, no brain | 0.38 ± 0.03 |
+| first body, evolved brain | 0.41 ± 0.02 |
+| evolved body, no brain | 1.13 ± 0.08 |
+| evolved body, evolved brain | 1.17 ± 0.09 |
+| evolved body, hand-wired brain | **3.82 ± 0.12** |
+
+Long spikes replaced cleverness. Contests with equal bodies hid this.
+
+## Round 17: reflexes
+Steering needs a sense, a connection to a neuron that is not busy with something else, and a connection to
+the turn motor. Many microbes couple receptors to movement directly. So connections can now also run
+straight from a sense to a motor. They evolve, cost energy and are lost like all others. Immigrants and
+wired senses stay off. Same seeds as round 15 (`runs/exp11`), which is the control.
+
+Predictions, written down before the run. Real hunting means at least 0.3 kills in contests with equal
+bodies, and twice as many as without brain (control: 0 of 8 at 12,000 and 1 of 8 at 30,000 steps):
+
+1. At least three of eight lineages hunt after 12,000 steps, and at least five after 30,000.
+2. In their own bodies, hunters kill more with their brain than without in at least seven of eight
+   lineages after 30,000 steps.

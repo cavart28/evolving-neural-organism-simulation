@@ -221,7 +221,7 @@ def test_cold_drains_energy_and_nests_keep_warm(rng):
     for warmth, mud in ((1.0, 0), (0.0, 0), (0.0, 1)):
         w, _ = _duel(np.random.default_rng(1), 1, 0)
         w.alive[1:] = False
-        w.genes.w_out[:] = 0
+        w.genes.w_out[:] = w.genes.reflex[:] = 0
         w.water._update_temperature = lambda: None
         w.water.warmth[:] = warmth
         w.water.built[0] = mud
@@ -393,3 +393,22 @@ def test_new_senses_can_come_connected(rng):
         child = mutate(rng, g, cfg)
         connected = (child.w_in[:, :, :-1] != 0).any(1)
         assert (child.acuity > 0).all() and connected.all() == wired == connected.any()
+
+
+def test_a_reflex_steers_without_neurons(rng):
+    g = random_genomes(rng, 1, CFG, True)
+    g.w_out[:] = g.reflex[:] = 0
+    g.reflex[0, 1, 3] = 1.0                                     # sense 3 -> turn
+    x = np.zeros((1, N_IN))
+    x[0, 3] = 0.5
+    turn = think(g, x, np.zeros((1, CFG.max_neurons)))[1][0]
+    assert turn[1] == pytest.approx(np.tanh(0.5)) and not turn[[0, 2, 3, 4]].any()
+
+
+def test_reflexes_are_gained_and_lost_only_if_allowed(rng):
+    for allowed in (False, True):
+        cfg = replace(CFG, reflexes=allowed)
+        g = random_genomes(rng, 200, cfg, False)
+        assert (g.reflex != 0).any() == allowed
+        child = mutate(rng, g[np.arange(200)], cfg)
+        assert ((child.reflex != 0) & (g.reflex == 0)).any() == allowed

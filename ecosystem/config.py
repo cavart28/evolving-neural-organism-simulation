@@ -62,6 +62,9 @@ class EcoConfig(Config):
     start_wiring: float = 0.4       # share of all connections that the first cells have
     wire_change: float = 1.0        # connections gained, and lost, per division, on average
     wire_cost: float = 0.0001       # energy per connection per step
+    # Reflexes: connections straight from a sense to a motor. They evolve like the others.
+    reflexes: bool = True           # False: every signal has to pass through a neuron
+    start_reflexes: float = 0.05    # share of all possible reflexes that the first cells have
     evolving_pace: bool = True      # False: every neuron forgets its past activity at once
     pace_sd: float = 0.15           # mutation size of the pace, relative
     slowest_pace: float = 0.02      # share of its activity that the slowest neuron renews per step

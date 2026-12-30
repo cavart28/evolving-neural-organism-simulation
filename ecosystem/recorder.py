@@ -22,7 +22,8 @@ class EcoClip:
         if key not in self.index:
             self.index[key] = len(self.info)
             g = w.genes
-            wiring = np.concatenate([g.w_in[slot].ravel(), g.w_out[slot].ravel()])
+            wiring = np.concatenate([g.w_in[slot].ravel(), g.w_out[slot].ravel(),
+                                     g.reflex[slot].ravel()])
             self.info.append((_i8(np.clip(wiring / 4, -1, 1)), g.enzymes[slot].ravel().copy(),
                               g.body[slot].copy(), float(g.hue[slot]), int(w.generation[slot]),
                               int(w.is_hunter[slot]), int(g.active[slot] @ (1 << np.arange(24))),
