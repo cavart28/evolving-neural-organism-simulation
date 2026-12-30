@@ -835,7 +835,8 @@ Both conditions together, at 12,000 and 30,000 steps (each lineage counts twice)
 | above 0.7 | 12 | -1 % | 0 |
 
 A possible reason: what a grazer learns pays only if she lives long enough to use it. The reverse is possible too, or a
-third cause. It has to be tested by setting the strength of the hunters, not by watching it.
+third cause. Or it lies in the measurement: grazers are tested against the hunters of their own lineage, so strong
+hunters could hide learning that is still there. Round 24 separates these.
 
 ## Round 23: food that must be worked for
 Until now food was swallowed by touching it, so there was nothing clever to do with it. In the world "shells", less than
@@ -864,3 +865,15 @@ Predictions, written down before both runs:
 2. After 30,000 steps grazers get at least a fifth of their food from shells in at least five of eight lineages. (New
    measure: food from shells.)
 3. Hunters gather at shells, because prey stops there: at least five of eight lineages hunt after 30,000 steps.
+
+## Round 24: do hunters keep grazers from learning?
+Follows from round 22. The strength of the hunters is now set instead of observed: "berry world, weak bites" is the berry
+world with a third of the bite force (`bite_power` 2 instead of 6). Same seeds 241-248, children start blank, compared
+with "berry world". New measure for both, "calm food": food with and without the learning gene among hunters without
+brains, so that strong hunters cannot hide learning in the test itself.
+
+Predictions, written down before the run:
+
+1. With weak bites, losing the learning gene costs at least 15 % of the calm food in at least four of eight lineages
+   after 30,000 steps.
+2. In the normal berry world this holds for at most two of eight.

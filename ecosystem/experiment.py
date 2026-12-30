@@ -40,6 +40,8 @@ CONDITIONS = {
     "berry world": {"food_growth": 1.5, "berry_growth": 16.0, "n_berries": 1600},
     "berry world, kept experience": {"food_growth": 1.5, "berry_growth": 16.0, "n_berries": 1600,
                                      "keep_experience": True},
+    "berry world, weak bites": {"food_growth": 1.5, "berry_growth": 16.0, "n_berries": 1600,
+                                "bite_power": 2.0},
     "shells": {"food_growth": 2.5, "n_shells": 120},
     "few hunters": {"min_hunters": 10},
     "immigrants": {"immigrants": 0.5},
@@ -287,14 +289,17 @@ def _worth(job) -> dict:
             if world.t % 1000 == 0:
                 rescued += world.summary()["hunter_rescued"]
         g, h = (world.genes[r[world.alive[r]]] for r in world.ranges)
-        whole = world_mean(g, h)
+        whole, blind = world_mean(g, h), without(h, "brain")
         out[str(moment)] = {
             "food": whole[0], "food without brain": world_mean(without(g, "brain"), h)[0],
-            "kills": whole[2], "kills without brain": world_mean(g, without(h, "brain"))[2],
+            "kills": whole[2], "kills without brain": world_mean(g, blind)[2],
             "food without memory": world_mean(without(g, "memory"), h)[0],
             "kills without memory": world_mean(g, without(h, "memory"))[2],
             "shell food": whole[3], "shell food without brain": world_mean(without(g, "brain"), h)[3],
             "food without learning": world_mean(without(g, "learning"), h)[0],
+            # Evolved hunters shorten lives and may so hide what learning is worth
+            "calm food": world_mean(g, blind)[0],
+            "calm food without learning": world_mean(without(g, "learning"), blind)[0],
             "kills in own body": world_mean(g, h, False)[2],
             "kills in own body without brain": world_mean(g, without(h, "brain"), False)[2],
             "hunter spike": float(h.body[:, SPIKE].mean()), "hunters rescued": rescued}
@@ -314,7 +319,8 @@ def brain_worth(condition, seeds, moments, n_worlds, workers, save) -> list:
                     for k in (measure, f"{measure} without brain"))
             log.info("step %s  %-17s with brain %.3g, without %.3g, better in %d of %d", moment,
                      measure, a.mean(), b.mean(), (a > b).sum(), len(a))
-        for measure, part in (("food", "memory"), ("food", "learning"), ("kills", "memory")):
+        for measure, part in (("food", "memory"), ("food", "learning"), ("calm food", "learning"),
+                              ("kills", "memory")):
             a, b = (np.array([r[moment][k] for r in done])
                     for k in (measure, f"{measure} without {part}"))
             log.info("step %s  %-17s with %s %.3g, without %.3g, better in %d of %d", moment,
