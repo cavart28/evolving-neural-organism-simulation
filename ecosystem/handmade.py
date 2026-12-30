@@ -76,7 +76,7 @@ def tune(pool, kind, rounds=6, start=64, children=40, keep=8):
 
 def main():
     begin = time.time()
-    with ProcessPoolExecutor(4) as pool:
+    with ProcessPoolExecutor() as pool:
         for kind in ("reflex", "memory", "two noses"):
             p, y = tune(pool, kind)
             log.info("%-10s food %.0f ± %.0f  p=%s  %.0f s", kind, y.mean(),

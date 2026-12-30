@@ -9,6 +9,7 @@ Run with: python3 -m ecosystem.implant   (about 60 minutes on 4 cores)
 import argparse
 import json
 import logging
+import os
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import replace
 from pathlib import Path
@@ -104,12 +105,13 @@ def main():
     p.add_argument("--evolve-steps", type=int, default=6000)
     p.add_argument("--steps", type=int, default=3000)
     p.add_argument("--worlds", type=int, default=2)
+    p.add_argument("--workers", type=int, default=os.cpu_count())
     a = p.parse_args()
     seeds, done = range(a.first_seed, a.first_seed + a.seeds), []
     tests = {c: TESTS[c] for c in a.conditions}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    with ProcessPoolExecutor(4) as pool:
+    with ProcessPoolExecutor(a.workers) as pool:
         list(pool.map(_evolve, [(c, s, a.evolve_steps) for s in seeds for c in tests]))
         log.info("Evolved the native populations")
         jobs = [(c, kind, s, a.evolve_steps, a.steps, 100 * s + w)

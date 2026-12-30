@@ -56,6 +56,22 @@ child genes of a neighbour. To test whether each of these matters:
     python -m ecosystem --out runs/exp rivalry --controls "full wiring" "fast neurons"
     python -m ecosystem --out runs/exp brains                        # cells with and without brain
 
+### Running experiments on your own computer
+Python 3.10 or newer and NumPy are enough. On a Mac:
+
+    git clone https://github.com/cavart28/evolving-neural-organism-simulation.git
+    cd evolving-neural-organism-simulation
+    git switch wiring                                                # the newest experiments
+    python3 -m venv .venv && source .venv/bin/activate
+    pip install -r requirements.txt
+    export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1                # one core per world
+    python3 -m ecosystem bench                                       # speed, in under a minute
+    caffeinate -i python3 -m ecosystem --out runs/exp17 brains --first-seed 261 --condition shells
+
+`caffeinate -i` keeps the Mac awake; leave the lid open and the charger connected. Experiments use every core;
+`--workers 6` leaves some free. The same seed gives the same life only on the same kind of computer: tiny
+rounding differences grow, so compare averages over seeds, not single runs.
+
 Single controls: `train --fixed-brains` or `train --condition "even food"`.
 
 ## Files

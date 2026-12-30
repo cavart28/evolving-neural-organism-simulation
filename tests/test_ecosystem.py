@@ -484,3 +484,18 @@ def test_shells_open_only_for_persistent_or_joint_work(rng):
         if gained.any():
             assert gained.tolist() == [15, 15, 0]           # the idle neighbour shares too
     assert steps[2, 1.0] < steps[1, 1.0] < 20 and steps[1, 0.2] == 60
+
+
+def test_berries_are_eaten_by_the_nearest_cell_in_reach(rng):
+    water = Water(CFG, np.random.default_rng(0))
+    for _ in range(20):
+        water.berry_alive[:] = True
+        pos, reach = rng.uniform(0, CFG.size, (150, 2)), 1.4
+        gap = (water.berry_pos[:, None] - pos[None] + CFG.size / 2) % CFG.size - CFG.size / 2
+        far = (gap**2).sum(2)
+        eaten = far.min(1) < reach**2
+        expected = np.zeros((150, 2))
+        np.add.at(expected, (far.argmin(1)[eaten], water.berry_kind[eaten]), 1)
+        assert (water.eat_berries(pos, reach) == expected).all() and expected.any()
+        assert (water.berry_alive == ~eaten).all()
+        water.berry_pos[:] = rng.uniform(0, CFG.size, water.berry_pos.shape)

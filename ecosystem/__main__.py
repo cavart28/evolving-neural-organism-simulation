@@ -3,7 +3,9 @@ import argparse
 import csv
 import json
 import logging
+import os
 import time
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -209,6 +211,27 @@ def view(args):
     log.info("Open %s in a browser (%.1f MB)", page, page.stat().st_size / 1e6)
 
 
+def _pace(seed: int) -> float:
+    """Steps per second of one busy world."""
+    world = World(EcoConfig(), seed)
+    for _ in range(100):
+        world.step()
+    begin = time.time()
+    for _ in range(300):
+        world.step()
+    return 300 / (time.time() - begin)
+
+
+def bench(args):
+    """How fast is this computer, with a world on every worker at the same time?"""
+    with ProcessPoolExecutor(args.workers) as pool:
+        each = list(pool.map(_pace, range(args.workers)))
+    total = sum(each)
+    log.info("%d worlds at once: %.0f steps/s each, %.0f in total", len(each), total / len(each), total)
+    log.info("8 lineages of 30,000 steps would take about %.0f minutes, plus tests",
+             np.ceil(8 / args.workers) * 30_000 / (total / len(each)) / 60)
+
+
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     p = argparse.ArgumentParser(prog="ecosystem", description=__doc__)
@@ -225,12 +248,12 @@ def main():
     t.set_defaults(run=train)
     e = sub.add_parser("evaluate", help="contests between brains from different moments")
     e.add_argument("--worlds", type=int, default=12)
-    e.add_argument("--workers", type=int, default=4)
+    e.add_argument("--workers", type=int, default=os.cpu_count())
     e.set_defaults(run=evaluate)
     c = sub.add_parser("compare", help="contests between lineages from several runs")
     c.add_argument("runs", nargs="+", help="run folders")
     c.add_argument("--worlds", type=int, default=3)
-    c.add_argument("--workers", type=int, default=4)
+    c.add_argument("--workers", type=int, default=os.cpu_count())
     c.set_defaults(run=compare)
     x = sub.add_parser("experiment", help="full world against controls, several seeds")
     x.add_argument("--conditions", nargs="+", choices=CONDITIONS, default=list(CONDITIONS))
@@ -238,7 +261,7 @@ def main():
     x.add_argument("--first-seed", type=int, default=1)
     x.add_argument("--steps", type=int, default=12_000)
     x.add_argument("--worlds", type=int, default=3)
-    x.add_argument("--workers", type=int, default=4)
+    x.add_argument("--workers", type=int, default=os.cpu_count())
     x.set_defaults(run=run_experiment)
     s = sub.add_parser("selection", help="do cells with an ability outcompete cells without?")
     s.add_argument("--condition", choices=CONDITIONS, default="everything")
@@ -248,14 +271,14 @@ def main():
     s.add_argument("--steps", type=int, default=12_000)
     s.add_argument("--test-steps", type=int, default=1500)
     s.add_argument("--worlds", type=int, default=6)
-    s.add_argument("--workers", type=int, default=4)
+    s.add_argument("--workers", type=int, default=os.cpu_count())
     s.set_defaults(run=run_selection)
     k = sub.add_parser("senses", help="which senses does evolution keep?")
     k.add_argument("--condition", choices=CONDITIONS, default="everything")
     k.add_argument("--seeds", type=int, default=8)
     k.add_argument("--first-seed", type=int, default=51)
     k.add_argument("--steps", type=int, default=12_000)
-    k.add_argument("--workers", type=int, default=4)
+    k.add_argument("--workers", type=int, default=os.cpu_count())
     k.set_defaults(run=run_senses)
     r = sub.add_parser("rivalry", help="lineages with a feature against lineages without it")
     r.add_argument("--controls", nargs="+", choices=CONDITIONS, required=True)
@@ -264,7 +287,7 @@ def main():
     r.add_argument("--steps", type=int, default=12_000)
     r.add_argument("--test-steps", type=int, default=1500)
     r.add_argument("--worlds", type=int, default=6)
-    r.add_argument("--workers", type=int, default=4)
+    r.add_argument("--workers", type=int, default=os.cpu_count())
     r.set_defaults(run=run_rivalry)
     b = sub.add_parser("brains", help="how much are brains worth, and does it grow with time?")
     b.add_argument("--condition", choices=CONDITIONS, default="everything")
@@ -272,8 +295,11 @@ def main():
     b.add_argument("--seeds", type=int, default=8)
     b.add_argument("--first-seed", type=int, default=221)
     b.add_argument("--worlds", type=int, default=12)
-    b.add_argument("--workers", type=int, default=4)
+    b.add_argument("--workers", type=int, default=os.cpu_count())
     b.set_defaults(run=run_brains)
+    n = sub.add_parser("bench", help="how fast is this computer?")
+    n.add_argument("--workers", type=int, default=os.cpu_count())
+    n.set_defaults(run=bench)
     sub.add_parser("report", help="summarise an experiment").set_defaults(run=run_report)
     v = sub.add_parser("view", help="build the HTML viewer")
     v.add_argument("--note", default="", help="a sentence about this run, shown at the top")
