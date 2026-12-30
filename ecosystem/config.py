@@ -125,6 +125,8 @@ class EcoConfig(Config):
     # Chemistry
     vent_rate: float = 1.0          # toxin molecules released per vent and step
     uptake: float = 0.10            # share of local molecules that pass through a cell per step
+    hunter_chemistry: float = 0.0   # share of the energy in molecules that hunters can use. At 1
+                                    # they evolve to live on toxin and hardly need prey
     enzyme_gain: float = 0.015      # chance per possible reaction of a new weak enzyme
     enzyme_sd: float = 0.08
     enzyme_cost: float = 0.012      # upkeep per unit of enzyme activity

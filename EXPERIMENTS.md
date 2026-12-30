@@ -363,3 +363,27 @@ Prediction 1 held for hunters, who just met the criterion, and failed for grazer
 with mixing, though not enough to count. A possible reason, not tested: hunters were few in the
 old world, and small populations gain most from combining the few good genes they have. Mixing can
 also break up combinations that work together, and grazers may have had more of those to lose.
+
+## A long run: brains grow, and hunters find a loophole
+`runs/long1`: the world with hunters that can live on their own, seed 1, 40,000 steps (about 420
+generations of grazers and 270 of hunters). One run, so these are observations, not tests.
+
+| Step | Grazers: food per cell | Neurons, grazers / hunters | Connections, grazers / hunters |
+|---|---|---|---|
+| 0 | 21 ± 2 | 3 / 3 | |
+| 10,000 | 89 ± 9 | 3.9 / 3.7 | 47 / 23 |
+| 20,000 | 128 ± 12 | 6.0 / 5.6 | 86 / 49 |
+| 40,000 | 144 ± 12 | 6.0 / 10.5 | 93 / 91 |
+
+- Food per cell comes from contests with equal bodies. Grazer brains kept improving, but more slowly.
+- For the first time brains grew clearly, although neurons and connections cost energy and are gained
+  and lost equally often. Whether the added neurons do anything was not tested.
+- Grazers also got better at staying alive: the final hunters kill 0.19 random grazers each, but only
+  0.07 final ones. Hunters improved early on (0.03 to 0.07) and then stood still.
+- Final grazers without learning found less food (97 against 144). In this run learning pays.
+
+Why did hunters stand still? They learnt to digest toxin, which was meant as food for grazers. Toxin
+gave them 7 % of their energy at step 10,000, 72 % at 20,000 and 78 % at the end. They no longer
+depended on prey. From now on hunters can still neutralise toxin, but gain no energy from it
+(`hunter_chemistry`). Round 14's selection test had already started in the world with the loophole.
+Its lineages are 12,000 steps old, when toxin mattered less.

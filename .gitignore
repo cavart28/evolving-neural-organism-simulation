@@ -54,3 +54,10 @@ runs/mixing1/*
 !runs/mixing1/evaluation.json
 !runs/mixing1/history.csv
 !runs/mixing1/config.json
+# Long run in which hunters learnt to live on toxin
+!runs/long1/
+runs/long1/*
+!runs/long1/genomes.npz
+!runs/long1/evaluation.json
+!runs/long1/history.csv
+!runs/long1/config.json

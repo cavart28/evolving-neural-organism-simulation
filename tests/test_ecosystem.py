@@ -332,3 +332,18 @@ def test_only_willing_cells_mix_with_near_neighbours(rng, gap, gene, cfg, mixed)
     w.genes.body[0, MIXING] = gene
     w._conceive(np.array([0]), w.ranges[0])
     assert w.tally["grazer_mixed"] == mixed
+
+
+def test_hunters_break_down_toxin_but_do_not_feed_on_it(rng):
+    gained = []
+    for use in (0.0, 1.0):
+        w = World(replace(CFG, hunter_chemistry=use), 0,
+                  [random_genomes(np.random.default_rng(s), 5, CFG, bool(s)) for s in (0, 1)],
+                  reproduce=False)
+        w.genes.enzymes[:] = 1
+        w.water.chem[7] = 1.0
+        w.step()
+        gained.append(w.energy[w.alive])
+    more = gained[1] - gained[0]
+    np.testing.assert_allclose(more[:5], 0, atol=1e-5)          # grazers: no difference
+    assert (more[5:] > 0).all()
