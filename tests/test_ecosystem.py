@@ -155,10 +155,11 @@ def test_nests_serve_the_family_only(rng):
 
 
 def test_scent_pulses_average_to_steady_scent(rng):
+    cfg = replace(CFG, pulse_period=240)
     from ecosystem.water import Water
-    water, pos = Water(CFG, rng), rng.uniform(0, CFG.size, (50, 2))
+    water, pos = Water(cfg, rng), rng.uniform(0, cfg.size, (50, 2))
     strength = []
-    for water.clock in range(CFG.pulse_period):
+    for water.clock in range(cfg.pulse_period):
         strength.append(water.smelling(pos))
     strength = np.array(strength)
     assert (strength == 0).any(0).all()             # every region goes quiet at times
@@ -364,10 +365,10 @@ def test_blooms_make_food_clumped_but_not_scarcer():
     assert alive == [400, 400] and near[1] > 4 * near[0], near
 
 
-def test_a_bite_hits_only_what_is_ahead(rng):
+def test_a_well_aimed_bite_is_stronger(rng):
     wounds = []
     for turn in (0.0, 0.3, 0.8, np.pi):
         w, _ = _duel(rng, 1, 0)
         w.angle[CFG.max_grazers] = turn
-        wounds.append(w._fight()[0][0] > 0)
-    assert wounds == [True, True, False, False]
+        wounds.append(w._fight()[0][0])
+    assert wounds[0] > wounds[1] > wounds[2] > 2 * wounds[3] == 0

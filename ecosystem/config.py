@@ -17,13 +17,14 @@ class EcoConfig(Config):
 
     # Food grows in small dense blooms that appear mostly in the light and vanish again. Between
     # them the water is empty, so a cell has to steer to find food.
-    n_blooms: int = 0               # 0 = spread evenly over all lit water, a control
+    n_blooms: int = 8               # 0 = spread evenly over all lit water, a control
     bloom_radius: float = 3.0
     bloom_life: float = 400.0       # mean steps until a bloom ends and another one begins
 
-    # Food and sugar give off scent in pulses: each region smells for a while, then goes
+    # Food and sugar can give off scent in pulses (off by default: it made senses less useful, and
+    # memory did not pay for it). Each region smells for a while, then goes
     # quiet although the food is still there. Finding it then takes memory.
-    pulse_period: int = 240         # steps from one pulse to the next; 0 = steady scent
+    pulse_period: int = 0           # steps from one pulse to the next; 0 = steady scent
     pulse_share: float = 0.3        # share of the time a region smells
 
     # Populations: grazers eat food, sugar and molecules; hunters eat grazers
@@ -97,7 +98,8 @@ class EcoConfig(Config):
     # Body
     move_cost: float = 0.10
     hunter_speed: float = 1.15      # hunters are bigger and swim faster for the same effort
-    strike_arc: float = 0.9         # a bite hits only prey ahead: cosine of the largest angle
+    strike_aim: float = 4.0         # a bite has full force straight ahead, and cos(angle) to this
+                                    # power beside it. 0 = equally strong up to 73 degrees
     bite_power: float = 6.0         # energy torn out per step at spike length 1
     digest: float = 0.85            # share of torn-out energy a hunter keeps
     corpse_energy: float = 20.0     # extra energy in the body of a killed grazer

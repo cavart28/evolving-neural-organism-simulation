@@ -45,7 +45,8 @@ Both can collect material and build structures. Results, including failures, are
 
 Cells also shelter in nests that only serve their family, call to each other, and can learn by
 taste, since two kinds of berries keep swapping between food and poison. Cold water drains
-energy, nests keep cells warm, and pain lingers and teaches. Food scent comes and goes. Senses,
+energy, nests keep cells warm, and pain lingers and teaches. Food grows in dense blooms
+that come and go, and a bite must be aimed. Senses,
 connections and the pace of neurons evolve and cost energy, and a dividing cell can give its
 child genes of a neighbour. To test whether each of these matters:
 
@@ -54,7 +55,7 @@ child genes of a neighbour. To test whether each of these matters:
     python -m ecosystem --out runs/exp senses                        # which senses are kept?
     python -m ecosystem --out runs/exp rivalry --controls "full wiring" "fast neurons"
 
-Single controls: `train --fixed-brains` or `train --condition "steady scent"`.
+Single controls: `train --fixed-brains` or `train --condition "even food"`.
 
 ## Files
 In `microbe/`: `config.py` every parameter · `brain.py` network and mutation · `environment.py` water, food,

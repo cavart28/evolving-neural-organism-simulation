@@ -316,8 +316,9 @@ class World:
             d, v, target = dist[pick], sign * gap[pick], other[near]
             facing = (v * np.stack([np.cos(self.angle[me]), np.sin(self.angle[me])], 1)).sum(1)
             spike = self.genes.body[me, SPIKE]
-            hit = (d < 2.8 + spike) & (facing > cfg.strike_arc * d)
-            force = (cfg.bite_power * np.maximum(self.motors[me, 2], 0) * spike
+            aim = np.clip(facing / np.maximum(d, 1e-6), 0, 1)
+            hit = (d < 2.8 + spike) & (aim > 0.3)
+            force = (cfg.bite_power * aim**cfg.strike_aim * np.maximum(self.motors[me, 2], 0) * spike
                      * (1 - 0.8 * self.genes.body[target, ARMOUR]) / (1 + cover[target])) * hit
             wound += np.bincount(target, force, len(wound)).astype(np.float32)
             killer[target[force > 0]] = me[force > 0]

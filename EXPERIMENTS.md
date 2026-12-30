@@ -455,3 +455,21 @@ outcome, so it needs a test on new lineages.
 Grazers barely gained from their brains in most of these worlds: food lies everywhere, and swimming
 straight finds it too. So food can now grow in small dense blooms (`n_blooms`), with the same total
 amount. First a comparison of 16 and 8 blooms, and of 8 blooms with steady scent, with even food.
+
+Result, seeds 205-208, all with the 26 degree bite:
+
+| Food | Food per grazer with / without brain, mean of four lineages | Brain better | Hunters added by the guard |
+|---|---|---|---|
+| even | 104 / 63 | 4 of 4 | 75-185 |
+| 16 blooms | 81 / 63 | 3 of 4 | 60-312 |
+| 8 blooms | 90 / 26 | 4 of 4 | 6-121 |
+| 8 blooms, steady scent | **188 / 40** | 4 of 4 | 50-257 |
+
+- Blooms with steady scent make grazers need their brains most. Both are now the default. Pulsing scent was
+  meant to reward memory, which never happened, and it makes smelling less useful.
+- The 26 degree bite failed on these new lineages. With even food, hunters with a brain were no better than
+  without in three of four, and all depended on the guard. The earlier choice was partly luck.
+- A probable reason is that the narrow bite was all or nothing: a hunter that aims a little better still
+  misses, so there is no small step that selection can reward. Now the force of a bite rises
+  gradually with aim: cos(angle) to the power 4. This is compared with power 8 and power 0 (easy bites),
+  and with more energy per kill (seeds 209-212).
