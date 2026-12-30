@@ -47,3 +47,10 @@ runs/exp*/*
 !runs/exp*/selection_*.json
 !runs/exp*/senses_*.json
 !runs/exp*/rivalry.json
+# Reference run of the newest world
+!runs/mixing1/
+runs/mixing1/*
+!runs/mixing1/genomes.npz
+!runs/mixing1/evaluation.json
+!runs/mixing1/history.csv
+!runs/mixing1/config.json
