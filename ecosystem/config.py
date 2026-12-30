@@ -90,6 +90,9 @@ class EcoConfig(Config):
     # Learning during life: a cell remembers how each kind of berry turned out, and senses the
     # scents weighted by that experience. The learning gene (0..1) is how much one taste counts.
     learning: bool = True           # False: nobody learns, for control experiments
+    keep_experience: bool = False   # True: when a cell splits, both halves keep what it has learnt and
+                                    # the state of its neurons, as real cells do. False: the child
+                                    # starts blank
 
     # Temperature: drifting warm springs in cold water, plus summers and winters
     n_warm: int = 4

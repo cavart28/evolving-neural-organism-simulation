@@ -705,3 +705,31 @@ Predictions, written down before the run:
 1. After 30,000 steps losing memory costs grazers at least 20 % of their food in at least four of eight lineages.
 2. The loss is larger after 30,000 steps than after 12,000.
 3. Hunters lose the sense they steer by, so at most two of eight lineages hunt after 30,000 steps.
+
+## Round 22: learning during life, with something to lose
+Earlier rounds found no benefit from learning. Two suspects: grazers live far too short to learn (46 steps on average
+in `runs/hunt1`), and a child started blank. Real cells do not: when a cell splits, both halves keep its inner state. With
+`keep_experience`, children keep what their mother learnt about berries and the state of her neurons.
+
+First a check without evolution: hand-wired grazers with two noses, 8 worlds of 600 steps, without division, hunters
+with random brains. Net food per grazer (bad berries subtracted):
+
+| Grazer | Default world | "Berry world" (a third of the food, twice the berries) |
+|---|---|---|
+| Ignores berries | 354 ± 7 | 157 ± 6 |
+| Follows every berry | 311 ± 13 | 161 ± 16 |
+| **Learns which kind is good** | **470 ± 20** | **348 ± 31** |
+| Is told which kind is good | 424 ± 16 | 356 ± 30 |
+
+So learning pays even in the default world, and much more in the berry world. It was there to be found, and evolution did
+not find it. What is needed is a learning gene, both berry noses or the learnt scent, and a connection from the
+learnt scent to the turn. These cells live longer than evolved ones, which meet evolved hunters.
+
+Then evolution, seeds 241-248 (`runs/exp16`): "berry world" and "berry world, kept experience". New measure: food with
+and without the learning gene, among equal bodies. Every contest starts blank, for both.
+
+Predictions, written down before the run:
+
+1. With kept experience, losing the learning gene costs grazers at least 15 % of their food in at least five of
+   eight lineages after 30,000 steps.
+2. The mean loss is larger with kept experience than without.

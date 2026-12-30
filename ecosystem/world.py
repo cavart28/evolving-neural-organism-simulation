@@ -167,6 +167,10 @@ class World:
                 self._place(slots, mutate(self.rng, self._conceive(parents, r), self.cfg),
                             self.pos[parents] + self.rng.normal(0, 1, (len(parents), 2)),
                             self.energy[parents], self.generation[parents] + 1)
+                if self.cfg.keep_experience:
+                    for a in (self.learned, self.hidden, self.before):
+                        a[slots] = a[parents]
+                    self.hidden[slots] *= self.genes.active[slots]
 
     def _kill(self, slots, cause):
         if not len(slots):

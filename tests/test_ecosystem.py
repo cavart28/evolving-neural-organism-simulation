@@ -439,3 +439,16 @@ def test_without_side_senses_no_sense_shows_the_way():
         assert "food level" in seen
         assert ("food left-right" in seen) == ("food change" in seen) == on
         assert on or not any(name.endswith(("left-right", "change")) for name in seen)
+
+
+def test_children_keep_experience_only_if_asked(rng):
+    for keep in (True, False):
+        w = World(replace(CFG, keep_experience=keep), 0)
+        w.energy[:] = 1
+        w.energy[0], w.learned[0], w.hidden[0, 0] = 1000, (1, -1), 0.5
+        before = w.next_id
+        w._divide()
+        child = np.flatnonzero(w.alive & (w.id >= before))
+        assert len(child) == 1
+        assert (w.learned[child[0]] == ((1, -1) if keep else (0, 0))).all()
+        assert (np.abs(w.hidden[child[0]]).sum() > 0) == (keep and bool(w.genes.active[child[0], 0]))
