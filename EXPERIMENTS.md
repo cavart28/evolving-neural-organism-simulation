@@ -920,6 +920,26 @@ Prediction 1 is right, just: exactly four of eight lineages lose at least 15 %. 
 three lineages have it at both moments, one gains it, none loses it. Prediction 2 needs the normal berry world with the
 same measure, which is running.
 
+Result of the normal "berry world" with the same measure (`runs/exp18`), and both worlds side by side:
+
+| Calm food lost without learning | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Normal bites, per lineage | -4 55 36 12 47 7 -6 0 % | -3 -4 0 -7 42 5 2 -3 % |
+| Weak bites, per lineage | 39 22 -7 -6 38 4 4 -7 % | 26 36 36 -4 30 -3 6 -7 % |
+| Normal bites, mean (± standard error) | 18 ± 9 % | 4 ± 6 % |
+| Weak bites, mean | 11 ± 7 % | 15 ± 7 % |
+| Lineages that lose at least 15 %, normal / weak | 3 / 3 | **1 / 4** |
+
+Prediction 2 is right: one lineage of eight. So both predictions came true. Hunters do not keep learning from arising
+(at 12,000 steps it is as common in both worlds), but with strong hunters two of three lineages lost it again, with weak
+hunters none of three. Strong hunters did not merely hide it in the test, because calm food is measured among hunters
+without brains. The numbers are small, though: 4 against 1 of 8 can be chance, and so can the difference of the means
+(15 ± 7 against 4 ± 6).
+
+Correction: seeds 241-248 do not give the same lineages as in round 22. The shells added three senses, which shifts all
+random numbers. This run is therefore an independent repetition of the control of round 22, not the same run
+measured again.
+
 ## Round 25: learning about everything
 Until now cells could learn one thing only, which berry is good, and that was built in. With `learn_everything`, any of
 15 smells and signals (food, toxin, rivals, own kind, light, structures, calls, berries, shells ...) gains or loses value
