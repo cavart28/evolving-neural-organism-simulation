@@ -473,3 +473,25 @@ Result, seeds 205-208, all with the 26 degree bite:
   misses, so there is no small step that selection can reward. Now the force of a bite rises
   gradually with aim: cos(angle) to the power 4. This is compared with power 8 and power 0 (easy bites),
   and with more energy per kill (seeds 209-212).
+
+Result (four lineages each, seeds 209-212, blooms with steady scent):
+
+| Bite | Energy of a kill | Kills per hunter with / without brain, per lineage | Hunters added by the guard |
+|---|---|---|---|
+| aim power 4 | 20 | 0.15/0.13, 0.11/0.13, 0.14/0.11, **0.45/0.12** | 0, 9, 8, 0 |
+| aim power 4 | 30 | **0.82/0.16**, 0.13/0.11, 0.13/0.16, 0.13/0.10 | 24, 125, 0, 85 |
+| aim power 8 | 30 | 0.08/0.10, **0.20/0.03**, 0.08/0.10, **0.31/0.06** | 16, 37, 155, 0 |
+| equally strong up to 73 degrees | 20 | 0.21/0.10, 0.24/0.22, 0.24/0.25, 0.27/0.25 | 0, 18, 45, 1 |
+
+Power 4 with 20 energy keeps hunters alive almost without help and is now the default. Grazers needed
+their brain in 15 of these 16 lineages. For hunters there are two kinds of lineages: some discover real
+hunting and kill several times as much as without a brain (bold), the others never do.
+
+## Round 15: do hunters discover hunting if they get more time?
+Eight new lineages (seeds 221-228) in the new default world, tested after 12,000 and 30,000 steps
+(`python -m ecosystem brains`, `runs/exp9`). A lineage counts as having discovered hunting if it kills at
+least twice as much with its brain as without. Predictions, written down before the run:
+
+1. Grazers find more food with their brain than without in all eight lineages, at both moments.
+2. More hunter lineages have discovered hunting after 30,000 steps than after 12,000, and at least
+   five of eight after 30,000.

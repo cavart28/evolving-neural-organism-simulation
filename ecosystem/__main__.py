@@ -12,7 +12,8 @@ import numpy as np
 from .arena import tournament
 from .chemistry import ENERGY, NAMES, TOXICITY
 from .config import EcoConfig
-from .experiment import CONDITIONS, experiment, report, rivalry, selection, senses, without
+from .experiment import (CONDITIONS, brain_worth, experiment, report, rivalry, selection, senses,
+                         without)
 from .genome import MOTORS, SENSORS, Genomes
 from .recorder import EcoClip
 from .world import ABILITIES, NATURAL, SPECIES, World
@@ -131,6 +132,16 @@ def run_rivalry(args):
 
     seeds = range(args.first_seed, args.first_seed + args.seeds)
     rivalry(args.controls, seeds, args.steps, args.worlds, args.test_steps, args.workers, save)
+
+
+def run_brains(args):
+    """Are cells better off with their brain than without it?"""
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / f"brains {args.condition}.json".replace(" ", "_")
+    seeds = range(args.first_seed, args.first_seed + args.seeds)
+    brain_worth(args.condition, seeds, args.moments, args.worlds, args.workers,
+                lambda runs: path.write_text(json.dumps(runs, indent=1)))
 
 
 def run_report(args):
@@ -255,6 +266,14 @@ def main():
     r.add_argument("--worlds", type=int, default=6)
     r.add_argument("--workers", type=int, default=4)
     r.set_defaults(run=run_rivalry)
+    b = sub.add_parser("brains", help="how much are brains worth, and does it grow with time?")
+    b.add_argument("--condition", choices=CONDITIONS, default="everything")
+    b.add_argument("--moments", type=int, nargs="+", default=[12_000, 30_000])
+    b.add_argument("--seeds", type=int, default=8)
+    b.add_argument("--first-seed", type=int, default=221)
+    b.add_argument("--worlds", type=int, default=12)
+    b.add_argument("--workers", type=int, default=4)
+    b.set_defaults(run=run_brains)
     sub.add_parser("report", help="summarise an experiment").set_defaults(run=run_report)
     v = sub.add_parser("view", help="build the HTML viewer")
     v.set_defaults(run=view)

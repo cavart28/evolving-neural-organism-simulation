@@ -258,3 +258,42 @@ def rivalry(controls, seeds, steps, n_worlds, test_steps, workers, save) -> dict
                          " ".join(f"{v:.2f}" for v in x))
             save(out)
     return out
+
+
+# ---- what are brains worth? -----------------------------------------------------------
+def _worth(job) -> dict:
+    """One lineage, tested at several moments: final cells against the same cells without neurons."""
+    condition, seed, moments, n_worlds = job
+    cfg = replace(EcoConfig(), **CONDITIONS[condition])
+    world, out = World(cfg, seed), {"seed": seed}
+    world_mean = lambda g, h: np.mean([contest((cfg, k, g, h, True, ((), ())))
+                                       for k in range(n_worlds)], 0)
+    for moment in moments:
+        rescued = 0
+        while world.t < moment:
+            world.step()
+            if world.t % 1000 == 0:
+                rescued += world.summary()["hunter_rescued"]
+        g, h = (world.genes[r[world.alive[r]]] for r in world.ranges)
+        whole = world_mean(g, h)
+        out[str(moment)] = {
+            "food": whole[0], "food without brain": world_mean(without(g, "brain"), h)[0],
+            "kills": whole[2], "kills without brain": world_mean(g, without(h, "brain"))[2],
+            "hunters rescued": rescued}
+    return out
+
+
+def brain_worth(condition, seeds, moments, n_worlds, workers, save) -> list:
+    """How much do brains matter, and does it grow with time?"""
+    done, jobs = [], [(condition, s, sorted(moments), n_worlds) for s in seeds]
+    with ProcessPoolExecutor(workers) as pool:
+        for f in as_completed([pool.submit(_worth, j) for j in jobs]):
+            done.append(f.result())
+            save(sorted(done, key=lambda r: r["seed"]))
+    for moment in map(str, sorted(moments)):
+        for measure in ("food", "kills"):
+            a, b = (np.array([r[moment][k] for r in done])
+                    for k in (measure, f"{measure} without brain"))
+            log.info("step %s  %-5s with brain %.3g, without %.3g, better in %d of %d", moment,
+                     measure, a.mean(), b.mean(), (a > b).sum(), len(a))
+    return done

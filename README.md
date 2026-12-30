@@ -54,6 +54,7 @@ child genes of a neighbour. To test whether each of these matters:
     python -m ecosystem --out runs/exp selection                     # abilities, within one world
     python -m ecosystem --out runs/exp senses                        # which senses are kept?
     python -m ecosystem --out runs/exp rivalry --controls "full wiring" "fast neurons"
+    python -m ecosystem --out runs/exp brains                        # cells with and without brain
 
 Single controls: `train --fixed-brains` or `train --condition "even food"`.
 
