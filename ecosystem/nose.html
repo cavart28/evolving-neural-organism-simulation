@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>One nose</title>
+<meta name="claude:search" content="Animated side-by-side replay of two kinds of simulated microbe searching for food with a single nose. One kind only reacts, the other remembers how it smelled a moment ago. Play, scrub, click a cell to follow it up close and see its smell now against its remembered smell. Deep petrol microscope look with glowing food scent. Also known as bacterial chemotaxis, run and tumble.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d3038;--deep:#092329;--ink:#eef6ee;--dim:#a9c6c1;--rule:#2a555c;--food:#c5e86c;--now:#c5e86c;--then:#ff9a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,2.6vw,40px) max(4vw,16px)}.band>*{max-width:1240px;margin-inline:auto}.deep{background:var(--deep)}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.05;font-weight:600;margin:0 0 8px}
+h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 8px}h3{font-size:20px;font-weight:600;margin:0}
+p{margin:0 0 14px;max-width:68ch;color:var(--dim)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,36px);align-items:start}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:8px}
+.head b{font-size:40px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}.head span{color:var(--dim);font-size:14px;display:block}.head div:last-child{text-align:right;flex:none}
+canvas{display:block;width:100%;border-radius:18px}.dish{aspect-ratio:1;cursor:pointer;background:#0f3a43}#trace{height:260px;border-radius:0}#near{aspect-ratio:4/3;background:#0f3a43}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer}button:hover,select:hover{border-color:var(--dim)}
+#play{background:var(--food);color:var(--deep);border-color:var(--food);font-weight:500;min-width:88px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+input[type=range]{flex:1 1 180px;accent-color:var(--food);height:44px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--dim);margin-top:10px}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.bar{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 5em;gap:12px;align-items:center;padding:7px 0}.bar u{display:block;height:20px;background:var(--dim);border-radius:0 4px 4px 0}.bar.on u{background:var(--food)}.bar b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 5em}.bar u{grid-row:2;grid-column:1/3}}
+</style></head><body>
+<header class="band" style="padding-bottom:0"><h1>A cell that remembers finds twice the food</h1>
+<p>Both dishes start as the same world, and every cell has only one nose. Reflex cells can only react to what they smell now. In the others, one slow neuron remembers how it smelled a moment ago, so they can tell whether they are getting closer. Nobody divides in this test, so numbers only fall.</p></header>
+<main><section class="band">
+<div class="two">
+<div><div class="head"><div><h3>Reflex only</h3><span id="left0"></span></div><div><b id="eat0">0</b><span>food per cell</span></div></div><canvas class="dish" id="dish0" role="img" aria-label="Replay of cells that only react to smell. Click a cell to follow it."></canvas></div>
+<div><div class="head"><div><h3>With memory</h3><span id="left1"></span></div><div><b id="eat1" style="color:var(--food)">0</b><span>food per cell</span></div></div><canvas class="dish" id="dish1" role="img" aria-label="Replay of cells that remember smell. Click a cell to follow it."></canvas></div>
+</div>
+<div class="row"><button id="play">Pause</button><input type="range" id="scrub" min="0" value="0" aria-label="Position in replay"><select id="rate" aria-label="Playback speed"><option value="0.4">Slow</option><option value="1" selected>Normal</option><option value="2.5">Fast</option></select></div>
+<div class="key"><span><i style="background:#57c98a"></i>Grazer, with its recent path</span><span><i style="background:#ff7a5c"></i>Hunter with a random brain</span><span><i style="background:#fffbe0"></i>Food</span><span><i style="background:#ffb347"></i>Berry</span><span><i style="background:#6f9e4a"></i>Smell of food</span></div>
+</section>
+<section class="band deep"><h2 id="who">Following one cell</h2><p id="now" aria-live="off">Click any cell above to follow it.</p>
+<div class="two"><canvas id="near" role="img" aria-label="Close-up of the selected cell"></canvas>
+<div><canvas id="trace" role="img" aria-label="Smell now and remembered smell of the selected cell over time"></canvas>
+<div class="key"><span><i style="background:var(--now)"></i>Smell now</span><span><i style="background:var(--then)"></i>Smell it remembers</span></div>
+<p style="margin-top:14px" id="how"></p></div></div></section>
+<section class="band"><h2>Food per cell in 32 new worlds</h2>
+<p>The settings of each kind were tuned by automatic search with the same number of attempts. They did not evolve. Whether evolution finds the remembering cell by itself is being tested now.</p>
+<div class="bar"><span>One nose, reflex only</span><u style="width:25.6%"></u><b>89 ±5</b></div>
+<div class="bar on"><span>One nose, with memory</span><u style="width:59.1%"></u><b>205 ±9</b></div>
+<div class="bar"><span>Two noses, reflex only</span><u style="width:100%"></u><b>347 ±4</b></div>
+<p style="margin-top:14px">Two noses compare left with right and point straight at food, so cells with two never needed a memory. Real bacteria are too small for that and compare with the past, like the cells with memory here. The replay shows a typical world. ± is the standard error.</p></section>
+</main>
+<script type="module">
+const $ = id => document.getElementById(id), TAU = Math.PI*2;
+async function download() {
+  const reader = (await fetch('data.json')).body.getReader(), parts = []; let n = 0;
+  for (let x; !(x = await reader.read()).done;) { parts.push(x.value); n += x.value.length; $('left0').textContent = `Loading, ${(n/1e6).toFixed(1)} MB`; }
+  return JSON.parse(await new Blob(parts).text());
+}
+async function unpack(s, T) {
+  const raw = Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  return new T(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+}
+const D = await download(), S = D.size, N = D.grazers+D.hunters, U = S/65535, A = TAU/65535;
+const runs = await Promise.all(['reflex','memory'].map(async k => { const r = D[k];
+  return {eaten:r.eaten, pose:await unpack(r.pose,Uint16Array), alive:await unpack(r.alive,Uint8Array), mind:await unpack(r.mind,Int8Array), food:await unpack(r.food,Uint16Array), smell:await unpack(r.smell,Uint8Array), images:[]}; }));
+const frames = runs[0].eaten.length, dots = runs[0].food.length/2/Math.floor(frames*D.every/D.foodEvery), trail = 45;
+const wrap = d => d-S*Math.round(d/S);
+let time = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0, wave = 0, sel = {run:1, id:0};
+{ // start with the remembering cell that lives longest and smells most
+  let best = -1; for (let i=0; i<D.grazers; i++) { let s = 0; for (let f=0; f<frames; f++) { const j = f*N+i; if (runs[1].alive[j]) s += 100+Math.min(60,runs[1].mind[j*3]); } if (s>best) { best = s; sel.id = i; } }
+}
+const alive = (r,f,i) => r.alive[f*N+i];
+function pose(r, i, t) {
+  const f = Math.min(frames-1,Math.floor(t)), h = Math.min(frames-1,f+1), q = t-f, p = (f*N+i)*3, n = (h*N+i)*3, P = r.pose;
+  if (!alive(r,h,i)) return [P[p]*U,P[p+1]*U,P[p+2]*A];
+  const da = (P[n+2]-P[p+2])*A;
+  return [P[p]*U+wrap((P[n]-P[p])*U)*q, P[p+1]*U+wrap((P[n+1]-P[p+1])*U)*q, P[p+2]*A+(da-TAU*Math.round(da/TAU))*q];
+}
+function scent(r, f) {
+  const n = D.grid, k = Math.min(r.smell.length/n/n-1,Math.max(0,Math.floor(f*D.every/D.smellEvery)));
+  if (r.images[k]) return r.images[k];
+  const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(n,n);
+  for (let i=0; i<n*n; i++) { const s = r.smell[k*n*n+i]/255; im.data.set([15+130*s,58+130*s,67+5*s,255],i*4); }
+  x.putImageData(im,0,0); return r.images[k] = c;
+}
+function cell(g, x, y, a, hunter, turn, scale) {
+  const h = hunter ? 12 : 150; g.save(); g.translate(x,y); g.rotate(a); g.scale(scale,scale);
+  g.beginPath(); g.moveTo(-1.5,0); for (let s=1; s<=8; s++) g.lineTo(-1.5-s*.42,Math.sin(wave*9-s*.9)*.08*s-turn*s*s*.018);
+  g.strokeStyle = `hsl(${h} 70% 82%)`; g.lineWidth = .22; g.stroke();
+  if (hunter) { g.beginPath(); g.moveTo(1.3,.42); g.lineTo(2.7,0); g.lineTo(1.3,-.42); g.fillStyle = '#d9e4dc'; g.fill(); }
+  g.beginPath(); g.ellipse(0,0,1.75,1.12,0,0,TAU); g.fillStyle = `hsl(${h} ${hunter?85:52}% 56%)`; g.fill(); g.strokeStyle = `hsl(${h} 70% 88%)`; g.lineWidth = .2; g.stroke(); g.restore();
+}
+function draw(canvas, r, run, cam, aspect) {
+  const g = canvas.getContext('2d'), W = canvas.width, H = canvas.height, k = W/cam.view, f = Math.floor(time), Rx = cam.view/2+5, Ry = Rx*aspect+3, big = cam.view<S;
+  const at = (x,y) => [cam.x+wrap(x-cam.x),cam.y+wrap(y-cam.y)], seen = (x,y) => Math.abs(x-cam.x)<Rx && Math.abs(y-cam.y)<Ry;
+  g.setTransform(k,0,0,-k,W/2-cam.x*k,H/2+cam.y*k); g.imageSmoothingQuality = 'high'; const im = scent(r,f), h = S/D.grid/2;
+  for (const dx of [-S,0,S]) for (const dy of [-S,0,S]) if (Math.abs(dx+S/2-cam.x)<S/2+Rx && Math.abs(dy+S/2-cam.y)<S/2+Ry) g.drawImage(im,dx-h,dy-h,S+.05,S+.05);
+  const q = Math.min(r.food.length/2/dots-1,Math.max(0,Math.floor((f+1)*D.every/D.foodEvery)-1))*dots, F = r.food;
+  for (const [from,to,color,size] of [[0,D.ordinary,'#fffbe0',.5],[D.ordinary,dots,'#ffb347',.6]]) {
+    g.beginPath(); for (let i=from; i<to; i++) { const p = (q+i)*2; if (F[p]===65535 && F[p+1]===65535) continue; const [x,y] = at(F[p]*U,F[p+1]*U); if (seen(x,y)) { g.moveTo(x+size,y); g.arc(x,y,size,0,TAU); } }
+    g.fillStyle = color; g.fill();
+  }
+  g.lineCap = 'round';
+  for (let i=0; i<D.grazers; i++) if (alive(r,f,i)) {        // paths
+    const mine = run===sel.run && i===sel.id; let [x,y] = at(...pose(r,i,time)); if (!seen(x,y) && !mine) continue;
+    g.beginPath(); g.moveTo(x,y);
+    for (let j=f; j>Math.max(0,f-trail); j--) { const p = (j*N+i)*3; x += wrap(r.pose[p]*U-x); y += wrap(r.pose[p+1]*U-y); g.lineTo(x,y); }
+    g.strokeStyle = mine ? 'rgba(255,255,255,.95)' : 'rgba(160,235,195,.5)'; g.lineWidth = mine ? (big?.3:.7) : (big?.2:.4); g.stroke();
+  }
+  for (let i=0; i<N; i++) if (alive(r,f,i)) {
+    const [x0,y0,a] = pose(r,i,time), [x,y] = at(x0,y0); if (!seen(x,y)) continue;
+    cell(g,x,y,a,i>=D.grazers,r.mind[(f*N+i)*3+2]/127,big?1:1.35);
+    if (run===sel.run && i===sel.id && !big) { g.beginPath(); g.arc(x,y,5,0,TAU); g.strokeStyle = '#fff'; g.lineWidth = .7; g.stroke(); }
+  }
+}
+function trace() {
+  const c = $('trace'), g = c.getContext('2d'), W = c.clientWidth, H = c.clientHeight, k = c.width/W, r = runs[sel.run], f = Math.floor(time), span = 90, from = Math.max(0,f-span);
+  const X = j => W-90-(f-j)*(W-100)/span, Y = v => H-14-(H-40)*Math.max(0,v)/127; g.setTransform(k,0,0,k,0,0); g.clearRect(0,0,W,H);
+  g.strokeStyle = '#2a555c'; g.lineWidth = 1; g.beginPath(); g.moveTo(0,H-14); g.lineTo(W-90,H-14); g.stroke();
+  const ys = []; for (const [m,color] of [[1,'#ff9a7a'],[0,'#c5e86c']]) {
+    if (m && !sel.run) continue;
+    g.beginPath(); for (let j=from; j<=f; j++) if (alive(r,j,sel.id)) g.lineTo(X(j),Y(r.mind[(j*N+sel.id)*3+m]));
+    g.strokeStyle = color; g.lineWidth = 2.5; g.lineJoin = 'round'; g.stroke();
+    ys.push([Y(r.mind[(f*N+sel.id)*3+m]),color,m?'before':'now']);
+  }
+  if (ys.length>1 && Math.abs(ys[0][0]-ys[1][0])<18) { const s = ys[0][0]>=ys[1][0] ? 1 : -1, mid = Math.min(H-24,Math.max(20,(ys[0][0]+ys[1][0])/2)); ys[0].push(mid+9*s); ys[1].push(mid-9*s); }
+  g.font = '15px Outfit,system-ui,sans-serif'; g.textBaseline = 'middle'; for (const [y,color,name,at] of ys) { g.beginPath(); g.arc(X(f),y,5,0,TAU); g.fillStyle = color; g.fill(); g.fillText(name,X(f)+12,at??y); }
+}
+function pickOther() { const f = Math.floor(time); for (let i=0; i<D.grazers; i++) if (alive(runs[sel.run],f,i) && alive(runs[sel.run],Math.min(frames-1,f+60),i)) { sel.id = i; return; } for (let i=0; i<D.grazers; i++) if (alive(runs[sel.run],f,i)) { sel.id = i; return; } }
+let said = 0;
+function panel(now) {
+  if (now-said<200) return; said = now; const f = Math.floor(time);
+  runs.forEach((r,k) => { let n = 0; for (let i=0; i<D.grazers; i++) n += alive(r,f,i); $('left'+k).textContent = `${n} of ${D.grazers} alive`; $('eat'+k).textContent = Math.round(r.eaten[f]); });
+  const m = (f*N+sel.id)*3, M = runs[sel.run].mind, d = (M[m]-M[m+1])/127*3;
+  $('who').textContent = sel.run ? 'Following a cell with memory' : 'Following a reflex cell';
+  $('now').textContent = !sel.run ? 'It has no memory, so it cannot tell whether it is getting closer.' : Math.max(M[m],M[m+1])<6 ? 'It smells almost nothing and swims on.' : d>.15 ? 'It smells better than before: swim on almost straight.' : d<-.15 ? 'It smells worse than before: turn hard.' : 'It smells about the same as before.';
+  $('how').textContent = sel.run ? 'While the green line is above the orange one, food is getting closer and the cell keeps its course. When green drops below orange, it has gone past and curls back.' : 'Only one line here: this cell reacts to the smell of this moment and nothing else.';
+}
+function resize() { const r = Math.min(devicePixelRatio||1,2); for (const id of ['dish0','dish1','near','trace']) { const c = $(id); c.width = Math.round(c.clientWidth*r); c.height = Math.round(c.clientHeight*r); } }
+const ro = new ResizeObserver(resize); for (const id of ['dish0','dish1','near','trace']) ro.observe($(id)); resize();
+function frame(now) {
+  const dt = Math.min(.1,(now-last)/1000); last = now;
+  if (playing) { time += dt*12*+$('rate').value; wave += dt; if (time>=frames-1) time = 0; $('scrub').value = Math.floor(time); }
+  if (!alive(runs[sel.run],Math.floor(time),sel.id)) pickOther();
+  runs.forEach((r,k) => draw($('dish'+k),r,k,{x:S/2,y:S/2,view:S},1));
+  const [x,y] = pose(runs[sel.run],sel.id,time); draw($('near'),runs[sel.run],sel.run,{x,y,view:52},.75);
+  trace(); panel(now); requestAnimationFrame(frame);
+}
+$('scrub').max = frames-2;
+$('scrub').oninput = e => { time = +e.target.value; playing = false; $('play').textContent = 'Play'; said = 0; };
+$('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; };
+runs.forEach((r,k) => $('dish'+k).onclick = e => {
+  const b = e.currentTarget.getBoundingClientRect(), x = (e.clientX-b.left)/b.width*S, y = (1-(e.clientY-b.top)/b.height)*S, f = Math.floor(time); let best = 12;
+  for (let i=0; i<D.grazers; i++) if (alive(r,f,i)) { const [u,v] = pose(r,i,time), d = Math.hypot(wrap(u-x),wrap(v-y)); if (d<best) { best = d; sel = {run:k,id:i}; said = 0; } }
+});
+if (!playing) $('play').textContent = 'Play';
+requestAnimationFrame(frame);
+</script></body></html>
