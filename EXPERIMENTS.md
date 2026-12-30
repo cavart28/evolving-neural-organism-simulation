@@ -804,8 +804,38 @@ Result of "berry world, kept experience" (`runs/exp16`):
 
 For the first time learning evolved by itself: after 12,000 steps grazers of three lineages lose 21 to 37 % of their food
 without it. But it does not last. After 30,000 steps no lineage loses 15 %, so prediction 1 is wrong, and grazers find less
-food in general. Why is open. Hunting did not become more common, so better hunters alone do not explain it. The control
-"berry world" is measured after 21,000 steps too, with the same seeds and the same simulation code.
+food in general. Why is open. Hunting did not become more common, so better hunters alone do not explain it.
+
+Result of the control "berry world", where children start blank (same seeds; the only change to the code is a faster
+search for berries that gives identical results, branch `berry-control`):
+
+| Mean of eight lineages | 12,000 steps | 21,000 steps | 30,000 steps |
+|---|---|---|---|
+| Food with brain / without brain | 103 / 43 | 96 / 36 | 86 / 35 |
+| Food without the learning gene | 93, worse in 4 of 8 | 84, worse in 4 of 8 | 78, worse in 3 of 8 |
+| Food lost without learning, per lineage | 5 -27 45 -6 19 0 -3 1 % | 0 -5 46 2 0 0 0 -1 % | 0 19 37 0 -5 0 -4 0 % |
+| Lineages that hunt | 5 of 8 | 6 of 8 | 6 of 8 |
+
+| Mean loss without learning (± standard error) | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Children keep what the mother learnt | 15 ± 5 % | 1 ± 2 % |
+| Children start blank | 4 ± 7 % | 6 ± 5 % |
+
+Prediction 2 is wrong at the end of the run. At 12,000 steps the difference has the predicted sign, but it is no larger
+than chance could make it. So kept experience is not what learning needs: lineage 243 kept its learning through all
+three measurements (45, 46 and 37 %) with children that start blank.
+
+A lead, found by looking at the data afterwards and therefore not a result: learning is found where hunters are weak.
+Both conditions together, at 12,000 and 30,000 steps (each lineage counts twice):
+
+| Kills per hunter | Measurements | Mean loss without learning | Loss of at least 15 % |
+|---|---|---|---|
+| below 0.35 | 12 | 15 % | 5 |
+| 0.35 to 0.7 | 8 | 6 % | 2 |
+| above 0.7 | 12 | -1 % | 0 |
+
+A possible reason: what a grazer learns pays only if she lives long enough to use it. The reverse is possible too, or a
+third cause. It has to be tested by setting the strength of the hunters, not by watching it.
 
 ## Round 23: food that must be worked for
 Until now food was swallowed by touching it, so there was nothing clever to do with it. In the world "shells", less than
