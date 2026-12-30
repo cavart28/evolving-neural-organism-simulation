@@ -679,3 +679,29 @@ Result (`runs/exp14`), kills with brain / without brain / without memory, mean o
 Brains matter a lot (hunters 7 times the kills, grazers 5 to 8 times the food), but what they do is react to what they
 sense now. `stillness_hides` stays off. The job was stopped by its time limit after 15 of 16 lineages; seed 238 of the
 hiding world was run on its own afterwards.
+
+## Round 21: one nose. Will memory evolve where it is known to pay?
+Left-right senses and the "change" senses point to food at once, so no brain here ever needed to remember. Real
+bacteria are too small to compare left with right: they compare the smell now with the smell a moment ago. With
+`side_senses=False` all left-right and change senses are silent.
+
+First a check without evolution (`python3 -m ecosystem.handmade`). Three simple grazers that smell only food were tuned
+by random search with equal effort and then tested in 32 new worlds:
+
+| Grazer | Food |
+|---|---|
+| One nose, reflexes only | 89 ± 5 |
+| One nose, one slow neuron | **205 ± 9** |
+| Two noses, reflexes (default world) | 347 ± 4 |
+
+The slow neuron renews 12 % of its activity per step. The turn is driven by 1.2 x smell now - 1.8 x smell remembered: the
+temporal comparison of real bacteria. So here memory is worth a factor of 2.3, and evolution has something to find.
+
+Then evolution: eight lineages without side senses (`runs/exp15`, seeds 231-238, control: the default world of round 20
+with the same seeds, where losing memory costs grazers nothing).
+
+Predictions, written down before the run:
+
+1. After 30,000 steps losing memory costs grazers at least 20 % of their food in at least four of eight lineages.
+2. The loss is larger after 30,000 steps than after 12,000.
+3. Hunters lose the sense they steer by, so at most two of eight lineages hunt after 30,000 steps.
