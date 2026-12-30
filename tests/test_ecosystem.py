@@ -351,7 +351,7 @@ def test_hunters_break_down_toxin_but_do_not_feed_on_it(rng):
 
 
 def test_blooms_make_food_clumped_but_not_scarcer():
-    alive, crowding = [], []
+    alive, near = [], []       # near: other food within 3 units of each particle
     for n in (0, 8):
         cfg = replace(CFG, n_blooms=n, food_decay=0.0)
         w = Water(cfg, np.random.default_rng(0))
@@ -359,8 +359,9 @@ def test_blooms_make_food_clumped_but_not_scarcer():
         w._grow(400)
         spots = w.food_pos[w.food_alive]
         alive.append(len(spots))
-        crowding.append(np.bincount(w.tiles(spots), minlength=cfg.grid**2).max())
-    assert alive == [400, 400] and crowding[1] > 3 * crowding[0]
+        gap = (spots[:, None] - spots[None] + cfg.size / 2) % cfg.size - cfg.size / 2
+        near.append(((gap**2).sum(2) < 9).sum() / 400 - 1)
+    assert alive == [400, 400] and near[1] > 4 * near[0], near
 
 
 def test_a_bite_hits_only_what_is_ahead(rng):
