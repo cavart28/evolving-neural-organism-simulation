@@ -737,6 +737,34 @@ Predictions, written down before the run:
 If 1 and 2 hold, the world rewards clever cells and the search is what fails: mutations arrive one at a time, and a slow
 neuron, a learning gene or a sense alone gives nothing.
 
+Result, share of the grazers that descend from implanted cells after 3,000 steps (0.10 at the start):
+
+| World | Brain | Mean | Per lineage |
+|---|---|---|---|
+| One nose | reflex | 0.05 | 0.00 0.00 0.21 0.00 |
+| One nose | memory | 0.10 | 0.00 0.00 0.38 0.00 |
+| Berry world | ignores berries | 0.00 | 0.00 0.00 0.00 0.00 |
+| Berry world | **learns berries** | **0.45** | 0.00 0.38 1.00 0.43 |
+| Berry world, kept experience | ignores berries | 0.03 | 0.00 0.00 0.00 0.14 |
+| Berry world, kept experience | **learns berries** | **0.44** | 0.47 0.67 0.33 0.31 |
+
+1. Wrong: the remembering brain spreads at first (0.22 after 500 steps), then disappears in three of four lineages.
+2. Right: the learner beats the cell that ignores berries in three of four lineages, and in all four with kept experience.
+3. Wrong: kept experience makes no difference to the learner (0.44 and 0.45).
+
+So the two failures have different causes. **Learning pays in the living berry world**; if evolution misses it there, the search is
+the problem. **Memory with one nose does not pay in the living world**, although it wins the contest. Counting deaths over 600 steps (four
+lineages, per 1,000 cell steps) suggests why:
+
+| | Starved | Burned by light | All deaths |
+|---|---|---|---|
+| Natives | 2.3 | 1.5 | 5.8 |
+| Remembering cells | 1.4 | **2.5** | 5.6 |
+
+Food grows in the light. Cells that find it well stay there and burn, which eats up what they gain. The contest counts food
+only, so it overrated them. A hand test must therefore ask for survival in a living population, not only for food. This
+is a count from four lineages without error bars: a lead, not a proof.
+
 ## Round 22: learning during life, with something to lose
 Earlier rounds found no benefit from learning. Two suspects: grazers live far too short to learn (46 steps on average
 in `runs/hunt1`), and a child started blank. Real cells do not: when a cell splits, both halves keep its inner state. With
