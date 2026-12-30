@@ -27,8 +27,8 @@ class EcoConfig(Config):
     start_hunters: int = 80
     min_grazers: int = 30       # below these the extinction guard adds cells
     min_hunters: int = 10
-    hunter_start_energy: float = 40.0
-    hunter_divide_energy: float = 60.0
+    hunter_start_energy: float = 30.0
+    hunter_divide_energy: float = 45.0
     hunter_base_cost: float = 0.07
 
     # Brain: the number of neurons evolves. Gain and loss are equally likely mutations.
@@ -93,7 +93,7 @@ class EcoConfig(Config):
     hunter_speed: float = 1.15      # hunters are bigger and swim faster for the same effort
     bite_power: float = 6.0         # energy torn out per step at spike length 1
     digest: float = 0.85            # share of torn-out energy a hunter keeps
-    corpse_energy: float = 12.0     # extra energy in the body of a killed grazer
+    corpse_energy: float = 20.0     # extra energy in the body of a killed grazer
     strike_cost: float = 0.02       # effort of striking, times spike length
     spike_cost: float = 0.02        # upkeep per unit of spike length
     armour_cost: float = 0.06

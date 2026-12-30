@@ -329,3 +329,25 @@ Predictions, written down before the run:
 2. In the selection test, mixing itself is neutral: 1,500 steps are too short for its benefit.
 3. Hearing calls still helps grazers, and food senses still harm hunters, with smaller errors.
 4. Memory, learning and pain still show no clear benefit.
+
+### The world changes: hunters that can live on their own
+In about one lineage in five, hunters sat at the minimum of 10 and were kept alive by the extinction
+guard. So few cells evolve by luck, which weakens every test of hunters so far. Settings were
+compared by survival only, not by any result about brains (6,000 steps; the last 4,000 count):
+
+| Setting | Seeds | Hunters, mean per seed | Hunters added by the guard |
+|---|---|---|---|
+| before | 1-3 | 14, 36, 94 | 92, 7, 0 |
+| before | 4-7 | 16, 90, 13, 16 | 32, 0, 74, 30 |
+| a kill gives 20 energy instead of 12 | 1-3 | 80, 138, 53 | 11, 0, 15 |
+| the same | 4-7 | 84, 98, 28, 87 | 0, 0, 12, 0 |
+| a kill gives 30 | 4-7 | 88, 60, 127, 63 | 3, 3, 0, 0 |
+| a kill gives 20, division at 45 instead of 60 | 4-7 | 88, 97, 145, 100 | 0, 0, 0, 0 |
+
+The last setting is used from now on. It also gives hunters about 1.6 times as many generations.
+
+Change of plan, made before any selection result of round 14: the rivalry of round 14 runs in the old
+world, but its selection test moves to the new one, with eight new lineages (seeds 101-108). The
+predictions stay the same. The groups "all senses" and "danger senses" are added, to see
+whether hunters need their senses once they are numerous enough for selection to work.
+Added prediction: blind hunters now lose clearly.
