@@ -877,6 +877,23 @@ Result of the implant test (`runs/exp17/implant.json`; 10 % of the evolved graze
 Prediction 1 is right, in four of four lineages. Opening shells is worth it in a living population with evolved hunters,
 not only in a contest for food. In lineage 252 the openers replaced nearly all other grazers.
 
+Result of evolution (`runs/exp17/brains_shells.json`):
+
+| Mean of eight lineages | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Food with brain / without brain | 141 / 35 | 187 / 38 |
+| Food from shells with brain / without brain | 7.4 / 1.4 | 14.4 / 1.3 |
+| Share of food from shells, per lineage (seeds 261-268) | 0 8 1 25 3 0 10 1 % | 0 18 0 14 2 0 1 23 % |
+| Lineages that hunt | 1 of 8 | 1 of 8 |
+
+Prediction 2 is wrong: one lineage, not five, gets a fifth of its food from shells. Three lineages (262, 264 and 268) get
+14 to 23 % that way, and there the brain does it: the same cells without brain get only 3 to 13 % as much out of shells.
+The other five lineages get 2 % of their food from shells or less. So evolution can find the skill, but mostly does not within 30,000
+steps, although it spread at once when implanted. Lineage 267 had it (10 %) and lost most of it.
+
+Prediction 3 is wrong too: hunting is rarer than in the default world of round 20 (6 of 8), not more common. Different
+seeds, and why is open.
+
 ## Round 24: do hunters keep grazers from learning?
 Follows from round 22. The strength of the hunters is now set instead of observed: "berry world, weak bites" is the berry
 world with a third of the bite force (`bite_power` 2 instead of 6). Same seeds 241-248, children start blank, compared
