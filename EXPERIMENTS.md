@@ -905,3 +905,17 @@ Predictions, written down before the run:
 1. With weak bites, losing the learning gene costs at least 15 % of the calm food in at least four of eight lineages
    after 30,000 steps.
 2. In the normal berry world this holds for at most two of eight.
+
+Result of "berry world, weak bites" (`runs/exp18`):
+
+| Mean of eight lineages | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Kills per hunter | 0.17 | 0.18 |
+| Food with / without the learning gene | 104 / 96 | 152 / 114, worse without in 8 of 8 |
+| Calm food with / without the learning gene | 112 / 96 | 156 / 123 |
+| Calm food lost without learning, per lineage (seeds 241-248) | 39 22 -7 -6 38 4 4 -7 % | **26 36 36 -4 30 -3 6 -7 %** |
+| Mean loss of calm food (± standard error) | 11 ± 7 % | 15 ± 7 % |
+
+Prediction 1 is right, just: exactly four of eight lineages lose at least 15 %. In the mean, learning does not fade here:
+three lineages have it at both moments, one gains it, none loses it. Prediction 2 needs the normal berry world with the
+same measure, which is running.
