@@ -919,3 +919,31 @@ Result of "berry world, weak bites" (`runs/exp18`):
 Prediction 1 is right, just: exactly four of eight lineages lose at least 15 %. In the mean, learning does not fade here:
 three lineages have it at both moments, one gains it, none loses it. Prediction 2 needs the normal berry world with the
 same measure, which is running.
+
+## Round 25: learning about everything
+Until now cells could learn one thing only, which berry is good, and that was built in. With `learn_everything`, any of
+15 smells and signals (food, toxin, rivals, own kind, light, structures, calls, berries, shells ...) gains or loses value
+when it stands out while the cell feeds or gets hurt. Only surprise teaches: what the other smells already predict adds
+nothing, and what is always there is not noticed (the rule of Rescorla and Wagner, known from conditioning in
+animals). The learnt scent is the sum of all smells by their value; what to do with it is up to the evolved brain.
+
+Check without evolution, hand-wired grazers, 8 worlds of 600 steps, net food per grazer:
+
+| Grazer | Default world | Berry world |
+|---|---|---|
+| Born blank, cannot learn | 64 ± 7 | 50 ± 7 |
+| **Born blank, learns the value of everything** | **278 ± 18** | **177 ± 21** |
+| Born knowing food | 349 ± 7 | 149 ± 7 |
+| Born knowing food, learns the value of everything | 393 ± 11 | 213 ± 16 |
+| Born knowing food, learns berries only (built in) | 416 ± 19 | 359 ± 30 |
+
+A cell that knows nothing at birth finds out during its life what food is. General learning is weaker than the built-in
+kind for berries, because it also draws wrong conclusions: the smell of the own kind gets a high value, since cells gather
+where food is, and bad berries among good food are not shunned.
+
+Predictions, written down before the runs:
+
+1. Implant test in the world "learns everything" (`runs/exp19`): cells that know food and learn end above cells that
+   only know it, in at least three of four lineages. Cells born blank die out, because their short lives leave no time.
+2. Evolution, seeds 271-278, "learns everything": after 30,000 steps losing the learning gene costs at least 15 % of the
+   calm food in at least three of eight lineages. (In the default world, built-in learning never got there.)

@@ -19,6 +19,7 @@ SPECIES = ["grazer", "hunter"]
 ABILITIES = ["nothing", "memory", "learning", "hearing calls", "calling", "building", "pain", "mixing",
              "perfect knowledge"]
 NATURAL = ABILITIES[:-1]       # the last one exists only as a test
+N_SMELLS = 15                   # food .. shell, in the order of World._sense
 CALLS = [k for k, name in enumerate(SENSORS) if "call" in name]
 
 
@@ -73,6 +74,9 @@ class World:
         self.load = np.zeros(n, np.float32)             # building material carried
         self.hidden = np.zeros((n, cfg.max_neurons), np.float32)
         self.learned = np.zeros((n, 2), np.float32)     # -1..1: experience with each berry
+        self.value = np.zeros((n, N_SMELLS), np.float32)    # -1..1: what each smell stands for
+        self.smelled = np.zeros((n, N_SMELLS), np.float32)  # smells of this step and, slowly
+        self.usual = np.zeros((n, N_SMELLS), np.float32)    # following, those the cell is used to
         self.sensors = np.zeros((n, N_IN), np.float32)
         self.motors = np.zeros((n, N_OUT), np.float32)
         self.before = np.zeros((n, 2), np.float32)      # last food and rival scent levels
@@ -93,7 +97,7 @@ class World:
         self.generation[slots] = generation
         self.angle[slots] = self.rng.uniform(-np.pi, np.pi, n)
         for a in (self.age, self.kills, self.hidden, self.motors, self.pain, self.before,
-                  self.learned, self.stir):
+                  self.learned, self.stir, self.value, self.smelled, self.usual):
             a[slots] = 0
 
     def _drop_load(self, slots):
@@ -168,7 +172,7 @@ class World:
                             self.pos[parents] + self.rng.normal(0, 1, (len(parents), 2)),
                             self.energy[parents], self.generation[parents] + 1)
                 if self.cfg.keep_experience:
-                    for a in (self.learned, self.hidden, self.before):
+                    for a in (self.learned, self.hidden, self.before, self.value, self.usual):
                         a[slots] = a[parents]
                     self.hidden[slots] *= self.genes.active[slots]
 
@@ -242,6 +246,13 @@ class World:
         level = (smell[:, :n] + smell[:, n:]) / 2
         side = 4 * (smell[:, :n] - smell[:, n:])
         now, learnt = level[[0, 4]].T, self.learned[i].T
+        if self.cfg.learn_everything:
+            smells, fresh = level.T, (self.age[i] == 0) & ~self.usual[i].any(1)
+            self.usual[i[fresh]] = smells[fresh]
+            self.smelled[i] = smells
+            scent = (self.value[i].T * level).sum(0), (self.value[i].T * side).sum(0)
+        else:
+            scent = [learnt[0] * x[12] + learnt[1] * x[13] for x in (level, side)]
         change = 10 * (now - self.before[i]) * (self.age[i] > 0)[:, None]
         self.before[i] = now
         spin = 40 * water.sample(water.spin[None], self.pos[i])[0]
@@ -254,8 +265,7 @@ class World:
                       2 * self.load[i] / self.cfg.carry_max,
                       level[10], side[10], level[11],
                       level[12], side[12], level[13], side[13],
-                      learnt[0] * level[12] + learnt[1] * level[13],
-                      learnt[0] * side[12] + learnt[1] * side[13],
+                      *scent,
                       2 * (warmth[:n] + warmth[n:]) / 2, 8 * (warmth[:n] - warmth[n:]),
                       level[14], side[14], water.shell_feel(self.pos[i]),
                       *np.zeros((len(PHANTOMS), n))], 1)
@@ -368,6 +378,20 @@ class World:
                 knows = i[~self.genes.handicap[i]]
                 self.learned[knows, kind] = 1 if kind == self.water.good_kind else -1
 
+    def _associate(self, i, eaten, hurt):
+        """Learning about everything: smells that stand out while the cell feeds or gets hurt take
+        over the value of what happened. All of them together predict it, and only the error of
+        that prediction teaches (the rule of Rescorla and Wagner), so what is always there, or
+        already explained by another smell, gains little."""
+        cfg = self.cfg
+        rate = self.genes.body[i, LEARNING] * cfg.learning * ~self._lack(i, "learning")
+        outcome = eaten / (eaten + cfg.pleasure_half) - hurt
+        noticed = np.maximum(self.smelled[i] - self.usual[i], 0)
+        self.usual[i] += cfg.habituation * (self.smelled[i] - self.usual[i])
+        error = outcome - (noticed * self.value[i]).sum(1)
+        step = rate * error * (np.abs(outcome) > 0.05) / ((noticed**2).sum(1) + 0.1)
+        self.value[i] = np.clip(self.value[i] + step[:, None] * noticed, -1, 1)
+
     # ---- one tick --------------------------------------------------------------------
     def step(self):
         cfg, water = self.cfg, self.water
@@ -457,7 +481,10 @@ class World:
         self.energy[i] += food + released + meat[i] - upkeep - poison - burn - chill - wound[i]
         if not self.reproduce:
             self.energy[i] = np.minimum(self.energy[i], self.divide_at[i])
-        self._feel(i, poison + burn + chill + wound[i])
+        harm, ache = poison + burn + chill + wound[i], cfg.pain_decay * self.pain[i]
+        self._feel(i, harm)
+        if cfg.learn_everything:        # lingering pain is no news, only new pain teaches
+            self._associate(i, food + meat[i], np.maximum(self.pain[i] - ache, 0))
         self.age[i] += 1
         self.tally["grazer_steps"] += int((~hunter).sum())
         dead = self.energy[i] <= 0

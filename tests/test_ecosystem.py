@@ -5,7 +5,7 @@ import pytest
 
 from ecosystem.chemistry import ENERGY, N_MOL, N_SITES, TOXICITY, metabolise
 from ecosystem.config import EcoConfig
-from ecosystem.genome import ARMOUR, MIXING, N_IN, SPIKE, mix, mutate, random_genomes, think
+from ecosystem.genome import ARMOUR, LEARNING, MIXING, N_IN, SPIKE, mix, mutate, random_genomes, think
 from ecosystem.water import Water
 from ecosystem.world import World
 
@@ -499,3 +499,31 @@ def test_berries_are_eaten_by_the_nearest_cell_in_reach(rng):
         assert (water.eat_berries(pos, reach) == expected).all() and expected.any()
         assert (water.berry_alive == ~eaten).all()
         water.berry_pos[:] = rng.uniform(0, CFG.size, water.berry_pos.shape)
+
+
+def test_any_smell_gains_the_value_of_what_happened(rng):
+    cfg = EcoConfig(learn_everything=True)
+    w = World(cfg, 0)
+    i = np.flatnonzero(w.alive)[:3]
+    w.genes.body[i, LEARNING] = 0.5, 0.5, 0             # the third cannot learn
+    toxin, shell, light = 2, 14, 6
+    for _ in range(30):
+        w.usual[i] = 0
+        w.smelled[i] = 0
+        w.smelled[i, light] = w.usual[i, light] = 1     # always there: no news
+        w.smelled[i, shell] = 1
+        w._associate(i, np.full(3, 20.0), np.zeros(3))  # feeding at a shell
+        w.smelled[i, shell], w.smelled[i, toxin] = 0, 1
+        w.usual[i, light] = 1
+        w._associate(i, np.zeros(3), np.full(3, 0.8))   # hurt in toxin
+    assert (w.value[i[:2], shell] > 0.5).all() and (w.value[i[:2], toxin] < -0.5).all()
+    assert np.allclose(w.value[i[:2], light], 0) and (w.value[i[2]] == 0).all()
+
+
+def test_a_cell_that_was_born_blank_learns_to_find_food():
+    from ecosystem.arena import contest
+    from ecosystem.implant import value_grazer
+    cfg, hunters = EcoConfig(learn_everything=True), random_genomes(np.random.default_rng(0), 40, EcoConfig(), True)
+    food = [contest((cfg, 1, value_grazer(cfg, False, learns)[np.zeros(10, int)], hunters, True, ((), ())))[0]
+            for learns in (False, True)]
+    assert food[1] > 1.5 * food[0]

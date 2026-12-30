@@ -26,12 +26,13 @@ from .world import World
 log = logging.getLogger(__name__)
 SHARE = 0.1             # of the grazers get the hand-made brain
 MIND = ("w_in", "w_rec", "w_out", "reflex", "active", "pace", "acuity")
-# condition -> (the simple brain, the clever brain)
+# condition -> (the simple brain, the clever brain, sometimes a third)
 TESTS = {
     "no side senses": ("one nose, reflex", "one nose, memory"),
     "berry world": ("ignores berries", "learns berries"),
     "berry world, kept experience": ("ignores berries", "learns berries"),
     "shells": ("ignores shells", "opens shells"),
+    "learns everything": ("born knowing food", "born blank, learns", "born knowing food, learns"),
 }
 
 
@@ -47,6 +48,18 @@ def berry_grazer(cfg: EcoConfig, learns: bool) -> Genomes:
     for sense, weight in wires.items():
         g.acuity[:, SENSORS.index(sense)] = 1
         g.reflex[:, 1, SENSORS.index(sense)] = weight
+    return g
+
+
+def value_grazer(cfg: EcoConfig, knows: bool, learns: bool) -> Genomes:
+    """Steers to food because it was born that way, or to whatever turned out well, or both."""
+    g = berry_grazer(cfg, learns=False)
+    if not knows:
+        g.reflex[:] = g.acuity[:] = 0
+    if learns:
+        g.body[:, [LEARNING, PAIN]] = 0.5, 1
+        g.acuity[:, SENSORS.index("learnt scent left-right")] = 1
+        g.reflex[:, 1, SENSORS.index("learnt scent left-right")] = 2.5
     return g
 
 
@@ -66,6 +79,8 @@ def brain(kind: str, cfg: EcoConfig) -> Genomes:
         return grazer(CELLS["memory" if "memory" in kind else "reflex"], cfg)[[0]]
     if "shells" in kind:
         return shell_grazer(cfg, opens=kind.startswith("opens"))
+    if kind.startswith("born"):
+        return value_grazer(cfg, "knowing" in kind, "learns" in kind)
     return berry_grazer(cfg, learns=kind.startswith("learns"))
 
 
