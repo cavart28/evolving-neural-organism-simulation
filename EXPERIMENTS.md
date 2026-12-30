@@ -866,6 +866,17 @@ Predictions, written down before both runs:
    measure: food from shells.)
 3. Hunters gather at shells, because prey stops there: at least five of eight lineages hunt after 30,000 steps.
 
+Result of the implant test (`runs/exp17/implant.json`; 10 % of the evolved grazers get a hand-made brain, 4 lineages of
+6,000 steps, 2 worlds each):
+
+| Share of descendants | After 500 steps | After 1,500 | After 3,000 | At the end, per lineage (seeds 251-254) |
+|---|---|---|---|---|
+| Ignores shells | 0.10 | 0.00 | 0.00 | 0.00 0.00 0.00 0.00 |
+| **Opens shells** | 0.32 | 0.43 | **0.52** | 0.21 0.99 0.35 0.53 |
+
+Prediction 1 is right, in four of four lineages. Opening shells is worth it in a living population with evolved hunters,
+not only in a contest for food. In lineage 252 the openers replaced nearly all other grazers.
+
 ## Round 24: do hunters keep grazers from learning?
 Follows from round 22. The strength of the hunters is now set instead of observed: "berry world, weak bites" is the berry
 world with a third of the bite force (`bite_power` 2 instead of 6). Same seeds 241-248, children start blank, compared

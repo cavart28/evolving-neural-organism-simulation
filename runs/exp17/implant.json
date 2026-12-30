@@ -1,0 +1,226 @@
+[
+ {
+  "condition": "shells",
+  "brain": "ignores shells",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.131,
+   0.04,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "ignores shells",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.121,
+   0.014,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "opens shells",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.266,
+   0.092,
+   0.116,
+   0.157,
+   0.283,
+   0.314
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "opens shells",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.209,
+   0.078,
+   0.13,
+   0.204,
+   0.106,
+   0.103
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "opens shells",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.241,
+   0.358,
+   0.646,
+   0.86,
+   0.763,
+   0.99
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "opens shells",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.487,
+   0.729,
+   0.831,
+   0.904,
+   0.889,
+   0.984
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "ignores shells",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.086,
+   0.065,
+   0.017,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "ignores shells",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.141,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "ignores shells",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.066,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "opens shells",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.253,
+   0.41,
+   0.452,
+   0.492,
+   0.402,
+   0.372
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "ignores shells",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.002,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "opens shells",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.188,
+   0.3,
+   0.341,
+   0.308,
+   0.303,
+   0.335
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "ignores shells",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.059,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "ignores shells",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.182,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "opens shells",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.567,
+   0.735,
+   0.288,
+   0.317,
+   0.204,
+   0.146
+  ]
+ },
+ {
+  "condition": "shells",
+  "brain": "opens shells",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.33,
+   0.649,
+   0.611,
+   0.956,
+   0.987,
+   0.904
+  ]
+ }
+]
