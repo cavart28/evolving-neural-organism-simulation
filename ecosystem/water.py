@@ -147,7 +147,15 @@ class Water(Environment):
         out, live = np.zeros((len(pos), 2)), np.flatnonzero(self.berry_alive)
         if not len(live) or not len(pos):
             return out
-        size = self.cfg.size
+        # Most berries are far from every cell. Only those in a tile near a cell need a closer look
+        size, g, wide = self.cfg.size, self.cfg.grid, int(np.ceil(reach / self.tile))
+        near = np.zeros((g, g), bool)
+        near.reshape(-1)[self.tiles(pos)] = True
+        for axis in (0, 1):
+            near = np.any([np.roll(near, k, axis) for k in range(-wide, wide + 1)], 0)
+        live = live[near.reshape(-1)[self.tiles(self.berry_pos[live])]]
+        if not len(live):
+            return out
         gap = (self.berry_pos[live][:, None] - pos[None] + size / 2) % size - size / 2
         far = (gap**2).sum(2)
         who = far.argmin(1)
