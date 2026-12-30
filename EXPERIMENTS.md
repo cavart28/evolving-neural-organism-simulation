@@ -256,6 +256,17 @@ Predictions, written down before the run:
 2. Lineages with slow neurons beat lineages with only fast neurons in grazers, as scent pulses
    make memory useful.
 
+Result: both predictions failed, and the test says little (`runs/exp7`, seeds 61-68).
+
+| Full world against lineages with | Grazers: share | Hunters: share |
+|---|---|---|
+| full wiring | 0.58 ± 0.12 | 0.45 ± 0.14 |
+| only fast neurons | 0.49 ± 0.10 | 0.49 ± 0.11 |
+
+Single pairs went from 0.00 to 0.97. How lucky a lineage was matters far more than how its brain is
+allowed to evolve. Eight pairs cannot show a moderate effect. It also means that most lineages
+are far from the best that this world allows: good solutions arise in one and are missing in others.
+
 ## Round 13: is it worth sensing anything at all?
 Before adding more senses, the basic question: half of each species goes blind (all senses
 silent), or loses one group of senses, and competes with the other half as in round 7. Same eight
@@ -271,3 +282,30 @@ Predictions, written down before the run:
 2. Losing the food group costs grazers more than losing the danger group.
 3. Losing the food group does not matter to hunters. Losing the danger group, which holds
    their prey senses, does.
+
+Result (`runs/exp7`):
+
+| Lost sense | Grazers: share of cells that kept it | Hunters |
+|---|---|---|
+| nothing (placebo) | 0.41 ± 0.04 | 0.51 ± 0.03 |
+| all senses | **0.87 ± 0.05** (8 of 8) | 0.72 ± 0.08 (6 of 8) |
+| food group | **0.77 ± 0.08** (7 of 8) | **0.39 ± 0.05** (1 of 8) |
+| danger group | 0.59 ± 0.07 | 0.60 ± 0.06 |
+| company group | 0.56 ± 0.07 | 0.61 ± 0.07 |
+
+- Prediction 1 held for grazers: the world does reward sensing. Blind hunters lost on average, but
+  not in enough lineages.
+- Prediction 2: the food group cost grazers more on average, 0.77 against 0.59.
+- Prediction 3 was wrong in an interesting way. Food senses do matter to hunters: they do harm. Hunters
+  without them did better in 7 of 8 lineages. They cannot eat what these senses report, but their
+  brains respond to it. Losing the danger group did not matter clearly.
+- So round 11's acuity was a poor measure. Senses can be useful without being kept sharp.
+
+### A weakness of the selection test, found here
+The placebo grazers ended at 0.41, and at 0.43 in round 11. To check for a bias, the placebo was run
+on the same worlds with the two halves swapped. Each result was the exact mirror image, so
+the test is not biased. But the founders that happen to be in one half decide much of the outcome
+(standard deviation about 0.3 per world), and the halves were drawn with the same random
+seeds for every ability. Errors were therefore shared between the abilities of a round, and between
+rounds 11 and 13 in part. From now on every world is run twice with the halves swapped, which
+cancels most of this luck. Results near the criterion in rounds 7 to 13 should be read with care.
