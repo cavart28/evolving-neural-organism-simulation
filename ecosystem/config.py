@@ -114,6 +114,8 @@ class EcoConfig(Config):
     armour_cost: float = 0.06
     max_spike: float = 3.0
     vibration_range: float = 6.0    # how far movement of the rival species is felt
+    stillness_hides: bool = False   # True: only swimming makes vibrations. A cell that stops can hide
+                                    # or lie in ambush, and its rival must remember where it was
     body_sd: float = 0.05           # mutation size for speed, spike and armour
 
     # Building: cells collect loose material and turn it into structures

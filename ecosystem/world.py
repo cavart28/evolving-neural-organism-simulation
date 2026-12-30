@@ -65,6 +65,7 @@ class World:
         self.age = np.zeros(n, np.int64)
         self.generation = np.zeros(n, np.int64)
         self.kills = np.zeros(n, np.int64)
+        self.stir = np.zeros(n, np.float32)             # how strongly it swam in the last step, 0..1
         self.load = np.zeros(n, np.float32)             # building material carried
         self.hidden = np.zeros((n, cfg.max_neurons), np.float32)
         self.learned = np.zeros((n, 2), np.float32)     # -1..1: experience with each berry
@@ -88,7 +89,7 @@ class World:
         self.generation[slots] = generation
         self.angle[slots] = self.rng.uniform(-np.pi, np.pi, n)
         for a in (self.age, self.kills, self.hidden, self.motors, self.pain, self.before,
-                  self.learned):
+                  self.learned, self.stir):
             a[slots] = 0
 
     def _drop_load(self, slots):
@@ -188,16 +189,21 @@ class World:
         return g, h, gap, np.hypot(gap[..., 0], gap[..., 1])
 
     def _feel_vibration(self):
-        """Direction and closeness of the nearest rival, in the cell's own frame."""
+        """Direction and closeness of the nearest rival, in the cell's own frame. If stillness
+        hides, it is the rival that is felt most strongly, by closeness and swimming."""
         out = np.zeros((len(self.alive), 2), np.float32)
         g, h, gap, dist = self._rivals()
         if len(g) and len(h):
-            for me, near, sign, axis in ((g, dist.argmin(1), 1, 0), (h, dist.argmin(0), -1, 1)):
+            felt = 3 * np.exp(-dist / self.cfg.vibration_range)
+            for me, other, sign, axis in ((g, h, 1, 0), (h, g, -1, 1)):
+                strength = felt if axis == 0 else felt.T            # [me, other]
+                if self.cfg.stillness_hides:
+                    strength = strength * self.stir[other]
                 k = np.arange(len(me))
-                pick = (k, near) if axis == 0 else (near, k)
-                d, v = dist[pick], sign * gap[pick]
+                near = strength.argmax(1)
+                v = sign * gap[(k, near) if axis == 0 else (near, k)]
                 bearing = np.arctan2(v[:, 1], v[:, 0]) - self.angle[me]
-                close = 3 * np.exp(-d / self.cfg.vibration_range)
+                close = strength[k, near]
                 out[me] = np.stack([close * np.sin(bearing), close * np.cos(bearing)], 1)
         return out
 
@@ -373,6 +379,7 @@ class World:
                           + self.rng.normal(0, cfg.turn_noise, len(i)))
         a = self.angle[i]
         push = cfg.max_speed * np.where(hunter, cfg.hunter_speed, 1) * thrust * speed / (1 + 0.4 * armour + 0.1 * spike)
+        self.stir[i] = thrust
         push /= 1 + cfg.load_drag * self.load[i]
         family = self._kin_share(i)
         foreign = (cfg.hinder * self._structure_at(self.pos[i], False, i)

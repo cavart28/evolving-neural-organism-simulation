@@ -34,6 +34,7 @@ CONDITIONS = {
     "all senses": {"evolving_senses": False},
     "no mixing": {"mixing": False},
     "no reflexes": {"reflexes": False},
+    "stillness hides": {"stillness_hides": True},
     "more hunters": {"min_hunters": 40},
     "immigrants": {"immigrants": 0.5},
     "wired senses": {"wired_senses": True},

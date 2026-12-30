@@ -412,3 +412,18 @@ def test_reflexes_are_gained_and_lost_only_if_allowed(rng):
         assert (g.reflex != 0).any() == allowed
         child = mutate(rng, g[np.arange(200)], cfg)
         assert ((child.reflex != 0) & (g.reflex == 0)).any() == allowed
+
+
+def test_a_still_cell_cannot_be_felt_if_stillness_hides(rng):
+    g, h = random_genomes(rng, 2, CFG, False), random_genomes(rng, 1, CFG, True)
+    felt = {}
+    for hides in (False, True):
+        w = World(replace(CFG, stillness_hides=hides), 0, [g, h], reproduce=False)
+        s = CFG.max_grazers
+        w.pos[0], w.pos[1], w.pos[s], w.angle[s] = (50, 52), (50, 44), (50, 50), 0
+        w.stir[0], w.stir[1] = 0, 1                         # the nearer grazer keeps still
+        felt[hides] = w._feel_vibration()[s, 0]
+        w.stir[1] = 0
+        silent = not w._feel_vibration()[s].any()
+        assert silent == hides
+    assert felt[False] > 0 > felt[True]                     # left: the near one, right: the far one
