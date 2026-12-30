@@ -427,3 +427,15 @@ def test_a_still_cell_cannot_be_felt_if_stillness_hides(rng):
         silent = not w._feel_vibration()[s].any()
         assert silent == hides
     assert felt[False] > 0 > felt[True]                     # left: the near one, right: the far one
+
+
+def test_without_side_senses_no_sense_shows_the_way():
+    from ecosystem.genome import SENSORS
+    for on in (True, False):
+        w = World(EcoConfig(side_senses=on, evolving_senses=False), 0)
+        for _ in range(5):
+            w.step()
+        seen = {name for name, s in zip(SENSORS, np.abs(w.sensors).max(0)) if s > 0}
+        assert "food level" in seen
+        assert ("food left-right" in seen) == ("food change" in seen) == on
+        assert on or not any(name.endswith(("left-right", "change")) for name in seen)

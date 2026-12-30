@@ -660,3 +660,22 @@ Predictions, written down before the run:
 2. With hiding fewer lineages hunt after 12,000 steps than in the default world.
 3. After 30,000 steps, among lineages that hunt, losing memory costs a larger share of the kills with hiding than
    in the default world.
+
+Result (`runs/exp14`), kills with brain / without brain / without memory, mean of eight lineages:
+
+| World | Step | Kills | Real hunting | Kills lost without memory, hunting lineages |
+|---|---|---|---|---|
+| Default | 12,000 | 0.32 / 0.09 / 0.33 | 3 of 8 | 3 % |
+| Default | 30,000 | 0.72 / 0.10 / 0.73 | 6 of 8 | none (2 % more kills) |
+| Hiding | 12,000 | 0.33 / 0.09 / 0.35 | 4 of 8 | none (7 % more kills) |
+| Hiding | 30,000 | 0.89 / 0.13 / 0.87 | 7 of 8 | 3 % |
+
+1. Wrong. Three lineages hunted after 12,000 steps, not five. The 6 of 8 of round 19 was partly luck: both sets
+   together give 9 of 16 at 12,000 steps and 12 of 16 at 30,000. The later figure did repeat (6 of 8 twice).
+2. Wrong. Hiding did not make hunting rarer.
+3. The direction fits, but 3 % against -2 % is far within the noise: single lineages range from -13 % to 16 %. This
+   is no evidence that memory evolved.
+
+Brains matter a lot (hunters 7 times the kills, grazers 5 to 8 times the food), but what they do is react to what they
+sense now. `stillness_hides` stays off. The job was stopped by its time limit after 15 of 16 lineages; seed 238 of the
+hiding world was run on its own afterwards.

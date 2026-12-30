@@ -81,6 +81,9 @@ class EcoConfig(Config):
     sense_cost: float = 0.0015      # energy per step for a perfect sense
     sense_noise: float = 0.7        # noise of a sense with acuity near 0
     sense_gain: float = 0.01        # chance per missing sense of gaining it, per division
+    side_senses: bool = True        # False: cells are too small to compare left with right, like real
+                                    # bacteria, and no sense reports change. To find the way they
+                                    # must remember how it smelled a moment ago
     wired_senses: bool = False      # True: a new sense comes connected to one random neuron
     sense_sd: float = 0.08          # mutation size of acuity
 

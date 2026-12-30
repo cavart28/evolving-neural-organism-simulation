@@ -38,6 +38,10 @@ SENSE_GROUPS = {
 ABILITIES += [name for name in SENSE_GROUPS if name not in ABILITIES]
 
 
+# Senses that show the way at once, without memory
+SIDE_SENSES = [k for k, name in enumerate(SENSORS) if name.endswith(("left-right", "change"))]
+
+
 class World:
     def __init__(self, cfg: EcoConfig, seed: int, founders=None, reproduce: bool = True,
                  blocked=((), ()), handicap: str = "nothing"):
@@ -256,6 +260,8 @@ class World:
             acuity = self.genes.acuity[i]
             noise = self.rng.normal(0, self.cfg.sense_noise, s.shape).astype(np.float32)
             s = (acuity > 0) * (s + (1 - acuity) * noise)
+        if not self.cfg.side_senses:
+            s[:, SIDE_SENSES] = 0
         for species in (0, 1):
             if self.blocked[species]:
                 rows = np.flatnonzero(hunter == species)

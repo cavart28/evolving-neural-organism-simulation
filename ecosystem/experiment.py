@@ -35,6 +35,7 @@ CONDITIONS = {
     "no mixing": {"mixing": False},
     "no reflexes": {"reflexes": False},
     "stillness hides": {"stillness_hides": True},
+    "no side senses": {"side_senses": False},
     "few hunters": {"min_hunters": 10},
     "immigrants": {"immigrants": 0.5},
     "wired senses": {"wired_senses": True},
