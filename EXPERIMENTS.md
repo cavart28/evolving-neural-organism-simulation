@@ -344,7 +344,7 @@ compared by survival only, not by any result about brains (6,000 steps; the last
 | a kill gives 30 | 4-7 | 88, 60, 127, 63 | 3, 3, 0, 0 |
 | a kill gives 20, division at 45 instead of 60 | 4-7 | 88, 97, 145, 100 | 0, 0, 0, 0 |
 
-The last setting is used from now on. It also gives hunters about 1.6 times as many generations.
+The last setting is used from now on. It also gives hunters about 1.7 times as many generations.
 
 Change of plan, made before any selection result of round 14: the rivalry of round 14 runs in the old
 world, but its selection test moves to the new one, with eight new lineages (seeds 101-108). The
