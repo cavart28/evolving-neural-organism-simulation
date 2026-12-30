@@ -636,3 +636,27 @@ mutants are born. Here the guard keeps 40 (`min_hunters`), nothing else changes.
 
 Prediction, written down before the run: at least four of eight lineages hunt after 12,000 steps (control 2) and at
 least six after 30,000 (control 4).
+
+Result (`runs/exp13`), kills with / without brain, equal bodies:
+
+| Step | At least 40 hunters | Real hunting | Control (round 17, at least 10) |
+|---|---|---|---|
+| 12,000 | **0.62 / 0.11** | 6 of 8 | 0.24 / 0.11, 2 of 8 |
+| 30,000 | **0.72 / 0.11** | 6 of 8 | 0.58 / 0.12, 4 of 8 |
+
+The prediction held at both moments. 40 is now the default. The price: the guard adds hundreds of hunters (229-839
+in the first 12,000 steps), so hunters depend on this help more than before.
+
+## Round 20: when prey can hide, does memory pay?
+So far one reflex is enough to hunt, and removing memory costs little. With `stillness_hides`, a cell is felt only
+while it swims. Prey that freezes vanishes from the sense hunters use most, so it should help to remember
+where it was. Hunters could also lie in ambush. Eight new lineages (seeds 231-238) of the default world and of the
+world with hiding (`runs/exp14`). The default world on new seeds also checks round 19. "Without memory" means
+without connections among neurons and with all neurons fast.
+
+Predictions, written down before the run:
+
+1. In the default world at least five of eight lineages hunt after 12,000 steps.
+2. With hiding fewer lineages hunt after 12,000 steps than in the default world.
+3. After 30,000 steps, among lineages that hunt, losing memory costs a larger share of the kills with hiding than
+   in the default world.

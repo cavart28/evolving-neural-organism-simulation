@@ -35,7 +35,7 @@ CONDITIONS = {
     "no mixing": {"mixing": False},
     "no reflexes": {"reflexes": False},
     "stillness hides": {"stillness_hides": True},
-    "more hunters": {"min_hunters": 40},
+    "few hunters": {"min_hunters": 10},
     "immigrants": {"immigrants": 0.5},
     "wired senses": {"wired_senses": True},
     "immigrants and wired senses": {"immigrants": 0.5, "wired_senses": True},
@@ -285,6 +285,8 @@ def _worth(job) -> dict:
         out[str(moment)] = {
             "food": whole[0], "food without brain": world_mean(without(g, "brain"), h)[0],
             "kills": whole[2], "kills without brain": world_mean(g, without(h, "brain"))[2],
+            "food without memory": world_mean(without(g, "memory"), h)[0],
+            "kills without memory": world_mean(g, without(h, "memory"))[2],
             "kills in own body": world_mean(g, h, False)[2],
             "kills in own body without brain": world_mean(g, without(h, "brain"), False)[2],
             "hunter spike": float(h.body[:, SPIKE].mean()), "hunters rescued": rescued}
@@ -303,5 +305,10 @@ def brain_worth(condition, seeds, moments, n_worlds, workers, save) -> list:
             a, b = (np.array([r[moment][k] for r in done])
                     for k in (measure, f"{measure} without brain"))
             log.info("step %s  %-17s with brain %.3g, without %.3g, better in %d of %d", moment,
+                     measure, a.mean(), b.mean(), (a > b).sum(), len(a))
+        for measure in ("food", "kills"):
+            a, b = (np.array([r[moment][k] for r in done])
+                    for k in (measure, f"{measure} without memory"))
+            log.info("step %s  %-17s with memory %.3g, without %.3g, better in %d of %d", moment,
                      measure, a.mean(), b.mean(), (a > b).sum(), len(a))
     return done
