@@ -1568,5 +1568,49 @@ Predictions, written down before the run:
 
 If both fail, luck is not the main reason, or luck 2.5 times weaker is still too much.
 
-First half (281-284, `runs/exp35`; the other four are running, no conclusion yet): calm food lost without learning is 21, 4, -12, 20 %
-after 12,000 steps and 1, 9, 14, -7 % after 30,000. None of the four reaches 15 % at the end.
+Result (`runs/exp35`), eight lineages, against round 35:
+
+| | Small, 12,000 | Small, 30,000 | Large, 12,000 | Large, 30,000 |
+|---|---|---|---|---|
+| Calm food with / without learning | 66 / 53 | 51 / 50 | 71 / 66 | 67 / 65 |
+| Mean loss without learning (± standard error) | 19 ± 10 % | -3 ± 10 % | 5 ± 5 % | 4 ± 3 % |
+| Lineages that lose at least 15 % | 5 | 1 | 2 | **1** |
+| Kills per hunter with / without brain | 0.15 / 0.09 | 0.13 / 0.10 | 0.28 / 0.08 | **0.43 / 0.05** |
+| Lineages with real hunting | 1 | 0 | 3 | **4** |
+
+Large, 30,000 steps, per lineage: 1 9 14 -7 -6 9 16 -8 %. Both predictions are **wrong**. Learning fades in a larger world as
+well, and if anything sooner. So luck is not what removes it, at least not luck of the size that four times the space takes away.
+
+But more space clearly helps the **hunters**: they catch three times as many grazers, and their brains do it. The grazers find
+more food too (67 against 51 among calm hunters).
+
+## A mistake in rounds 36 and 37
+Mutation adds one connection and cuts one per division, on average, whatever the size of the brain. A hand-made mind has one or
+two connections. `analysis/breaks.py` counts how many descendants still steer by what they have learnt, without any selection:
+
+| Divisions | 1 | 2 | 5 | 10 | 20 | 40 |
+|---|---|---|---|---|---|---|
+| Hand-made learner | **0 %** | 0 | 0 | 1 | 2 | 2 |
+| First cells of evolution (over 100 connections) | 99 % | 97 | 94 | 87 | 75 | 55 |
+
+**Every child of an implanted learner lost the learning at once.** Only the implanted cells themselves could learn. So rounds 36 and
+37 say nothing about whether learning is selected against, and what was concluded there about learners is withdrawn.
+(Rounds 38-40 are about marks and not affected. Earlier implants of hand-made brains lost their wires in the same way; that some
+spread nevertheless means the test was harder than intended, not easier.) In evolution itself the wire is lost in
+1 to 1.5 % of divisions, more in smaller brains, which selection has to make up for.
+
+The populations of round 35 after 30,000 steps show the same wire, a reflex that turns to what has been learnt to be good: 99 % of the
+cells of lineage 287 have it, with full strength, and 287 is the only one that depends on learning. In 282 66 % have a very weak one,
+in 283 9 %, and in the other five it is gone.
+
+## Round 42: which mind wins?
+Four hand-made minds share the large world, a quarter of 800 grazers each, in evolved bodies: one learns, one is born loving
+berry A, one berry B, one both (`python3 -m ecosystem.minds --out runs/exp36`, 16 worlds per setting, 2,000 steps). Without mutation
+nothing breaks, so this shows what the world rewards. Seen before the predictions: one trial world per setting over 300 steps, in
+which learners did well without mutation.
+
+Predictions, written down before the run:
+
+1. Without mutation the learners have the largest mean share at the end, more than 40 %.
+2. The same without hunters, so hunters are not the obstacle.
+3. With mutation they have less than 25 %; with gentle mutation (a tenth of the rewiring) more than with full mutation.

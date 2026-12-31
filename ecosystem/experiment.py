@@ -201,6 +201,12 @@ def _key(*what) -> str:
     return hashlib.sha1(source + repr(what).encode()).hexdigest()[:16]
 
 
+def _keep(path: Path, found):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, **{f"{s}/{k}": v for s, g in zip(SPECIES, found)
+                                 for k, v in g.as_dict().items()})
+
+
 def _evolve(job):
     """Final genomes of both species. Kept on disk, so that several tests can share them."""
     condition, seed, steps = job
@@ -214,9 +220,7 @@ def _evolve(job):
     while world.t < steps:
         world.step()
     found = [world.genes[r[world.alive[r]]] for r in world.ranges]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(path, **{f"{s}/{k}": v for s, g in zip(SPECIES, found)
-                                 for k, v in g.as_dict().items()})
+    _keep(path, found)
     return found
 
 
@@ -359,6 +363,7 @@ def _worth(job) -> dict:
             "grazers", "hunters", "grazer_lifespan", "grazer_rescued", "grazer_speed", "grazer_wires", "in_reef")
             if past}        # means since the moment before
         g, h = (world.genes[r[world.alive[r]]] for r in world.ranges)
+        _keep(Path("runs/lineages") / f"{_key(cfg, seed, moment)}.npz", (g, h))      # for _evolve
         whole, blind = world_mean(g, h), without(h, "brain")
         out[str(moment)] = past | {
             "food": whole[0], "food without brain": world_mean(without(g, "brain"), h)[0],

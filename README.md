@@ -61,6 +61,7 @@ child genes of a neighbour. To test whether each of these matters:
     python -m ecosystem.timeshift                                    # grazers meet hunters of the past and future
     python -m ecosystem.clues                                        # which senses do cells find food with?
     python -m ecosystem.drift                                        # how much of evolution is luck?
+    python -m ecosystem.minds                                        # do learners beat cells born with a taste?
 
 With `learn_everything` a cell learns not only about berries: any smell that stands out while it feeds or
 gets hurt gains or loses value.

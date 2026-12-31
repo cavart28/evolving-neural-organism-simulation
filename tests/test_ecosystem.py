@@ -638,7 +638,12 @@ def test_a_stopped_run_goes_on_as_if_nothing_had_happened(tmp_path, monkeypatch)
     monkeypatch.setattr("ecosystem.arena.N_STEPS", 5)
     job = ("everything", 3, [30, 90], 1)
     whole = experiment._worth(job)
-    assert not list(tmp_path.glob("runs/lineages/*"))
+    assert not list(tmp_path.glob("runs/lineages/*.pkl"))
+    kept = [experiment._evolve(("everything", 3, t)) for t in (30, 90)]     # found on disk
+    for f in tmp_path.glob("runs/lineages/*.npz"):
+        f.unlink()
+    for old, t in zip(kept, (30, 90)):                                      # evolved again
+        assert np.array_equal(old[0].w_in, experiment._evolve(("everything", 3, t))[0].w_in)
     step, stop = World.step, [60]
 
     def dies(world):
@@ -651,3 +656,12 @@ def test_a_stopped_run_goes_on_as_if_nothing_had_happened(tmp_path, monkeypatch)
     stop[0] = -1
     assert len(list(tmp_path.glob("runs/lineages/*.pkl"))) == 1
     assert experiment._worth(job) == whole
+
+
+def test_rival_minds_keep_their_descent_and_without_mutation_their_wires():
+    from ecosystem.minds import MINDS, mind, rival_minds
+    cfg = EcoConfig()
+    assert mind("learns", cfg).body[0, LEARNING] > 0 and mind("loves A", cfg).body[0, LEARNING] == 0
+    row = rival_minds(("no mutation", 1, 20, 100, 5, 100))
+    assert len(row["share"]) == 1 and len(row["share"][0]) == len(MINDS)
+    assert abs(sum(row["share"][0]) - 1) < 0.01 and row["learnt reflex"] == 2.5
