@@ -1384,6 +1384,30 @@ Prediction 1 is **wrong**: one lineage, not five. Learning fades even where a ha
 inborn taste that was tried. So the ways around learning found so far are not the whole explanation. The grazers do not
 even eat better at the end than halfway (51 against 66), although their brains grew.
 
+Result with kept experience (`runs/exp29`), seeds 281-288:
+
+| Mean of eight lineages | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Calm food with / without the learning gene | 76 / 56 | 55 / 52 |
+| Calm food lost without learning, per lineage | 12 4 -8 64 10 29 48 5 % | 0 -16 -1 15 4 42 5 33 % |
+| Mean (± standard error) | 20 ± 9 % | 10 ± 7 % |
+| Lineages that lose at least 15 % | 3 | 2 (284 loses 15.000 %, just below) |
+| Grazers added by the guard per 1,000 steps, mean | 7 | 39 |
+
+Prediction 2 is **wrong** too: two lineages, not four. (The test starts all cells blank, so it shows what learning is worth to one
+cell, not what a family gains by passing it on.)
+
+All five worlds of berries only that were tried since round 32 look alike, whatever was changed:
+
+| Lineages of eight that depend on learning | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Fair kills | 7 | 3 |
+| Reefs | 6 | 1 |
+| Fair kills, no toxin eaters | 4 | 1 |
+| ... and quick swaps | 5 | 1 |
+| ... and kept experience | 3 | 2 |
+| All | **25 of 40** | **8 of 40** |
+
 ## Round 36: is learning selected against, or does it break?
 The grazers of round 35 with quick swaps are evolved again for 30,000 steps. Then a tenth of them get a hand-made brain that
 steers to whatever turned out well, and as a control the same brain without the learning, in the bodies that are there. All
