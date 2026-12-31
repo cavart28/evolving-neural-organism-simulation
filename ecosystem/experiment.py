@@ -99,6 +99,8 @@ CONDITIONS[QUICK + ", gentle rewiring"] = CONDITIONS[QUICK] | {"wire_change": 0.
 TESTED_IN[QUICK + ", gentle rewiring"] = QUICK
 # Usual rewiring, but learning works on the synapses themselves and hangs on no single wire
 CONDITIONS[QUICK + ", plastic"] = CONDITIONS[QUICK] | {"plastic": 2.5}
+CONDITIONS[QUICK + ", plastic, large"] = CONDITIONS[QUICK + ", large"] | {"plastic": 2.5}
+TESTED_IN[QUICK + ", plastic, large"] = QUICK + ", plastic"
 # Nobody sets the rate: it is inherited, starts as usual and evolves
 CONDITIONS[QUICK + ", evolving rewiring"] = CONDITIONS[QUICK] | {"care_sd": 0.1}
 TESTED_IN[QUICK + ", evolving rewiring"] = QUICK

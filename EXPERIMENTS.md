@@ -1755,3 +1755,38 @@ Predictions, written down before the run:
 1. After 30,000 steps at least 10 of 16 lineages depend on learning (usual wire 3, gentle rewiring 11).
 2. The mean learning gene of the grazers over lineages is above 0.64, so selection holds it up.
 3. The hunters profit too: at least 0.3 kills per hunter on average (round 43: 0.18 and 0.17).
+
+Result (`runs/exp40`, `analysis/plastic_kept.py`), 16 lineages (± standard error; "usual wire" is from round 43, same seeds, same length):
+
+| after 30,000 steps | learning in the synapses | usual wire |
+|---|---|---|
+| Calm food with / without learning | **70 / 44** | 53 / 53 |
+| Mean loss without learning | 36 ± 4 % (39 ± 4 % at 12,000) | -8 ± 10 % |
+| Lineages that lose at least 15 % | **13 of 16** (14 at 12,000) | 3 of 16 |
+| Food with learning is higher than without | 16 of 16 | not compared |
+| Kills per hunter with / without brain | 0.19 / 0.09 | 0.18 / 0.10 |
+| Mean learning gene of grazers / hunters | 0.40 ± 0.05 / 0.46 ± 0.06 | not measured |
+
+Prediction 1 is right. Predictions 2 and 3 are **wrong**: the learning gene is not held high, and hunters gained nothing from learning.
+
+So is learning selected, or can it just not be lost? The food of the evolved grazers with their learning gene set to a fixed value
+(`analysis/dose.py`, 16 lineages, 3 worlds each, hunters without brains, `runs/exp40/dose.json`):
+
+| learning gene | 0 | 0.03 | 0.06 | 0.12 | 0.25 | 0.5 | 1 | their own |
+|---|---|---|---|---|---|---|---|---|
+| food | 36 ± 4 | 48 ± 4 | 48 ± 3 | 65 ± 4 | 70 ± 6 | 68 ± 4 | 63 ± 4 | 67 ± 4 |
+
+**A little learning is nearly as good as a lot.** From about 0.12 upwards the curve is flat within the error, so there is nothing that
+would hold the gene high, and it wanders over the flat part. Below that food falls steeply, and no lineage is there: the lowest of 16 is at 0.17. That fits
+selection against losing it, but does not prove it: the hunters, which gain nothing measurable, have their lowest at 0.09, and with 16 lineages
+that is no clear difference. What the run does show is why this design lasts where the wire did not: a broad range of settings works, and a small mutation
+from a good setting gives another good setting. A wire that is cut is gone at once.
+
+## Round 47: do learning synapses last for 100,000 steps?
+The same world for as long as round 45, seeds 281-288, `runs/exp41`. With gentle rewiring learning was down to 1 of 8 there.
+
+Predictions, written down before the run:
+
+1. After 100,000 steps at least 6 of 8 lineages depend on learning.
+2. No lineage has a mean grazer learning gene below 0.06, where food falls off.
+3. Calm food at 100,000 steps is no lower than at 30,000 (within one standard error): learning is a floor to build on, not a peak.
