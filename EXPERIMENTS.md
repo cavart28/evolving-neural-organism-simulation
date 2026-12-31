@@ -1096,6 +1096,24 @@ Predictions, written down before the run:
    has made progress although learning faded, and something better took its place. If the ancestors win where learning
    has faded, it has decayed instead.
 
+Result (`runs/exp23`), seeds 291-298:
+
+| Share at the end (start: 0.50) | Mean | Per lineage |
+|---|---|---|
+| Learners, within the grazers of step 6,000 | 0.83 ± 0.06 | .94 .97 .68 .98 .95 .77 .51 .83 |
+| Learners, within the grazers of step 30,000 | 0.63 ± 0.05 | .59 .50 .44 .83 .75 .75 .50 .66 |
+| Descendants, among the hunters of step 30,000 | 0.74 ± 0.11 | .63 1.0 .15 .82 1.0 1.0 .46 .86 |
+| Descendants, among the hunters of step **6,000** | **0.29 ± 0.08** | .14 .16 .20 .22 .12 .37 .28 .82 |
+
+Prediction 1 is right: learners win less clearly in all eight lineages, though in two of them by a hair. In the late
+populations single worlds often end with nearly all or nearly no learners, as one family takes over the world, so luck
+plays a large part in these shares.
+Prediction 2 is right: six of eight. But the last row shows that the descendants are not simply better. Among the
+hunters of their ancestors' time they **lose** in seven of eight lineages. Evolution did not make better cells, it made
+cells that fit the hunters of their day. That is how an arms race looks, and learning seems to be one of the things
+given up for it. In 293 and 297, where learners no longer win, the ancestors win or draw even among the late hunters:
+there learning may have decayed.
+
 ## Round 30: does learning last if no food can be known at birth?
 Rounds 27 and 28 suggest that learners mostly learn that ordinary food is good, which inborn wiring can replace. The new
 condition "only berries, learns everything, head start" has no ordinary food and no sugar, only more berries (24 per step
@@ -1108,3 +1126,16 @@ Predictions, written down before the run:
 
 1. After 30,000 steps at least five of eight lineages lose at least 15 % of their calm food without learning.
 2. The mean loss after 30,000 steps is at least 35 %.
+
+## Round 31: an arms race of bodies or of behaviour?
+Grazers and hunters of the lineages of round 29 are saved at 6,000, 12,000, 18,000, 24,000 and 30,000 steps, and the
+grazers of every moment meet the hunters of every moment for 600 steps, in their own bodies and in equal bodies
+(`python3 -m ecosystem.timeshift --out runs/exp25`).
+
+Predictions, written down before the run:
+
+1. In their own bodies, the hunters of step 30,000 eat fewer of the grazers of step 30,000 than of those of step 6,000,
+   in at least six of eight lineages.
+2. In their own bodies, the hunters of step 30,000 eat more of the grazers of step 6,000 than the hunters of step 6,000
+   do, in at least six of eight lineages.
+3. The race is mostly one of bodies: in equal bodies the mean difference in 1 is less than half as large.

@@ -52,6 +52,7 @@ runs/exp*/*
 !runs/exp*/implant.json
 !runs/exp*/danger.json
 !runs/exp*/descent.json
+!runs/exp*/timeshift.json
 # Reference run of the newest world
 !runs/mixing1/
 runs/mixing1/*

@@ -550,3 +550,11 @@ def test_descendants_meet_their_ancestors():
     from ecosystem.descent import meet_ancestors
     row = meet_ancestors((1, 20, 40, 40, 5, 7))
     assert row["hunters"] == 40 and 0.3 < row["share"] < 0.7
+
+
+def test_grazers_of_every_moment_meet_hunters_of_every_moment(monkeypatch):
+    from ecosystem import arena, timeshift
+    monkeypatch.setattr(arena, "N_STEPS", 5)
+    row = timeshift.meet_all((timeshift.CONDITION, 1, (10, 20, 30), 1))
+    assert np.shape(row["eaten, own bodies"]) == np.shape(row["food, equal bodies"]) == (3, 3)
+    assert len(row["hunter spike"]) == 3
