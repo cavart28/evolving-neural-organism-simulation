@@ -1320,3 +1320,50 @@ Predictions, written down before the run:
 1. Without the sense of pain, lineage 281 finds at least 30 % less food.
 2. The same holds in at least three of the eight lineages.
 3. Without the smell of its own kind, no lineage loses 30 % (nobody finds food by following others).
+
+Result (`runs/exp28`). Food found in 12 worlds; ± is the error of the difference to "nothing":
+
+| Grazers without | 281 | 282 | 283 | 284 | 285 | 286 | 287 | 288 |
+|---|---|---|---|---|---|---|---|---|
+| nothing | 126 | 42 | 71 | 103 | 65 | 49 | 33 | 46 |
+| brain | 51 ± 40 | 46 ± 5 | 47 ± 5 | 55 ± 11 | 41 ± 8 | 32 ± 5 | 28 ± 4 | 12 ± 3 |
+| pain | 126 ± 0 | 45 ± 3 | 66 ± 2 | 103 ± 0 | 63 ± 3 | 46 ± 6 | 36 ± 4 | 43 ± 2 |
+| learning | 133 ± 5 | 44 ± 5 | 77 ± 4 | **44 ± 13** | 69 ± 5 | 53 ± 3 | 37 ± 3 | 49 ± 3 |
+| smell of both berries | 49 ± 43 | 44 ± 4 | 73 ± 4 | 101 ± 14 | 67 ± 4 | 47 ± 7 | 32 ± 4 | 34 ± 6 |
+| ordinary food smell | 129 ± 34 | 45 ± 4 | **43 ± 4** | 93 ± 11 | **44 ± 3** | 49 ± 3 | 35 ± 5 | 42 ± 5 |
+| smell of own kind | 121 ± 17 | 44 ± 4 | 67 ± 4 | 124 ± 15 | 65 ± 5 | 51 ± 5 | 32 ± 5 | 44 ± 4 |
+
+Predictions 1 and 2 are **wrong**: pain matters in no lineage. Prediction 3 is right: nobody follows others.
+
+Lineage 281 **gambles**. Its cells are born with a connection that steers them to berry A. In the six worlds that begin with A
+as food they find 240, in the six that begin with A as poison 11. They were caught at a moment when their taste was right.
+That also makes the 196 of round 33 partly luck. 283 and 285 live on what dead cells leave. Only 284 learns.
+
+**Why taste beats learning.** Hand-made brains in 24 worlds, food per cell by the mean number of steps between swaps:
+
+| Swaps every | Blind | Born loving A | Born loving both | Born blank, learns |
+|---|---|---|---|---|
+| 1,000 steps | 51 ± 3 | **249 ± 49** | 106 ± 13 | 170 ± 17 |
+| 500 | 47 ± 3 | 197 ± 46 | 103 ± 12 | 159 ± 17 |
+| 250 | 45 ± 2 | 172 ± 39 | 82 ± 10 | 114 ± 11 |
+| 120 | 40 ± 2 | 103 ± 21 | 82 ± 10 | 100 ± 10 |
+| 60 | 33 ± 3 | 57 ± 9 | 48 ± 5 | **80 ± 6** |
+
+Lives last about 110 steps in these worlds. With 1,000 steps between swaps the same berry is good for about nine
+generations, long enough for evolution to breed the right taste, and a born taste need not try first. So the slow swap itself
+is a fourth way around learning, and the most basic one: **evolution is quicker than the change**. Learning wins only where
+the world changes within a life.
+
+## Round 35: a world that changes within a life, and children who inherit experience
+Both as round 33 (no ordinary food, fair kills, no toxin eaters), seeds 281-288, `runs/exp29`:
+
+* **Quick swaps**: berries swap every 60 steps on average, about twice in a life. More berries grow (36 per step instead of
+  24), or too few grazers live there.
+* **Kept experience**: swaps every 1,000 steps, but when a cell splits both halves keep what it has learnt. A child need not
+  try everything again, and yet a family can change its mind within one life after a swap.
+
+Predictions, written down before the runs:
+
+1. With quick swaps at least five of eight lineages lose at least 15 % of their calm food without learning after 30,000 steps
+   (round 33: one).
+2. With kept experience at least four of eight.

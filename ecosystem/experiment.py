@@ -60,6 +60,14 @@ CONDITIONS = {
     "only berries, learns everything, head start, fair kills, no toxin eaters": {
         "food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 24.0, "n_berries": 2400,
         "learn_everything": True, "head_start": True, "corpse_energy": 0.0, "grazer_chemistry": 0.0},
+    # And berries swap about twice in a life. Evolution cannot breed the right taste that fast
+    "only berries, learns everything, head start, fair kills, no toxin eaters, quick swaps": {
+        "food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 36.0, "n_berries": 3600, "berry_swap": 60.0,
+        "learn_everything": True, "head_start": True, "corpse_energy": 0.0, "grazer_chemistry": 0.0},
+    # Slow swaps, but children start with what their parent has learnt
+    "only berries, learns everything, head start, fair kills, no toxin eaters, kept experience": {
+        "food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 24.0, "n_berries": 2400, "keep_experience": True,
+        "learn_everything": True, "head_start": True, "corpse_energy": 0.0, "grazer_chemistry": 0.0},
     # The same with places to hide instead
     "only berries, learns everything, head start, reefs": {
         "food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 24.0, "n_berries": 2400,
