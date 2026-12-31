@@ -5,6 +5,8 @@ ability removed at a time, in their own kind of world and with equal bodies.
 """
 import hashlib
 import logging
+import os
+import pickle
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import fields, replace
 from pathlib import Path
@@ -77,6 +79,21 @@ CONDITIONS = {
     "wired senses": {"wired_senses": True},
     "immigrants and wired senses": {"immigrants": 0.5, "wired_senses": True},
 }
+GROWS = ("max_food", "sugar_growth", "food_growth", "n_lights", "n_toxin", "n_blooms", "max_grazers", "max_hunters",
+         "min_grazers", "min_hunters", "n_berries", "berry_growth", "berry_patches", "n_warm", "n_reefs", "n_shells",
+         "shell_growth")
+
+
+def larger(cfg: EcoConfig) -> EcoConfig:
+    """Four times the area with four times everything in it, at the same density."""
+    return replace(cfg, size=2 * cfg.size, grid=2 * cfg.grid, **{k: 4 * getattr(cfg, k) for k in GROWS})
+
+
+# Evolution in four times the space, where luck is smaller, but tested in the usual small world
+QUICK = "only berries, learns everything, head start, fair kills, no toxin eaters, quick swaps"
+TESTED_IN = {QUICK + ", large": QUICK}
+CONDITIONS[QUICK + ", large"] = CONDITIONS[QUICK] | {
+    k: getattr(larger(replace(EcoConfig(), **CONDITIONS[QUICK])), k) for k in ("size", "grid", *GROWS)}
 
 
 def without(g: Genomes, what: str) -> Genomes:
@@ -177,14 +194,18 @@ def report(runs: list) -> list:
 
 
 # ---- selection test ---------------------------------------------------------------
+def _key(*what) -> str:
+    """A name for a result that changes whenever the rules of the world change."""
+    source = b"".join(p.read_bytes() for p in sorted(Path(__file__).parent.glob("*.py"))
+                      if p.name in ("config.py", "genome.py", "water.py", "world.py", "chemistry.py"))
+    return hashlib.sha1(source + repr(what).encode()).hexdigest()[:16]
+
+
 def _evolve(job):
     """Final genomes of both species. Kept on disk, so that several tests can share them."""
     condition, seed, steps = job
     cfg = replace(EcoConfig(), **CONDITIONS[condition])
-    source = b"".join(p.read_bytes() for p in sorted(Path(__file__).parent.glob("*.py"))
-                      if p.name in ("config.py", "genome.py", "water.py", "world.py", "chemistry.py"))
-    key = hashlib.sha1(source + repr((cfg, seed, steps)).encode()).hexdigest()[:16]
-    path = Path("runs/lineages") / f"{key}.npz"
+    path = Path("runs/lineages") / f"{_key(cfg, seed, steps)}.npz"
     if path.exists():
         with np.load(path) as f:
             return [Genomes(**{x.name: f[f"{s}/{x.name}"] for x in fields(Genomes)})
@@ -304,20 +325,36 @@ def rivalry(controls, seeds, steps, n_worlds, test_steps, workers, save) -> dict
 
 
 # ---- what are brains worth? -----------------------------------------------------------
+CHECKPOINT = 2000
+
+
 def _worth(job) -> dict:
     """One lineage, tested at several moments: final cells against the same cells without neurons."""
     condition, seed, moments, n_worlds = job
     cfg = replace(EcoConfig(), **CONDITIONS[condition])
-    world, out = World(cfg, seed), {"seed": seed}
+    # Stopped runs go on where they were: the living world and the results so far are kept on disk
+    half_way = Path("runs/lineages") / f"{_key(cfg, seed, sorted(moments), n_worlds, 'worth')}.pkl"
+    if half_way.exists():
+        world, out, rescued, past = pickle.loads(half_way.read_bytes())     # only ever written below
+        log.info("Lineage %d goes on from step %d", seed, world.t)
+    else:
+        world, out, rescued, past = World(cfg, seed), {"seed": seed}, 0, []
+    small = replace(EcoConfig(), **CONDITIONS[TESTED_IN.get(condition, condition)])
     world_mean = lambda g, h, same_body=True: np.mean(
-        [contest((cfg, k, g, h, same_body, ((), ()))) for k in range(n_worlds)], 0)
+        [contest((small, k, g, h, same_body, ((), ()))) for k in range(n_worlds)], 0)
     for moment in moments:
-        rescued, past = 0, []
+        if str(moment) in out:
+            continue
         while world.t < moment:
             world.step()
             if world.t % 1000 == 0:
                 past.append(world.summary())
                 rescued += past[-1]["hunter_rescued"]
+            if world.t % CHECKPOINT == 0:
+                half_way.parent.mkdir(parents=True, exist_ok=True)
+                new = half_way.with_suffix(".new")
+                new.write_bytes(pickle.dumps((world, out, rescued, past)))
+                os.replace(new, half_way)
         past = {f"past {k}": float(np.mean([row[k] for row in past])) for k in (
             "grazers", "hunters", "grazer_lifespan", "grazer_rescued", "grazer_speed", "grazer_wires", "in_reef")
             if past}        # means since the moment before
@@ -336,6 +373,8 @@ def _worth(job) -> dict:
             "kills in own body": world_mean(g, h, False)[2],
             "kills in own body without brain": world_mean(g, without(h, "brain"), False)[2],
             "hunter spike": float(h.body[:, SPIKE].mean()), "hunters rescued": rescued}
+        rescued, past = 0, []
+    half_way.unlink(missing_ok=True)
     return out
 
 

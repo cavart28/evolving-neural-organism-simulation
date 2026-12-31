@@ -17,22 +17,13 @@ from pathlib import Path
 import numpy as np
 
 from .config import EcoConfig
-from .experiment import CONDITIONS, _evolve
+from .experiment import CONDITIONS, QUICK, _evolve, larger
 from .world import World
 
 log = logging.getLogger(__name__)
-QUICK = "only berries, learns everything, head start, fair kills, no toxin eaters, quick swaps"
-GROWS = ("max_food", "sugar_growth", "food_growth", "n_lights", "n_toxin", "n_blooms", "max_grazers", "max_hunters",
-         "min_grazers", "min_hunters", "n_berries", "berry_growth", "berry_patches", "n_warm", "n_reefs", "n_shells",
-         "shell_growth")
 
 EVEN = {"patch_radius": 80.0}       # as wide as half the world: berries grow everywhere
 MILD = {"cold_drain": 0.0, "toxin_damage": 0.0, "burn_damage": 0.0}
-
-
-def larger(cfg: EcoConfig) -> EcoConfig:
-    """Four times the area with four times everything in it, at the same density."""
-    return replace(cfg, size=2 * cfg.size, grid=2 * cfg.grid, **{k: 4 * getattr(cfg, k) for k in GROWS})
 
 
 CHANGES = {

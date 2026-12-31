@@ -1534,3 +1534,36 @@ toxin damage and glare, both together, both and also no hunters and no swaps, an
 
 Prediction, written down before the run: patches are the main cause, because a family that happens to sit in one can
 multiply while others starve. With even berries the takeover after 1,000 steps is at most two thirds of that as it is.
+
+Result (`runs/exp34`), 16 worlds each; the row "four times as large" is from round 38:
+
+| World | Takeover after 1,000 steps (95 % range) | After 2,000 | Grazers, mean |
+|---|---|---|---|
+| As it is | 0.59 (0.34 to 0.85) | 0.88 | 214 |
+| Even berries | 0.65 (0.40 to 0.88) | 1.00 | **31** |
+| Mild water | 0.56 (0.44 to 0.71) | 0.82 | 252 |
+| Even, mild | 0.77 (0.63 to 0.91) | 0.97 | 33 |
+| Even, mild, no hunters, no swaps | 0.74 (0.62 to 0.86) | 0.88 | 38 |
+| Four times as large | **0.30** (0.17 to 0.43) | **0.56** | 828 |
+| Four times as large, even berries | 0.40 (0.25 to 0.57) | 0.80 | 121 |
+
+The prediction is **wrong** (0.65, not below 0.40), but the test of patches **failed**: these cells cannot live on scattered berries. They fell to
+about 30, where the guard against extinction adds copies. So patches are neither confirmed nor cleared as the cause.
+
+Two things remain. Cold, toxin and glare make no visible difference. And a world with 214 cells in patches
+loses diversity about as fast as one with 31 scattered cells, so counting heads says little about luck. Of all
+that was tried only more space clearly helps: from the first 500 steps luck is about 2.5 times weaker there.
+
+## Round 41: does learning last in a larger world?
+The world of round 35 with quick swaps, evolved from the start in four times the space with four times everything in it.
+Brains are tested in the usual small world, so the numbers compare directly with round 35
+(`python3 -m ecosystem --out runs/exp35/a brains --seeds 4 --first-seed 281 --condition "only berries, learns everything, head start, fair kills, no toxin eaters, quick swaps, large"`, and 285-288 in `b`).
+
+This is the direct test of rounds 38 and 39. If learning fades because of chance, it should last better here.
+
+Predictions, written down before the run:
+
+1. After 30,000 steps at least three of eight lineages lose at least 15 % of their calm food without learning (round 35: one).
+2. The mean loss is at least 10 % (round 35: -3 %).
+
+If both fail, luck is not the main reason, or luck 2.5 times weaker is still too much.

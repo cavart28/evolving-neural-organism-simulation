@@ -619,3 +619,35 @@ def test_a_mark_that_changes_nothing_is_followed_in_every_kind_of_world():
         row = follow_mark((QUICK, change, 1, 20, 100, 5, 5))
         assert len(row["share"]) == 1 and 0 < row["share"][0] < 1
         assert (row["grazers"][0] > 500) == change.startswith("larger")        # it holds more
+
+
+def test_the_large_world_is_four_worlds_of_the_same_density():
+    from ecosystem.experiment import CONDITIONS, QUICK, TESTED_IN
+    small, large = (replace(EcoConfig(), **CONDITIONS[c]) for c in (QUICK, QUICK + ", large"))
+    assert TESTED_IN[QUICK + ", large"] == QUICK
+    for name in ("n_berries", "berry_growth", "max_grazers", "berry_patches"):
+        assert getattr(large, name) / large.size**2 == getattr(small, name) / small.size**2
+    assert large.size / large.grid == small.size / small.grid
+    assert large.berry_swap == small.berry_swap
+
+
+def test_a_stopped_run_goes_on_as_if_nothing_had_happened(tmp_path, monkeypatch):
+    from ecosystem import experiment
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(experiment, "CHECKPOINT", 40)
+    monkeypatch.setattr("ecosystem.arena.N_STEPS", 5)
+    job = ("everything", 3, [30, 90], 1)
+    whole = experiment._worth(job)
+    assert not list(tmp_path.glob("runs/lineages/*"))
+    step, stop = World.step, [60]
+
+    def dies(world):
+        if world.t == stop[0]:
+            raise KeyboardInterrupt
+        step(world)
+    monkeypatch.setattr(World, "step", dies)
+    with pytest.raises(KeyboardInterrupt):
+        experiment._worth(job)
+    stop[0] = -1
+    assert len(list(tmp_path.glob("runs/lineages/*.pkl"))) == 1
+    assert experiment._worth(job) == whole
