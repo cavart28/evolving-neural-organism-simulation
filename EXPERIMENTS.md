@@ -1686,3 +1686,37 @@ Predictions, written down before the run:
 1. In at least 12 of 16 lineages the grazers end below the usual rate, and the geometric mean over lineages is below 0.5.
 2. At least 8 of 16 depend on learning (usual rewiring 3, gentle 11).
 3. The hunters end below the usual rate too, in at least 12 of 16.
+
+Result (`runs/exp38`, `analysis/care.py`), sixteen lineages:
+
+| | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Rewiring of grazers, geometric mean over lineages (usual = 1) | 1.07 | **0.41** (0.19 to 0.88) |
+| Lineages of grazers below the usual rate | 8 of 16 | **12 of 16** |
+| Rewiring of hunters | 0.97 | 0.84 |
+| Lineages of hunters below the usual rate | 7 | 9 |
+| Calm food with / without learning | 60 / 54 | 62 / 63 |
+| Lineages that lose at least 15 % without learning | 4 | **1** |
+| Lineages where most grazers have the wire | 4 | **0** |
+| Kills per hunter with / without brain | 0.16 / 0.09 | 0.30 / 0.08 |
+
+(In brackets: two standard errors either way.)
+
+Prediction 1 is right, but only just, and one lineage at the lowest possible rate (0.01) pulls the mean down. Predictions 2 and 3 are
+**wrong**. Grazers seem to drift towards careful copying, hunters do not clearly, and learning was lost all the same.
+
+After 12,000 steps the lineages differed a lot by chance, and those that copied carefully were the ones that still learnt: the
+correlation between ln(rate) and the loss without learning is -0.81. The four with the wire had rates of 0.11, 0.33, 0.47 and 1.3.
+At 30,000 steps the careful lineages had no wire left to protect. The likely story: **care comes too late.** It spreads over
+tens of thousands of steps, the wire breaks within a few thousand, and once lost it does not come back. That is a reading of the
+numbers, not a test. A test would be to start with careful cells and see whether they stay careful.
+
+## Round 45: does learning last for good with gentle rewiring?
+The gentle world of round 43 for more than three times as long, 100,000 steps, seeds 281-288, `runs/exp39`. The first 30,000 steps
+must repeat round 43 exactly, which also checks the faster code over a long run. There 5 of these 8 depended on learning at 30,000.
+From 12,000 to 30,000 steps 5 of 16 had lost it. If that goes on at the same pace, about 1 of the 5 is left at 100,000.
+
+Predictions, written down before the run:
+
+1. The fading goes on: after 100,000 steps at most 2 of 8 depend on learning.
+2. No lineage that does not depend on learning at 30,000 steps does so at 100,000.
