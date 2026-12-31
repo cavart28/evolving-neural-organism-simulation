@@ -519,6 +519,7 @@ class World:
             row[f"{name}_neurons"] = g.size.mean() if len(live) else 0
             row[f"{name}_wires"] = g.wires.mean() if len(live) else 0
             row[f"{name}_pace"] = g.pace[g.active].mean() if len(live) else 0
+            row[f"{name}_rewiring"] = self.cfg.wire_change * np.exp(np.log(g.care).mean()) if len(live) else 0
             row[f"{name}_senses"] = (g.acuity > 0).sum(1).mean() if len(live) else 0
             for k, trait in enumerate(("speed", "spike", "armour", "learning", "pain", "mixing")):
                 row[f"{name}_{trait}"] = g.body[:, k].mean() if len(live) else 0

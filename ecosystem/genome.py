@@ -47,6 +47,7 @@ class Genomes:
     enzymes: np.ndarray     # [n, molecule, site]: activity 0..1
     hue: np.ndarray         # [n]: family colour, also the mark on structures
     handicap: np.ndarray    # [n]: inherited loss of one ability, used only in selection tests
+    care: np.ndarray        # [n]: how much of the usual rewiring this cell's children get. Small = careful copies
 
     def __getitem__(self, i) -> "Genomes":
         return Genomes(*(getattr(self, f.name)[i] for f in fields(self)))
@@ -79,7 +80,7 @@ def empty(n: int, cfg: EcoConfig) -> Genomes:
     return Genomes(z(n, h, N_IN + 1), z(n, h, h), z(n, N_OUT, h + 1), z(n, N_OUT, N_IN),
                    np.zeros((n, h), bool),
                    np.ones((n, h), np.float32),
-                   z(n, 6), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool))
+                   z(n, 6), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool), np.ones(n, np.float32))
 
 
 def _silence_missing(g: Genomes):
@@ -128,8 +129,9 @@ def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
     n_there = sum(x.sum((1, 2)) for x in there)
     n_absent = sum(x.sum((1, 2)) for x in absent)
     # A brain with few connections left loses fewer, and a full one gains fewer
-    lose = (cfg.wire_change / np.maximum(n_there, 1))[:, None, None]
-    gain = (cfg.wire_change / np.maximum(n_absent, 1))[:, None, None]
+    change = cfg.wire_change * g.care
+    lose = (change / np.maximum(n_there, 1))[:, None, None]
+    gain = (change / np.maximum(n_absent, 1))[:, None, None]
     for (w, _), old, free in zip(parts, there, absent):
         dice = rng.random(w.shape)
         w[old & (dice < lose)] = 0
@@ -140,7 +142,7 @@ def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
 def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genomes:
     """Children with each trait from one of two parents, at random. A neuron is passed on whole,
     with its connections and pace. The family colour, the mixing gene and the handicap always come
-    from the mother: genes that decide about mixing are then not diluted by it, so selection
+    from the mother, and so does the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
     on them shows whether mixed children do better."""
     g, n = mothers[np.arange(len(mothers))], len(mothers)
     swap = rng.random(g.active.shape) < 0.5
@@ -221,6 +223,9 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
     np.clip(e, 0, 1, out=e)
     g.hue += rng.normal(0, 0.015, n)
     g.hue %= 1
+    if cfg.care_sd:             # the mutation rate mutates too
+        g.care *= np.exp(rng.normal(0, cfg.care_sd, n))
+        np.clip(g.care, *cfg.care_limits, out=g.care)
     return g
 
 

@@ -79,9 +79,12 @@ def load_snapshots(path: Path) -> dict:
     data = np.load(path)
     steps = sorted({int(k.split("/")[0]) for k in data})
     parts = Genomes.__dataclass_fields__
-    return {s: [Genomes(**{p: data[f"{s}/{name}/{p}"].astype(
-        bool if p == "active" else np.float32) for p in parts}) for name in SPECIES]
-        for s in steps}
+
+    def part(name, p):
+        if p == "care" and name + "/care" not in data:      # saved before this gene existed
+            return np.ones(len(data[name + "/hue"]), np.float32)
+        return data[f"{name}/{p}"].astype(bool if p == "active" else np.float32)
+    return {s: [Genomes(**{p: part(f"{s}/{name}", p) for p in parts}) for name in SPECIES] for s in steps}
 
 
 def run_experiment(args):

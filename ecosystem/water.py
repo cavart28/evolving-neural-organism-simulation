@@ -14,6 +14,31 @@ DECAY = np.array([0.012] * N_MOL + [0.03, 0.02, 0.04, 0.04, 0.12, 0.12, 0.02, 0.
                  np.float32)[:, None, None]
 
 
+def around(c: np.ndarray) -> np.ndarray:
+    """Sum of the four neighbours of every tile, for fields [k, g, g] on a wrapped grid."""
+    out = np.empty_like(c)
+    out[:, 1:], out[:, 0] = c[:, :-1], c[:, -1]
+    out[:, :-1] += c[:, 1:]
+    out[:, -1] += c[:, 0]
+    out[:, :, 1:] += c[:, :, :-1]
+    out[:, :, 0] += c[:, :, -1]
+    out[:, :, :-1] += c[:, :, 1:]
+    out[:, :, -1] += c[:, :, 0]
+    return out
+
+
+def pairs_near(a: np.ndarray, b: np.ndarray, reach: float, size: float):
+    """All pairs (index in a, index in b) of points no more than reach apart on a circle, and maybe a few
+    more. Sorting one side avoids looking at every pair."""
+    order = np.argsort(b)
+    b, order = np.concatenate([b[order] + k * size for k in (-1, 0, 1)]), np.tile(order, 3)
+    reach += 1e-3               # rounding must not lose a pair
+    low, high = np.searchsorted(b, a - reach), np.searchsorted(b, a + reach)
+    n = high - low
+    first = np.repeat(low - np.concatenate([[0], np.cumsum(n)[:-1]]), n)
+    return np.repeat(np.arange(len(a)), n), order[first + np.arange(n.sum())]
+
+
 class Water(Environment):
     def __init__(self, cfg, rng):
         g = cfg.grid
@@ -176,12 +201,15 @@ class Water(Environment):
         live = live[near.reshape(-1)[self.tiles(self.berry_pos[live])]]
         if not len(live):
             return out
-        gap = (self.berry_pos[live][:, None] - pos[None] + size / 2) % size - size / 2
-        far = (gap**2).sum(2)
-        who = far.argmin(1)
-        hit = far[np.arange(len(live)), who] < reach**2
-        np.add.at(out, (who[hit], self.berry_kind[live[hit]]), 1)
-        self.berry_alive[live[hit]] = False
+        berry, cell = pairs_near(self.berry_pos[live, 0], pos[:, 0], reach, size)
+        gap = (self.berry_pos[live[berry]] - pos[cell] + size / 2) % size - size / 2
+        far = (gap**2).sum(1)
+        touch = np.flatnonzero(far < reach**2)
+        touch = touch[np.lexsort((cell[touch], far[touch], berry[touch]))]
+        berry, first = np.unique(berry[touch], return_index=True)       # the nearest cell comes first
+        hit, who = live[berry], cell[touch[first]]
+        np.add.at(out, (who, self.berry_kind[hit]), 1)
+        self.berry_alive[hit] = False
         return out
 
     def _update_shells(self):
@@ -251,9 +279,11 @@ class Water(Environment):
         if len(c) != N_FIELDS:                      # first call
             c = np.zeros((N_FIELDS, cfg.grid, cfg.grid), np.float32)
         index, weight = self.upstream
-        c = (c.reshape(N_FIELDS, -1)[:, index] * weight).sum(1)
-        around = np.roll(c, 1, 1) + np.roll(c, -1, 1) + np.roll(c, 1, 2) + np.roll(c, -1, 2)
-        c += DIFFUSION * (around - 4 * c) - DECAY * c
+        flat = c.reshape(N_FIELDS, -1)
+        c = flat.take(index[0], 1) * weight[0]
+        for k in (1, 2, 3):
+            c += flat.take(index[k], 1) * weight[k]
+        c += DIFFUSION * (around(c) - 4 * c) - DECAY * c
         c[VENT] += self._deposit(self.toxin_pos, cfg.vent_rate)
         c[FOOD] += self._scent(self.food_pos[self.food_alive & ~self.is_sugar], 0.1)
         c[SUGAR] += self._scent(self.food_pos[self.food_alive & self.is_sugar], 0.3)

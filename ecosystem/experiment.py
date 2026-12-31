@@ -97,6 +97,9 @@ CONDITIONS[QUICK + ", large"] = CONDITIONS[QUICK] | {
 # Children lose, and gain, one connection in ten divisions instead of one in each. Tests are the same for all
 CONDITIONS[QUICK + ", gentle rewiring"] = CONDITIONS[QUICK] | {"wire_change": 0.1}
 TESTED_IN[QUICK + ", gentle rewiring"] = QUICK
+# Nobody sets the rate: it is inherited, starts as usual and evolves
+CONDITIONS[QUICK + ", evolving rewiring"] = CONDITIONS[QUICK] | {"care_sd": 0.1}
+TESTED_IN[QUICK + ", evolving rewiring"] = QUICK
 
 
 def without(g: Genomes, what: str) -> Genomes:
@@ -217,8 +220,7 @@ def _evolve(job):
     path = Path("runs/lineages") / f"{_key(cfg, seed, steps)}.npz"
     if path.exists():
         with np.load(path) as f:
-            return [Genomes(**{x.name: f[f"{s}/{x.name}"] for x in fields(Genomes)})
-                    for s in SPECIES]
+            return [Genomes(**{x.name: f[f"{s}/{x.name}"] for x in fields(Genomes)}) for s in SPECIES]
     world = World(cfg, seed)
     while world.t < steps:
         world.step()
@@ -363,7 +365,8 @@ def _worth(job) -> dict:
                 new.write_bytes(pickle.dumps((world, out, rescued, past)))
                 os.replace(new, half_way)
         past = {f"past {k}": float(np.mean([row[k] for row in past])) for k in (
-            "grazers", "hunters", "grazer_lifespan", "grazer_rescued", "grazer_speed", "grazer_wires", "in_reef")
+            "grazers", "hunters", "grazer_lifespan", "grazer_rescued", "grazer_speed", "grazer_wires", "in_reef",
+            "grazer_rewiring", "hunter_rewiring")
             if past}        # means since the moment before
         g, h = (world.genes[r[world.alive[r]]] for r in world.ranges)
         _keep(Path("runs/lineages") / f"{_key(cfg, seed, moment)}.npz", (g, h))      # for _evolve

@@ -72,6 +72,10 @@ class EcoConfig(Config):
     start_wiring: float = 0.4       # share of all connections that the first cells have
     wire_change: float = 1.0        # connections gained, and lost, per division, on average
     wire_cost: float = 0.0001       # energy per connection per step
+    care_sd: float = 0.0            # > 0: the rewiring rate is inherited and evolves too, as in real cells,
+                                    # whose repair genes decide how often DNA is copied wrongly. Relative
+    care_limits: tuple = (0.01, 100.0)  # least and most, times wire_change. Equally far from 1, so
+                                    # that chance alone favours neither side
     # Reflexes: connections straight from a sense to a motor. They evolve like the others.
     reflexes: bool = True           # False: every signal has to pass through a neuron
     start_reflexes: float = 0.05    # share of all possible reflexes that the first cells have

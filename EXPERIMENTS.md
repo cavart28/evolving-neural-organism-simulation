@@ -1666,3 +1666,23 @@ What it does not show: that learning lasts for good. It still went from 16 of 16
 nearly so. The hunters gained nothing.
 
 (The run was stopped at the two-hour limit during the last test of lineages 293-296 and went on from its saved state, folder `d`.)
+
+## Faster code
+Eating berries and spreading chemicals took almost half of the time. Both now do the same with less work (`pairs_near` and
+`around` in `ecosystem/water.py`). In three kinds of world the state after 300 to 1,500 steps is the same to the last bit as before.
+The world of rounds 35-43 went from 15.7 to 9.4 ms per step, the large one from 46 to 29, the full one from 10.5 to 8.5.
+
+## Round 44: does evolution find gentle rewiring by itself?
+In round 43 I set the rate. Real cells inherit theirs: repair genes decide how often DNA is copied wrongly. So now each cell has
+a gene `care`, the factor by which its children are rewired. It starts at 1 (the usual rate), changes by about 10 % per division and
+may range from a hundredth to a hundred times. Less care is not cheaper, and careful copies cost nothing. Condition
+"..., quick swaps, evolving rewiring", seeds 281-296, 30,000 steps, `runs/exp38`.
+
+Nothing rewards care directly. A careful cell only does better through its descendants, whose brains break less often. Without such
+selection the rate would wander: after some 500 divisions it could be ten times higher or lower, equally likely both ways.
+
+Predictions, written down before the run:
+
+1. In at least 12 of 16 lineages the grazers end below the usual rate, and the geometric mean over lineages is below 0.5.
+2. At least 8 of 16 depend on learning (usual rewiring 3, gentle 11).
+3. The hunters end below the usual rate too, in at least 12 of 16.

@@ -637,6 +637,34 @@ def test_gentle_rewiring_cuts_fewer_wires_and_changes_nothing_else():
     assert CONDITIONS[name] == CONDITIONS[QUICK] | {"wire_change": 0.1} and TESTED_IN[name] == QUICK
 
 
+def test_the_rewiring_rate_is_inherited_and_evolves_only_if_asked():
+    from ecosystem.genome import mutate, random_genomes
+    cfg = replace(EcoConfig(), neuron_change=0.0, sense_gain=0.0, mixing=False)
+    parents = random_genomes(np.random.default_rng(0), 400, cfg, False)
+    parents.care[:200] = 0.05
+    child = mutate(np.random.default_rng(1), parents[np.arange(400)], cfg)
+    cut = sum(((getattr(parents, w) != 0) & (getattr(child, w) == 0)).sum((1, 2))
+              for w in ("w_in", "w_rec", "w_out", "reflex"))
+    assert cut[200:].sum() > 120 and cut[:200].sum() < 30       # about 200 and 10: careful copies are intact
+    assert np.array_equal(child.care, parents.care)
+    child = mutate(np.random.default_rng(1), parents[np.arange(400)], replace(cfg, care_sd=0.2))
+    low, high = np.log(cfg.care_limits)
+    assert low == pytest.approx(-high)      # else chance alone would push the rate to one side
+    assert 0.1 < np.log(child.care / parents.care).std() < 0.3
+
+
+def test_pairs_near_misses_no_pair_and_around_wraps():
+    from ecosystem.water import around, pairs_near
+    rng = np.random.default_rng(3)
+    a, b = rng.uniform(0, 20, 60), rng.uniform(0, 20, 40)
+    found = set(zip(*(x.tolist() for x in pairs_near(a, b, 1.5, 20))))
+    gap = np.abs((a[:, None] - b[None] + 10) % 20 - 10)
+    assert set(zip(*(x.tolist() for x in np.nonzero(gap < 1.5)))) <= found
+    assert len(found) == (gap < 1.501).sum()         # the margin for rounding
+    c = rng.random((2, 7, 7))
+    assert np.allclose(around(c), sum(np.roll(c, k, axis) for k in (1, -1) for axis in (1, 2)))
+
+
 def test_a_stopped_run_goes_on_as_if_nothing_had_happened(tmp_path, monkeypatch):
     from ecosystem import experiment
     monkeypatch.chdir(tmp_path)
