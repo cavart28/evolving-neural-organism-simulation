@@ -97,6 +97,8 @@ CONDITIONS[QUICK + ", large"] = CONDITIONS[QUICK] | {
 # Children lose, and gain, one connection in ten divisions instead of one in each. Tests are the same for all
 CONDITIONS[QUICK + ", gentle rewiring"] = CONDITIONS[QUICK] | {"wire_change": 0.1}
 TESTED_IN[QUICK + ", gentle rewiring"] = QUICK
+# Usual rewiring, but learning works on the synapses themselves and hangs on no single wire
+CONDITIONS[QUICK + ", plastic"] = CONDITIONS[QUICK] | {"plastic": 2.5}
 # Nobody sets the rate: it is inherited, starts as usual and evolves
 CONDITIONS[QUICK + ", evolving rewiring"] = CONDITIONS[QUICK] | {"care_sd": 0.1}
 TESTED_IN[QUICK + ", evolving rewiring"] = QUICK
@@ -111,6 +113,7 @@ def without(g: Genomes, what: str) -> Genomes:
         body[:, LEARNING] = 0
         return replace(g, body=body)
     if what == "brain":         # only the constant resting level of each motor is left
+        g = without(g, "learning")      # synapses that learn are part of the brain
         return replace(g, active=np.zeros_like(g.active), w_in=np.zeros_like(g.w_in),
                        w_rec=np.zeros_like(g.w_rec), reflex=np.zeros_like(g.reflex),
                        w_out=g.w_out * (np.arange(g.w_out.shape[2]) == g.w_out.shape[2] - 1))

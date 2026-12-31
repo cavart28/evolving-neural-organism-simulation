@@ -229,14 +229,17 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
     return g
 
 
-def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray):
-    """Run every brain once. Returns (new hidden state, motors), in [-1, 1]."""
+def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray, turn=None):
+    """Run every brain once. Returns (new hidden state, motors), in [-1, 1]. turn is what connections
+    made by learning add to the turn motor."""
     used = np.flatnonzero(g.active.any(0))
     k = used[-1] + 1 if len(used) else 1            # skip slots that nobody uses
     drive = (g.w_in[:, :k, :-1] @ sensors[:, :, None])[:, :, 0] + g.w_in[:, :k, -1]
     drive += (g.w_rec[:, :k, :k] @ hidden[:, :k, None])[:, :, 0]
     now = np.zeros_like(hidden)
     now[:, :k] = hidden[:, :k] + g.pace[:, :k] * (np.tanh(drive) - hidden[:, :k])
-    motors = np.tanh((g.w_out[:, :, :k] @ now[:, :k, None])[:, :, 0] + g.w_out[:, :, -1]
-                     + (g.reflex @ sensors[:, :, None])[:, :, 0])
-    return now, motors
+    push = ((g.w_out[:, :, :k] @ now[:, :k, None])[:, :, 0] + g.w_out[:, :, -1]
+            + (g.reflex @ sensors[:, :, None])[:, :, 0])
+    if turn is not None:
+        push[:, MOTORS.index("turn")] += turn
+    return now, np.tanh(push)

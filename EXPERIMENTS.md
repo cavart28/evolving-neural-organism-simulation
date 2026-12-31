@@ -1720,3 +1720,38 @@ Predictions, written down before the run:
 
 1. The fading goes on: after 100,000 steps at most 2 of 8 depend on learning.
 2. No lineage that does not depend on learning at 30,000 steps does so at 100,000.
+
+Result (`runs/exp39`, `analysis/long_gentle.py`), eight lineages. The first 30,000 steps are the same as in round 43 to the last digit.
+
+| | 30,000 | 60,000 | 100,000 |
+|---|---|---|---|
+| Calm food with / without learning | 61 / 43 | 65 / 49 | 53 / 51 |
+| Mean loss without learning (± standard error) | 27 ± 11 % | 21 ± 8 % | 0 ± 6 % |
+| Lineages that lose at least 15 % | 5 | 5 | **1** |
+| Lineages where most grazers have the wire | 5 | 4 | 2 |
+| Calm food with learning, per lineage | 67 58 28 68 68 58 75 67 | 40 64 66 82 27 84 87 69 | 40 79 63 30 24 59 **88** 43 |
+
+Loss per lineage at 100,000: -2 7 1 -3 -25 -3 **33** -8 %. Both predictions are right. **Gentle rewiring delays the loss of learning, it does
+not prevent it.** (In between, lineage 285 went from -5 to 16 % and back.) The one lineage that still learns, 287, finds more food than
+any other, and finds it with the smallest brain, 33 connections. Losing learning thus costs a lot, and still it gets lost: with an
+effective population of about ten (round 39), chance decides more than usefulness, and a wire is easier to cut than to grow.
+
+## Round 46: learning in the synapses
+So far a cell sensed "smells like something good on the left" and needed one inherited wire from that sense to its turn motor. In real
+brains learning does not feed a sense, it changes the synapses. With `plastic` every connection from a smell to the turn motor has a
+part that changes with experience: the learnt value of that smell. It is there in every cell. What is inherited is how fast it learns
+and how much pain teaches, two numbers that mutate little by little instead of one wire that is there or gone. Hunters have it too.
+
+Checked before the run with hand-made cells without any other wires (`analysis/plastic.py`, 40 worlds each, equal bodies, hunters without
+brains, food per grazer ± standard error): learning by wire 91 ± 6, by synapses 96 ± 7, no learning 40 ± 2.
+
+Condition "..., quick swaps, plastic", usual rewiring, seeds 281-296, 30,000 steps, `runs/exp40`.
+
+If selection did not care about the learning gene, it would wander between 0 and 1, and the mean of 16 lineages would be 0.5 ± 0.07.
+A lineage can then depend on learning simply because it cannot easily lose it. So the gene matters as much as the test.
+
+Predictions, written down before the run:
+
+1. After 30,000 steps at least 10 of 16 lineages depend on learning (usual wire 3, gentle rewiring 11).
+2. The mean learning gene of the grazers over lineages is above 0.64, so selection holds it up.
+3. The hunters profit too: at least 0.3 kills per hunter on average (round 43: 0.18 and 0.17).

@@ -256,6 +256,7 @@ class World:
             scent = (self.value[i].T * level).sum(0), (self.value[i].T * side).sum(0)
         else:
             scent = [learnt[0] * x[12] + learnt[1] * x[13] for x in (level, side)]
+        self.pull = self.cfg.plastic * np.clip(scent[1], -3, 3) if self.cfg.plastic and self.cfg.side_senses else None
         change = 10 * (now - self.before[i]) * (self.age[i] > 0)[:, None]
         self.before[i] = now
         spin = 40 * water.sample(water.spin[None], self.pos[i])[0]
@@ -410,7 +411,7 @@ class World:
         genes, hunter = self.genes[i], self.is_hunter[i]
         forgetful = self._lack(i, "memory")
         self.hidden[i[forgetful]], genes.pace[forgetful] = 0, 1
-        self.hidden[i], self.motors[i] = think(genes, self._sense(i), self.hidden[i])
+        self.hidden[i], self.motors[i] = think(genes, self._sense(i), self.hidden[i], self.pull)
         thrust, strike = np.maximum(self.motors[i, 0], 0), np.maximum(self.motors[i, 2], 0)
         speed, spike, armour = genes.body.T[:3]
         spin = water.sample(water.spin[None], self.pos[i])[0]

@@ -109,6 +109,9 @@ class EcoConfig(Config):
                                     # and the learnt scent is the sum of all of them by value
     head_start: bool = False        # True: the first cells steer to the learnt scent from birth. Evolution
                                     # need not find this connection, but is free to lose it
+    plastic: float = 0.0            # > 0: connections from smells to the turn motor change with experience, as
+                                    # synapses do: each works by this times the learnt value of its smell. A
+                                    # learner then needs no special wire that mutation could cut
     pleasure_half: float = 2.0      # energy eaten in one step that pleases half as strongly as possible
     habituation: float = 0.1        # how fast a smell that is always there stops being noticed
     keep_experience: bool = False   # True: when a cell splits, both halves keep what it has learnt and

@@ -665,6 +665,24 @@ def test_pairs_near_misses_no_pair_and_around_wraps():
     assert np.allclose(around(c), sum(np.roll(c, k, axis) for k in (1, -1) for axis in (1, 2)))
 
 
+def test_plastic_synapses_turn_a_cell_to_what_it_learnt_without_any_wire():
+    cfg = replace(CFG, plastic=2.5)
+    g = random_genomes(np.random.default_rng(0), 3, cfg, False)
+    for w in (g.w_in, g.w_rec, g.w_out, g.reflex):
+        w[:] = 0
+    senses, hidden = np.zeros((3, N_IN), np.float32), np.zeros((3, cfg.max_neurons), np.float32)
+    turn = think(g, senses, hidden, np.array([1.0, 0.0, -1.0]))[1][:, 1]
+    assert turn[0] > 0.5 and turn[1] == 0 and turn[2] < -0.5
+
+    from ecosystem.experiment import CONDITIONS, QUICK, without
+    world = World(replace(EcoConfig(), **CONDITIONS[QUICK + ", plastic"]), 1)
+    for _ in range(60):
+        world.step()
+    live = np.flatnonzero(world.alive)
+    assert np.abs(world.pull).max() > 0.1       # they have learnt something and act on it
+    assert not without(world.genes[live], "brain").body[:, LEARNING].any()
+
+
 def test_a_stopped_run_goes_on_as_if_nothing_had_happened(tmp_path, monkeypatch):
     from ecosystem import experiment
     monkeypatch.chdir(tmp_path)
