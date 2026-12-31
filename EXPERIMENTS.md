@@ -1231,3 +1231,24 @@ Predictions, written down before the runs:
 2. With fair kills learning lasts: after 30,000 steps at least four of eight lineages lose at least 15 % of their calm food
    without it (round 30: none).
 3. The same with reefs, in at least three of eight.
+
+Result with fair kills (`runs/exp26`), seeds 281-288:
+
+| Mean of eight lineages | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Calm food with / without the learning gene | 61 / 40 | 37 / 32 |
+| Calm food lost without learning, per lineage | 48 36 50 40 -16 24 19 50 % | -24 -5 15 -21 33 -1 45 36 % |
+| Mean (± standard error) | 32 ± 8 % | 10 ± 9 % |
+| Lineages that lose at least 15 % (round 30) | **7** (3) | **3** (0) |
+| Life span since the moment before, per lineage | 152 155 171 173 185 195 153 186 | 147 70 568 353 426 262 183 424 |
+| Grazers added by the guard per 1,000 steps, mean | 0 | 14 |
+| Kills per hunter, per lineage | .36 .75 .18 .22 .29 .89 .13 .16 | .11 1.22 .18 .49 .53 .68 .11 .22 |
+
+(283 loses 14.7 % at the end, just below the mark.)
+
+Prediction 1 is right: in seven of eight lineages the grazers live more than 100 steps, and only 282 still collapses. Prediction 2
+is **just missed**: three lineages, not four. Without the collapse learning does better than in round 30, at both moments, but
+it still fades in most lineages. The means at the end overlap (10 ± 9 against 0 ± 2 %), so this is a hint, no proof.
+
+Two things are odd. In several lineages grazers live 350 to 570 steps and find hardly more food with their brain than without. And
+the guard adds thousands of hunters, which starve. What these grazers live on is being looked at.
