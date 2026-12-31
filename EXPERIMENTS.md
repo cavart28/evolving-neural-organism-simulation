@@ -1038,6 +1038,23 @@ Predictions, written down before the run:
 2. With normal bites it is still above a half on average. (If learning pays under normal hunters and is lost all the same,
    the cause is not danger.)
 
+Result (`runs/exp21`), mean of eight lineages (seeds 291-298):
+
+| Bite strength | 0 | 2 | 6 (normal) | 12 |
+|---|---|---|---|---|
+| Share of learners at the end (start: 0.50) | 0.77 ± 0.05 | 0.75 ± 0.06 | 0.83 ± 0.06 | 0.84 ± 0.04 |
+| Lineages in which learners win | 8 | 8 | 8 | 8 |
+| Life span of grazers, steps | 174 | 153 | 115 | 102 |
+
+Prediction 1 is **wrong**: the share is higher without bites than with the strongest in only three of eight lineages.
+Prediction 2 is right: with normal bites learners win in all eight. So the suspicion from rounds 22, 24 and 26 does not
+hold: danger does not make learning worthless. The pattern across lineages there was chance or has another cause.
+(Lives are shorter where bites are strong, so more generations fit into the 1,500 steps. Per generation the advantage
+may be a little smaller there, but it does not vanish.)
+
+This makes the loss between 12,000 and 30,000 steps more puzzling: after 6,000 steps learners clearly win, and
+later most lineages do without learning. Either something better takes its place, or it decays although it is useful.
+
 ## Round 28: how fast must the world change for learning to pay?
 The same test, but the worlds differ in how often the two berries swap between food and poison: on average every 60,
 250, 1,000 (normal) or 4,000 steps (`python3 -m ecosystem.danger --setting berry_swap --values 60 250 1000 4000 --out

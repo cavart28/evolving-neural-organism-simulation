@@ -1,0 +1,1282 @@
+[
+ {
+  "seed": 291,
+  "bite": 2,
+  "world": 29100,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 165.6369,
+  "eaten": 235.0,
+  "grazers": 458
+ },
+ {
+  "seed": 291,
+  "bite": 2,
+  "world": 29100,
+  "swap": false,
+  "share": 0.9558232931726908,
+  "lifespan": 168.7246,
+  "eaten": 237.0,
+  "grazers": 498
+ },
+ {
+  "seed": 291,
+  "bite": 0,
+  "world": 29100,
+  "swap": true,
+  "share": 0.926,
+  "lifespan": 185.1621,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 291,
+  "bite": 0,
+  "world": 29100,
+  "swap": false,
+  "share": 0.856,
+  "lifespan": 194.614,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 291,
+  "bite": 6,
+  "world": 29100,
+  "swap": false,
+  "share": 0.9566666666666667,
+  "lifespan": 133.3981,
+  "eaten": 1385.0,
+  "grazers": 300
+ },
+ {
+  "seed": 291,
+  "bite": 12,
+  "world": 29100,
+  "swap": false,
+  "share": 0.9880952380952381,
+  "lifespan": 117.9245,
+  "eaten": 1805.0,
+  "grazers": 420
+ },
+ {
+  "seed": 291,
+  "bite": 6,
+  "world": 29100,
+  "swap": true,
+  "share": 0.8028455284552846,
+  "lifespan": 148.2198,
+  "eaten": 1493.0,
+  "grazers": 492
+ },
+ {
+  "seed": 291,
+  "bite": 12,
+  "world": 29100,
+  "swap": true,
+  "share": 0.8554216867469879,
+  "lifespan": 110.3992,
+  "eaten": 1462.0,
+  "grazers": 166
+ },
+ {
+  "seed": 291,
+  "bite": 0,
+  "world": 29101,
+  "swap": false,
+  "share": 0.998,
+  "lifespan": 173.4376,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 291,
+  "bite": 0,
+  "world": 29101,
+  "swap": true,
+  "share": 0.958,
+  "lifespan": 172.4045,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 291,
+  "bite": 2,
+  "world": 29101,
+  "swap": false,
+  "share": 0.9836734693877551,
+  "lifespan": 163.4119,
+  "eaten": 282.0,
+  "grazers": 490
+ },
+ {
+  "seed": 291,
+  "bite": 6,
+  "world": 29101,
+  "swap": false,
+  "share": 1.0,
+  "lifespan": 123.2297,
+  "eaten": 1396.0,
+  "grazers": 259
+ },
+ {
+  "seed": 291,
+  "bite": 2,
+  "world": 29101,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 161.3089,
+  "eaten": 230.0,
+  "grazers": 494
+ },
+ {
+  "seed": 291,
+  "bite": 6,
+  "world": 29101,
+  "swap": true,
+  "share": 0.9951100244498777,
+  "lifespan": 126.1781,
+  "eaten": 1178.0,
+  "grazers": 409
+ },
+ {
+  "seed": 291,
+  "bite": 12,
+  "world": 29101,
+  "swap": false,
+  "share": 1.0,
+  "lifespan": 105.445,
+  "eaten": 1380.0,
+  "grazers": 191
+ },
+ {
+  "seed": 292,
+  "bite": 0,
+  "world": 29200,
+  "swap": false,
+  "share": 0.857429718875502,
+  "lifespan": 180.6386,
+  "eaten": 0.0,
+  "grazers": 498
+ },
+ {
+  "seed": 291,
+  "bite": 12,
+  "world": 29101,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 93.7722,
+  "eaten": 1435.0,
+  "grazers": 299
+ },
+ {
+  "seed": 292,
+  "bite": 0,
+  "world": 29200,
+  "swap": true,
+  "share": 0.976,
+  "lifespan": 179.8883,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 292,
+  "bite": 6,
+  "world": 29200,
+  "swap": false,
+  "share": 0.9967532467532467,
+  "lifespan": 127.9269,
+  "eaten": 1366.0,
+  "grazers": 308
+ },
+ {
+  "seed": 292,
+  "bite": 2,
+  "world": 29200,
+  "swap": true,
+  "share": 0.903420523138833,
+  "lifespan": 166.6609,
+  "eaten": 316.0,
+  "grazers": 497
+ },
+ {
+  "seed": 292,
+  "bite": 2,
+  "world": 29200,
+  "swap": false,
+  "share": 0.5820000000000001,
+  "lifespan": 155.8113,
+  "eaten": 525.0,
+  "grazers": 500
+ },
+ {
+  "seed": 292,
+  "bite": 12,
+  "world": 29200,
+  "swap": false,
+  "share": 0.7005649717514124,
+  "lifespan": 116.2627,
+  "eaten": 1567.0,
+  "grazers": 354
+ },
+ {
+  "seed": 292,
+  "bite": 6,
+  "world": 29200,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 139.2323,
+  "eaten": 1383.0,
+  "grazers": 322
+ },
+ {
+  "seed": 292,
+  "bite": 12,
+  "world": 29200,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 121.5705,
+  "eaten": 1332.0,
+  "grazers": 494
+ },
+ {
+  "seed": 292,
+  "bite": 0,
+  "world": 29201,
+  "swap": false,
+  "share": 1.0,
+  "lifespan": 154.2976,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 292,
+  "bite": 0,
+  "world": 29201,
+  "swap": true,
+  "share": 0.766,
+  "lifespan": 179.7463,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 292,
+  "bite": 6,
+  "world": 29201,
+  "swap": false,
+  "share": 0.8996865203761756,
+  "lifespan": 120.0974,
+  "eaten": 1532.0,
+  "grazers": 319
+ },
+ {
+  "seed": 292,
+  "bite": 2,
+  "world": 29201,
+  "swap": false,
+  "share": 0.8350100603621731,
+  "lifespan": 170.428,
+  "eaten": 450.0,
+  "grazers": 497
+ },
+ {
+  "seed": 292,
+  "bite": 2,
+  "world": 29201,
+  "swap": true,
+  "share": 0.95,
+  "lifespan": 173.0419,
+  "eaten": 263.0,
+  "grazers": 500
+ },
+ {
+  "seed": 292,
+  "bite": 6,
+  "world": 29201,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 105.9824,
+  "eaten": 1430.0,
+  "grazers": 439
+ },
+ {
+  "seed": 292,
+  "bite": 12,
+  "world": 29201,
+  "swap": false,
+  "share": 1.0,
+  "lifespan": 112.7895,
+  "eaten": 1647.0,
+  "grazers": 129
+ },
+ {
+  "seed": 292,
+  "bite": 12,
+  "world": 29201,
+  "swap": true,
+  "share": 0.7983193277310925,
+  "lifespan": 129.1125,
+  "eaten": 1420.0,
+  "grazers": 238
+ },
+ {
+  "seed": 293,
+  "bite": 0,
+  "world": 29300,
+  "swap": false,
+  "share": 0.614,
+  "lifespan": 157.6822,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 293,
+  "bite": 0,
+  "world": 29300,
+  "swap": true,
+  "share": 0.7469635627530364,
+  "lifespan": 164.5366,
+  "eaten": 0.0,
+  "grazers": 494
+ },
+ {
+  "seed": 293,
+  "bite": 2,
+  "world": 29300,
+  "swap": false,
+  "share": 0.30000000000000004,
+  "lifespan": 151.0684,
+  "eaten": 1018.0,
+  "grazers": 500
+ },
+ {
+  "seed": 293,
+  "bite": 2,
+  "world": 29300,
+  "swap": true,
+  "share": 0.7730923694779117,
+  "lifespan": 140.8466,
+  "eaten": 685.0,
+  "grazers": 498
+ },
+ {
+  "seed": 293,
+  "bite": 6,
+  "world": 29300,
+  "swap": false,
+  "share": 0.5209125475285171,
+  "lifespan": 94.2531,
+  "eaten": 1930.0,
+  "grazers": 263
+ },
+ {
+  "seed": 293,
+  "bite": 6,
+  "world": 29300,
+  "swap": true,
+  "share": 0.8152866242038217,
+  "lifespan": 102.2771,
+  "eaten": 1608.0,
+  "grazers": 157
+ },
+ {
+  "seed": 293,
+  "bite": 12,
+  "world": 29300,
+  "swap": false,
+  "share": 0.8,
+  "lifespan": 102.983,
+  "eaten": 1166.0,
+  "grazers": 165
+ },
+ {
+  "seed": 293,
+  "bite": 12,
+  "world": 29300,
+  "swap": true,
+  "share": 0.43150684931506844,
+  "lifespan": 94.6567,
+  "eaten": 1922.0,
+  "grazers": 146
+ },
+ {
+  "seed": 293,
+  "bite": 0,
+  "world": 29301,
+  "swap": false,
+  "share": 0.706,
+  "lifespan": 158.0974,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 293,
+  "bite": 0,
+  "world": 29301,
+  "swap": true,
+  "share": 0.274,
+  "lifespan": 163.8891,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 293,
+  "bite": 2,
+  "world": 29301,
+  "swap": false,
+  "share": 0.5863874345549738,
+  "lifespan": 155.476,
+  "eaten": 1266.0,
+  "grazers": 382
+ },
+ {
+  "seed": 293,
+  "bite": 2,
+  "world": 29301,
+  "swap": true,
+  "share": 0.4154929577464789,
+  "lifespan": 158.715,
+  "eaten": 972.0,
+  "grazers": 426
+ },
+ {
+  "seed": 293,
+  "bite": 6,
+  "world": 29301,
+  "swap": false,
+  "share": 1.0,
+  "lifespan": 100.0701,
+  "eaten": 1297.0,
+  "grazers": 178
+ },
+ {
+  "seed": 293,
+  "bite": 12,
+  "world": 29301,
+  "swap": false,
+  "share": 1.0,
+  "lifespan": 86.3537,
+  "eaten": 1726.0,
+  "grazers": 79
+ },
+ {
+  "seed": 293,
+  "bite": 6,
+  "world": 29301,
+  "swap": true,
+  "share": 0.3975903614457831,
+  "lifespan": 143.2379,
+  "eaten": 1193.0,
+  "grazers": 415
+ },
+ {
+  "seed": 293,
+  "bite": 12,
+  "world": 29301,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 83.795,
+  "eaten": 1576.0,
+  "grazers": 305
+ },
+ {
+  "seed": 294,
+  "bite": 0,
+  "world": 29400,
+  "swap": false,
+  "share": 0.7754137115839244,
+  "lifespan": 175.6966,
+  "eaten": 0.0,
+  "grazers": 423
+ },
+ {
+  "seed": 294,
+  "bite": 0,
+  "world": 29400,
+  "swap": true,
+  "share": 0.8946015424164524,
+  "lifespan": 166.2433,
+  "eaten": 0.0,
+  "grazers": 389
+ },
+ {
+  "seed": 294,
+  "bite": 2,
+  "world": 29400,
+  "swap": false,
+  "share": 0.9930795847750865,
+  "lifespan": 143.5939,
+  "eaten": 353.0,
+  "grazers": 289
+ },
+ {
+  "seed": 294,
+  "bite": 2,
+  "world": 29400,
+  "swap": true,
+  "share": 0.7761194029850746,
+  "lifespan": 122.6177,
+  "eaten": 712.0,
+  "grazers": 268
+ },
+ {
+  "seed": 294,
+  "bite": 6,
+  "world": 29400,
+  "swap": false,
+  "share": 1.0,
+  "lifespan": 83.3376,
+  "eaten": 1501.0,
+  "grazers": 194
+ },
+ {
+  "seed": 294,
+  "bite": 6,
+  "world": 29400,
+  "swap": true,
+  "share": 0.9117647058823529,
+  "lifespan": 115.5419,
+  "eaten": 1034.0,
+  "grazers": 306
+ },
+ {
+  "seed": 294,
+  "bite": 12,
+  "world": 29400,
+  "swap": false,
+  "share": 0.4845814977973568,
+  "lifespan": 94.4122,
+  "eaten": 1610.0,
+  "grazers": 227
+ },
+ {
+  "seed": 294,
+  "bite": 12,
+  "world": 29400,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 93.5671,
+  "eaten": 1444.0,
+  "grazers": 252
+ },
+ {
+  "seed": 294,
+  "bite": 0,
+  "world": 29401,
+  "swap": false,
+  "share": 0.9713701431492843,
+  "lifespan": 173.3386,
+  "eaten": 0.0,
+  "grazers": 489
+ },
+ {
+  "seed": 294,
+  "bite": 0,
+  "world": 29401,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 162.614,
+  "eaten": 0.0,
+  "grazers": 406
+ },
+ {
+  "seed": 294,
+  "bite": 2,
+  "world": 29401,
+  "swap": false,
+  "share": 0.9792207792207792,
+  "lifespan": 146.2237,
+  "eaten": 773.0,
+  "grazers": 385
+ },
+ {
+  "seed": 294,
+  "bite": 2,
+  "world": 29401,
+  "swap": true,
+  "share": 0.856492027334852,
+  "lifespan": 167.4797,
+  "eaten": 549.0,
+  "grazers": 439
+ },
+ {
+  "seed": 294,
+  "bite": 6,
+  "world": 29401,
+  "swap": false,
+  "share": 1.0,
+  "lifespan": 90.4736,
+  "eaten": 1852.0,
+  "grazers": 193
+ },
+ {
+  "seed": 294,
+  "bite": 6,
+  "world": 29401,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 83.6321,
+  "eaten": 1785.0,
+  "grazers": 272
+ },
+ {
+  "seed": 294,
+  "bite": 12,
+  "world": 29401,
+  "swap": false,
+  "share": 1.0,
+  "lifespan": 87.1307,
+  "eaten": 1953.0,
+  "grazers": 215
+ },
+ {
+  "seed": 294,
+  "bite": 12,
+  "world": 29401,
+  "swap": true,
+  "share": 0.7464788732394366,
+  "lifespan": 80.4145,
+  "eaten": 1680.0,
+  "grazers": 142
+ },
+ {
+  "seed": 295,
+  "bite": 0,
+  "world": 29500,
+  "swap": false,
+  "share": 0.6774847870182557,
+  "lifespan": 193.7074,
+  "eaten": 0.0,
+  "grazers": 493
+ },
+ {
+  "seed": 295,
+  "bite": 0,
+  "world": 29500,
+  "swap": true,
+  "share": 0.8181818181818181,
+  "lifespan": 178.5664,
+  "eaten": 0.0,
+  "grazers": 495
+ },
+ {
+  "seed": 295,
+  "bite": 2,
+  "world": 29500,
+  "swap": false,
+  "share": 0.8310810810810811,
+  "lifespan": 122.0394,
+  "eaten": 1064.0,
+  "grazers": 444
+ },
+ {
+  "seed": 295,
+  "bite": 2,
+  "world": 29500,
+  "swap": true,
+  "share": 0.810880829015544,
+  "lifespan": 126.0168,
+  "eaten": 1058.0,
+  "grazers": 386
+ },
+ {
+  "seed": 295,
+  "bite": 6,
+  "world": 29500,
+  "swap": false,
+  "share": 0.7989690721649485,
+  "lifespan": 105.4564,
+  "eaten": 1369.0,
+  "grazers": 194
+ },
+ {
+  "seed": 295,
+  "bite": 6,
+  "world": 29500,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 90.3358,
+  "eaten": 1492.0,
+  "grazers": 217
+ },
+ {
+  "seed": 295,
+  "bite": 12,
+  "world": 29500,
+  "swap": false,
+  "share": 0.9811320754716981,
+  "lifespan": 81.625,
+  "eaten": 1722.0,
+  "grazers": 212
+ },
+ {
+  "seed": 295,
+  "bite": 12,
+  "world": 29500,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 86.197,
+  "eaten": 1521.0,
+  "grazers": 284
+ },
+ {
+  "seed": 295,
+  "bite": 0,
+  "world": 29501,
+  "swap": false,
+  "share": 0.726,
+  "lifespan": 153.3918,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 295,
+  "bite": 0,
+  "world": 29501,
+  "swap": true,
+  "share": 0.78,
+  "lifespan": 149.6804,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 295,
+  "bite": 2,
+  "world": 29501,
+  "swap": false,
+  "share": 0.9873417721518988,
+  "lifespan": 121.8553,
+  "eaten": 1233.0,
+  "grazers": 395
+ },
+ {
+  "seed": 295,
+  "bite": 6,
+  "world": 29501,
+  "swap": false,
+  "share": 1.0,
+  "lifespan": 85.964,
+  "eaten": 1629.0,
+  "grazers": 147
+ },
+ {
+  "seed": 295,
+  "bite": 2,
+  "world": 29501,
+  "swap": true,
+  "share": 0.6276346604215457,
+  "lifespan": 113.0247,
+  "eaten": 1417.0,
+  "grazers": 427
+ },
+ {
+  "seed": 295,
+  "bite": 6,
+  "world": 29501,
+  "swap": true,
+  "share": 0.9946524064171123,
+  "lifespan": 96.0627,
+  "eaten": 1272.0,
+  "grazers": 187
+ },
+ {
+  "seed": 295,
+  "bite": 12,
+  "world": 29501,
+  "swap": false,
+  "share": 0.785,
+  "lifespan": 76.8738,
+  "eaten": 1495.0,
+  "grazers": 200
+ },
+ {
+  "seed": 295,
+  "bite": 12,
+  "world": 29501,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 97.7793,
+  "eaten": 1821.0,
+  "grazers": 185
+ },
+ {
+  "seed": 296,
+  "bite": 0,
+  "world": 29600,
+  "swap": false,
+  "share": 0.33599999999999997,
+  "lifespan": 193.3503,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 296,
+  "bite": 0,
+  "world": 29600,
+  "swap": true,
+  "share": 0.874,
+  "lifespan": 179.1839,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 296,
+  "bite": 2,
+  "world": 29600,
+  "swap": false,
+  "share": 0.43286573146292584,
+  "lifespan": 168.5972,
+  "eaten": 256.0,
+  "grazers": 499
+ },
+ {
+  "seed": 296,
+  "bite": 2,
+  "world": 29600,
+  "swap": true,
+  "share": 0.8280000000000001,
+  "lifespan": 172.9121,
+  "eaten": 306.0,
+  "grazers": 500
+ },
+ {
+  "seed": 296,
+  "bite": 6,
+  "world": 29600,
+  "swap": false,
+  "share": 0.575242718446602,
+  "lifespan": 124.3574,
+  "eaten": 1656.0,
+  "grazers": 412
+ },
+ {
+  "seed": 296,
+  "bite": 6,
+  "world": 29600,
+  "swap": true,
+  "share": 0.9952830188679245,
+  "lifespan": 132.9284,
+  "eaten": 1699.0,
+  "grazers": 424
+ },
+ {
+  "seed": 296,
+  "bite": 12,
+  "world": 29600,
+  "swap": false,
+  "share": 0.6432865731462926,
+  "lifespan": 104.2317,
+  "eaten": 1720.0,
+  "grazers": 499
+ },
+ {
+  "seed": 296,
+  "bite": 12,
+  "world": 29600,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 89.294,
+  "eaten": 1991.0,
+  "grazers": 148
+ },
+ {
+  "seed": 296,
+  "bite": 0,
+  "world": 29601,
+  "swap": false,
+  "share": 0.9701492537313433,
+  "lifespan": 179.5061,
+  "eaten": 0.0,
+  "grazers": 469
+ },
+ {
+  "seed": 296,
+  "bite": 0,
+  "world": 29601,
+  "swap": true,
+  "share": 0.5450901803607214,
+  "lifespan": 156.7175,
+  "eaten": 0.0,
+  "grazers": 499
+ },
+ {
+  "seed": 296,
+  "bite": 2,
+  "world": 29601,
+  "swap": false,
+  "share": 0.798,
+  "lifespan": 159.7722,
+  "eaten": 160.0,
+  "grazers": 500
+ },
+ {
+  "seed": 296,
+  "bite": 2,
+  "world": 29601,
+  "swap": true,
+  "share": 0.31799999999999995,
+  "lifespan": 151.9326,
+  "eaten": 155.0,
+  "grazers": 500
+ },
+ {
+  "seed": 296,
+  "bite": 6,
+  "world": 29601,
+  "swap": false,
+  "share": 0.9490445859872612,
+  "lifespan": 128.8085,
+  "eaten": 1298.0,
+  "grazers": 314
+ },
+ {
+  "seed": 296,
+  "bite": 6,
+  "world": 29601,
+  "swap": true,
+  "share": 0.5538057742782152,
+  "lifespan": 140.3704,
+  "eaten": 1473.0,
+  "grazers": 381
+ },
+ {
+  "seed": 296,
+  "bite": 12,
+  "world": 29601,
+  "swap": false,
+  "share": 0.6298342541436464,
+  "lifespan": 124.2077,
+  "eaten": 1518.0,
+  "grazers": 362
+ },
+ {
+  "seed": 296,
+  "bite": 12,
+  "world": 29601,
+  "swap": true,
+  "share": 0.7482014388489209,
+  "lifespan": 113.0467,
+  "eaten": 1757.0,
+  "grazers": 139
+ },
+ {
+  "seed": 297,
+  "bite": 0,
+  "world": 29700,
+  "swap": false,
+  "share": 0.7756410256410257,
+  "lifespan": 182.6755,
+  "eaten": 0.0,
+  "grazers": 468
+ },
+ {
+  "seed": 297,
+  "bite": 0,
+  "world": 29700,
+  "swap": true,
+  "share": 0.734,
+  "lifespan": 183.0945,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 297,
+  "bite": 2,
+  "world": 29700,
+  "swap": false,
+  "share": 0.796,
+  "lifespan": 160.6691,
+  "eaten": 1159.0,
+  "grazers": 500
+ },
+ {
+  "seed": 297,
+  "bite": 2,
+  "world": 29700,
+  "swap": true,
+  "share": 0.48636363636363633,
+  "lifespan": 159.3173,
+  "eaten": 1110.0,
+  "grazers": 440
+ },
+ {
+  "seed": 297,
+  "bite": 6,
+  "world": 29700,
+  "swap": false,
+  "share": 0.8565573770491803,
+  "lifespan": 134.1387,
+  "eaten": 1416.0,
+  "grazers": 488
+ },
+ {
+  "seed": 297,
+  "bite": 6,
+  "world": 29700,
+  "swap": true,
+  "share": 0.29680365296803657,
+  "lifespan": 108.4443,
+  "eaten": 1658.0,
+  "grazers": 219
+ },
+ {
+  "seed": 297,
+  "bite": 12,
+  "world": 29700,
+  "swap": true,
+  "share": 0.9595687331536388,
+  "lifespan": 101.3573,
+  "eaten": 1416.0,
+  "grazers": 371
+ },
+ {
+  "seed": 297,
+  "bite": 12,
+  "world": 29700,
+  "swap": false,
+  "share": 0.42533936651583715,
+  "lifespan": 127.4546,
+  "eaten": 1546.0,
+  "grazers": 221
+ },
+ {
+  "seed": 297,
+  "bite": 0,
+  "world": 29701,
+  "swap": false,
+  "share": 0.7214428857715431,
+  "lifespan": 173.0452,
+  "eaten": 0.0,
+  "grazers": 499
+ },
+ {
+  "seed": 297,
+  "bite": 0,
+  "world": 29701,
+  "swap": true,
+  "share": 0.6861167002012072,
+  "lifespan": 183.4487,
+  "eaten": 0.0,
+  "grazers": 497
+ },
+ {
+  "seed": 297,
+  "bite": 6,
+  "world": 29701,
+  "swap": false,
+  "share": 0.44803695150115475,
+  "lifespan": 120.2845,
+  "eaten": 1607.0,
+  "grazers": 433
+ },
+ {
+  "seed": 297,
+  "bite": 2,
+  "world": 29701,
+  "swap": false,
+  "share": 0.6907216494845361,
+  "lifespan": 159.5606,
+  "eaten": 1079.0,
+  "grazers": 485
+ },
+ {
+  "seed": 297,
+  "bite": 2,
+  "world": 29701,
+  "swap": true,
+  "share": 0.5798319327731092,
+  "lifespan": 165.2701,
+  "eaten": 1009.0,
+  "grazers": 476
+ },
+ {
+  "seed": 297,
+  "bite": 6,
+  "world": 29701,
+  "swap": true,
+  "share": 0.43799999999999994,
+  "lifespan": 131.9009,
+  "eaten": 1659.0,
+  "grazers": 500
+ },
+ {
+  "seed": 297,
+  "bite": 12,
+  "world": 29701,
+  "swap": true,
+  "share": 0.6946564885496183,
+  "lifespan": 111.0034,
+  "eaten": 1478.0,
+  "grazers": 393
+ },
+ {
+  "seed": 297,
+  "bite": 12,
+  "world": 29701,
+  "swap": false,
+  "share": 0.3783783783783784,
+  "lifespan": 122.8588,
+  "eaten": 1828.0,
+  "grazers": 333
+ },
+ {
+  "seed": 298,
+  "bite": 0,
+  "world": 29800,
+  "swap": false,
+  "share": 0.6472945891783567,
+  "lifespan": 184.0011,
+  "eaten": 0.0,
+  "grazers": 499
+ },
+ {
+  "seed": 298,
+  "bite": 0,
+  "world": 29800,
+  "swap": true,
+  "share": 0.6514522821576764,
+  "lifespan": 189.7137,
+  "eaten": 0.0,
+  "grazers": 482
+ },
+ {
+  "seed": 298,
+  "bite": 2,
+  "world": 29800,
+  "swap": true,
+  "share": 0.934984520123839,
+  "lifespan": 147.1485,
+  "eaten": 1023.0,
+  "grazers": 323
+ },
+ {
+  "seed": 298,
+  "bite": 6,
+  "world": 29800,
+  "swap": false,
+  "share": 0.9593220338983051,
+  "lifespan": 106.5507,
+  "eaten": 1272.0,
+  "grazers": 295
+ },
+ {
+  "seed": 298,
+  "bite": 2,
+  "world": 29800,
+  "swap": false,
+  "share": 0.6032719836400817,
+  "lifespan": 162.8128,
+  "eaten": 746.0,
+  "grazers": 489
+ },
+ {
+  "seed": 298,
+  "bite": 6,
+  "world": 29800,
+  "swap": true,
+  "share": 0.8831168831168831,
+  "lifespan": 95.2011,
+  "eaten": 1556.0,
+  "grazers": 308
+ },
+ {
+  "seed": 298,
+  "bite": 12,
+  "world": 29800,
+  "swap": false,
+  "share": 0.9291784702549575,
+  "lifespan": 88.6846,
+  "eaten": 1634.0,
+  "grazers": 353
+ },
+ {
+  "seed": 298,
+  "bite": 12,
+  "world": 29800,
+  "swap": true,
+  "share": 0.9898648648648649,
+  "lifespan": 109.8142,
+  "eaten": 1527.0,
+  "grazers": 296
+ },
+ {
+  "seed": 298,
+  "bite": 0,
+  "world": 29801,
+  "swap": true,
+  "share": 0.5955284552845528,
+  "lifespan": 180.9134,
+  "eaten": 0.0,
+  "grazers": 492
+ },
+ {
+  "seed": 298,
+  "bite": 0,
+  "world": 29801,
+  "swap": false,
+  "share": 0.874,
+  "lifespan": 171.7432,
+  "eaten": 0.0,
+  "grazers": 500
+ },
+ {
+  "seed": 298,
+  "bite": 2,
+  "world": 29801,
+  "swap": false,
+  "share": 0.8513011152416357,
+  "lifespan": 145.7316,
+  "eaten": 931.0,
+  "grazers": 269
+ },
+ {
+  "seed": 298,
+  "bite": 6,
+  "world": 29801,
+  "swap": true,
+  "share": 0.7970479704797048,
+  "lifespan": 119.4892,
+  "eaten": 805.0,
+  "grazers": 271
+ },
+ {
+  "seed": 298,
+  "bite": 6,
+  "world": 29801,
+  "swap": false,
+  "share": 0.6908212560386473,
+  "lifespan": 111.2172,
+  "eaten": 1258.0,
+  "grazers": 207
+ },
+ {
+  "seed": 298,
+  "bite": 2,
+  "world": 29801,
+  "swap": true,
+  "share": 0.3994708994708994,
+  "lifespan": 161.5346,
+  "eaten": 619.0,
+  "grazers": 378
+ },
+ {
+  "seed": 298,
+  "bite": 12,
+  "world": 29801,
+  "swap": false,
+  "share": 1.0,
+  "lifespan": 104.3614,
+  "eaten": 1054.0,
+  "grazers": 276
+ },
+ {
+  "seed": 298,
+  "bite": 12,
+  "world": 29801,
+  "swap": true,
+  "share": 1.0,
+  "lifespan": 92.1155,
+  "eaten": 1566.0,
+  "grazers": 104
+ }
+]
