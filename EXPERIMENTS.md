@@ -1614,3 +1614,34 @@ Predictions, written down before the run:
 1. Without mutation the learners have the largest mean share at the end, more than 40 %.
 2. The same without hunters, so hunters are not the obstacle.
 3. With mutation they have less than 25 %; with gentle mutation (a tenth of the rewiring) more than with full mutation.
+
+Result (`runs/exp36`), mean share after 2,000 steps, 16 worlds per setting (± standard error over the eight lineages of bodies):
+
+| | Learns | Loves A | Loves B | Loves both | Learners have more than half in |
+|---|---|---|---|---|---|
+| No mutation | **97 ± 2 %** | 0 | 1 | 2 | 16 of 16 |
+| No mutation, no hunters | **95 ± 1 %** | 0 | 0 | 5 | 16 of 16 |
+| No mutation, slow swaps | **76 ± 11 %** | 0 | 15 | 9 | 13 of 16 |
+| Mutation | 6 ± 4 % | 29 | 20 | 44 | 2 of 16 |
+| Gentle mutation | **58 ± 11 %** | 10 | 16 | 16 | 8 of 16 |
+
+All three predictions are right. **If nothing breaks, the mind that learns wins everywhere**, with and without hunters, and usually
+even when berries swap slowly. With normal mutation the same mind almost disappears, and none of the descendants that are left still
+has a working wire for what it has learnt. A tenth of the rewiring is enough to bring it back in half of the worlds.
+
+So this world does reward learning. What it does not do is keep it: the ability hangs on one wire that is easily cut and seldom comes
+back. The other minds hang on one or two wires as well, but losing those costs them less, or they are easier to find again.
+That last point is a guess and was not tested. These are minimal hand-made minds against three simple rivals, so it remains to be seen
+whether it holds for evolved brains. That is round 43.
+
+## Round 43: does learning last if children lose fewer wires?
+The small world of round 35, evolved from the start with a tenth of the rewiring (`wire_change` 0.1: a child gains and loses one
+connection in ten divisions). Everything else is the same, and so is the test. Sixteen lineages with gentle rewiring, seeds 281-296,
+and eight more with the usual rewiring, 289-296, to have sixteen of each. `python3 analysis/kept.py` shows who still has the wire.
+
+Predictions, written down before the run:
+
+1. After 30,000 steps at least twice as many lineages with gentle rewiring as with the usual one depend on learning
+   (lose at least 15 % of their calm food without it), and at least five of sixteen.
+2. In at least ten of sixteen most grazers still have the wire (round 35: two of eight).
+3. The price: fewer new wires also means slower invention, so hunters are no better than with the usual rewiring.

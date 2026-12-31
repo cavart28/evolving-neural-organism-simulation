@@ -94,6 +94,9 @@ QUICK = "only berries, learns everything, head start, fair kills, no toxin eater
 TESTED_IN = {QUICK + ", large": QUICK}
 CONDITIONS[QUICK + ", large"] = CONDITIONS[QUICK] | {
     k: getattr(larger(replace(EcoConfig(), **CONDITIONS[QUICK])), k) for k in ("size", "grid", *GROWS)}
+# Children lose, and gain, one connection in ten divisions instead of one in each. Tests are the same for all
+CONDITIONS[QUICK + ", gentle rewiring"] = CONDITIONS[QUICK] | {"wire_change": 0.1}
+TESTED_IN[QUICK + ", gentle rewiring"] = QUICK
 
 
 def without(g: Genomes, what: str) -> Genomes:

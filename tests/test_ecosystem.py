@@ -631,6 +631,12 @@ def test_the_large_world_is_four_worlds_of_the_same_density():
     assert large.berry_swap == small.berry_swap
 
 
+def test_gentle_rewiring_cuts_fewer_wires_and_changes_nothing_else():
+    from ecosystem.experiment import CONDITIONS, QUICK, TESTED_IN
+    name = QUICK + ", gentle rewiring"
+    assert CONDITIONS[name] == CONDITIONS[QUICK] | {"wire_change": 0.1} and TESTED_IN[name] == QUICK
+
+
 def test_a_stopped_run_goes_on_as_if_nothing_had_happened(tmp_path, monkeypatch):
     from ecosystem import experiment
     monkeypatch.chdir(tmp_path)
