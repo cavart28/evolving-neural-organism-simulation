@@ -608,3 +608,12 @@ def test_implanted_cells_are_followed_and_their_deaths_counted():
     row = follow((condition, "born blank, learns", 1, 20, 500, 3, {"berry_harm": 1.0}))
     assert len(row["share"]) == 1 and np.shape(row["died"]) == np.shape(row["lived"]) == (2, 2)
     assert 0 < np.sum(row["died"]) < np.sum(row["lived"])
+
+
+def test_a_mark_that_changes_nothing_is_followed_in_every_kind_of_world():
+    from ecosystem.drift import CHANGES, QUICK, follow_mark, luck
+    assert luck(np.array([0.5, 0.5])) == 0 and luck(np.array([0.0, 1.0])) == 1
+    for change in CHANGES:
+        row = follow_mark((QUICK, change, 1, 20, 100, 5))
+        assert len(row["share"]) == 1 and 0 < row["share"][0] < 1
+    assert row["grazers"][0] > 500      # the larger world holds more

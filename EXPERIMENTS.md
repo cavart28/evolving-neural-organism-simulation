@@ -1450,3 +1450,35 @@ Predictions, written down before the run:
 1. With a harm of 5, learners die at least 1.5 times as often just after a swap as later, natives less than 1.25 times.
 2. With 2.5 learners end with a larger share than with 5, in the mean of the eight lineages.
 3. With 1 they do worse than with 2.5: if poison hardly matters, there is little to learn.
+
+Result (`runs/exp31`), three worlds for each of eight lineages, 2,000 steps:
+
+| Harm of a poisonous berry | 5 | 2.5 | 1 |
+|---|---|---|---|
+| Learners' share at the end (start 0.10) | 0.07 ± 0.05 | 0.04 ± 0.04 | 0.04 ± 0.04 |
+| The same brain without learning | 0.00 | 0.11 ± 0.06 | 0.01 ± 0.01 |
+| Learners: deaths just after a swap / later | **1.55** | 1.41 | 1.13 |
+| Natives beside them: the same | **1.66** | 1.48 | 1.22 |
+
+Prediction 1 is half right: learners do die 1.55 times as often after a swap, but so do the evolved natives (1.66, expected
+below 1.25). Predictions 2 and 3 are **wrong**: milder poison does not help learners. So **the explanation given in round 36,
+that confidence kills learners, does not hold**. Swaps hit everybody. The three worlds looked at in detail had been
+chosen because the learners vanished there.
+
+A simpler reading: whole worlds are taken over by one family or another. If that were pure luck, a tenth of the
+cells would win in a tenth of the worlds, and learners come close to that (4 of 72 worlds more than half at the end, and most at
+0). A test with a mark that changes nothing was missing.
+
+## Round 38: how much is luck?
+Half of the grazers of the same evolved populations get a mark without any effect, and all live on for 2,000 steps
+(`python3 -m ecosystem.drift --out runs/exp32`). "Luck" is 0 while the marked are still a half in every world, and 1 when
+every world is down to one of the halves. Also without hunters, with slow or no swaps, and in a world four times as large.
+
+If luck is large, a useful but not vital ability such as learning is lost by accident again and again, and no change of food
+or danger can hold it.
+
+Predictions, written down before the run:
+
+1. As it is, in at least half of the 16 worlds one half has more than 90 % after 2,000 steps.
+2. Without hunters luck after 2,000 steps is at most two thirds of that.
+3. In the larger world too.
