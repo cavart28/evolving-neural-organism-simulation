@@ -48,6 +48,10 @@ CONDITIONS = {
                                        "learn_everything": True},
     "berry world, learns everything, head start": {
         "food_growth": 1.5, "berry_growth": 16.0, "n_berries": 1600, "learn_everything": True, "head_start": True},
+    # No food whose value could be known at birth, apart from the dead and what enzymes make of molecules
+    "only berries, learns everything, head start": {
+        "food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 24.0, "n_berries": 2400,
+        "learn_everything": True, "head_start": True},
     "few hunters": {"min_hunters": 10},
     "immigrants": {"immigrants": 0.5},
     "wired senses": {"wired_senses": True},

@@ -1067,6 +1067,21 @@ Predictions, written down before the run and before the result of round 27:
    least six of eight lineages.
 2. It pays more with 250 than with 4,000 steps in at least five of eight lineages.
 
+Result (`runs/exp22`), the same eight lineages as in round 27:
+
+| Mean steps between swaps | 60 | 250 | 1,000 (normal) | 4,000 |
+|---|---|---|---|---|
+| Share of learners at the end (start: 0.50) | 0.80 ± 0.08 | 0.81 ± 0.06 | 0.83 ± 0.06 | 0.80 ± 0.06 |
+| Lineages in which learners win | 7 | 8 | 8 | 8 |
+
+Prediction 1 is **wrong**: only three of eight lineages have fewer learners with 60 than with 1,000 steps. Prediction 2
+is met to the letter (five of eight), but the means are equal (0.81 and 0.80), so it says nothing. How fast the berries
+swap does not matter for the learners' success.
+
+A likely reading: these cells do not win by learning about berries. They learn that the smell of ordinary food is good,
+which is always true. A sense that is wired to food from birth can do the same job, which would explain why learning
+fades. For learning to last, food must be something that cannot be known at birth.
+
 ## Round 29: is losing the ability to learn progress or decay?
 The eight lineages of round 27 live on to 30,000 steps. Then (`python3 -m ecosystem.descent --out runs/exp23`):
 
@@ -1080,3 +1095,16 @@ Predictions, written down before the run:
 2. Descendants beat their ancestors when both face the late hunters, in at least six of eight lineages. So evolution
    has made progress although learning faded, and something better took its place. If the ancestors win where learning
    has faded, it has decayed instead.
+
+## Round 30: does learning last if no food can be known at birth?
+Rounds 27 and 28 suggest that learners mostly learn that ordinary food is good, which inborn wiring can replace. The new
+condition "only berries, learns everything, head start" has no ordinary food and no sugar, only more berries (24 per step
+instead of 16), which swap between food and poison every 1,000 steps on average. A single world of 2,000 steps
+showed that about as many grazers live there as in the berry world (170-410 against 250-490).
+Seeds 281-288, `runs/exp24`, compared with the head start of round 26, where after 30,000 steps two of eight lineages lost
+at least 15 % of their calm food without learning (19 ± 9 % on average).
+
+Predictions, written down before the run:
+
+1. After 30,000 steps at least five of eight lineages lose at least 15 % of their calm food without learning.
+2. The mean loss after 30,000 steps is at least 35 %.
