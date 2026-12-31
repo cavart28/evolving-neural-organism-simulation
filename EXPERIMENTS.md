@@ -967,3 +967,33 @@ Predictions, written down before the runs:
    only know it, in at least three of four lineages. Cells born blank die out, because their short lives leave no time.
 2. Evolution, seeds 271-278, "learns everything": after 30,000 steps losing the learning gene costs at least 15 % of the
    calm food in at least three of eight lineages. (In the default world, built-in learning never got there.)
+
+Result of the implant test (`runs/exp19/implant.json`):
+
+| Share of descendants | After 500 steps | After 3,000 | At the end, per lineage (seeds 251-254) |
+|---|---|---|---|
+| Born knowing food | 0.09 | 0.00 | 0.00 0.00 0.00 0.00 |
+| Born blank, learns | 0.06 | 0.00 | 0.00 0.00 0.00 0.00 |
+| **Born knowing food, learns** | 0.27 | **0.34** | 0.50 0.00 0.42 0.43 |
+
+Prediction 1 is right: learners spread in three of four lineages, and cells born blank die out.
+
+Result of evolution (`runs/exp19/brains_learns_everything.json`, seeds 271-278): the calm food lost without the learning gene
+is 2 ± 2 % after 12,000 and -5 ± 2 % after 30,000 steps, and no lineage reaches 15 %. **Prediction 2 is wrong: evolution
+did not find it.** Three of eight lineages hunt. Food fell again between 12,000 and 30,000 steps (calm food 285 to 223).
+
+So for the second time a skill spreads when it is implanted, and is seldom or never found (shells: three of eight). Learning
+needs three things at once: the learning gene, the sense for the learnt scent and a connection from it to the turn.
+Each of them alone is useless.
+
+## Round 26: is learning hard to find or hard to keep?
+With `head_start` the first cells have the sense for the learnt scent and its connection to the turn. Their learning gene is
+random as always, and mutation can take all of it away. The rest of the brain is random too. World: "berry world, learns
+everything", with and without head start, seeds 281-288, `runs/exp20`.
+
+Predictions, written down before the runs:
+
+1. With head start, losing the learning gene costs at least 15 % of the calm food in at least five of eight lineages after
+   12,000 steps, and still in at least four after 30,000 steps. (If the first holds and the second does not, learning is
+   hard to keep, not only hard to find.)
+2. Without head start this holds for at most two of eight lineages after 30,000 steps.

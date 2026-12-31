@@ -1,0 +1,338 @@
+[
+ {
+  "condition": "learns everything",
+  "brain": "born blank, learns",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.064,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.028,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food, learns",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born blank, learns",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food, learns",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.103,
+   0.269,
+   0.477,
+   0.83,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born blank, learns",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.042,
+   0.225,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food, learns",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.316,
+   0.056,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food, learns",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born blank, learns",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.014,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born blank, learns",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.112,
+   0.003,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.088,
+   0.004,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.251,
+   0.138,
+   0.011,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food, learns",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.641,
+   0.575,
+   0.685,
+   0.768,
+   0.889,
+   0.77
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born blank, learns",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.227,
+   0.146,
+   0.131,
+   0.094,
+   0.039,
+   0.004
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food, learns",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.507,
+   0.544,
+   0.256,
+   0.211,
+   0.183,
+   0.078
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.07,
+   0.022,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born blank, learns",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.104,
+   0.11,
+   0.02,
+   0.002,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food, learns",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.269,
+   0.41,
+   0.458,
+   0.386,
+   0.335,
+   0.42
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.142,
+   0.002,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born blank, learns",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.016,
+   0.051,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "condition": "learns everything",
+  "brain": "born knowing food, learns",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.306,
+   0.388,
+   0.441,
+   0.366,
+   0.557,
+   0.45
+  ]
+ }
+]

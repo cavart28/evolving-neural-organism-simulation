@@ -108,6 +108,9 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
     g.body[:, [LEARNING, PAIN, MIXING]] = rng.random((n, 3))
     has = rng.random(g.acuity.shape) < cfg.start_senses
     g.acuity[:] = has * rng.uniform(0.2, 1, g.acuity.shape)
+    if cfg.head_start:
+        learnt = SENSORS.index("learnt scent left-right")
+        g.acuity[:, learnt], g.reflex[:, MOTORS.index("turn"), learnt] = 1, 2.5
     g.hue[:] = rng.random(n)
     _silence_missing(g)
     return g

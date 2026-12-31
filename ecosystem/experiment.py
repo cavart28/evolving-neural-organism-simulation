@@ -46,6 +46,8 @@ CONDITIONS = {
     "learns everything": {"learn_everything": True},
     "berry world, learns everything": {"food_growth": 1.5, "berry_growth": 16.0, "n_berries": 1600,
                                        "learn_everything": True},
+    "berry world, learns everything, head start": {
+        "food_growth": 1.5, "berry_growth": 16.0, "n_berries": 1600, "learn_everything": True, "head_start": True},
     "few hunters": {"min_hunters": 10},
     "immigrants": {"immigrants": 0.5},
     "wired senses": {"wired_senses": True},

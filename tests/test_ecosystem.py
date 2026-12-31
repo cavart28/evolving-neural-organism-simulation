@@ -527,3 +527,13 @@ def test_a_cell_that_was_born_blank_learns_to_find_food():
     food = [contest((cfg, 1, value_grazer(cfg, False, learns)[np.zeros(10, int)], hunters, True, ((), ())))[0]
             for learns in (False, True)]
     assert food[1] > 1.5 * food[0]
+
+
+def test_a_head_start_is_a_connection_that_can_be_lost(rng):
+    from ecosystem.genome import SENSORS
+    k, cfg = SENSORS.index("learnt scent left-right"), EcoConfig(head_start=True)
+    g = random_genomes(rng, 200, cfg, False)
+    assert (g.acuity[:, k] == 1).all() and (g.reflex[:, 1, k] == 2.5).all()
+    for _ in range(300):
+        g = mutate(rng, g[np.arange(200)], cfg)
+    assert (g.reflex[:, 1, k] == 0).any() or (g.acuity[:, k] == 0).any()
