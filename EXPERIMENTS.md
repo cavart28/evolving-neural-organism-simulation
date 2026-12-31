@@ -1127,6 +1127,23 @@ Predictions, written down before the run:
 1. After 30,000 steps at least five of eight lineages lose at least 15 % of their calm food without learning.
 2. The mean loss after 30,000 steps is at least 35 %.
 
+Result (`runs/exp24`), seeds 281-288:
+
+| Mean of eight lineages | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Calm food with / without the learning gene | 73 / 57 | 57 / 57 |
+| Calm food lost without learning, per lineage | 3 -16 55 50 8 25 -4 11 % | 0 0 0 4 0 9 -1 -10 % |
+| Mean (± standard error) | 17 ± 9 % | **0 ± 2 %** |
+| Lineages that lose at least 15 % | 3 | **0** |
+| Food with brain / without, among evolved hunters | 60 / 27 | 42 / 29 (better in only 4 of 8) |
+| Kills per hunter with brain / without | 0.54 / 0.10 | 0.75 / 0.09 (at least 0.3 and twice as many in **8 of 8**) |
+
+Both predictions are **wrong**, and clearly: learning is lost in all eight lineages, more completely than in the berry world.
+In four of them taking the gene away changes nothing at all after 30,000 steps, so nothing in these cells uses what
+they learn any more. The grazers' brains hardly help them to eat either. The hunters did the opposite: for the first time in
+this series all eight lineages hunt with their brains. So where food cannot be known at birth, these grazers did not
+become good learners, they gave up on finding food cleverly. What they do instead is being looked at.
+
 ## Round 31: an arms race of bodies or of behaviour?
 Grazers and hunters of the lineages of round 29 are saved at 6,000, 12,000, 18,000, 24,000 and 30,000 steps, and the
 grazers of every moment meet the hunters of every moment for 600 steps, in their own bodies and in equal bodies
