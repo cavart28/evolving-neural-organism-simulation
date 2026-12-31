@@ -1037,3 +1037,15 @@ Predictions, written down before the run:
    eight lineages.
 2. With normal bites it is still above a half on average. (If learning pays under normal hunters and is lost all the same,
    the cause is not danger.)
+
+## Round 28: how fast must the world change for learning to pay?
+The same test, but the worlds differ in how often the two berries swap between food and poison: on average every 60,
+250, 1,000 (normal) or 4,000 steps (`python3 -m ecosystem.danger --setting berry_swap --values 60 250 1000 4000 --out
+runs/exp22`). In a world that hardly changes, inborn knowledge should do. In one that changes within moments, what was
+learnt is wrong before it helps.
+
+Predictions, written down before the run and before the result of round 27:
+
+1. Learning pays least where berries swap fastest: the share of learners is lower with 60 than with 1,000 steps in at
+   least six of eight lineages.
+2. It pays more with 250 than with 4,000 steps in at least five of eight lineages.

@@ -537,3 +537,10 @@ def test_a_head_start_is_a_connection_that_can_be_lost(rng):
     for _ in range(300):
         g = mutate(rng, g[np.arange(200)], cfg)
     assert (g.reflex[:, 1, k] == 0).any() or (g.acuity[:, k] == 0).any()
+
+
+def test_learners_and_others_compete_in_worlds_that_differ_in_one_setting():
+    from ecosystem.danger import compete
+    rows = [compete((1, 20, 5, "berry_swap", 100.0, 7, swap)) for swap in (False, True)]
+    assert all(r["setting"] == "berry_swap" and r["value"] == 100 for r in rows)
+    assert abs(sum(r["share"] for r in rows) - 1) < 0.2     # the halves change roles

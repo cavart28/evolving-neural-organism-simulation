@@ -55,6 +55,11 @@ child genes of a neighbour. To test whether each of these matters:
     python -m ecosystem --out runs/exp senses                        # which senses are kept?
     python -m ecosystem --out runs/exp rivalry --controls "full wiring" "fast neurons"
     python -m ecosystem --out runs/exp brains                        # cells with and without brain
+    python -m ecosystem.implant --help                               # hand-made brains join a living world
+    python -m ecosystem.danger --setting bite_power --values 0 6 12  # when does learning pay?
+
+With `learn_everything` a cell learns not only about berries: any smell that stands out while it feeds or
+gets hurt gains or loses value.
 
 ### Running experiments on your own computer
 Python 3.10 or newer and NumPy are enough. On a Mac:
