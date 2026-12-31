@@ -997,3 +997,30 @@ Predictions, written down before the runs:
    12,000 steps, and still in at least four after 30,000 steps. (If the first holds and the second does not, learning is
    hard to keep, not only hard to find.)
 2. Without head start this holds for at most two of eight lineages after 30,000 steps.
+
+Result with head start (`runs/exp20`):
+
+| Mean of eight lineages | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Calm food with / without the learning gene | 137 / 70 | 117 / 94 |
+| Calm food lost without learning, per lineage (seeds 281-288) | 49 59 65 6 55 30 58 68 % | 0 44 1 7 70 9 11 13 % |
+| Mean (± standard error) | **49 ± 7 %** | 19 ± 9 % |
+| Lineages that lose at least 15 % | **7** | 2 |
+| Kills per hunter, per lineage | 0.90 0.20 0.70 0.95 0.11 0.30 0.17 0.18 | 0.98 0.13 0.86 0.97 0.14 0.26 0.05 0.56 |
+
+Prediction 1 is right for 12,000 steps (seven, expected five) and wrong for 30,000 (two, expected four). Learning is not
+only hard to find, it is hard to keep. The three lineages with the most deadly hunters at the end (281, 283, 284) lose 0,
+1 and 7 %. The two that kept learning (282 and 285) have weak hunters, but so have two that lost most of it.
+
+## Round 27: does danger make learning worthless?
+A test of the suspicion from rounds 22, 24 and 26 that does not depend on what happens to evolve. Eight populations with a
+head start for learning live 6,000 steps. Then half of their grazers lose the learning gene, and both halves live on
+together for 1,500 steps, with the same hunters but four strengths of bite: 0, 2, 6 (normal) and 12
+(`python3 -m ecosystem.danger --out runs/exp21`).
+
+Predictions, written down before the run:
+
+1. The share of learners at the end falls as bites get stronger: higher with bite 0 than with bite 12 in at least six of
+   eight lineages.
+2. With normal bites it is still above a half on average. (If learning pays under normal hunters and is lost all the same,
+   the cause is not danger.)
