@@ -1367,3 +1367,33 @@ Predictions, written down before the runs:
 1. With quick swaps at least five of eight lineages lose at least 15 % of their calm food without learning after 30,000 steps
    (round 33: one).
 2. With kept experience at least four of eight.
+
+Result with quick swaps (`runs/exp29`), seeds 281-288:
+
+| Mean of eight lineages | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Calm food with / without the learning gene | 66 / 53 | 51 / 50 |
+| Calm food lost without learning, per lineage | -18 -2 44 47 20 -13 26 49 % | 11 -5 -55 -20 -3 3 40 7 % |
+| Mean (± standard error) | 19 ± 10 % | -3 ± 10 % |
+| Lineages that lose at least 15 % | **5** | **1** |
+| The same among evolved hunters | 4 | 3 |
+| Connections in the grazers' brains, mean | 47 | 76 (up to 180) |
+| Kills per hunter with / without brain | 0.15 / 0.09 | 0.13 / 0.10 |
+
+Prediction 1 is **wrong**: one lineage, not five. Learning fades even where a hand-made learner finds more food than any
+inborn taste that was tried. So the ways around learning found so far are not the whole explanation. The grazers do not
+even eat better at the end than halfway (51 against 66), although their brains grew.
+
+## Round 36: is learning selected against, or does it break?
+The grazers of round 35 with quick swaps are evolved again for 30,000 steps. Then a tenth of them get a hand-made brain that
+steers to whatever turned out well, and as a control the same brain without the learning, in the bodies that are there. All
+live on for 3,000 steps (`python3 -m ecosystem.implant --out runs/exp30 --first-seed 281 --seeds 8 --evolve-steps 30000
+--conditions "only berries, learns everything, head start, fair kills, no toxin eaters, quick swaps"`).
+
+If the learners spread, the world rewards learning, and evolution lost it by accident: mutation breaks it faster than selection
+repairs it. If they vanish, something in the living world makes learning a burden that the contests do not show.
+
+Predictions, written down before the run:
+
+1. The learners more than double their share of a tenth in at least five of eight lineages.
+2. The same brain without learning stays below a tenth in at least six of eight.

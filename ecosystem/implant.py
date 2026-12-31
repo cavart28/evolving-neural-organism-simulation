@@ -32,6 +32,8 @@ TESTS = {
     "berry world": ("ignores berries", "learns berries"),
     "berry world, kept experience": ("ignores berries", "learns berries"),
     "shells": ("ignores shells", "opens shells"),
+    "only berries, learns everything, head start, fair kills, no toxin eaters, quick swaps":
+        ("born blank", "born blank, learns"),
     "learns everything": ("born knowing food", "born blank, learns", "born knowing food, learns"),
 }
 
