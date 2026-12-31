@@ -59,6 +59,7 @@ child genes of a neighbour. To test whether each of these matters:
     python -m ecosystem.danger --setting bite_power --values 0 6 12  # when does learning pay?
     python -m ecosystem.descent                                      # do cells beat their own ancestors?
     python -m ecosystem.timeshift                                    # grazers meet hunters of the past and future
+    python -m ecosystem.clues                                        # which senses do cells find food with?
 
 With `learn_everything` a cell learns not only about berries: any smell that stands out while it feeds or
 gets hurt gains or loses value.

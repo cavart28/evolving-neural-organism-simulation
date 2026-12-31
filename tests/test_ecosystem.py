@@ -592,3 +592,11 @@ def test_toxin_can_be_useless_as_food_and_still_be_made_harmless():
             world.step()
         energy.append(world.tally["chem_energy"])
     assert energy[0] == 0 < energy[1]
+
+
+def test_every_group_of_clues_names_real_senses(monkeypatch):
+    from ecosystem import arena, clues
+    monkeypatch.setattr(arena, "N_STEPS", 5)
+    assert all(clues.sensors(group) for group in clues.GROUPS)
+    condition = "only berries, learns everything, head start"
+    assert all(np.isfinite(clues.food((condition, 1, 20, x, 0))) for x in ("nothing", "memory", "pain"))

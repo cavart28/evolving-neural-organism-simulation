@@ -1290,3 +1290,33 @@ Predictions, written down before the run and before the result of round 32 with 
 1. After 30,000 steps at least five of eight lineages lose at least 15 % of their calm food without learning (round 32
    with fair kills: three).
 2. The brain helps to eat: food with brain is higher than without in at least seven of eight lineages after 30,000 steps.
+
+Result (`runs/exp27`), seeds 281-288:
+
+| Mean of eight lineages | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Calm food with / without the learning gene | 54 / 51 | 76 / 68 |
+| Calm food lost without learning, per lineage | -1 -53 4 17 29 19 33 -21 % | 2 -8 -5 **62** -2 -3 10 -2 % |
+| Mean (± standard error) | 3 ± 10 % | 7 ± 8 % |
+| Lineages that lose at least 15 % | 4 | **1** |
+| Food with / without brain, among evolved hunters | 50 / 34 | 53 / 31 (better in **7 of 8**) |
+| Grazers added by the guard per 1,000 steps, mean | 6 | 31 |
+
+Prediction 1 is clearly **wrong**: one lineage of eight, not five. Prediction 2 is right: brains matter for eating again.
+
+The surprise is lineage 281. Its grazers find 196 units of calm food, by far the most in any world of berries only, and 192
+without the learning gene. They have found a way to eat well where the meaning of food changes, and it is not learning
+as built in here.
+
+## Round 34: how do cells eat well without learning?
+The eight lineages of round 33 are evolved again. Their grazers lose one sense or ability at a time in 12 new worlds
+(`python3 -m ecosystem.clues --out runs/exp28`).
+
+A guess: berries grow in patches of one kind. A cell that feels pain after a poisonous berry can simply leave, and stay where
+it does not hurt. That needs no learning gene. Pain lingers for some steps and so is a short memory by itself.
+
+Predictions, written down before the run:
+
+1. Without the sense of pain, lineage 281 finds at least 30 % less food.
+2. The same holds in at least three of the eight lineages.
+3. Without the smell of its own kind, no lineage loses 30 % (nobody finds food by following others).
