@@ -76,3 +76,15 @@ runs/long1/*
 !runs/long1/evaluation.json
 !runs/long1/history.csv
 !runs/long1/config.json
+!runs/grow[1-4]/genomes.npz
+!runs/fixed[1-4]/genomes.npz
+!runs/build[1-4]/genomes.npz
+!runs/inert[1-4]/genomes.npz
+!runs/long2/
+runs/long2/*
+!runs/long2/genomes.npz
+!runs/long2/evaluation.json
+!runs/long2/history.csv
+!runs/long2/config.json
+# The populations of round 35 after 30,000 steps, used in rounds 36 to 40
+!runs/exp29/quick_swaps_*.npz
