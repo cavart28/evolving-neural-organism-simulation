@@ -63,6 +63,9 @@ child genes of a neighbour. To test whether each of these matters:
 With `learn_everything` a cell learns not only about berries: any smell that stands out while it feeds or
 gets hurt gains or loses value.
 
+Two animations, each with an `index.html` and its data: `python -m ecosystem.nose_replay runs/one_nose` and
+`python -m ecosystem.shell_replay runs/shell_replay` (evolves the cells first, about half an hour).
+
 ### Running experiments on your own computer
 Python 3.10 or newer and NumPy are enough. On a Mac:
 

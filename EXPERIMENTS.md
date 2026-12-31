@@ -894,6 +894,11 @@ steps, although it spread at once when implanted. Lineage 267 had it (10 %) and 
 Prediction 3 is wrong too: hunting is rarer than in the default world of round 20 (6 of 8), not more common. Different
 seeds, and why is open.
 
+**How they do it.** Lineage 268, evolved again with the same seed, in 12 new worlds with equal bodies: the cells open 123 shells per
+world, without a brain 4. They hammer nearly all the time, at a shell (0.76 of full effort) or not (0.71). What evolved is where
+they stop: a reflex from touching a shell to the tail cuts their swimming effort from 0.84 to 0.20, and another steers
+them towards the smell of shells. An animation: `python3 -m ecosystem.shell_replay runs/shell_replay`.
+
 ## Round 24: do hunters keep grazers from learning?
 Follows from round 22. The strength of the hunters is now set instead of observed: "berry world, weak bites" is the berry
 world with a third of the bite force (`bite_power` 2 instead of 6). Same seeds 241-248, children start blank, compared
@@ -1178,6 +1183,30 @@ Predictions, written down before the run:
    do, in at least six of eight lineages.
 3. The race is mostly one of bodies: in equal bodies the mean difference in 1 is less than half as large.
 
+Result (`runs/exp25`), seeds 291-298. Share of grazers eaten within 600 steps, mean of eight lineages:
+
+| Own bodies: grazers of step | hunters of 6,000 | 12,000 | 18,000 | 24,000 | 30,000 |
+|---|---|---|---|---|---|
+| 6,000 | 0.11 | 0.18 | 0.25 | 0.32 | 0.36 |
+| 12,000 | 0.08 | 0.14 | 0.21 | 0.26 | 0.36 |
+| 18,000 | 0.07 | 0.12 | 0.18 | 0.23 | 0.30 |
+| 24,000 | 0.07 | 0.12 | 0.19 | 0.26 | 0.31 |
+| 30,000 | 0.05 | 0.11 | 0.17 | 0.22 | 0.22 |
+
+| Difference in the share eaten | Own bodies | Equal bodies | Behaviour's part |
+|---|---|---|---|
+| Late instead of early hunters, on early grazers | +0.25 ± 0.07 (8 of 8 lineages) | +0.16 ± 0.06 (7 of 8) | 65 % |
+| Late instead of early grazers, among late hunters | -0.14 ± 0.06 (7 of 8) | -0.09 ± 0.04 (6 of 8) | 63 % |
+
+* Predictions 1 (seven of eight) and 2 (eight of eight) are right: both species get better at their side of the race, step by
+  step.
+* Prediction 3 is **wrong**, in a welcome way: well over half of the progress of both species remains when all bodies are made
+  equal. It sits in brains and senses. (The errors are large, so "more than half" is likely, not certain.)
+* The hunters are winning. Among hunters of their own time 11 % of the early grazers are eaten and 22 % of the late ones.
+* In equal bodies the late grazers also find more food than the early ones among late hunters, in all eight lineages (+25 ± 6).
+* It does not explain why descendants lose to their ancestors among the old hunters (round 29): old hunters eat fewer
+  of them, and they find as much food. What is left is the cost of living, for example for speed and spikes; not tested.
+
 ## Round 32: does learning last where the grazers do not collapse?
 First a trial of what stops the collapse seen in round 30, with seeds 283 and 285 for 20,000 steps. Smallest number of
 grazers (checked every 100 steps) and their life span, over the last 10,000 steps:
@@ -1202,30 +1231,3 @@ Predictions, written down before the runs:
 2. With fair kills learning lasts: after 30,000 steps at least four of eight lineages lose at least 15 % of their calm food
    without it (round 30: none).
 3. The same with reefs, in at least three of eight.
-
-(Rounds 31 and 32 were prepared together; this is the result of round 31.)
-
-## Result of round 31
-`runs/exp25`, seeds 291-298. Share of grazers eaten within 600 steps, mean of eight lineages:
-
-| Own bodies: grazers of step | hunters of 6,000 | 12,000 | 18,000 | 24,000 | 30,000 |
-|---|---|---|---|---|---|
-| 6,000 | 0.11 | 0.18 | 0.25 | 0.32 | 0.36 |
-| 12,000 | 0.08 | 0.14 | 0.21 | 0.26 | 0.36 |
-| 18,000 | 0.07 | 0.12 | 0.18 | 0.23 | 0.30 |
-| 24,000 | 0.07 | 0.12 | 0.19 | 0.26 | 0.31 |
-| 30,000 | 0.05 | 0.11 | 0.17 | 0.22 | 0.22 |
-
-| Difference in the share eaten | Own bodies | Equal bodies | Behaviour's part |
-|---|---|---|---|
-| Late instead of early hunters, on early grazers | +0.25 ± 0.07 (8 of 8 lineages) | +0.16 ± 0.06 (7 of 8) | 65 % |
-| Late instead of early grazers, among late hunters | -0.14 ± 0.06 (7 of 8) | -0.09 ± 0.04 (6 of 8) | 63 % |
-
-* Predictions 1 (seven of eight) and 2 (eight of eight) are right: both species get better at their side of the race, step by
-  step.
-* Prediction 3 is **wrong**, in a welcome way: well over half of the progress of both species remains when all bodies are made
-  equal. It sits in brains and senses. (The errors are large, so "more than half" is likely, not certain.)
-* The hunters are winning. Among hunters of their own time 11 % of the early grazers are eaten and 22 % of the late ones.
-* In equal bodies the late grazers also find more food than the early ones among late hunters, in all eight lineages (+25 ± 6).
-* It does not explain why descendants lose to their ancestors among the old hunters (round 29): old hunters eat fewer
-  of them, and they find as much food. What is left is the cost of living, for example for speed and spikes; not tested.
