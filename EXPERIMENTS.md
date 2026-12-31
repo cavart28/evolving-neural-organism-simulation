@@ -1142,7 +1142,28 @@ Both predictions are **wrong**, and clearly: learning is lost in all eight linea
 In four of them taking the gene away changes nothing at all after 30,000 steps, so nothing in these cells uses what
 they learn any more. The grazers' brains hardly help them to eat either. The hunters did the opposite: for the first time in
 this series all eight lineages hunt with their brains. So where food cannot be known at birth, these grazers did not
-become good learners, they gave up on finding food cleverly. What they do instead is being looked at.
+become good learners, they gave up on finding food cleverly. 
+
+**Why it happened.** Two of the lineages (283 and 285) were run again with a record every 2,000 steps:
+
+| | 283, step 12,000 | 283, step 30,000 | 285, step 6,000 | 285, step 30,000 |
+|---|---|---|---|---|
+| Grazers alive | 449 | 177 | 223 | 31 |
+| Life span, steps | 157 | 53 | 160 | 51 |
+| Berries eaten per grazer and 1,000 steps | 49 | 133 | 61 | 146 |
+| Speed gene (at most 1.8) | 1.0 | 1.6 | 1.3 | 1.7 |
+| Connections in the brain | 23 | 5 | 49 | 10 |
+| Grazers / hunters added by the guard | 0 / 4 | 93 / 215 | 0 / 0 | 274 / 448 |
+
+The hunters become so good that the grazers collapse, at times to the 30 that the extinction guard keeps alive. The few
+that are left find food everywhere and live a third as long, so finding food cleverly no longer pays, speed does. The
+guard makes it worse: it keeps replacing hunters that starve, so the hunters never decline when prey is rare.
+
+This is not danger as tested in round 27, where bites were stronger but the grazers still numbered hundreds. It is
+collapse. It may also be why learning fades in the berry world; this has not been checked there yet.
+
+New feature for the next rounds: **reefs** (`n_reefs`), narrow crevices where hunters hardly get through and bite
+badly, but where little food grows. A grazer can hide there and must come out to eat.
 
 ## Round 31: an arms race of bodies or of behaviour?
 Grazers and hunters of the lineages of round 29 are saved at 6,000, 12,000, 18,000, 24,000 and 30,000 steps, and the

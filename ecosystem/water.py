@@ -35,12 +35,29 @@ class Water(Environment):
         self.shell_pos = rng.uniform(0, cfg.size, (cfg.n_shells, 2))
         self.shell_alive = rng.random(cfg.n_shells) < 0.5
         self.shell_left = np.full(cfg.n_shells, cfg.shell_strength)     # damage it still resists
+        self.reef = self._make_reefs(rng, cfg)                  # 0..1, density of the crevices
         super().__init__(cfg, rng)
         self._update_temperature()
         patchy = rng.gamma(1.0, 1.0, (g, g))
         self.loose = (patchy / patchy.mean() * cfg.material).astype(np.float32)
 
     # ---- structures ---------------------------------------------------------
+    @staticmethod
+    def _make_reefs(rng, cfg) -> np.ndarray:
+        reef = np.zeros((cfg.grid, cfg.grid), np.float32)
+        x = np.arange(cfg.grid) * cfg.size / cfg.grid
+        for centre in rng.uniform(0, cfg.size, (cfg.n_reefs, 2)):
+            gap = (x[None] - centre[:, None] + cfg.size / 2) % cfg.size - cfg.size / 2
+            ex, ey = np.exp(-gap**2 / (2 * cfg.reef_radius**2))
+            reef = np.maximum(reef, np.clip(1.5 * np.outer(ey, ex), 0, 1))
+        return reef.astype(np.float32)
+
+    def _barren(self, pos: np.ndarray) -> np.ndarray:
+        """Which of these places are too deep inside a reef for food to grow."""
+        if not self.cfg.n_reefs:
+            return np.zeros(len(pos), bool)
+        return self.rng.random(len(pos)) < self.reef.reshape(-1)[self.tiles(pos)]
+
     def drift(self, pos):
         """Structures hold things in place against the current."""
         hold = 1 + 6 * self.cfg.structure_effect * self.sample(self.built, pos).sum(0)
@@ -122,7 +139,7 @@ class Water(Environment):
         free = np.flatnonzero(~self.food_alive)[:n]
         centre = self.bloom[rng.integers(0, cfg.n_blooms, len(free))]
         self.food_pos[free] = (centre + rng.normal(0, cfg.bloom_radius, centre.shape)) % cfg.size
-        self.food_alive[free], self.is_sugar[free] = True, False
+        self.food_alive[free], self.is_sugar[free] = ~self._barren(self.food_pos[free]), False
 
     def _lit_spots(self, n: int) -> np.ndarray:
         """Random places, more often in the light, by the same rule as evenly spread food."""
@@ -140,8 +157,8 @@ class Water(Environment):
             self.good_kind = 1 - self.good_kind
         empty = np.flatnonzero(~self.berry_alive)
         new = rng.permutation(empty)[:rng.poisson(cfg.berry_growth)]
-        self.berry_alive[new] = True
         self.berry_pos[new] = self._near_patch(rng, cfg, self.berry_kind[new])
+        self.berry_alive[new] = ~self._barren(self.berry_pos[new])
         self.patch = (self.patch + rng.normal(0, 0.2, self.patch.shape)) % cfg.size
 
     def eat_berries(self, pos: np.ndarray, reach: float) -> np.ndarray:

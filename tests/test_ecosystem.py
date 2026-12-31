@@ -558,3 +558,26 @@ def test_grazers_of_every_moment_meet_hunters_of_every_moment(monkeypatch):
     row = timeshift.meet_all((timeshift.CONDITION, 1, (10, 20, 30), 1))
     assert np.shape(row["eaten, own bodies"]) == np.shape(row["food, equal bodies"]) == (3, 3)
     assert len(row["hunter spike"]) == 3
+
+
+def test_reefs_slow_hunters_shelter_grazers_and_hold_little_food(rng):
+    world = World(EcoConfig(n_reefs=12), 0)
+    reef = world.water.reef
+    assert 0.02 < (reef > 0.5).mean() < 0.3 and World(EcoConfig(), 0).water.reef.max() == 0
+    for _ in range(100):
+        world.step()
+    water = world.water
+    berries = water.berry_pos[water.berry_alive]
+    inside = (reef.reshape(-1)[water.tiles(berries)] > 0.9).mean()
+    assert inside < 0.5 * (reef > 0.9).mean()
+
+    def bite_and_path(place):
+        w = World(EcoConfig(n_reefs=12), 0)
+        g, h = 0, w.ranges[1][0]
+        w.alive[:] = False
+        w.alive[[g, h]] = True
+        w.pos[g], w.pos[h], w.angle[h] = place, place - [2, 0], 0
+        w.genes.body[g, ARMOUR], w.genes.body[h, SPIKE], w.motors[h] = 0, 1, 1
+        return w._fight()[0][g]
+    tile = np.array(np.unravel_index([reef.argmax(), reef.argmin()], reef.shape))[::-1].T * 2.0
+    assert bite_and_path(tile[0]) < 0.3 * bite_and_path(tile[1])

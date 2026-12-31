@@ -158,6 +158,14 @@ class EcoConfig(Config):
     binding: float = 0.04           # share of toxin caught per step by dense structure
     leak: float = 0.002             # share of caught toxin that escapes per step
 
+    # Reefs: narrow crevices that never move. Grazers fit in, the bigger hunters hardly get through
+    # and bite badly there. But little food grows inside, so a grazer has to come out to eat. Grazers
+    # feel a reef as their own structures, hunters as those of their rival.
+    n_reefs: int = 0                # 0 = none
+    reef_radius: float = 5.0
+    reef_hinder: float = 6.0        # slowing of hunters in the densest reef
+    reef_shelter: float = 6.0       # weakening of bites on a cell in the densest reef
+
     # Signals: a short-lived chemical that cells release on purpose
     signals: bool = True            # False: calling does nothing, for control experiments
     call_cost: float = 0.01         # energy per step at full strength

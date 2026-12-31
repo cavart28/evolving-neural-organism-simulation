@@ -235,6 +235,9 @@ class World:
         kin = np.where(np.tile(hunter, 2), raw[HUNTER], raw[GRAZER])
         both = np.tile(hunter, 2)
         own, other = np.where(both, raw[-1], raw[-2]), np.where(both, raw[-2], raw[-1])
+        if self.cfg.n_reefs:
+            reef = 4 * water.sample(water.reef[None], points)[0]
+            own, other = own + ~both * reef, other + both * reef
         smell = np.stack([raw[FOOD], raw[SUGAR], TOXICITY @ molecules,
                           (molecules * np.tile(taste, 2)).sum(0), rival, kin, raw[-5],
                           raw[-3] / 4, own / 4, other / 4,
@@ -334,7 +337,8 @@ class World:
         g, h, gap, dist = self._rivals()
         wound = np.zeros(len(self.alive), np.float32)
         cover = (self._structure_at(self.pos, own=True) * cfg.shelter * cfg.structure_effect
-                 * self._kin_share(np.arange(len(self.alive))))
+                 * self._kin_share(np.arange(len(self.alive)))
+                 + cfg.reef_shelter * self.water.sample(self.water.reef[None], self.pos)[0])
         gain = np.zeros(len(self.alive), np.float32)
         killer = np.full(len(self.alive), -1)
         if not (len(g) and len(h)):
@@ -420,6 +424,9 @@ class World:
         foreign = (cfg.hinder * self._structure_at(self.pos[i], False, i)
                    + cfg.stranger_hinder * (1 - family) * self._structure_at(self.pos[i], True, i))
         push /= 1 + cfg.structure_effect * foreign
+        reef = water.sample(water.reef[None], self.pos[i])[0]
+        push /= 1 + cfg.reef_hinder * hunter * reef
+        self.tally["in_reef"] += float((reef[~hunter] > 0.5).sum())
         self.pos[i] = (self.pos[i] + push[:, None] * np.stack([np.cos(a), np.sin(a)], 1)
                        + water.drift(self.pos[i])) % cfg.size
         work = self._build(i)
@@ -541,6 +548,7 @@ class World:
         berries = t["good_berries"] + t["bad_berries"]
         row["berries"] = 1000 * berries / max(t["grazer_steps"], 1)
         row["shell_energy"] = t["shell_energy"] / max(t["grazer_steps"], 1)
+        row["in_reef"] = t["in_reef"] / max(t["grazer_steps"], 1)
         row["berries_good"] = t["good_berries"] / max(berries, 1)
         live = np.flatnonzero(self.alive)
         warmth = self.water.warmth
