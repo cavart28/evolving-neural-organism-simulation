@@ -1790,3 +1790,38 @@ Predictions, written down before the run:
 1. After 100,000 steps at least 6 of 8 lineages depend on learning.
 2. No lineage has a mean grazer learning gene below 0.06, where food falls off.
 3. Calm food at 100,000 steps is no lower than at 30,000 (within one standard error): learning is a floor to build on, not a peak.
+
+Result (`runs/exp41`, `analysis/plastic_long.py`), eight lineages (± standard error; gentle rewiring from round 45):
+
+| | 30,000 | 60,000 | 100,000 | gentle rewiring, 100,000 |
+|---|---|---|---|---|
+| Calm food with / without learning | 71 / 44 | 71 / 43 | 66 / 40 | 53 / 51 |
+| Mean loss without learning | 36 ± 6 % | 40 ± 7 % | **35 ± 7 %** | 0 ± 6 % |
+| Lineages that lose at least 15 % | 6 | 7 | **6** | 1 |
+| Lowest mean learning gene of grazers | 0.18 | 0.09 | 0.15 | |
+| Kills per hunter with / without brain | 0.21 / 0.09 | 0.29 / 0.10 | 0.41 / 0.11 | 0.28 / - |
+| Lineages with real hunting | 2 | 2 | 4 | |
+
+Predictions 1 and 2 are right: **learning in the synapses lasts for 100,000 steps.** Prediction 3 is **wrong** as written: calm food changed by
+-5.3 ± 5.2. That is within chance, but it means that grazers got no better at feeding in the last 70,000 steps either. Learning lasts, it is
+not built upon.
+
+**The hunters did improve**: they kill more at 100,000 than at 30,000 steps in all 8 lineages (+0.21 ± 0.08). This was not predicted. Is it
+because they learn? `analysis/hunters_learn.py`, 10 worlds per lineage against the grazers of their own world, `runs/exp41/hunters_learn.json`:
+
+| kills per hunter | whole | hunters without learning | hunters without brain | grazers without learning |
+|---|---|---|---|---|
+| | 0.42 ± 0.11 | 0.40 ± 0.11 | 0.10 ± 0.02 | 0.42 ± 0.11 |
+
+Hardly: the brain makes the hunter, learning adds 0.02 ± 0.01. Nor does what grazers learn help them escape. **Learning here is about
+berries only.** Berries are good or bad depending on the world, so there is something to learn; prey always smells of prey.
+
+## Round 48: learning synapses in the large world
+The world of round 41 (four times the space and everything in it) with learning synapses, seeds 281-288, 30,000 steps, `runs/exp42`,
+tested in the usual small world. There hunters were at their best, and grazers lost learning. Do both now get good in the same world?
+
+Predictions, written down before the run:
+
+1. At least 6 of 8 lineages depend on learning (round 41: 1).
+2. At least 0.3 kills per hunter on average (round 41: 0.43, small world with learning synapses: 0.19).
+3. Calm food is above 75, more than in the small world (70) and in the large one with a wire (67).
