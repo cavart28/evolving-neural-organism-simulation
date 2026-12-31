@@ -1066,3 +1066,17 @@ Predictions, written down before the run and before the result of round 27:
 1. Learning pays least where berries swap fastest: the share of learners is lower with 60 than with 1,000 steps in at
    least six of eight lineages.
 2. It pays more with 250 than with 4,000 steps in at least five of eight lineages.
+
+## Round 29: is losing the ability to learn progress or decay?
+The eight lineages of round 27 live on to 30,000 steps. Then (`python3 -m ecosystem.descent --out runs/exp23`):
+
+* the learning gene is taken from half of the late grazers, as in round 27: do learners still win?
+* late grazers share a world with their own ancestors of step 6,000, half of each, for 1,500 steps, once with the late
+  and once with the early hunters.
+
+Predictions, written down before the run:
+
+1. Learners win less clearly in the late populations than in the early ones, in at least six of eight lineages.
+2. Descendants beat their ancestors when both face the late hunters, in at least six of eight lineages. So evolution
+   has made progress although learning faded, and something better took its place. If the ancestors win where learning
+   has faded, it has decayed instead.

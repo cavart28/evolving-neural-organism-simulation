@@ -57,6 +57,7 @@ child genes of a neighbour. To test whether each of these matters:
     python -m ecosystem --out runs/exp brains                        # cells with and without brain
     python -m ecosystem.implant --help                               # hand-made brains join a living world
     python -m ecosystem.danger --setting bite_power --values 0 6 12  # when does learning pay?
+    python -m ecosystem.descent                                      # do cells beat their own ancestors?
 
 With `learn_everything` a cell learns not only about berries: any smell that stands out while it feeds or
 gets hurt gains or loses value.

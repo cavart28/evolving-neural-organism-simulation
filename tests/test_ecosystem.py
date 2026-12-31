@@ -544,3 +544,9 @@ def test_learners_and_others_compete_in_worlds_that_differ_in_one_setting():
     rows = [compete((1, 20, 5, "berry_swap", 100.0, 7, swap)) for swap in (False, True)]
     assert all(r["setting"] == "berry_swap" and r["value"] == 100 for r in rows)
     assert abs(sum(r["share"] for r in rows) - 1) < 0.2     # the halves change roles
+
+
+def test_descendants_meet_their_ancestors():
+    from ecosystem.descent import meet_ancestors
+    row = meet_ancestors((1, 20, 40, 40, 5, 7))
+    assert row["hunters"] == 40 and 0.3 < row["share"] < 0.7
