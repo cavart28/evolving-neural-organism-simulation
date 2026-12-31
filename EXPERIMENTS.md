@@ -1391,7 +1391,7 @@ Result with kept experience (`runs/exp29`), seeds 281-288:
 | Calm food with / without the learning gene | 76 / 56 | 55 / 52 |
 | Calm food lost without learning, per lineage | 12 4 -8 64 10 29 48 5 % | 0 -16 -1 15 4 42 5 33 % |
 | Mean (± standard error) | 20 ± 9 % | 10 ± 7 % |
-| Lineages that lose at least 15 % | 3 | 2 (284 loses 15.000 %, just below) |
+| Lineages that lose at least 15 % | 3 | 2 (284 is a hair below 15) |
 | Grazers added by the guard per 1,000 steps, mean | 7 | 39 |
 
 Prediction 2 is **wrong** too: two lineages, not four. (The test starts all cells blank, so it shows what learning is worth to one
@@ -1421,3 +1421,32 @@ Predictions, written down before the run:
 
 1. The learners more than double their share of a tenth in at least five of eight lineages.
 2. The same brain without learning stays below a tenth in at least six of eight.
+
+Result (`runs/exp30`), share of the grazers that descend from the implanted tenth after 3,000 steps, two worlds each:
+
+| Implanted brain | 281 | 282 | 283 | 284 | 285 | 286 | 287 | 288 |
+|---|---|---|---|---|---|---|---|---|
+| Learns | 0 | 0 | 0 | **.38** | 0 | 0 | .11 | 0 |
+| The same without learning | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Prediction 1 is **wrong**: the learners more than double their share in one lineage, not five. Prediction 2 is right: the
+same brain without learning dies out everywhere, at once. So learning is a large help to this brain, but not enough to
+beat the evolved cells. Learning does not only break by accident, the living world is against it.
+
+**Boom and bust.** In five of the eight second worlds the learners rose to between 45 and 75 % within 1,000 steps, but in three of
+them they were gone soon after. Three of these worlds were run again with a count every 50 steps. In lineage 282 the learners
+grow from 28 to 184 after a first swap. After a later swap 70 of 158 are poisoned within 50 steps, and they never recover. A cell
+that has learnt that a berry is good rushes into a patch that has just become poison, and may die before it can change
+its mind. Contests give the average food and so hide this: a line of cells that triples in good times and is
+nearly wiped out in bad ones has a fine average and no future.
+
+## Round 37: must mistakes be survivable for learning to last?
+The populations of round 36 again, with the same implants, but poisonous berries cost 5 energy (as before), 2.5 or 1. A cell has at
+most 40. The test now also counts deaths within 40 steps after a swap and later (`python3 -m ecosystem.implant ...
+--setting berry_harm --values 5 2.5 1 --worlds 3 --steps 2000 --out runs/exp31`).
+
+Predictions, written down before the run:
+
+1. With a harm of 5, learners die at least 1.5 times as often just after a swap as later, natives less than 1.25 times.
+2. With 2.5 learners end with a larger share than with 5, in the mean of the eight lineages.
+3. With 1 they do worse than with 2.5: if poison hardly matters, there is little to learn.

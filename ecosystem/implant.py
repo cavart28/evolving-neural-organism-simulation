@@ -24,6 +24,7 @@ from .nose_replay import CELLS
 from .world import World
 
 log = logging.getLogger(__name__)
+JUST = 40               # steps that count as just after a swap
 SHARE = 0.1             # of the grazers get the hand-made brain
 MIND = ("w_in", "w_rec", "w_out", "reflex", "active", "pace", "acuity")
 # condition -> (the simple brain, the clever brain, sometimes a third)
@@ -98,19 +99,29 @@ def implant(rng, natives: Genomes, new: Genomes) -> Genomes:
 
 
 def follow(job) -> dict:
-    """Share of the grazers that descend from implanted cells, every 500 steps."""
-    condition, kind, seed, evolve_steps, steps, world_seed = job
+    """Share of the grazers that descend from implanted cells, every 500 steps, and how many of them and
+    of the others die, just after the berries swap and at other times."""
+    condition, kind, seed, evolve_steps, steps, world_seed, change = job
     natives, hunters = _evolve((condition, seed, evolve_steps))
     # Without mixing, so that the mark stays with the brain
-    cfg = replace(EcoConfig(), **CONDITIONS[condition], mixing=False)
+    cfg = replace(EcoConfig(), **{**CONDITIONS[condition], "mixing": False, **change})
     g = implant(np.random.default_rng(world_seed), natives, brain(kind, cfg))
     world, shares = World(cfg, 40_000 + world_seed, [g, hunters]), []
+    died, lived, since = np.zeros((2, 2)), np.zeros((2, 2)), JUST
     for _ in range(steps):
+        k = np.flatnonzero(world.alive[world.ranges[0]])
+        who, new, kind_then = world.id[k].copy(), world.genes.handicap[k].copy(), world.water.good_kind
         world.step()
+        since = 0 if world.water.good_kind != kind_then else since + 1
+        dead = ~world.alive[k] | (world.id[k] != who)
+        for m in (0, 1):
+            died[m, int(since >= JUST)] += (dead & (new == m)).sum()
+            lived[m, int(since >= JUST)] += (new == m).sum()
         if world.t % 500 == 0:
             r = world.ranges[0]
             shares.append(round(float(world.genes.handicap[r[world.alive[r]]].mean()), 3))
-    return {"condition": condition, "brain": kind, "seed": seed, "world": world_seed, "share": shares}
+    return {"condition": condition, "brain": kind, "seed": seed, "world": world_seed, "share": shares,
+            "change": change, "died": died.tolist(), "lived": lived.tolist()}
 
 
 def main():
@@ -122,6 +133,8 @@ def main():
     p.add_argument("--evolve-steps", type=int, default=6000)
     p.add_argument("--steps", type=int, default=3000)
     p.add_argument("--worlds", type=int, default=2)
+    p.add_argument("--setting", help="a number in config.py that is changed after the evolution")
+    p.add_argument("--values", type=float, nargs="+")
     p.add_argument("--workers", type=int, default=os.cpu_count())
     a = p.parse_args()
     seeds, done = range(a.first_seed, a.first_seed + a.seeds), []
@@ -131,18 +144,21 @@ def main():
     with ProcessPoolExecutor(a.workers) as pool:
         list(pool.map(_evolve, [(c, s, a.evolve_steps) for s in seeds for c in tests]))
         log.info("Evolved the native populations")
-        jobs = [(c, kind, s, a.evolve_steps, a.steps, 100 * s + w)
-                for s in seeds for w in range(a.worlds) for c, kinds in tests.items() for kind in kinds]
+        changes = [{a.setting: v} for v in a.values] if a.setting else [{}]
+        jobs = [(c, kind, s, a.evolve_steps, a.steps, 100 * s + w, change)
+                for change in changes for s in seeds for w in range(a.worlds) for c, kinds in tests.items() for kind in kinds]
         for f in as_completed([pool.submit(follow, j) for j in jobs]):
             done.append(f.result())
             (out / "implant.json").write_text(json.dumps(done, indent=1))
-    for c, kinds in tests.items():
-        for kind in kinds:
-            rows = [r for r in done if (r["condition"], r["brain"]) == (c, kind)]
-            by_seed = [np.mean([r["share"] for r in rows if r["seed"] == s], 0) for s in seeds]
-            log.info("%-29s %-17s share over time %s   at the end, per lineage %s", c, kind,
-                     " ".join(f"{x:.2f}" for x in np.mean(by_seed, 0)),
-                     " ".join(f"{x[-1]:.2f}" for x in by_seed))
+    for c, kind, change in [(c, kind, x) for c, kinds in tests.items() for kind in kinds for x in changes]:
+        rows = [r for r in done if (r["condition"], r["brain"], r["change"]) == (c, kind, change)]
+        by_seed = [np.mean([r["share"] for r in rows if r["seed"] == s], 0) for s in seeds]
+        log.info("%s %s %-17s share over time %s   at the end, per lineage %s", c, change, kind,
+                 " ".join(f"{x:.2f}" for x in np.mean(by_seed, 0)),
+                 " ".join(f"{x[-1]:.2f}" for x in by_seed))
+        rate = 100 * np.sum([r["died"] for r in rows], 0) / np.maximum(np.sum([r["lived"] for r in rows], 0), 1)
+        log.info("    deaths per 100 cells and step: natives %.2f just after a swap, %.2f later; new brain %.2f and %.2f",
+                 *rate.ravel())
 
 
 if __name__ == "__main__":

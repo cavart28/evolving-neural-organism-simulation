@@ -600,3 +600,11 @@ def test_every_group_of_clues_names_real_senses(monkeypatch):
     assert all(clues.sensors(group) for group in clues.GROUPS)
     condition = "only berries, learns everything, head start"
     assert all(np.isfinite(clues.food((condition, 1, 20, x, 0))) for x in ("nothing", "memory", "pain"))
+
+
+def test_implanted_cells_are_followed_and_their_deaths_counted():
+    from ecosystem.implant import follow
+    condition = "only berries, learns everything, head start, fair kills, no toxin eaters, quick swaps"
+    row = follow((condition, "born blank, learns", 1, 20, 500, 3, {"berry_harm": 1.0}))
+    assert len(row["share"]) == 1 and np.shape(row["died"]) == np.shape(row["lived"]) == (2, 2)
+    assert 0 < np.sum(row["died"]) < np.sum(row["lived"])
