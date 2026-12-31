@@ -611,9 +611,11 @@ def test_implanted_cells_are_followed_and_their_deaths_counted():
 
 
 def test_a_mark_that_changes_nothing_is_followed_in_every_kind_of_world():
-    from ecosystem.drift import CHANGES, QUICK, follow_mark, luck
-    assert luck(np.array([0.5, 0.5])) == 0 and luck(np.array([0.0, 1.0])) == 1
+    from ecosystem.drift import CHANGES, QUICK, follow_mark, merit, takeover
+    assert takeover(np.array([0.5, 0.5])) == 0 and takeover(np.array([0.0, 1.0])) == 1
+    assert merit(np.array([[1.0, 1.0], [0.0, 0.0]])) == 1       # the same half wins in both worlds
+    assert merit(np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [0.0, 0.0]])) == 0
     for change in CHANGES:
-        row = follow_mark((QUICK, change, 1, 20, 100, 5))
+        row = follow_mark((QUICK, change, 1, 20, 100, 5, 5))
         assert len(row["share"]) == 1 and 0 < row["share"][0] < 1
-    assert row["grazers"][0] > 500      # the larger world holds more
+        assert (row["grazers"][0] > 500) == (change == "larger")        # it holds more

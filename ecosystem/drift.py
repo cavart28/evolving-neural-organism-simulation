@@ -1,8 +1,9 @@
-"""How much of evolution is luck in these worlds?
+"""How much of evolution is luck in these worlds, and how much merit?
 
 Half of the grazers of an evolved population get a mark that changes nothing at all. If families rise
 and fall by merit and there are many of them, the share of marked cells stays near a half. If a few
-families take over by luck, it soon goes to 0 or 1, and useful abilities can be lost the same way.
+families take over, it soon goes to 0 or 1. With --same-mark the same cells are marked in all worlds of
+a lineage: if merit decides, the same half wins every time, and if luck decides, now one, now the other.
 Run with: python3 -m ecosystem.drift   (about an hour on 4 cores)
 """
 import argparse
@@ -37,14 +38,15 @@ CHANGES = {
     "slow swaps": lambda cfg: replace(cfg, berry_swap=1000.0),
     "no swaps": lambda cfg: replace(cfg, berry_swap=0.0),
     "larger": larger,
+    "mixing": lambda cfg: replace(cfg, mixing=True),        # the mark follows the mother, genes may not
 }
 
 
 def follow_mark(job) -> dict:
     """Share of marked grazers and number of grazers every 100 steps."""
-    condition, change, seed, evolve_steps, steps, world_seed = job
+    condition, change, seed, evolve_steps, steps, world_seed, mark_seed = job
     cfg = CHANGES[change](replace(EcoConfig(), **CONDITIONS[condition], mixing=False))
-    rng = np.random.default_rng(world_seed)
+    rng = np.random.default_rng(mark_seed)
     natives, hunters = _evolve((condition, seed, evolve_steps))
     times = 4 if change == "larger" else 1
     g, h = (x[np.tile(np.arange(len(x)), times)] for x in (natives, hunters))
@@ -59,9 +61,15 @@ def follow_mark(job) -> dict:
     return {"change": change, "seed": seed, "world": world_seed, "share": share, "grazers": count}
 
 
-def luck(share: np.ndarray) -> float:
+def takeover(share: np.ndarray) -> float:
     """0 while the marked half is still a half everywhere, 1 when all worlds are down to one half."""
     return float(np.mean((share - 0.5)**2) / 0.25)
+
+
+def merit(share: np.ndarray) -> float:
+    """The part of the takeover that is the same in different worlds [lineages, worlds] with the same cells."""
+    x, n = (share - 0.5) / 0.5, share.shape[1]
+    return float(np.mean((x.sum(1)**2 - (x**2).sum(1)) / (n * (n - 1))))
 
 
 def main():
@@ -74,6 +82,7 @@ def main():
     p.add_argument("--evolve-steps", type=int, default=30000)
     p.add_argument("--steps", type=int, default=2000)
     p.add_argument("--worlds", type=int, default=2)
+    p.add_argument("--same-mark", action="store_true", help="mark the same cells in all worlds of a lineage")
     p.add_argument("--workers", type=int, default=os.cpu_count())
     a = p.parse_args()
     out, done = Path(a.out), []
@@ -82,17 +91,20 @@ def main():
     with ProcessPoolExecutor(a.workers) as pool:
         list(pool.map(_evolve, [(a.condition, s, a.evolve_steps) for s in seeds]))
         log.info("Evolved the populations")
-        jobs = [(a.condition, c, s, a.evolve_steps, a.steps, 100 * s + w)
+        jobs = [(a.condition, c, s, a.evolve_steps, a.steps, 100 * s + w, 100 * s + w * (not a.same_mark))
                 for c in a.changes for s in seeds for w in range(a.worlds)]
         for f in as_completed([pool.submit(follow_mark, j) for j in jobs]):
             done.append(f.result())
             (out / "drift.json").write_text(json.dumps(done))
     for c in a.changes:
-        rows = [r for r in done if r["change"] == c]
+        rows = sorted((r for r in done if r["change"] == c), key=lambda r: r["world"])
         share, count = (np.array([r[k] for r in rows], float) for k in ("share", "grazers"))
-        log.info("%-11s luck every 500 steps %s   down to one half (>90 %%) in %d of %d worlds   grazers %.0f, least %.0f",
-                 c, " ".join(f"{luck(share[:, t]):.2f}" for t in range(4, share.shape[1], 5)),
+        log.info("%-11s takeover every 500 steps %s   down to one half (>90 %%) in %d of %d worlds   grazers %.0f, least %.0f",
+                 c, " ".join(f"{takeover(share[:, t]):.2f}" for t in range(4, share.shape[1], 5)),
                  (abs(share[:, -1] - 0.5) > 0.4).sum(), len(rows), count.mean(), count.min(1).mean())
+        if a.same_mark and a.worlds > 1:
+            log.info("            of that merit         %s", " ".join(
+                f"{merit(share[:, t].reshape(len(seeds), a.worlds)):.2f}" for t in range(4, share.shape[1], 5)))
 
 
 if __name__ == "__main__":

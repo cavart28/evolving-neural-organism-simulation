@@ -1482,3 +1482,31 @@ Predictions, written down before the run:
 1. As it is, in at least half of the 16 worlds one half has more than 90 % after 2,000 steps.
 2. Without hunters luck after 2,000 steps is at most two thirds of that.
 3. In the larger world too.
+
+Result (`runs/exp32`), 16 worlds each. "Takeover" (called luck above) is 0 at the start and 1 when every world is down to one half:
+
+| World | Takeover after 500, 1,000, 1,500, 2,000 steps | One half above 90 % | Grazers, mean / least |
+|---|---|---|---|
+| As it is | 0.38 0.59 0.80 **0.88** | 14 of 16 | 214 / 80 |
+| No hunters | 0.49 0.72 0.82 0.94 | 15 of 16 | 248 / 151 |
+| Slow swaps | 0.45 0.49 0.66 0.67 | 10 of 16 | 266 / 128 |
+| No swaps | 0.37 0.53 0.60 0.67 | 10 of 16 | 259 / 120 |
+| Four times as large | 0.18 0.30 0.55 **0.56** | 9 of 16 | 828 / 451 |
+
+Prediction 1 is right (14 of 16). Prediction 2 is **wrong**: without hunters one half takes over just as fast. Prediction 3 is right, just
+(0.56 is 64 % of 0.88).
+
+So within 2,000 steps, about 27 average lives, nearly every world belongs to one half of its former cells. That bears on all tests with
+implants: a tenth of the cells will mostly vanish whatever it can do. But it does not yet show that this is **luck**. The
+half with the best family may win and carry the mark along.
+
+## Round 39: luck or merit?
+The same test, but the same cells are marked in six worlds of each lineage (`python3 -m ecosystem.drift --same-mark --worlds 6
+--changes "as it is" mixing --out runs/exp33`). If merit decides, the same half wins every time. Merit is what the results of
+different worlds have in common; the rest is luck. With "mixing" children may get genes of a neighbour, as in all
+evolution runs; so far these tests ran without it.
+
+Predictions, written down before the run:
+
+1. More of the takeover is luck than merit after 2,000 steps, as it is.
+2. With mixing the marked half takes over about as fast (within a fifth).
