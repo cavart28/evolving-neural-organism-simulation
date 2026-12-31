@@ -1266,6 +1266,21 @@ They have become something like plants: slow cells that stay in their nests, liv
 planned this. It is a way of life that needs neither a clever search for food nor learning. After ordinary food (round 28)
 and collapse (round 30) it is the third way in which evolution got around learning.
 
+Result with reefs (`runs/exp26`), seeds 281-288:
+
+| Mean of eight lineages | 12,000 steps | 30,000 steps |
+|---|---|---|
+| Calm food with / without the learning gene | 57 / 37 | 49 / 41 |
+| Calm food lost without learning, per lineage | 52 28 53 -4 30 7 20 49 % | -8 -4 1 2 -19 0 0 **66** % |
+| Mean (± standard error) | 29 ± 7 % | 5 ± 9 % |
+| Lineages that lose at least 15 % (round 30) | **6** (3) | **1** (0) |
+| Life span since the moment before, per lineage | 178 144 115 172 205 109 135 155 | 135 116 88 288 154 59 66 132 |
+| Grazers added by the guard per 1,000 steps, per lineage | 0 0 0 1 0 10 0 0 | 25 0 4 0 9 35 81 0 |
+
+Prediction 3 is **wrong**: one lineage of eight, not three. Reefs do not prevent the collapse reliably: in 281, 286 and 287
+the guard had to add many grazers. The one lineage that keeps learning (288) keeps it strongly: 116 calm food with and 40
+without, the best-fed grazers at step 30,000 in any world of berries only. So lasting learning is possible there, but rare.
+
 ## Round 33: does learning last when no way around it is left?
 As round 32 with fair kills, but the energy in toxin is of no use to grazers (`grazer_chemistry` 0). Enzymes can still make it
 harmless. Berries, whose meaning changes, are then the only food apart from dead cells. Seeds 281-288, `runs/exp27`.
