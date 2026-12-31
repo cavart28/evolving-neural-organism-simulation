@@ -1567,3 +1567,6 @@ Predictions, written down before the run:
 2. The mean loss is at least 10 % (round 35: -3 %).
 
 If both fail, luck is not the main reason, or luck 2.5 times weaker is still too much.
+
+First half (281-284, `runs/exp35`; the other four are running, no conclusion yet): calm food lost without learning is 21, 4, -12, 20 %
+after 12,000 steps and 1, 9, 14, -7 % after 30,000. None of the four reaches 15 % at the end.
