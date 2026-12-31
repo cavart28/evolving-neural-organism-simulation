@@ -58,7 +58,7 @@ def follow_mark(job) -> dict:
     cfg = CHANGES[change](replace(EcoConfig(), **CONDITIONS[condition], mixing=False))
     rng = np.random.default_rng(mark_seed)
     natives, hunters = _evolve((condition, seed, evolve_steps))
-    times = 4 if change == "larger" else 1
+    times = 4 if change.startswith("larger") else 1
     g, h = (x[np.tile(np.arange(len(x)), times)] for x in (natives, hunters))
     g.handicap[:], h.handicap[:] = rng.permutation(len(g)) < len(g) / 2, False
     world, share, count = World(cfg, 80_000 + world_seed, [g, h]), [], []
