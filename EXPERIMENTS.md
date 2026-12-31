@@ -1251,4 +1251,27 @@ is **just missed**: three lineages, not four. Without the collapse learning does
 it still fades in most lineages. The means at the end overlap (10 ± 9 against 0 ± 2 %), so this is a hint, no proof.
 
 Two things are odd. In several lineages grazers live 350 to 570 steps and find hardly more food with their brain than without. And
-the guard adds thousands of hunters, which starve. What these grazers live on is being looked at.
+the guard adds thousands of hunters, which starve. So two lineages were run again with a record every 2,000 steps:
+
+| | 283, step 10,000 | 283, step 30,000 | 287, step 6,000 | 287, step 30,000 |
+|---|---|---|---|---|
+| Berries eaten per grazer and 1,000 steps | 45 | **0.25** | 116 | 19 |
+| Energy from toxin per grazer and step | 0.15 | **0.26** | 0.02 | 0.26 |
+| Toxin left after the enzymes | 5 % | under 0.5 % | 38 % | 7 % |
+| Share of time in the nest of the own family | 41 % | **75 %** | 11 % | 46 % |
+| Speed gene (0.4 to 1.8) | 0.7 | 0.5 | 1.3 | 0.8 |
+| Life span, steps | 148 | **988** | 98 | 348 |
+
+They have become something like plants: slow cells that stay in their nests, live on toxin and hardly touch a berry. Nobody
+planned this. It is a way of life that needs neither a clever search for food nor learning. After ordinary food (round 28)
+and collapse (round 30) it is the third way in which evolution got around learning.
+
+## Round 33: does learning last when no way around it is left?
+As round 32 with fair kills, but the energy in toxin is of no use to grazers (`grazer_chemistry` 0). Enzymes can still make it
+harmless. Berries, whose meaning changes, are then the only food apart from dead cells. Seeds 281-288, `runs/exp27`.
+
+Predictions, written down before the run and before the result of round 32 with reefs:
+
+1. After 30,000 steps at least five of eight lineages lose at least 15 % of their calm food without learning (round 32
+   with fair kills: three).
+2. The brain helps to eat: food with brain is higher than without in at least seven of eight lineages after 30,000 steps.

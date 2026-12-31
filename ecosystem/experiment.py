@@ -56,6 +56,10 @@ CONDITIONS = {
     "only berries, learns everything, head start, fair kills": {
         "food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 24.0, "n_berries": 2400,
         "learn_everything": True, "head_start": True, "corpse_energy": 0.0},
+    # Fair kills, and toxin can be made harmless but not be lived on
+    "only berries, learns everything, head start, fair kills, no toxin eaters": {
+        "food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 24.0, "n_berries": 2400,
+        "learn_everything": True, "head_start": True, "corpse_energy": 0.0, "grazer_chemistry": 0.0},
     # The same with places to hide instead
     "only berries, learns everything, head start, reefs": {
         "food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 24.0, "n_berries": 2400,

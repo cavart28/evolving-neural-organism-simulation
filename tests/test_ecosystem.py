@@ -581,3 +581,14 @@ def test_reefs_slow_hunters_shelter_grazers_and_hold_little_food(rng):
         return w._fight()[0][g]
     tile = np.array(np.unravel_index([reef.argmax(), reef.argmin()], reef.shape))[::-1].T * 2.0
     assert bite_and_path(tile[0]) < 0.3 * bite_and_path(tile[1])
+
+
+def test_toxin_can_be_useless_as_food_and_still_be_made_harmless():
+    energy = []
+    for share in (0.0, 1.0):
+        world = World(EcoConfig(grazer_chemistry=share), 0)
+        world.genes.enzymes[:] = 1
+        for _ in range(20):
+            world.step()
+        energy.append(world.tally["chem_energy"])
+    assert energy[0] == 0 < energy[1]

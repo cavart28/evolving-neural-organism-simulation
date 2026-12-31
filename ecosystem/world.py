@@ -472,7 +472,7 @@ class World:
             self.tally["sugar_energy"] += float(sugars.sum() * cfg.sugar_energy)
         tile, outside, share = water.take_in(self.pos[i])
         left, released = metabolise(outside, genes.enzymes)
-        released = share * released * np.where(hunter, cfg.hunter_chemistry, 1)
+        released = share * released * np.where(hunter, cfg.hunter_chemistry, cfg.grazer_chemistry)
         water.give_back(tile, share[:, None] * (left - outside))
         self.tally["chem_energy"] += float(released[~hunter].sum())
         toxin = left @ TOXICITY                     # what the enzymes could not deal with
