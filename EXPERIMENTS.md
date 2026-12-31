@@ -1177,3 +1177,28 @@ Predictions, written down before the run:
 2. In their own bodies, the hunters of step 30,000 eat more of the grazers of step 6,000 than the hunters of step 6,000
    do, in at least six of eight lineages.
 3. The race is mostly one of bodies: in equal bodies the mean difference in 1 is less than half as large.
+
+## Round 32: does learning last where the grazers do not collapse?
+First a trial of what stops the collapse seen in round 30, with seeds 283 and 285 for 20,000 steps. Smallest number of
+grazers (checked every 100 steps) and their life span, over the last 10,000 steps:
+
+| Change | Smallest number of grazers | Mean life span | Grazers added by the guard |
+|---|---|---|---|
+| Guard keeps 10 hunters, not 40 | 29 / 212 | 97 / 184 | 70 / 0 |
+| Reefs | 40 / 32 | 95 / 226 | 1 / 21 |
+| Reefs, and guard keeps 10 hunters | 30 / 40 | 119 / 121 | 159 / 11 |
+| No bonus energy from a kill (`corpse_energy` 0, normally 20) | 32 / 138 | 219 / 193 | 1 / 0 |
+| None (from round 30) | not recorded | 99 / 54 | 149 / 838 |
+
+Two lineages are few, but fair kills and reefs look best. The bonus was energy from nowhere anyway: a hunter now gets no more
+than the victim had. With reefs one lineage grew the largest grazer brains of the trial (107 connections, 10 neurons).
+
+Test: berries only, as in round 30, with fair kills and, in a second run, with reefs. Seeds 281-288, `runs/exp26`.
+
+Predictions, written down before the runs:
+
+1. With fair kills the grazers live at least 100 steps on average between step 12,000 and 30,000 in at least seven of
+   eight lineages.
+2. With fair kills learning lasts: after 30,000 steps at least four of eight lineages lose at least 15 % of their calm food
+   without it (round 30: none).
+3. The same with reefs, in at least three of eight.

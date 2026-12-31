@@ -52,6 +52,14 @@ CONDITIONS = {
     "only berries, learns everything, head start": {
         "food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 24.0, "n_berries": 2400,
         "learn_everything": True, "head_start": True},
+    # The same, but hunters get no more from a kill than the victim had. That keeps grazers from collapsing
+    "only berries, learns everything, head start, fair kills": {
+        "food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 24.0, "n_berries": 2400,
+        "learn_everything": True, "head_start": True, "corpse_energy": 0.0},
+    # The same with places to hide instead
+    "only berries, learns everything, head start, reefs": {
+        "food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 24.0, "n_berries": 2400,
+        "learn_everything": True, "head_start": True, "n_reefs": 14},
     "few hunters": {"min_hunters": 10},
     "immigrants": {"immigrants": 0.5},
     "wired senses": {"wired_senses": True},
@@ -292,14 +300,18 @@ def _worth(job) -> dict:
     world_mean = lambda g, h, same_body=True: np.mean(
         [contest((cfg, k, g, h, same_body, ((), ()))) for k in range(n_worlds)], 0)
     for moment in moments:
-        rescued = 0
+        rescued, past = 0, []
         while world.t < moment:
             world.step()
             if world.t % 1000 == 0:
-                rescued += world.summary()["hunter_rescued"]
+                past.append(world.summary())
+                rescued += past[-1]["hunter_rescued"]
+        past = {f"past {k}": float(np.mean([row[k] for row in past])) for k in (
+            "grazers", "hunters", "grazer_lifespan", "grazer_rescued", "grazer_speed", "grazer_wires", "in_reef")
+            if past}        # means since the moment before
         g, h = (world.genes[r[world.alive[r]]] for r in world.ranges)
         whole, blind = world_mean(g, h), without(h, "brain")
-        out[str(moment)] = {
+        out[str(moment)] = past | {
             "food": whole[0], "food without brain": world_mean(without(g, "brain"), h)[0],
             "kills": whole[2], "kills without brain": world_mean(g, blind)[2],
             "food without memory": world_mean(without(g, "memory"), h)[0],
