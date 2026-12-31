@@ -1510,3 +1510,27 @@ Predictions, written down before the run:
 
 1. More of the takeover is luck than merit after 2,000 steps, as it is.
 2. With mixing the marked half takes over about as fast (within a fifth).
+
+Result (`runs/exp33`), eight lineages with six worlds each, after 2,000 steps (95 % ranges from resampling the lineages):
+
+| | As it is | With mixing |
+|---|---|---|
+| Takeover | 0.93 | 0.91 |
+| of that merit | **-0.04** (-0.12 to 0.05) | 0.14 (-0.09 to 0.43) |
+| of that luck | **0.97** (0.83 to 1.08) | 0.78 (0.49 to 1.02) |
+| One half above 90 % | 44 of 48 worlds | 44 of 48 |
+
+Both predictions are right. The same cells that take over one world vanish from the next. In 500 steps, about seven average
+lives, half of the diversity is gone. By the usual formula for chance (loss of 1/N per generation, taking a life as a
+generation) this is what a population of about **ten** cells would do, not one of 220.
+
+This is likely a main reason why learning fades: in so small an effective population chance beats every advantage that is not
+very large, and an ability that needs several genes is lost by accident. It also explains why results differ so much
+between lineages. It is still an inference; the test is whether learning lasts where luck is smaller.
+
+## Round 40: what makes these worlds a lottery?
+A search, not a test, with 16 worlds per change (`runs/exp34`): berries spread evenly instead of in patches, water without cold,
+toxin damage and glare, both together, both and also no hunters and no swaps, and even berries in a world four times as large.
+
+Prediction, written down before the run: patches are the main cause, because a family that happens to sit in one can
+multiply while others starve. With even berries the takeover after 1,000 steps is at most two thirds of that as it is.

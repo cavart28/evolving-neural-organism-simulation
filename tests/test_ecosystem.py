@@ -618,4 +618,4 @@ def test_a_mark_that_changes_nothing_is_followed_in_every_kind_of_world():
     for change in CHANGES:
         row = follow_mark((QUICK, change, 1, 20, 100, 5, 5))
         assert len(row["share"]) == 1 and 0 < row["share"][0] < 1
-        assert (row["grazers"][0] > 500) == (change == "larger")        # it holds more
+        assert (row["grazers"][0] > 500) == change.startswith("larger")        # it holds more

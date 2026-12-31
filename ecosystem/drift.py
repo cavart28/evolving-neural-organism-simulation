@@ -26,6 +26,9 @@ GROWS = ("max_food", "sugar_growth", "food_growth", "n_lights", "n_toxin", "n_bl
          "min_grazers", "min_hunters", "n_berries", "berry_growth", "berry_patches", "n_warm", "n_reefs", "n_shells",
          "shell_growth")
 
+EVEN = {"patch_radius": 80.0}       # as wide as half the world: berries grow everywhere
+MILD = {"cold_drain": 0.0, "toxin_damage": 0.0, "burn_damage": 0.0}
+
 
 def larger(cfg: EcoConfig) -> EcoConfig:
     """Four times the area with four times everything in it, at the same density."""
@@ -38,6 +41,13 @@ CHANGES = {
     "slow swaps": lambda cfg: replace(cfg, berry_swap=1000.0),
     "no swaps": lambda cfg: replace(cfg, berry_swap=0.0),
     "larger": larger,
+    # Suspects for what lets one family take over: food in patches, cold, toxin and glare
+    "even berries": lambda cfg: replace(cfg, **EVEN),
+    "mild water": lambda cfg: replace(cfg, **MILD),
+    "even, mild": lambda cfg: replace(cfg, **EVEN, **MILD),
+    "even, mild, no hunters, no swaps": lambda cfg: replace(
+        cfg, **EVEN, **MILD, bite_power=0.0, min_hunters=0, berry_swap=0.0),
+    "larger, even": lambda cfg: larger(replace(cfg, **EVEN)),
     "mixing": lambda cfg: replace(cfg, mixing=True),        # the mark follows the mother, genes may not
 }
 
@@ -99,7 +109,7 @@ def main():
     for c in a.changes:
         rows = sorted((r for r in done if r["change"] == c), key=lambda r: r["world"])
         share, count = (np.array([r[k] for r in rows], float) for k in ("share", "grazers"))
-        log.info("%-11s takeover every 500 steps %s   down to one half (>90 %%) in %d of %d worlds   grazers %.0f, least %.0f",
+        log.info("%-32s takeover every 500 steps %s   down to one half (>90 %%) in %d of %d worlds   grazers %.0f, least %.0f",
                  c, " ".join(f"{takeover(share[:, t]):.2f}" for t in range(4, share.shape[1], 5)),
                  (abs(share[:, -1] - 0.5) > 0.4).sum(), len(rows), count.mean(), count.min(1).mean())
         if a.same_mark and a.worlds > 1:
