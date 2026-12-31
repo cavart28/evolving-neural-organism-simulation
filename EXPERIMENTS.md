@@ -1645,3 +1645,24 @@ Predictions, written down before the run:
    (lose at least 15 % of their calm food without it), and at least five of sixteen.
 2. In at least ten of sixteen most grazers still have the wire (round 35: two of eight).
 3. The price: fewer new wires also means slower invention, so hunters are no better than with the usual rewiring.
+
+Result (`runs/exp37`, table with `python3 analysis/gentle.py`), sixteen lineages of each kind:
+
+| | Usual, 12,000 | Usual, 30,000 | Gentle, 12,000 | Gentle, 30,000 |
+|---|---|---|---|---|
+| Calm food with / without learning | 62 / 50 | 53 / 53 | 65 / 39 | **65 / 44** |
+| Mean loss without learning (± standard error) | 20 ± 7 % | -8 ± 10 % | 41 ± 3 % | **28 ± 8 %** |
+| Lineages that lose at least 15 % | 10 | 3 | **16** | **11** |
+| Lineages where most grazers have the wire | | 2 | 16 | 10 |
+| Kills per hunter with / without brain | 0.15 / 0.09 | 0.18 / 0.10 | 0.14 / 0.09 | 0.17 / 0.11 |
+
+Gentle, 30,000 steps, per lineage: 48 -6 -11 61 -5 55 26 51 16 72 -26 42 61 18 46 0 %.
+
+All three predictions are right, the second only just. **This is the first change that makes learning last**: 11 of 16 against 3 of 16
+(two-sided Fisher test p = 0.01). The grazers also find more food than with the usual rewiring. The fading of learning in
+rounds 26 to 41 was thus to a large part damage, not selection: mutation cut the wire faster than selection could restore it.
+
+What it does not show: that learning lasts for good. It still went from 16 of 16 to 11 of 16, and five lineages have lost the wire or
+nearly so. The hunters gained nothing.
+
+(The run was stopped at the two-hour limit during the last test of lineages 293-296 and went on from its saved state, folder `d`.)
