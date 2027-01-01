@@ -2162,3 +2162,32 @@ Predictions, written down before the run:
 2. Real hunting in at least 3 of 16, fewer than in round 53 (7), because hunters cannot be safe from all poisons.
 3. Grazers depend on learning in at least 10 of 16.
 4. Hunters are rescued more often than in round 53 (1553 per lineage) but less than in round 51 (3161).
+
+Results after 30,000 steps (16 lineages, mean ± standard error):
+
+| | round 53, one poison | three smelling poisons |
+|---|---|---|
+| Hunters: energy from prey, with / without learning | 15.8 / 10.6 | 4.3 ± 1.3 / 2.9 ± 1.2 |
+| Lineages where hunters depend on learning | 14 of 16 | 10 of 16 |
+| Kills per hunter, with / without brain | .31 / .08 | .10 ± .02 / .09 ± .02 |
+| Real hunting | 7 of 16 | **0 of 16** |
+| Hunters rescued | 1553 | **6155 ± 467** |
+| Grazers: calm food, with / without learning | 66 / 47 | 77 ± 4 / 46 ± 4 |
+| Lineages where grazers depend on learning | 13 of 16 | 14 of 16 |
+| Share of prey that is poisonous | .43 | .72 |
+
+1. **Right**, but on a very low level: 10 of 16.
+2. **Wrong**: no real hunting at all. Hunters with a brain do no better than those without.
+3. **Right**: 14 of 16.
+4. **Wrong**: hunters are rescued twice as often as even in round 51. The prey has won.
+
+Two things evolution found by itself: in 15 of 16 lineages hunters are born liking the smell of harmless prey more than that of the poisons (.49 against -.11), and poison became as common when dear (72 %) as it is
+when cheap, because its smell now protects it.
+
+Why does poison not become rarer when hunters are starving? I suspect my own rule. Whenever fewer than 40 hunters live, new ones are put in at once. They bite, fall ill and die, and are replaced. So the
+danger for the prey never falls, whatever it does, and poison always pays. In nature starving hunters become few, poison becomes a useless expense, harmless prey spreads, and the hunters come back.
+
+## Round 56: hunters that are allowed to become few
+Trial (`runs/exp54`, `analysis/few_hunters.py`), the world of round 55, 20,000 steps, 4 worlds each: at least 40 hunters (as before); at least 10; and at least 40 in a world of four times the size, which is the same density as
+10 but with less luck. Expected, before the run: with 10 and in the large world less of the prey is poisonous (below .5, against about .7), and hunters are born more often than they are rescued. The number of
+hunters and the share of poison go up and down, poison following the hunters: the correlation of the number of hunters with the change of the share of poison over the next 1,000 steps is above .2.
