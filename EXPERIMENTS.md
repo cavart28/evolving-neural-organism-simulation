@@ -2508,3 +2508,21 @@ Predictions, written down before the run:
 1. The chase pays: in the usual space the chasers' share is at least .6 after 1500 steps.
 2. But luck often beats it: they are ahead in at most three quarters of these races.
 3. With four times the space they are ahead in at least .85 of the races.
+
+Results (`runs/exp64`, mean ± standard error between races):
+
+| Steps | 250 | 500 | 750 | 1000 | 1250 | 1500 |
+|---|---|---|---|---|---|---|
+| Share of chasers, usual space (52 races) | .63 | .61 | .67 | .70 | .74 | .75 ± .06 |
+| ... they are ahead in | .69 | .63 | .67 | .69 | .75 | .77 |
+| ... one side has died out in | .13 | .29 | .48 | .69 | .75 | .81 |
+| Share of chasers, four times the space (26) | .64 | .76 | .78 | .79 | .79 | .84 ± .05 |
+| ... they are ahead in | .85 | .96 | .92 | .92 | .88 | .88 |
+| ... one side has died out in | 0 | .04 | .12 | .27 | .38 | .54 |
+
+1. **Right**: .75.
+2. **Wrong**, by a hair: they are ahead in .77 of the races, not at most .75.
+3. **Right**: .88 with four times the space.
+
+So the chase is worth having, and it is lost by luck. In the usual space one side is gone after about 750 steps, and in one race out of four it is the better one. That happens dozens of times in 45,000 steps. With four times the
+space the better side is behind half as often, and the decision takes twice as long.
