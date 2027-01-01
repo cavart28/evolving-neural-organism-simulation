@@ -2093,6 +2093,26 @@ Predictions, written down before the run:
 2. With learning synapses as well it is at least as many.
 3. Without their neurons grazers of the large worlds lose 15 % of their shell food in at most half of the lineages: reflexes do most of it.
 
+Result after 30,000 steps (`runs/exp_shells/brains_complexity.json`), mean of eight lineages:
+
+| World | Shell food | Share of food from shells, per lineage | Lineages that lose 15 % of shell food without neurons / without learning | Neurons and wires of grazers |
+|---|---|---|---|---|
+| Shells, as in round 23 | 5.5 ± 2.6 | 0 0 1 10 0 12 0 7 % | 5 / 2 | 8.0, 86 |
+| Large, gentle | 3.7 ± 1.7 | 1 3 2 1 0 0 0 7 % | 4 / 0 | 6.9, 77 |
+| Large, gentle, learning synapses | **14.6 ± 3.3** | 6 8 5 8 2 8 9 15 % | 0 / **8** | 4.8, 43 |
+
+1. **Wrong:** no lineage gets a fifth of its food from shells, and there is no more of it than in the usual world.
+2. **Right as written, but empty:** none against none. What the prediction did not ask: with learning synapses the share is higher in all eight
+   lineages than in the same seed without them (two-sided sign test p = 0.008), and the mean four times as high.
+3. **Right, only just for the gentle world** (4 of 8); with learning synapses 0 of 8.
+
+So a skill of several parts becomes common when cells can learn it, not when they have more space. But this does not make brains more complex:
+the best openers have the smallest brains, lose nothing without their neurons, and keep everything they learn in wires that run
+straight from senses to muscles. Learning takes the place of structure. After 12,000 steps two lineages of the gentle world and one
+of the usual world were above a fifth and lost it again. Not tested: learning synapses in the small world.
+
+To get neurons **and** learning, the world must ask for something that no sum of separate senses can answer, however well its wires learn.
+
 ## Round M5: why does memory fade?
 In round M3 cells that remember are ahead at first and then fade. Either mutation wears the brain out, or the world does not reward it once the
 natives have adapted. So the same test, same seeds, with other mutation while the cells are followed (`python3 -m ecosystem.implant
