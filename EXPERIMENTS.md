@@ -2362,7 +2362,7 @@ Result of step 3 (`runs/exp_days/brains_complexity.json`), grazers after 30,000 
 1. **Wrong:** none of eight, not five. Evolution did not find the two neurons, which get 555.
 2. **Wrong:** four of eight, not at most three.
 3. **Right, but hollow:** one against none.
-4. **Met as written, but the measure was bad.** The two halves are about even in the evolved lineages measured because these cells swim nearly blindly, not
+4. **Met as written, but the measure was bad.** The two halves are about even (0.50 to 1.00) in eight of eight lineages because these cells swim nearly blindly, not
    because they change over. Found with `analysis/night_shift.py`; round M9 uses a stricter one.
 
 Two lessons. A brain that takes over every population once it is there can still be out of reach (round M9 asks why). And the control shows a fault in the
@@ -2421,3 +2421,14 @@ without their neurons (`python3 analysis/night_shift.py stairs`; of the hand-mad
 
 5. By day and night, in the small world, at least three of eight lineages change over.
 6. Where it is always day, none does.
+
+## Round M10: does evolution keep two neurons once it has them, or build on them?
+In round M7 descendants of the two-neuron brain took over every population within 1,000 steps, but shares of descendants do not tell whether they still use it
+later. Mutation wears brains out (learning was lost that way in rounds 41 to 45). Here all grazers of a population get the brain, natives of 6,000
+steps by day and night (harm 5, days of 600), seeds 321-328, and evolution goes on as usual for 24,000 steps (`python3 analysis/keep_brain.py`, `runs/exp_keep`).
+
+Predictions, written down before the run (a trial of 300 steps with seed 321 only checked that the code works):
+
+1. After 24,000 steps at least six of eight lineages still change over, by the measure of round M9.
+2. They find at least 400 food on average (rounds M7: 555 hand-made, 57 evolved).
+3. Nothing is built on top: fewer than three of eight lineages find more food than at the start.
