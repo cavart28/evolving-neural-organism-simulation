@@ -89,6 +89,14 @@ def larger(cfg: EcoConfig) -> EcoConfig:
     return replace(cfg, size=2 * cfg.size, grid=2 * cfg.grid, **{k: 4 * getattr(cfg, k) for k in GROWS})
 
 
+def usual_size(cfg: EcoConfig) -> EcoConfig:
+    """The opposite of larger: contests are held in worlds of the usual size, so that they compare."""
+    while cfg.size > EcoConfig.size:
+        cfg = replace(cfg, size=cfg.size / 2, grid=cfg.grid // 2,
+                      **{k: type(getattr(cfg, k))(getattr(cfg, k) / 4) for k in GROWS})
+    return cfg
+
+
 # Evolution in four times the space, where luck is smaller, but tested in the usual small world
 QUICK = "only berries, learns everything, head start, fair kills, no toxin eaters, quick swaps"
 TESTED_IN = {QUICK + ", large": QUICK}
@@ -100,6 +108,23 @@ TESTED_IN[QUICK + ", gentle rewiring"] = QUICK
 # Nobody sets the rate: it is inherited, starts as usual and evolves
 CONDITIONS[QUICK + ", evolving rewiring"] = CONDITIONS[QUICK] | {"care_sd": 0.1}
 TESTED_IN[QUICK + ", evolving rewiring"] = QUICK
+# The full world with more space, with fewer broken connections, and with both
+LARGE = {k: getattr(larger(EcoConfig()), k) for k in ("size", "grid", *GROWS)}
+CONDITIONS |= {"large": LARGE, "gentle rewiring": {"wire_change": 0.1},
+               "large, gentle rewiring": LARGE | {"wire_change": 0.1}}
+# One nose: a brain that remembers finds twice the food. Light that does not burn, where food grows, and children that
+# lose fewer wires may let such brains live on
+NOSE = "no side senses"
+CONDITIONS |= {f"{NOSE}, gentle rewiring": CONDITIONS[NOSE] | {"wire_change": 0.1},
+               f"{NOSE}, harmless light": CONDITIONS[NOSE] | {"burn_damage": 0.0},
+               f"{NOSE}, harmless light, gentle rewiring": CONDITIONS[NOSE] | {"burn_damage": 0.0, "wire_change": 0.1}}
+# Nothing to live on but food (and the dead): no berries, sugar or toxin eaters, and more food instead
+FOOD_ONLY = CONDITIONS[NOSE] | {"wire_change": 0.1, "berry_growth": 0.0, "sugar_growth": 0.0, "grazer_chemistry": 0.0,
+                                "food_growth": 6.5}
+CONDITIONS |= {f"{NOSE}, food only": FOOD_ONLY,
+               f"{NOSE}, food only, harmless light": FOOD_ONLY | {"burn_damage": 0.0},
+               f"{NOSE}, food only, few blooms": FOOD_ONLY | {"n_blooms": 4}}
+TESTED_IN |= {c: "everything" for c in ("large", "gentle rewiring", "large, gentle rewiring")}
 
 
 def without(g: Genomes, what: str) -> Genomes:
@@ -110,6 +135,9 @@ def without(g: Genomes, what: str) -> Genomes:
         body = g.body.copy()
         body[:, LEARNING] = 0
         return replace(g, body=body)
+    if what == "neurons":       # reflexes, straight from a sense to a motor, stay
+        return replace(g, active=np.zeros_like(g.active), w_in=np.zeros_like(g.w_in), w_rec=np.zeros_like(g.w_rec),
+                       w_out=g.w_out * (np.arange(g.w_out.shape[2]) == g.w_out.shape[2] - 1))
     if what == "brain":         # only the constant resting level of each motor is left
         return replace(g, active=np.zeros_like(g.active), w_in=np.zeros_like(g.w_in),
                        w_rec=np.zeros_like(g.w_rec), reflex=np.zeros_like(g.reflex),

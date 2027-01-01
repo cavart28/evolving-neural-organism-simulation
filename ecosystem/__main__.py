@@ -15,7 +15,7 @@ from .arena import tournament
 from .chemistry import ENERGY, NAMES, TOXICITY
 from .config import EcoConfig
 from .experiment import (CONDITIONS, brain_worth, experiment, report, rivalry, selection, senses,
-                         without)
+                         usual_size, without)
 from .genome import MOTORS, SENSORS, Genomes
 from .recorder import EcoClip
 from .world import ABILITIES, NATURAL, SPECIES, World
@@ -166,7 +166,7 @@ def evaluate(args):
     for ability in ("brain", "memory", "learning"):
         pairs[f"grazers without {ability}"] = (without(grazers, ability), hunters)
         pairs[f"hunters without {ability}"] = (grazers, without(hunters, ability))
-    result = tournament(load_config(out), pairs, args.worlds, args.workers)
+    result = tournament(usual_size(load_config(out)), pairs, args.worlds, args.workers)
     names = ("food", "eaten", "kills")
     for k, (m, e) in result.items():
         log.info("%-26s food per grazer %5.1f ±%.1f   grazers eaten %3.0f%%   "
@@ -200,7 +200,8 @@ def compare(args):
 
 def view(args):
     """Combine the run and the viewer template into one self-contained HTML file."""
-    out, cfg = Path(args.out), EcoConfig()
+    out = Path(args.out)
+    cfg = load_config(out)
     with open(out / "history.csv") as f:
         history = [{k: float(v) for k, v in row.items()} for row in csv.DictReader(f)]
     data = {"size": cfg.size, "sensors": SENSORS, "motors": MOTORS, "hidden": cfg.max_neurons,

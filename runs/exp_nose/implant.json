@@ -1,0 +1,2242 @@
+[
+ {
+  "condition": "no side senses",
+  "brain": "one nose, memory",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.16,
+   0.123,
+   0.006,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    231.0,
+    4560.0
+   ],
+   [
+    23.0,
+    230.0
+   ]
+  ],
+  "lived": [
+   [
+    19688.0,
+    489623.0
+   ],
+   [
+    6457.0,
+    40738.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, reflex",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.006,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    223.0,
+    5004.0
+   ],
+   [
+    1.0,
+    51.0
+   ]
+  ],
+  "lived": [
+   [
+    21952.0,
+    558634.0
+   ],
+   [
+    92.0,
+    3842.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.078,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    54.0,
+    5312.0
+   ],
+   [
+    9.0,
+    209.0
+   ]
+  ],
+  "lived": [
+   [
+    6455.0,
+    569368.0
+   ],
+   [
+    1496.0,
+    19296.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.19,
+   0.082,
+   0.056,
+   0.21,
+   0.023,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    102.0,
+    4518.0
+   ],
+   [
+    23.0,
+    716.0
+   ]
+  ],
+  "lived": [
+   [
+    18398.0,
+    659951.0
+   ],
+   [
+    1862.0,
+    79906.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, memory",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.208,
+   0.031,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    478.0,
+    4802.0
+   ],
+   [
+    13.0,
+    303.0
+   ]
+  ],
+  "lived": [
+   [
+    33686.0,
+    434329.0
+   ],
+   [
+    2567.0,
+    30694.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, reflex",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.05,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    429.0,
+    5109.0
+   ],
+   [
+    6.0,
+    70.0
+   ]
+  ],
+  "lived": [
+   [
+    45799.0,
+    578223.0
+   ],
+   [
+    1036.0,
+    8751.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.022,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    203.0,
+    5077.0
+   ],
+   [
+    8.0,
+    126.0
+   ]
+  ],
+  "lived": [
+   [
+    31077.0,
+    742109.0
+   ],
+   [
+    1339.0,
+    12350.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 251,
+  "world": 25100,
+  "share": [
+   0.307,
+   0.252,
+   0.038,
+   0.016,
+   0.017,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    230.0,
+    4942.0
+   ],
+   [
+    7.0,
+    478.0
+   ]
+  ],
+  "lived": [
+   [
+    23802.0,
+    629432.0
+   ],
+   [
+    2432.0,
+    77427.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, reflex",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.03,
+   0.028,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    157.0,
+    4701.0
+   ],
+   [
+    14.0,
+    167.0
+   ]
+  ],
+  "lived": [
+   [
+    15356.0,
+    519694.0
+   ],
+   [
+    608.0,
+    13585.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, memory",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.036,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    283.0,
+    4721.0
+   ],
+   [
+    0.0,
+    46.0
+   ]
+  ],
+  "lived": [
+   [
+    25111.0,
+    554933.0
+   ],
+   [
+    0.0,
+    6067.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.005,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    292.0,
+    4560.0
+   ],
+   [
+    1.0,
+    133.0
+   ]
+  ],
+  "lived": [
+   [
+    30506.0,
+    567522.0
+   ],
+   [
+    57.0,
+    12597.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.269,
+   0.113,
+   0.148,
+   0.02,
+   0.016,
+   0.004
+  ],
+  "change": {},
+  "died": [
+   [
+    151.0,
+    4027.0
+   ],
+   [
+    3.0,
+    542.0
+   ]
+  ],
+  "lived": [
+   [
+    16185.0,
+    505371.0
+   ],
+   [
+    273.0,
+    57364.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, reflex",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.437,
+   0.32,
+   0.281,
+   0.189,
+   0.26,
+   0.537
+  ],
+  "change": {},
+  "died": [
+   [
+    68.0,
+    3116.0
+   ],
+   [
+    15.0,
+    2048.0
+   ]
+  ],
+  "lived": [
+   [
+    5850.0,
+    362081.0
+   ],
+   [
+    1845.0,
+    213702.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, memory",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.032,
+   0.027,
+   0.004,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    437.0,
+    4659.0
+   ],
+   [
+    4.0,
+    114.0
+   ]
+  ],
+  "lived": [
+   [
+    41717.0,
+    591157.0
+   ],
+   [
+    302.0,
+    14594.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.68,
+   0.754,
+   0.773,
+   0.931,
+   0.994,
+   1.0
+  ],
+  "change": {},
+  "died": [
+   [
+    71.0,
+    974.0
+   ],
+   [
+    357.0,
+    4393.0
+   ]
+  ],
+  "lived": [
+   [
+    10479.0,
+    146133.0
+   ],
+   [
+    24870.0,
+    405043.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 251,
+  "world": 25101,
+  "share": [
+   0.009,
+   0.025,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    246.0,
+    5055.0
+   ],
+   [
+    0.0,
+    162.0
+   ]
+  ],
+  "lived": [
+   [
+    15654.0,
+    463105.0
+   ],
+   [
+    120.0,
+    15864.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, reflex",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.048,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    293.0,
+    4182.0
+   ],
+   [
+    12.0,
+    186.0
+   ]
+  ],
+  "lived": [
+   [
+    27156.0,
+    491053.0
+   ],
+   [
+    708.0,
+    13292.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, memory",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.405,
+   0.179,
+   0.212,
+   0.095,
+   0.185,
+   0.293
+  ],
+  "change": {},
+  "died": [
+   [
+    322.0,
+    3744.0
+   ],
+   [
+    44.0,
+    879.0
+   ]
+  ],
+  "lived": [
+   [
+    30074.0,
+    486818.0
+   ],
+   [
+    6740.0,
+    132889.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.432,
+   0.185,
+   0.254,
+   0.072,
+   0.016,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    352.0,
+    4114.0
+   ],
+   [
+    53.0,
+    703.0
+   ]
+  ],
+  "lived": [
+   [
+    39353.0,
+    583131.0
+   ],
+   [
+    6467.0,
+    126856.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.085,
+   0.015,
+   0.009,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    92.0,
+    4715.0
+   ],
+   [
+    18.0,
+    193.0
+   ]
+  ],
+  "lived": [
+   [
+    13476.0,
+    751610.0
+   ],
+   [
+    1589.0,
+    24394.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    291.0,
+    5203.0
+   ],
+   [
+    0.0,
+    15.0
+   ]
+  ],
+  "lived": [
+   [
+    14560.0,
+    346682.0
+   ],
+   [
+    0.0,
+    547.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.072,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    527.0,
+    4906.0
+   ],
+   [
+    15.0,
+    28.0
+   ]
+  ],
+  "lived": [
+   [
+    41510.0,
+    476262.0
+   ],
+   [
+    679.0,
+    3618.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, memory",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.177,
+   0.053,
+   0.054,
+   0.047,
+   0.039,
+   0.004
+  ],
+  "change": {},
+  "died": [
+   [
+    173.0,
+    5450.0
+   ],
+   [
+    6.0,
+    212.0
+   ]
+  ],
+  "lived": [
+   [
+    26432.0,
+    968197.0
+   ],
+   [
+    3319.0,
+    71292.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, reflex",
+  "seed": 252,
+  "world": 25200,
+  "share": [
+   0.005,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    346.0,
+    5758.0
+   ],
+   [
+    1.0,
+    71.0
+   ]
+  ],
+  "lived": [
+   [
+    71171.0,
+    1272175.0
+   ],
+   [
+    236.0,
+    9146.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, reflex",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.144,
+   0.197,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    244.0,
+    4218.0
+   ],
+   [
+    11.0,
+    300.0
+   ]
+  ],
+  "lived": [
+   [
+    23702.0,
+    528258.0
+   ],
+   [
+    1078.0,
+    41475.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, memory",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.367,
+   0.3,
+   0.061,
+   0.194,
+   0.02,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    82.0,
+    4115.0
+   ],
+   [
+    0.0,
+    685.0
+   ]
+  ],
+  "lived": [
+   [
+    6917.0,
+    508950.0
+   ],
+   [
+    40.0,
+    117519.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.141,
+   0.148,
+   0.145,
+   0.015,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    148.0,
+    4851.0
+   ],
+   [
+    16.0,
+    306.0
+   ]
+  ],
+  "lived": [
+   [
+    16524.0,
+    614889.0
+   ],
+   [
+    2769.0,
+    61980.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.237,
+   0.298,
+   0.233,
+   0.062,
+   0.004,
+   0.036
+  ],
+  "change": {},
+  "died": [
+   [
+    123.0,
+    4403.0
+   ],
+   [
+    24.0,
+    859.0
+   ]
+  ],
+  "lived": [
+   [
+    12935.0,
+    597319.0
+   ],
+   [
+    4700.0,
+    112161.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, reflex",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.066,
+   0.117,
+   0.072,
+   0.005,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    491.0,
+    4384.0
+   ],
+   [
+    32.0,
+    312.0
+   ]
+  ],
+  "lived": [
+   [
+    79580.0,
+    897919.0
+   ],
+   [
+    4158.0,
+    53493.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    331.0,
+    5515.0
+   ],
+   [
+    0.0,
+    15.0
+   ]
+  ],
+  "lived": [
+   [
+    26177.0,
+    387235.0
+   ],
+   [
+    0.0,
+    485.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, memory",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.109,
+   0.072,
+   0.022,
+   0.002,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    0.0,
+    5113.0
+   ],
+   [
+    0.0,
+    240.0
+   ]
+  ],
+  "lived": [
+   [
+    0.0,
+    1133817.0
+   ],
+   [
+    0.0,
+    41797.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 252,
+  "world": 25201,
+  "share": [
+   0.006,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    131.0,
+    5243.0
+   ],
+   [
+    0.0,
+    41.0
+   ]
+  ],
+  "lived": [
+   [
+    8249.0,
+    404926.0
+   ],
+   [
+    0.0,
+    2241.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, memory",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.068,
+   0.004,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    118.0,
+    4883.0
+   ],
+   [
+    0.0,
+    137.0
+   ]
+  ],
+  "lived": [
+   [
+    12496.0,
+    763682.0
+   ],
+   [
+    40.0,
+    20831.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, reflex",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.035,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    196.0,
+    5017.0
+   ],
+   [
+    0.0,
+    140.0
+   ]
+  ],
+  "lived": [
+   [
+    22919.0,
+    885405.0
+   ],
+   [
+    0.0,
+    16219.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    377.0,
+    4356.0
+   ],
+   [
+    0.0,
+    54.0
+   ]
+  ],
+  "lived": [
+   [
+    40979.0,
+    682025.0
+   ],
+   [
+    0.0,
+    5534.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    283.0,
+    4336.0
+   ],
+   [
+    0.0,
+    68.0
+   ]
+  ],
+  "lived": [
+   [
+    21495.0,
+    539365.0
+   ],
+   [
+    0.0,
+    5815.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, reflex",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.004,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    413.0,
+    5005.0
+   ],
+   [
+    6.0,
+    83.0
+   ]
+  ],
+  "lived": [
+   [
+    39312.0,
+    735542.0
+   ],
+   [
+    310.0,
+    8305.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, memory",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.218,
+   0.296,
+   0.169,
+   0.266,
+   0.393,
+   0.784
+  ],
+  "change": {},
+  "died": [
+   [
+    153.0,
+    4274.0
+   ],
+   [
+    87.0,
+    1087.0
+   ]
+  ],
+  "lived": [
+   [
+    13647.0,
+    524682.0
+   ],
+   [
+    7031.0,
+    156590.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.307,
+   0.229,
+   0.161,
+   0.148,
+   0.058,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    78.0,
+    5024.0
+   ],
+   [
+    30.0,
+    1153.0
+   ]
+  ],
+  "lived": [
+   [
+    13566.0,
+    830956.0
+   ],
+   [
+    3777.0,
+    171987.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, memory",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.136,
+   0.13,
+   0.233,
+   0.192,
+   0.007,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    521.0,
+    4340.0
+   ],
+   [
+    25.0,
+    337.0
+   ]
+  ],
+  "lived": [
+   [
+    62693.0,
+    699121.0
+   ],
+   [
+    7038.0,
+    105730.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, reflex",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.023,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    284.0,
+    4717.0
+   ],
+   [
+    0.0,
+    70.0
+   ]
+  ],
+  "lived": [
+   [
+    32291.0,
+    820918.0
+   ],
+   [
+    0.0,
+    12669.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 253,
+  "world": 25300,
+  "share": [
+   0.177,
+   0.031,
+   0.006,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    114.0,
+    5754.0
+   ],
+   [
+    0.0,
+    321.0
+   ]
+  ],
+  "lived": [
+   [
+    16205.0,
+    1066319.0
+   ],
+   [
+    0.0,
+    49387.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    363.0,
+    4398.0
+   ],
+   [
+    7.0,
+    26.0
+   ]
+  ],
+  "lived": [
+   [
+    31823.0,
+    675204.0
+   ],
+   [
+    485.0,
+    2570.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.243,
+   0.193,
+   0.17,
+   0.183,
+   0.12,
+   0.067
+  ],
+  "change": {},
+  "died": [
+   [
+    486.0,
+    4079.0
+   ],
+   [
+    45.0,
+    468.0
+   ]
+  ],
+  "lived": [
+   [
+    50657.0,
+    569035.0
+   ],
+   [
+    10813.0,
+    120380.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, reflex",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    101.0,
+    5390.0
+   ],
+   [
+    0.0,
+    101.0
+   ]
+  ],
+  "lived": [
+   [
+    9313.0,
+    708484.0
+   ],
+   [
+    0.0,
+    12942.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, memory",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.168,
+   0.169,
+   0.01,
+   0.027,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    139.0,
+    5206.0
+   ],
+   [
+    0.0,
+    284.0
+   ]
+  ],
+  "lived": [
+   [
+    13829.0,
+    720877.0
+   ],
+   [
+    0.0,
+    55310.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, memory",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    405.0,
+    4476.0
+   ],
+   [
+    13.0,
+    54.0
+   ]
+  ],
+  "lived": [
+   [
+    49482.0,
+    603650.0
+   ],
+   [
+    762.0,
+    5442.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, reflex",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.174,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    236.0,
+    4835.0
+   ],
+   [
+    11.0,
+    121.0
+   ]
+  ],
+  "lived": [
+   [
+    33116.0,
+    700182.0
+   ],
+   [
+    881.0,
+    12668.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.069,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    468.0,
+    4659.0
+   ],
+   [
+    21.0,
+    97.0
+   ]
+  ],
+  "lived": [
+   [
+    56518.0,
+    883358.0
+   ],
+   [
+    1415.0,
+    9735.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.145,
+   0.242,
+   0.109,
+   0.231,
+   0.081,
+   0.432
+  ],
+  "change": {},
+  "died": [
+   [
+    111.0,
+    4174.0
+   ],
+   [
+    15.0,
+    653.0
+   ]
+  ],
+  "lived": [
+   [
+    13217.0,
+    605707.0
+   ],
+   [
+    4345.0,
+    139774.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.16,
+   0.026,
+   0.035,
+   0.006,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    605.0,
+    5297.0
+   ],
+   [
+    33.0,
+    220.0
+   ]
+  ],
+  "lived": [
+   [
+    69040.0,
+    896119.0
+   ],
+   [
+    5679.0,
+    53461.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 253,
+  "world": 25301,
+  "share": [
+   0.108,
+   0.34,
+   0.431,
+   0.146,
+   0.193,
+   0.012
+  ],
+  "change": {},
+  "died": [
+   [
+    0.0,
+    5030.0
+   ],
+   [
+    0.0,
+    1550.0
+   ]
+  ],
+  "lived": [
+   [
+    0.0,
+    876596.0
+   ],
+   [
+    0.0,
+    285626.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, reflex",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.057,
+   0.056,
+   0.018,
+   0.288,
+   0.66,
+   0.886
+  ],
+  "change": {},
+  "died": [
+   [
+    24.0,
+    3913.0
+   ],
+   [
+    13.0,
+    1183.0
+   ]
+  ],
+  "lived": [
+   [
+    2289.0,
+    497392.0
+   ],
+   [
+    443.0,
+    148307.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, reflex",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    125.0,
+    4510.0
+   ],
+   [
+    0.0,
+    44.0
+   ]
+  ],
+  "lived": [
+   [
+    8143.0,
+    506193.0
+   ],
+   [
+    200.0,
+    3805.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses",
+  "brain": "one nose, memory",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.118,
+   0.071,
+   0.005,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    37.0,
+    4773.0
+   ],
+   [
+    9.0,
+    197.0
+   ]
+  ],
+  "lived": [
+   [
+    3809.0,
+    499191.0
+   ],
+   [
+    992.0,
+    34059.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.3,
+   0.647,
+   0.856,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "change": {},
+  "died": [
+   [
+    0.0,
+    1649.0
+   ],
+   [
+    263.0,
+    3643.0
+   ]
+  ],
+  "lived": [
+   [
+    0.0,
+    147766.0
+   ],
+   [
+    13879.0,
+    262495.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.069,
+   0.064,
+   0.188,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    266.0,
+    4877.0
+   ],
+   [
+    3.0,
+    385.0
+   ]
+  ],
+  "lived": [
+   [
+    21081.0,
+    514159.0
+   ],
+   [
+    477.0,
+    41250.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, memory",
+  "seed": 254,
+  "world": 25400,
+  "share": [
+   0.141,
+   0.037,
+   0.011,
+   0.02,
+   0.003,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    353.0,
+    4758.0
+   ],
+   [
+    23.0,
+    273.0
+   ]
+  ],
+  "lived": [
+   [
+    42400.0,
+    740331.0
+   ],
+   [
+    4060.0,
+    44834.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.369,
+   0.144,
+   0.016,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    142.0,
+    4377.0
+   ],
+   [
+    74.0,
+    563.0
+   ]
+  ],
+  "lived": [
+   [
+    25019.0,
+    759681.0
+   ],
+   [
+    5727.0,
+    56388.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.368,
+   0.516,
+   0.206,
+   0.007,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    211.0,
+    3875.0
+   ],
+   [
+    0.0,
+    1218.0
+   ]
+  ],
+  "lived": [
+   [
+    27999.0,
+    698898.0
+   ],
+   [
+    0.0,
+    173476.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, reflex",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    161.0,
+    5094.0
+   ],
+   [
+    18.0,
+    12.0
+   ]
+  ],
+  "lived": [
+   [
+    18900.0,
+    735032.0
+   ],
+   [
+    713.0,
+    1043.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, reflex",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    86.0,
+    5369.0
+   ],
+   [
+    0.0,
+    73.0
+   ]
+  ],
+  "lived": [
+   [
+    8468.0,
+    500372.0
+   ],
+   [
+    0.0,
+    4498.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light, gentle rewiring",
+  "brain": "one nose, memory",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    224.0,
+    5213.0
+   ],
+   [
+    0.0,
+    53.0
+   ]
+  ],
+  "lived": [
+   [
+    23147.0,
+    542264.0
+   ],
+   [
+    0.0,
+    4978.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, harmless light",
+  "brain": "one nose, memory",
+  "seed": 254,
+  "world": 25401,
+  "share": [
+   0.055,
+   0.091,
+   0.038,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    205.0,
+    5207.0
+   ],
+   [
+    1.0,
+    128.0
+   ]
+  ],
+  "lived": [
+   [
+    26302.0,
+    679646.0
+   ],
+   [
+    663.0,
+    28932.0
+   ]
+  ]
+ }
+]

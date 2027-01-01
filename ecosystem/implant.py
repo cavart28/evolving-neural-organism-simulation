@@ -38,6 +38,8 @@ TESTS = {
     "learns everything": ("born knowing food", "born blank, learns", "born knowing food, learns"),
 }
 
+TESTS |= {c: TESTS["no side senses"] for c in CONDITIONS if c.startswith("no side senses, ")}
+
 
 def berry_grazer(cfg: EcoConfig, learns: bool) -> Genomes:
     """Steers to food by reflex, and if it learns also to the scent that turned out well."""

@@ -1,0 +1,106 @@
+"""Round M1: do more space and gentler rewiring give brains that do more?   python3 analysis/complexity.py run | table
+
+All lineages of all four worlds share one pool. A stopped run goes on where it was when started again."""
+import json
+import logging
+import os
+import pickle
+import sys
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from ecosystem.arena import contest                                                       # noqa: E402
+from ecosystem.config import EcoConfig                                                    # noqa: E402
+from ecosystem.experiment import CONDITIONS, TESTED_IN, _keep, _key, without             # noqa: E402
+from ecosystem.world import World                                                         # noqa: E402
+
+WORLDS = ["large, gentle rewiring", "large", "gentle rewiring", "everything"]             # slowest first
+SEEDS, MOMENTS, N_WORLDS = range(301, 309), [12_000, 30_000], 12
+OUT = Path("runs/exp_full/brains_complexity.json")
+
+
+def lineage(job) -> dict:
+    """One lineage at several moments: how much is lost without the neurons, memory, learning or whole brain?"""
+    condition, seed, moments, n_worlds = job
+    cfg = replace(EcoConfig(), **CONDITIONS[condition])
+    small = replace(EcoConfig(), **CONDITIONS[TESTED_IN.get(condition, condition)])
+    half_way = Path("runs/lineages") / f"{_key(cfg, seed, moments, n_worlds, 'complexity')}.pkl"
+    half_way.parent.mkdir(parents=True, exist_ok=True)
+    if half_way.exists():
+        world, row, past = pickle.loads(half_way.read_bytes())          # only ever written below
+    else:
+        world, row, past = World(cfg, seed), {"condition": condition, "seed": seed}, []
+
+    def keep():
+        half_way.with_suffix(".new").write_bytes(pickle.dumps((world, row, past)))
+        os.replace(half_way.with_suffix(".new"), half_way)
+
+    for m in moments:
+        if str(m) in row:
+            continue
+        while world.t < m:
+            world.step()
+            if world.t % 1000 == 0:
+                past.append(world.summary())
+            if world.t % 2000 == 0:
+                keep()
+        g, h = (world.genes[r[world.alive[r]]] for r in world.ranges)
+        _keep(Path("runs/lineages") / f"{_key(cfg, seed, m)}.npz", (g, h))      # brains, for later tests
+        mean = lambda a, b: [float(v) for v in np.mean(
+            [contest((small, k, a, b, True, ((), ()))) for k in range(n_worlds)], 0)]
+        whole = mean(g, h)
+        found = {"food": whole[0], "kills": whole[2]}
+        for part in ("neurons", "memory", "brain"):
+            found |= {f"food without {part}": mean(without(g, part), h)[0], f"kills without {part}": mean(g, without(h, part))[2]}
+        found["food without learning"] = mean(without(g, "learning"), h)[0]
+        for name, x in (("grazer", g), ("hunter", h)):
+            found |= {f"{name} neurons": float(x.size.mean()), f"{name} most neurons": int(x.size.max()),
+                      f"{name} wires": float(x.wires.mean())}
+        found |= {f"past {k}": float(np.mean([r[k] for r in past])) for k in (
+            "grazers", "hunters", "grazer_rescued", "hunter_rescued", "grazer_lifespan")}
+        row[str(m)], past = found, []
+        keep()
+    half_way.unlink()
+    return row
+
+
+def run(seeds=SEEDS, moments=MOMENTS, n_worlds=N_WORLDS, out=OUT):
+    done = json.loads(out.read_text()) if out.exists() else []
+    have = {(r["condition"], r["seed"]) for r in done}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with ProcessPoolExecutor(int(os.environ.get("WORKERS", os.cpu_count()))) as pool:
+        jobs = [pool.submit(lineage, (c, s, list(moments), n_worlds)) for c in WORLDS for s in seeds if (c, s) not in have]
+        for f in as_completed(jobs):
+            done.append(f.result())
+            out.write_text(json.dumps(sorted(done, key=lambda r: (r["condition"], r["seed"])), indent=1))
+            logging.info("%d of %d: %s, %d", len(done), len(WORLDS) * len(seeds), done[-1]["condition"], done[-1]["seed"])
+
+
+def table(out=OUT):
+    done = json.loads(out.read_text())
+    for m in sorted({k for r in done for k in r if k.isdigit()}, key=int):
+        print(f"\nStep {m}: mean of lineages ± standard error")
+        for c in WORLDS[::-1]:
+            rows = [r[m] for r in done if r["condition"] == c]
+            if not rows:
+                continue
+            x = lambda k: np.array([r[k] for r in rows])
+            show = lambda v: f"{v.mean():.3g} ± {v.std(ddof=1) / len(v)**.5:.2g}" if len(v) > 1 else f"{v[0]:.3g}"
+            print(f"{c} ({len(rows)})")
+            for who, what in (("grazer", "food"), ("hunter", "kills")):
+                whole = x(what)
+                print(f"  {who}s: neurons {show(x(who + ' neurons'))}, wires {show(x(who + ' wires'))}, {what} {show(whole)}")
+                for part in ("neurons", "memory", "learning", "brain"):
+                    if what + " without " + part in rows[0]:
+                        less = x(what + " without " + part)
+                        print(f"    without {part:9} {show(less)}   lost {show(whole - less)}, "
+                              f"at least 15 % in {(less <= .85 * whole).sum()} of {len(rows)}")
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
+    {"run": run, "table": table}[sys.argv[1]]()

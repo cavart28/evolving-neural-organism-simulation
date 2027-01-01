@@ -699,3 +699,21 @@ def test_rival_minds_keep_their_descent_and_without_mutation_their_wires():
     row = rival_minds(("no mutation", 1, 20, 100, 5, 100))
     assert len(row["share"]) == 1 and len(row["share"][0]) == len(MINDS)
     assert abs(sum(row["share"][0]) - 1) < 0.01 and row["learnt reflex"] == 2.5
+
+
+def test_large_worlds_are_tested_at_the_usual_size():
+    from ecosystem.experiment import CONDITIONS, TESTED_IN, larger, usual_size
+    assert usual_size(larger(EcoConfig())) == EcoConfig() == usual_size(EcoConfig())
+    both = replace(EcoConfig(), **CONDITIONS["large, gentle rewiring"])
+    assert both == replace(larger(EcoConfig()), wire_change=0.1)
+    assert TESTED_IN["large, gentle rewiring"] == "everything"
+
+
+def test_without_neurons_the_reflexes_still_work(rng):
+    from ecosystem.experiment import without
+    g = random_genomes(rng, 50, EcoConfig(), False)
+    senses, still = rng.normal(0, 1, (50, N_IN)).astype(np.float32), np.zeros_like(g.active, np.float32)
+    motors = think(without(g, "neurons"), senses, still)[1]
+    assert not np.allclose(motors, think(without(g, "brain"), senses, still)[1])
+    reflexes = np.tanh((g.reflex @ senses[:, :, None])[:, :, 0] + g.w_out[:, :, -1])
+    assert np.allclose(motors, reflexes, atol=1e-5)

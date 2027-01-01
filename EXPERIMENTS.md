@@ -1720,3 +1720,139 @@ Predictions, written down before the run:
 
 1. The fading goes on: after 100,000 steps at most 2 of 8 depend on learning.
 2. No lineage that does not depend on learning at 30,000 steps does so at 100,000.
+
+Rounds M1, M2 ... were run on a Mac on the branch `mac-experiments`, next to the numbered rounds of another session.
+
+## Round M1: do more space and gentler rewiring give brains that do more?
+Rounds 41 and 43 asked what keeps learning alive in a world of berries only. This asks about brains as a whole, in the full world with
+ordinary food, sugar, shelter, cold and hunters. Four worlds: as it is, four times as large, gentle rewiring (`wire_change` 0.1),
+and both. Eight lineages each, seeds 301-308, 30,000 steps (`python3 analysis/complexity.py run`, then `table`; `runs/exp_full`).
+
+Counting neurons says little, since useless ones cost next to nothing. So the measure is what is lost without them: the same cells, in
+equal bodies and in worlds of the usual size, with only their reflexes left. A lineage "uses its neurons" if it loses at least 15 %
+of its food (grazers) or kills (hunters) that way.
+
+Predictions, written down before the run (a trial of 400 steps only checked that the code works):
+
+1. With both changes more lineages of hunters use their neurons after 30,000 steps than as it is, by at least three of eight.
+2. The same for grazers.
+3. More space helps hunters more than gentle rewiring does (kills per hunter, mean of the lineages).
+4. Memory is still hardly used: in none of the four worlds do more than four of eight lineages of grazers lose 15 % without it.
+
+### Results
+After 30,000 steps, means of eight lineages ± standard error. All were tested in worlds of the usual size, against their own rivals:
+
+| World | Grazers: food | use their neurons | Hunters: kills | use their neurons | Neurons, grazers / hunters |
+|---|---|---|---|---|---|
+| as it is | 218 ± 34 | 2 of 8 | 0.36 ± 0.15 | 3 of 8 | 3.2 / 5.7 |
+| gentle rewiring | 305 ± 20 | 3 of 8 | 0.40 ± 0.12 | 4 of 8 | 5.2 / 5.6 |
+| large | 226 ± 13 | 1 of 8 | 0.68 ± 0.07 | 2 of 8 | 4.8 / 7.0 |
+| large, gentle rewiring | 242 ± 20 | 3 of 8 | 0.54 ± 0.16 | 2 of 8 | 7.0 / 5.2 |
+
+1. **Wrong.** With both changes 2 of 8 lineages of hunters use their neurons, as it is 3 of 8.
+2. **Wrong.** For grazers 3 of 8 against 2 of 8; three more were predicted.
+3. **Right in direction, not certain.** Kills: 0.68 in the large world, 0.40 with gentle rewiring (permutation test, p = 0.07).
+4. **Right.** Without memory no lineage of grazers lost 15 %, in any world.
+
+Neither change gives brains that do clearly more. Without the whole brain nearly all lineages lose most of their food, so brains matter,
+but mostly through the reflexes, wires straight from senses to muscles. Counting is a rough measure for hunters: where kills are rare,
+15 % is within the noise (some lineages "gain" as much without neurons).
+
+Seen afterwards, so hints and not tests: grazers either depend on their neurons heavily (they lose 60 % or more) or hardly at all (one exception, 30 %).
+Losses of at least half occur in 6 of 16 lineages with gentle rewiring and 2 of 16 without, for grazers and again for hunters. Gentle
+rewiring also goes with more food (+52, p = 0.04) and more neurons in grazers (+2.2, p = 0.04), uncorrected for the several
+comparisons made. Space and gentle rewiring may make bigger brains easier to keep, but nothing here shows that the world rewards them.
+
+## Round M2: where does memory pay, and does it live on?
+Round M1 says reflexes are enough in this world, so the next world should need memory. This time in three steps, each only if the one
+before succeeds: a hand-made brain that remembers must win a contest, then live on in a population, and only then evolution is run.
+
+**Step 1, food that smells only now and then** (`python3 analysis/pulses.py`, `runs/exp_pulses`). Food smells for a fifth of the time, in
+regions that take turns. Two hand-made grazers with left and right noses, tuned with equal effort, food in 32 new worlds:
+
+| Food smells | Reflexes | Reflexes and one neuron that remembers |
+|---|---|---|
+| always | 340 ± 5 | 349 ± 5 |
+| every 120 steps | 243 ± 6 | 231 ± 6 |
+| every 240 steps | 176 ± 7 | 185 ± 7 |
+
+Memory does not pay here, or this search cannot find how (a single neuron, one kind of use). Some other region always smells, and a cell
+that swims straight on gets there. So no evolution in this world.
+
+**Step 2, one nose.** Without left-right and change senses memory is worth a factor of 2.3 (round 21), but implanted brains died out
+(round 21b). Two suspects: food grows in the light and cells that find it burn there, and mutation breaks the brain. Both are tested:
+burning light or harmless light (`burn_damage` 0), usual or gentle rewiring (`wire_change` 0.1). Natives of 6,000 steps, a tenth get the
+hand-made brain, 3,000 more steps, seeds 251-254, two worlds each (`python3 -m ecosystem.implant --out runs/exp_nose --conditions ...`).
+
+Predictions, written down before the run. Shares are means of the four lineages at the end:
+
+1. With harmless light and gentle rewiring the remembering brain ends above 0.5 in at least three of four lineages.
+2. It ends higher than the reflex brain there.
+3. Gentle rewiring alone helps it more than harmless light alone.
+
+Result of step 2 (`runs/exp_nose/implant.json`), share of descendants at the end, mean of four lineages (0.10 at the start):
+
+| World | Reflex brain | Remembering brain | Remembering, per lineage |
+|---|---|---|---|
+| one nose | 0.00 | 0.04 | 0.00 0.15 0.00 0.00 |
+| gentle rewiring | 0.00 | 0.07 | 0.00 0.02 0.03 0.22 |
+| harmless light | 0.18 | 0.10 | 0.00 0.00 0.39 0.00 |
+| harmless light, gentle rewiring | 0.25 | 0.00 | 0.00 0.00 0.01 0.00 |
+
+All three predictions are **wrong**, the third in that neither change helps clearly. Neither burning nor broken wires is what removes
+these brains. They die less often than natives in all four worlds (for example 0.64 against 0.85 per 100 cell steps with both changes).
+
+So what do they lack? `python3 analysis/income.py` adds up energy by source over the first 600 steps (per 1,000 cell steps):
+
+| World | Who | Food | Sugar | Berries, net | Molecules | All |
+|---|---|---|---|---|---|---|
+| one nose | natives | 256 | 42 | 62 | 44 | 403 |
+| | remember | 277 | 23 | 46 | 35 | 381 |
+| gentle rewiring | natives | 218 | 37 | 77 | 57 | 389 |
+| | remember | 306 | 22 | 45 | 36 | 409 |
+| harmless light | natives | 218 | 36 | 69 | 33 | 357 |
+| | remember | 243 | 23 | 14 | 42 | 321 |
+| both | natives | 239 | 44 | 57 | 49 | 389 |
+| | remember | 363 | 18 | 25 | 35 | 442 |
+
+They find more food, but 8 to 52 % more and not twice as much as in contests, and they miss sugar and berries, which natives live on as
+well. Together that is often no gain. (One world per lineage, no error bars.)
+
+**Step 2b, nothing to live on but food** (a search, not a test): one nose, gentle rewiring, no berries, no sugar, no energy from molecules,
+and 6.5 instead of 4.5 food per step. Also with harmless light, and with four blooms instead of eight. Same seeds and measure. If one of
+these keeps the remembering brain, it must do so again on new seeds before evolution is run there.
+
+Result of step 2b (`runs/exp_nose/food_only/implant.json`), share at the end:
+
+| World, food only | Reflex brain | Remembering brain | Remembering, per lineage |
+|---|---|---|---|
+| burning light | 0.12 | 0.00 | 0.00 0.00 0.00 0.00 |
+| few blooms, burning light | 0.38 | 0.12 | 0.00 0.00 0.50 0.00 |
+| **harmless light** | 0.12 | **0.46** | 0.00 0.20 1.00 0.65 |
+
+With nothing to live on but food, and light that does not burn where the food grows, the remembering brain spreads. Both seem to be
+needed: each alone was not enough. Its cells die less often there (0.61 against 0.89 per 100 cell steps).
+
+**Step 2c, the same again on new seeds**, because this was the best of three worlds and single runs are a lottery: "no side senses, food
+only, harmless light", seeds 255-262, two worlds each (`runs/exp_nose/repeat`). Predictions, written down before the run:
+
+1. The remembering brain ends above 0.25 on average (0.10 at the start).
+2. It ends higher than the reflex brain in at least five of eight lineages.
+
+If both hold, evolution is run in this world.
+
+Result of step 2c (`runs/exp_nose/repeat/implant.json`), share at the end:
+
+| Brain | Mean | Per lineage (seeds 255-262) |
+|---|---|---|
+| Reflex | 0.25 | 0.00 0.50 0.50 0.00 0.00 0.50 0.50 0.00 |
+| Remembering | 0.17 | 0.00 0.50 0.00 0.00 0.16 0.09 0.55 0.09 |
+
+1. **Wrong:** 0.17, not above 0.25.
+2. **Wrong:** the remembering brain ends higher in three of eight lineages (259, 261, 262), not five.
+
+So the success of step 2b was at least partly luck, and evolution was **not** run. Over all twelve lineages the remembering brain ends at 0.27
+and the reflex brain at 0.21, no clear difference. What does repeat: cells that remember die less often (0.70 against 0.77 per 100 cell
+steps for natives, 0.98 against 0.83 for reflex cells), a smaller gap than before. Worlds tend to end with nobody or nearly everybody
+descending from the new brain, also for the poor reflex brain. Luck decides much here, so a moderate advantage is hard to see and, for the
+same reason, hard for selection to use.

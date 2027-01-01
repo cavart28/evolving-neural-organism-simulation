@@ -42,6 +42,8 @@ dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;margin
 <div><canvas id="dish" role="img" aria-label="Replay of cells, food, toxin and predators in the dish. Click a cell to inspect it."></canvas>
 <div class="row"><button id="play" aria-pressed="false">Pause</button><input type="range" id="scrub" min="0" value="0" aria-label="Position in clip">
 <select id="rate" aria-label="Playback speed"><option value="0.3">Slow</option><option value="1" selected>Normal</option><option value="2.5">Fast</option></select></div>
+<div class="row"><button id="sound" aria-pressed="false">Sound</button><input type="range" id="volume" min="0" max="100" value="60" aria-label="Sound volume"></div>
+<small>With sound on: a rising blip is a birth, pitched by family and lower for hunters. A crunch is a grazer that vanishes beside a striking hunter, a falling tone any other death, a double chirp a call. You always hear the meals, calls and swimming of the selected cell, but only some of the crowd. Follow a cell to hear its surroundings.</small>
 <div class="row"><button id="hunter">Pick a hunter</button><button id="grazer">Pick a grazer</button><button id="follow" aria-pressed="false">Follow cell</button><button id="flow" aria-pressed="true">Currents</button><button id="scent" aria-pressed="true">Toxin products</button></div>
 <div class="key"><span><i style="background:#57c98a"></i>Grazer, green to violet by family</span><span><i style="background:#ff7a5c"></i>Hunter</span><span><i style="background:#fffbe0"></i>Food</span><span><i style="background:#fffbe0;border-radius:0;transform:rotate(45deg) scale(.8)"></i>Sugar</span><span><i style="background:#b04bd0"></i>Toxin</span><span><i style="background:#35d0d8"></i>Half-digested toxin</span><span><i style="background:#eee68f"></i>Burning light</span><span><i style="background:#8a5a3c;border-radius:0"></i>Mud wall, by grazers</span><span><i style="border:2px solid #ffd3c4"></i>Web, by hunters</span><span><i style="background:#7a9ccd"></i>Cold water</span><span><i style="background:#ffb347"></i><i style="background:#ff9ed8"></i>Berries, crossed while poisonous</span><span>Brown pellet: carried material.</span><span>White ring: calling.</span><span>Front spine: spike. Thick rim: armour</span></div>
 <div><h3>What its enzymes can do</h3><svg id="mol" role="img" aria-label="Molecules and the reactions this cell can perform"></svg><small>Each molecule is a ring with up to three groups. Vents release the full one. Arrows are this cell’s enzymes, thicker when stronger. <span style="color:#d58bee">Violet</span> molecules are toxic.</small></div></div>
@@ -248,6 +250,74 @@ function drawPanel(now) {
   $('facts').innerHTML = v.map(([k,x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('');
 }
 
+// ---- sound ----------------------------------------------------------------
+// Everything is synthesised from what happens between two recorded frames. A dish has hundreds of events
+// per second, so each kind of sound has a budget; only the selected cell is always heard.
+let ac = null, out, swim, swimPan, noise, sound = false, level = -1, heard = 0, heardIn = null;
+const BUDGET = {birth:7, death:3, crunch:5, call:4}, left = {...BUDGET}, SCALE = [0,2,4,7,9,12,14,16,19,21];
+function startSound() {
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  const calm = ac.createDynamicsCompressor(); out = ac.createGain(); out.gain.value = 0; out.connect(calm); calm.connect(ac.destination);
+  noise = ac.createBuffer(1, 4*ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i=0; i<d.length; i++) d[i] = Math.random()*2-1;
+  const stream = (type,freq,gain) => { const n = ac.createBufferSource(), q = ac.createBiquadFilter(), v = ac.createGain(); n.buffer = noise; n.loop = true; q.type = type; q.frequency.value = freq; v.gain.value = gain; n.connect(q); q.connect(v); n.start(0,Math.random()*4); return [q,v]; };
+  const [q,water] = stream('lowpass',320,.1), swell = ac.createOscillator(), depth = ac.createGain();      // the water
+  swell.frequency.value = .13; depth.gain.value = 140; swell.connect(depth); depth.connect(q.frequency); swell.start(); water.connect(out);
+  swim = stream('bandpass',750,0)[1]; swimPan = ac.createStereoPanner(); swim.connect(swimPan); swimPan.connect(out);
+}
+function voice(source, len, loud, pan, wait=0) {
+  const t = ac.currentTime+wait, v = ac.createGain(), p = ac.createStereoPanner(); p.pan.value = pan;
+  v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(loud,t+.006); v.gain.exponentialRampToValueAtTime(.0001,t+len);
+  source.connect(v); v.connect(p); p.connect(out); return t;
+}
+function tone(from, to, len, loud, pan, wait, type='sine') {
+  const o = ac.createOscillator(), t = voice(o,len,loud,pan,wait); o.type = type;
+  o.frequency.setValueAtTime(from,t); o.frequency.exponentialRampToValueAtTime(to,t+len); o.start(t); o.stop(t+len);
+}
+function burst(freq, len, loud, pan) {
+  const n = ac.createBufferSource(), q = ac.createBiquadFilter(), t = voice(q,len,loud,pan); n.buffer = noise; n.connect(q);
+  q.type = 'lowpass'; q.frequency.value = freq; n.start(t,Math.random()*3.5); n.stop(t+len);
+}
+function eatenBy(i, f) {                     // is a hunter with its spike out within reach of this grazer?
+  const C = clip.cells, x = C[i*4+1]*U, y = C[i*4+2]*U;
+  for (const [id,j] of clip.index[f]) if (clip.hunter[id] && clip.nets[j*nAct+nIn+nH+2]>12 && Math.hypot(wrap(C[j*4+1]*U-x),wrap(C[j*4+2]*U-y))<5) return true;
+  return false;
+}
+function hearFrame(f) {                      // what changed from frame f-1 to frame f
+  const was = clip.index[f-1], is = clip.index[f], C = clip.cells, events = [], calls = i => clip.nets[i*nAct+nIn+nH+4]>38;
+  for (const [id,i] of is) { const j = was.get(id); if (j===undefined) events.push(['birth',id,i]); else if (calls(i) && !calls(j)) events.push(['call',id,i]); }
+  for (const [id,i] of was) if (!is.has(id)) events.push(['death',id,i]);
+  for (let k=events.length-1; k>0; k--) { const r = Math.floor(Math.random()*(k+1)); [events[k],events[r]] = [events[r],events[k]]; }
+  for (let [kind,id,i] of events) {
+    const dx = wrap(C[i*4+1]*U-cam.x)/(cam.view/2), dy = wrap(C[i*4+2]*U-cam.y)/(cam.view/2), mine = id===sel, hunter = clip.hunter[id];
+    if (!mine && Math.max(Math.abs(dx),Math.abs(dy))>1) continue;
+    if (kind==='death' && !hunter && eatenBy(i,f-1)) kind = 'crunch';
+    if (!mine) { if (left[kind]<1) continue; left[kind]--; }
+    const pan = Math.max(-.8,Math.min(.8,dx*.8)), near = mine ? 1.3 : 1-.5*Math.min(1,Math.hypot(dx,dy)), note = 2**(SCALE[Math.floor(clip.hue[id]*9.99)]/12), base = (hunter ? 165 : 330)*note;
+    if (kind==='birth') tone(base,base*1.5,.16,.13*near,pan);
+    else if (kind==='death') tone(base*.75,base*.3,.45,.09*near,pan,0,'triangle');
+    else if (kind==='crunch') { burst(1500,.1,.3*near,pan); tone(150,48,.2,.34*near,pan); }
+    else for (const w of [0,.08]) tone(base*3,base*3.4,.06,.05*near,pan,w);
+  }
+  const me = is.get(sel), M = clip.maxFood, F = clip.food; if (me===undefined) return;
+  const x = C[me*4+1]*U, y = C[me*4+2]*U; let meals = 0;
+  for (let k=0; k<M; k++) {                  // food beside the selected cell that is gone, or grew anew elsewhere
+    const p = ((f-1)*M+k)*2, q = p+M*2; if (F[p]===65535 && F[p+1]===65535) continue;
+    if (Math.hypot(wrap(F[p]*U-x),wrap(F[p+1]*U-y))<3 && ((F[q]===65535 && F[q+1]===65535) || Math.abs(wrap(F[q]*U-F[p]*U))+Math.abs(wrap(F[q+1]*U-F[p+1]*U))>=3)) meals++;
+  }
+  if (!clip.hunter[sel]) for (let k=0; k<Math.min(3,meals); k++) tone(620,980,.07,.2,0,k*.05);
+}
+function hear(f, dt) {
+  if (!ac) return;
+  const want = sound && playing ? (+$('volume').value/100)**2*1.6 : 0;
+  if (want !== level) { level = want; out.gain.setTargetAtTime(want,ac.currentTime,.05); }
+  for (const k in left) left[k] = Math.min(BUDGET[k]/2,left[k]+dt*BUDGET[k]);
+  if (want && clip===heardIn && f>heard) for (let k=Math.max(heard+1,f-2); k<=f; k++) hearFrame(k);
+  heard = f; heardIn = clip;
+  const i = clip.index[f].get(sel), thrust = i===undefined ? 0 : Math.max(0,clip.nets[i*nAct+nIn+nH]/127);
+  swim.gain.setTargetAtTime(.09*thrust,ac.currentTime,.08);
+  if (i!==undefined) swimPan.pan.setTargetAtTime(Math.max(-.8,Math.min(.8,wrap(clip.cells[i*4+1]*U-cam.x)/(cam.view/2)*.8)),ac.currentTime,.08);
+}
+
 // ---- loop and controls ----------------------------------------------------
 function resize() { shown = ''; const r = Math.min(devicePixelRatio||1,2); dish.width = dish.height = Math.round(dish.clientWidth*r); net.width = Math.round(net.clientWidth*r); net.height = Math.round(net.clientHeight*r); }
 const sizer = new ResizeObserver(resize); sizer.observe(dish); sizer.observe(net); sizer.observe($('mol')); resize();
@@ -258,7 +328,7 @@ function frame(now) {
     const f = Math.floor(time), i = clip.index[f].get(sel);
     if (follow && i!==undefined) { const [x,y] = pose(sel,i,clip.index[f+1],time-f); cam = {x, y, view:cam.view+(38-cam.view)*Math.min(1,dt*5)}; }
     else if (!follow) cam = {x:S/2, y:S/2, view:S};
-    drawPanel(now); drawDish();
+    drawPanel(now); drawDish(); hear(f,dt);
   }
   requestAnimationFrame(frame);
 }
@@ -267,6 +337,8 @@ const playLabel = () => { $('play').textContent = playing ? 'Pause' : 'Play'; };
 $('play').onclick = () => { playing = !playing; playLabel(); };
 $('scrub').oninput = e => { time = +e.target.value; playing = false; playLabel(); };
 toggle('follow',() => follow = !follow); toggle('flow',() => showFlow = !showFlow); toggle('scent',() => showScent = !showScent);
+toggle('sound',() => { sound = !sound; if (!ac) startSound(); if (sound) ac.resume(); return sound; });     // browsers allow sound only after a click
+document.addEventListener('visibilitychange',() => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
 dish.onclick = e => {
   if (!clip) return;
   const r = dish.getBoundingClientRect(), x = cam.x+((e.clientX-r.left)/r.width-.5)*cam.view, y = cam.y-((e.clientY-r.top)/r.height-.5)*cam.view, f = Math.floor(time);
