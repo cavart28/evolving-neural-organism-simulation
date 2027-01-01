@@ -2591,7 +2591,7 @@ Results (`runs/exp66/flight.json`, share of the changed grazers' descendants aft
 
 All three predictions are **wrong**: flight does not clearly pay. The unchanged half should come out at .5 and came out at .39, so luck alone moves these numbers by about a tenth, and .56 says little.
 
-Why not? I counted what grazers die of (`analysis/prey.py`, 3000 steps with the four populations): 44 % of poison, bad berries above all, 41 % of hunger, 8 % of toxin or heat ("burned") and only **7 % of hunters**. A grazer lives 70 steps. Whoever escapes a
+Why not? I counted what grazers die of (`analysis/prey.py`, 3000 steps with the four populations): 44 % of poison, bad berries above all, 41 % of hunger, 8 % of too much light and only **7 % of hunters**. A grazer lives 70 steps. Whoever escapes a
 hunter is still most likely to starve or to eat the wrong berry soon. The race looks lopsided because hunters are everything to the hunters' success and almost nothing to the grazers'.
 
 ## Round 69: bigger cells that live longer
