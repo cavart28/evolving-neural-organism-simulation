@@ -1,0 +1,194 @@
+[
+ {
+  "condition": "day and night, stairs, quarter mutation",
+  "seed": 341,
+  "step": 30000,
+  "night good": 101.38203550435449,
+  "night bad": 76.15939607210962,
+  "day good": 90.64917262312738,
+  "day bad": 81.21022226573974,
+  "evenness": 0.89413447039376,
+  "without neurons": {
+   "night good": 89.09346231861444,
+   "night bad": 74.97269464815103,
+   "day good": 97.65068361255537,
+   "day bad": 74.08049297130754,
+   "evenness": 0.9123690590032829
+  },
+  "without brain": {
+   "night good": 109.35828316096415,
+   "night bad": 84.58327214751725,
+   "day good": 122.48795520638916,
+   "day bad": 80.92799166630496,
+   "evenness": 0.8928084641195795
+  }
+ },
+ {
+  "condition": "day and night, stairs, quarter mutation",
+  "seed": 342,
+  "step": 30000,
+  "night good": 251.90866613770606,
+  "night bad": 203.27955567310235,
+  "day good": 239.7615708274895,
+  "day bad": 212.53506311360448,
+  "evenness": 0.951779764084907,
+  "without neurons": {
+   "night good": 89.97204419679365,
+   "night bad": 297.35846186029704,
+   "day good": 348.13232492350323,
+   "day bad": 81.40407597713758,
+   "evenness": 0.25844208582631223
+  },
+  "without brain": {
+   "night good": 113.91108835511231,
+   "night bad": 79.11667148994903,
+   "day good": 103.74730409777139,
+   "day bad": 89.0321710999281,
+   "evenness": 0.910774408320498
+  }
+ },
+ {
+  "condition": "day and night, stairs, quarter mutation",
+  "seed": 343,
+  "step": 30000,
+  "night good": 131.46372467475402,
+  "night bad": 191.02022880996844,
+  "day good": 213.37352264614896,
+  "day bad": 127.97652098040771,
+  "evenness": 0.6161201401392654,
+  "without neurons": {
+   "night good": 239.03236914600552,
+   "night bad": 68.54338842975207,
+   "day good": 82.0886605329191,
+   "day bad": 196.93426420633972,
+   "evenness": 0.343420687441615
+  },
+  "without brain": {
+   "night good": 57.997190447521575,
+   "night bad": 52.0861839344681,
+   "day good": 58.67122080211547,
+   "day bad": 45.76171588071103,
+   "evenness": 0.9885117380313724
+  }
+ },
+ {
+  "condition": "day and night, stairs, quarter mutation",
+  "seed": 344,
+  "step": 30000,
+  "night good": 101.33595367021388,
+  "night bad": 235.78850536263093,
+  "day good": 285.98954032480043,
+  "day bad": 85.62535730165789,
+  "evenness": 0.35433447515292305,
+  "without neurons": {
+   "night good": 106.70854835090869,
+   "night bad": 93.89724029616333,
+   "day good": 127.98737760452921,
+   "day bad": 84.3194579794886,
+   "evenness": 0.8337427514190469
+  },
+  "without brain": {
+   "night good": 98.22724673382308,
+   "night bad": 85.75638938987375,
+   "day good": 112.87708939155142,
+   "day bad": 75.58436369286777,
+   "evenness": 0.8702142061183866
+  }
+ },
+ {
+  "condition": "day and night, stairs, quarter mutation",
+  "seed": 345,
+  "step": 30000,
+  "night good": 201.16267415054625,
+  "night bad": 187.250676556079,
+  "day good": 228.15810920945395,
+  "day bad": 174.40912795436023,
+  "evenness": 0.8816810186916244,
+  "without neurons": {
+   "night good": 96.09869819067072,
+   "night bad": 77.5721565472138,
+   "day good": 94.03129469167999,
+   "day bad": 78.86767056448221,
+   "evenness": 0.9784866648777202
+  },
+  "without brain": {
+   "night good": 57.77420800956366,
+   "night bad": 51.98371189479976,
+   "day good": 58.06147463699793,
+   "day bad": 43.503677163869504,
+   "evenness": 0.9950523711423062
+  }
+ },
+ {
+  "condition": "day and night, stairs, quarter mutation",
+  "seed": 346,
+  "step": 30000,
+  "night good": 93.77615460701514,
+  "night bad": 76.39047401658678,
+  "day good": 96.78405011076312,
+  "day bad": 80.89527156061416,
+  "evenness": 0.9689215785007381,
+  "without neurons": {
+   "night good": 106.99349182564355,
+   "night bad": 85.54559076778565,
+   "day good": 112.87093072960022,
+   "day bad": 77.84202119282773,
+   "evenness": 0.9479277891485011
+  },
+  "without brain": {
+   "night good": 103.3867208806466,
+   "night bad": 99.14712153518124,
+   "day good": 119.74597840322222,
+   "day bad": 80.13541229088932,
+   "evenness": 0.8633836581343144
+  }
+ },
+ {
+  "condition": "day and night, stairs, quarter mutation",
+  "seed": 347,
+  "step": 30000,
+  "night good": 293.8396438973457,
+  "night bad": 67.30047077357074,
+  "day good": 72.9767312505794,
+  "day bad": 250.95021785482524,
+  "evenness": 0.24835563466743849,
+  "without neurons": {
+   "night good": 293.46488228973334,
+   "night bad": 73.88883461951744,
+   "day good": 72.4323679659703,
+   "day bad": 274.30479635850446,
+   "evenness": 0.24681783864843815
+  },
+  "without brain": {
+   "night good": 80.88784548073845,
+   "night bad": 87.39728951019102,
+   "day good": 98.69203329369797,
+   "day bad": 73.4795437530277,
+   "evenness": 0.8195985307144703
+  }
+ },
+ {
+  "condition": "day and night, stairs, quarter mutation",
+  "seed": 348,
+  "step": 30000,
+  "night good": 229.08961858866599,
+  "night bad": 243.30382158466884,
+  "day good": 295.832446139254,
+  "day bad": 206.32585509378447,
+  "evenness": 0.774389765485119,
+  "without neurons": {
+   "night good": 234.28960585681452,
+   "night bad": 243.6877500638461,
+   "day good": 291.4137033824805,
+   "day bad": 196.71840982707047,
+   "evenness": 0.803975939145557
+  },
+  "without brain": {
+   "night good": 94.22642574816489,
+   "night bad": 77.63975155279503,
+   "day good": 93.69728933551897,
+   "day bad": 62.742023614377686,
+   "evenness": 0.9943844159592754
+  }
+ }
+]

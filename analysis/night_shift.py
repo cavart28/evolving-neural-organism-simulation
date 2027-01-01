@@ -1,4 +1,4 @@
-"""Rounds M7 and M9: do evolved grazers really change over between day and night?   python3 analysis/night_shift.py [check | stairs]
+"""Rounds M7 and M9: do evolved grazers really change over between day and night?   python3 analysis/night_shift.py [check | stairs | stairs-quarter]
 
 Good and bad berries per 1,000 steps of living cells, by day and at night, for the brains kept by `analysis/complexity.py run days`.
 A specialist gets hardly any good ones in one of the two. `check` measures the two hand-made brains instead.
@@ -22,17 +22,25 @@ from ecosystem.genome import random_genomes                                     
 from ecosystem.implant import brain                                                       # noqa: E402
 from ecosystem.world import World                                                         # noqa: E402
 
-STAIRS, N_WORLDS = sys.argv[1:] == ["stairs"], 12
+QUARTER, N_WORLDS = sys.argv[1:] == ["stairs-quarter"], 12
+STAIRS = QUARTER or sys.argv[1:] == ["stairs"]
 OUT = Path("runs/exp_stairs/night_shift.json" if STAIRS else "runs/exp_days/night_shift.json")
 CFG = replace(EcoConfig(), **CONDITIONS["day and night, stairs" if STAIRS else "day and night"])
 WORLDS, SEEDS = (("day and night, stairs", "day and night, stairs, large", "always day, stairs"), range(341, 349)) if STAIRS else (
     ("day and night", "day and night, large", "always day"), range(331, 339))
+if QUARTER:
+    OUT, WORLDS = Path("runs/exp_stairs_quarter/night_shift.json"), ["day and night, stairs, quarter mutation"]
 MOMENTS = [30_000] if STAIRS else [12_000, 30_000]
 
 
 def changes_over(r) -> bool:
     both = lambda x: all(x[k] >= 2 * r["without brain"][k] for k in ("night good", "day good"))
     return both(r) and not both(r["without neurons"])
+
+
+def chooses(r) -> bool:
+    """Added after round M9: cells that follow both berries all the time pass the test above. These here tell good from bad."""
+    return all(r[f"{k} good"] >= 2 * max(r["without brain"][f"{k} good"], r[f"{k} bad"]) for k in ("night", "day"))
 
 
 def shift(g, h) -> dict:
@@ -72,9 +80,9 @@ def main():
             rows.append(r)
             x = r["without neurons"]
             logging.info("%-21s %-9s %5d  night %5.1f good %5.1f bad   day %5.1f good %5.1f bad   evenness %.2f   "
-                         "without neurons: night %5.1f, day %5.1f   without brain: night %5.1f, day %5.1f   changes over: %s", r["condition"], r["seed"], r["step"], r["night good"],
+                         "without neurons: night %5.1f, day %5.1f   without brain: night %5.1f, day %5.1f   changes over: %s, tells good from bad: %s", r["condition"], r["seed"], r["step"], r["night good"],
                          r["night bad"], r["day good"], r["day bad"], r["evenness"], x["night good"], x["day good"],
-                         r["without brain"]["night good"], r["without brain"]["day good"], changes_over(r))
+                         r["without brain"]["night good"], r["without brain"]["day good"], changes_over(r), chooses(r))
     if not check:
         OUT.write_text(json.dumps(rows, indent=1))
 
