@@ -49,6 +49,24 @@ ABILITIES += [name for name in SENSE_GROUPS if name not in ABILITIES]
 SIDE_SENSES = [k for k, name in enumerate(SENSORS) if name.endswith(("left-right", "change"))]
 
 
+def nearest(a: np.ndarray, b: np.ndarray, size: float, block: int = 256):
+    """For each position in a the number of the nearest one in b, and the other way round, on a wrapped square.
+    Works through a in blocks that fit the processor's cache, and needs no slow remainders or roots."""
+    for_a, for_b, least = np.empty(len(a), int), np.zeros(len(b), int), np.full(len(b), np.inf, a.dtype)
+    for start in range(0, len(a), block):
+        part, far = a[start:start + block], 0
+        for axis in (0, 1):
+            d = np.abs(part[:, axis, None] - b[:, axis])
+            np.minimum(d, size - d, out=d)
+            far = np.multiply(d, d, out=d) + far
+        for_a[start:start + block] = far.argmin(1)
+        row = far.argmin(0)
+        here = far[row, np.arange(len(b))]
+        closer = here < least
+        for_b[closer], least[closer] = start + row[closer], here[closer]
+    return for_a, for_b
+
+
 class World:
     def __init__(self, cfg: EcoConfig, seed: int, founders=None, reproduce: bool = True,
                  blocked=((), ()), handicap: str = "nothing"):
@@ -70,6 +88,7 @@ class World:
         self.alive = np.zeros(n, bool)
         self.id = np.zeros(n, np.int64)
         self.pos = np.zeros((n, 2), np.float32)
+        self.found = None
         self.angle = np.zeros(n, np.float32)
         self.energy = np.zeros(n, np.float32)
         self.pain = np.zeros(n, np.float32)
@@ -216,17 +235,37 @@ class World:
         gap = (self.pos[h][None] - self.pos[g][:, None] + size / 2) % size - size / 2
         return g, h, gap, np.hypot(gap[..., 0], gap[..., 1])
 
+    def _closest(self):
+        """The living grazers and hunters, and for each side: (who, its nearest rival, gap to it, distance)."""
+        if self.found is None:
+            g, h = (r[self.alive[r]] for r in self.ranges)
+            sides = ()
+            if len(g) and len(h):
+                size = self.cfg.size
+                near_g, near_h = nearest(self.pos[g], self.pos[h], size)
+                for me, other, near in ((g, h, near_g), (h, g, near_h)):
+                    # the gap is always taken from grazer to hunter, so that rounding is the same for both
+                    a, b = (me, other[near]) if me is g else (other[near], me)
+                    gap = (self.pos[b] - self.pos[a] + size / 2) % size - size / 2
+                    sides += ((me, other[near], gap if me is g else -gap, np.hypot(gap[:, 0], gap[:, 1])),)
+            self.found = g, h, sides
+        return self.found
+
     def _feel_vibration(self):
         """Direction and closeness of the nearest rival, in the cell's own frame. If stillness
         hides, it is the rival that is felt most strongly, by closeness and swimming."""
         out = np.zeros((len(self.alive), 2), np.float32)
+        if not self.cfg.stillness_hides:
+            for me, _, v, dist in self._closest()[2]:
+                bearing = np.arctan2(v[:, 1], v[:, 0]) - self.angle[me]
+                close = 3 * np.exp(-dist / self.cfg.vibration_range)
+                out[me] = np.stack([close * np.sin(bearing), close * np.cos(bearing)], 1)
+            return out
         g, h, gap, dist = self._rivals()
         if len(g) and len(h):
             felt = 3 * np.exp(-dist / self.cfg.vibration_range)
             for me, other, sign, axis in ((g, h, 1, 0), (h, g, -1, 1)):
-                strength = felt if axis == 0 else felt.T            # [me, other]
-                if self.cfg.stillness_hides:
-                    strength = strength * self.stir[other]
+                strength = (felt if axis == 0 else felt.T) * self.stir[other]       # [me, other]
                 k = np.arange(len(me))
                 near = strength.argmax(1)
                 v = sign * gap[(k, near) if axis == 0 else (near, k)]
@@ -237,6 +276,7 @@ class World:
 
     def _sense(self, i):
         water, n = self.water, len(i)
+        self.found = None               # what _closest finds, kept as long as nobody moves
         a = self.angle[i]
         reach = 1.5 * self.cfg.cell_radius
         points = np.concatenate([self.pos[i] + reach * np.stack([np.cos(a + s), np.sin(a + s)], 1)
@@ -322,11 +362,8 @@ class World:
         if self.cfg.bite_learns == "smell":
             value[i] = level
         else:
-            g, h, _, dist = self._rivals()
-            if len(g) and len(h):
-                near = dist.argmin(0)
-                touch = dist[near, np.arange(len(h))] < self._reach(h)
-                value[h] = touch * self.learned[h, self.genes.coat[g[near]]]
+            for h, prey, _, dist in self._closest()[2][1:]:
+                value[h] = (dist < self._reach(h)) * self.learned[h, self.genes.coat[prey]]
         return self.cfg.plastic * np.clip(value[i], -3, 3) * self.is_hunter[i]
 
     # ---- building -----------------------------------------------------------------
@@ -377,19 +414,17 @@ class World:
         """Both species can strike the nearest rival in front of them, within spike reach.
         Hunters feed on what they tear out. For grazers a spike is only a weapon."""
         cfg = self.cfg
-        g, h, gap, dist = self._rivals()
+        self.found = None               # they have moved since they last looked
+        g, h, sides = self._closest()
         wound = np.zeros(len(self.alive), np.float32)
         cover = (self._structure_at(self.pos, own=True) * cfg.shelter * cfg.structure_effect
                  * self._kin_share(np.arange(len(self.alive)))
                  + cfg.reef_shelter * self.water.sample(self.water.reef[None], self.pos)[0])
         gain = np.zeros(len(self.alive), np.float32)
         killer = np.full(len(self.alive), -1)
-        if not (len(g) and len(h)):
+        if not sides:
             return wound, gain, killer
-        for me, other, near, sign in ((g, h, dist.argmin(1), 1), (h, g, dist.argmin(0), -1)):
-            k = np.arange(len(me))
-            pick = (k, near) if sign == 1 else (near, k)
-            d, v, target = dist[pick], sign * gap[pick], other[near]
+        for me, target, v, d in sides:
             facing = (v * np.stack([np.cos(self.angle[me]), np.sin(self.angle[me])], 1)).sum(1)
             spike = self.genes.body[me, SPIKE]
             aim = np.clip(facing / np.maximum(d, 1e-6), 0, 1)
@@ -399,8 +434,7 @@ class World:
                      * (1 - 0.8 * self.genes.body[target, ARMOUR]) / (1 + cover[target])) * hit
             wound += np.bincount(target, force, len(wound)).astype(np.float32)
             killer[target[force > 0]] = me[force > 0]
-            if sign == -1:
-                hunters, victims, bites = me, target, force
+        hunters, victims, bites = me, target, force         # the second side
         # Nobody can take more than the victim has
         scale = np.minimum(1, self.energy[victims] / np.maximum(wound[victims], 1e-6))
         gain[hunters] = cfg.digest * bites * scale

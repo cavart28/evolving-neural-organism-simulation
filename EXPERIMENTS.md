@@ -2526,3 +2526,19 @@ Results (`runs/exp64`, mean ± standard error between races):
 
 So the chase is worth having, and it is lost by luck. In the usual space one side is gone after about 750 steps, and in one race out of four it is the better one. That happens dozens of times in 45,000 steps. With four times the
 space the better side is behind half as often, and the decision takes twice as long.
+
+To afford more space the search for the nearest rival was rewritten (`nearest` in `ecosystem/world.py`), and the light is computed as row times column. Results are the same to the last bit; the usual space runs 1.5 times as fast and
+four times the space 2.5 times as fast.
+
+## Round 67: evolving in four times the space
+If luck is what loses the chase, a larger world should keep it, with the usual number of copying mistakes. The world "larger plan" is the body-plan world of rounds 63-65 with four times the area and four times as much of
+everything (up to 2880 hunters, at least 160). Seeds 13-16, 45,000 steps (`runs/exp65`, `python3 analysis/keeping.py evolve folder "larger plan" 13 14 15 16`), against the 8 usual worlds of rounds 64 and 65.
+
+Predictions, written down before the run:
+
+1. Most hunters chase for at least .8 of the time between step 10,000 and 45,000 (usual space: .57).
+2. The chase is lost at most half as often: .8 times per world or less (usual: 1.6).
+3. All four worlds find the chase before step 10,000 (usual: 5 of 8), since four times as many children try.
+4. Grazers, who were never as few, gain less: many of them turn away at most 1.5 times as much of the time (usual: .19).
+5. Brains grow: at least 1.25 times as many connections in hunters (usual: 41), since selection can hold on to small gains when luck is smaller.
+6. Something of learning comes back: at step 45,000 hunters kill at least 1.1 times as often as the same hunters without learning (round 63: no difference).

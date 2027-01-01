@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from ecosystem.config import EcoConfig
-from ecosystem.experiment import CONDITIONS, _keep
+from ecosystem.experiment import CONDITIONS, _keep, larger
 from ecosystem.genome import MOTORS, SENSORS, Genomes
 from ecosystem.world import SPECIES, World
 from own_ground import CONDITION, report, watch
@@ -33,7 +33,9 @@ NOTED = ("grazers", "hunters", "toxic", "hunter_births", "hunter_rescued", "graz
 
 
 def settings(name: str) -> EcoConfig:
-    return replace(EcoConfig(), **CONDITIONS[CONDITION] | ALL[name])
+    """A world of SETS. "larger" in front of its name: four times the space with four times as much of everything."""
+    cfg = replace(EcoConfig(), **CONDITIONS[CONDITION] | ALL[name.removeprefix("larger ")])
+    return larger(cfg) if name.startswith("larger ") else cfg
 
 
 def evolve(job) -> None:

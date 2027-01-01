@@ -73,7 +73,7 @@ def test_spikes_hurt_and_armour_protects(rng):
 
 def test_hunter_feels_prey_on_its_left(rng):
     w, _ = _duel(rng, 1, 0)
-    w.pos[0] = (48, 53)
+    w.pos[0], w.found = (48, 53), None     # moved by hand, so the nearest rival must be looked up again
     side, ahead = w._feel_vibration()[CFG.max_grazers]
     assert side > 0 and abs(ahead) < 1e-5
 

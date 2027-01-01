@@ -108,3 +108,4 @@ runs/long2/*
 !runs/exp63/*/*.npz
 !runs/exp63/*/*.jsonl
 !runs/exp*/met.json
+*.world

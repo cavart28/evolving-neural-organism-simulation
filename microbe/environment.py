@@ -55,10 +55,10 @@ class Environment:
 
         light = np.zeros_like(self.gx)
         half = cfg.size / 2
-        for x, y in self.light_pos:
-            dx = (self.gx - x + half) % cfg.size - half
-            dy = (self.gy - y + half) % cfg.size - half
-            light += np.exp(-(dx**2 + dy**2) / (2 * cfg.light_radius**2))
+        for x, y in self.light_pos:         # the exponential of a sum is a product: one row times one column
+            dx = (self.gx[0] - x + half) % cfg.size - half
+            dy = (self.gy[:, 0] - y + half) % cfg.size - half
+            light += np.outer(np.exp(-dy**2 / (2 * cfg.light_radius**2)), np.exp(-dx**2 / (2 * cfg.light_radius**2)))
         self.light = np.minimum(light, 1).astype(np.float32)
         growth = (self.light**2 + cfg.food_dark_growth).ravel()
         self.growth_cdf = np.cumsum(growth) / growth.sum()

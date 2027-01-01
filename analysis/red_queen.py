@@ -5,6 +5,7 @@ PYTHONPATH=. python3 analysis/red_queen.py meet folder        sets hunters of on
 PYTHONPATH=. python3 analysis/red_queen.py read folder"""
 import json
 import logging
+import pickle
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -19,7 +20,7 @@ from reach import NOTED, load, settings, steering
 
 log = logging.getLogger(__name__)
 WORLD, SEEDS, MOMENTS, TESTS = "plan", (5, 6, 7, 8), (15_000, 30_000, 45_000, 60_000), 10
-EVERY = 1000
+EVERY, KEEP = 1000, 5000
 
 
 def chase(world: World, species: int) -> float:
@@ -29,9 +30,13 @@ def chase(world: World, species: int) -> float:
 
 
 def evolve_one(job) -> None:
+    """Long runs can be stopped: the whole world is kept every 5000 steps in seed.world, and the next call goes on from there."""
     seed, folder = job
-    world = World(settings(WORLD), seed)
-    with (folder / f"{seed}.jsonl").open("w") as out:
+    kept, rows = folder / f"{seed}.world", folder / f"{seed}.jsonl"
+    world = pickle.loads(kept.read_bytes()) if kept.exists() else World(settings(WORLD), seed)
+    lines = rows.read_text().splitlines()[:world.t // EVERY] if world.t else []
+    with rows.open("w") as out:
+        print(*lines, sep="\n", end="\n" if lines else "", file=out, flush=True)
         while world.t < MOMENTS[-1]:
             world.step()
             if world.t % EVERY == 0:
@@ -41,6 +46,9 @@ def evolve_one(job) -> None:
                                  | {f"{s} wires": round(float(row[f"{s}_wires"]), 1) for s in SPECIES}), file=out, flush=True)
             if world.t in MOMENTS:
                 _keep(folder / f"{seed}_{world.t}.npz", [world.genes[r[world.alive[r]]] for r in world.ranges])
+            if world.t % KEEP == 0:
+                kept.with_suffix(".new").write_bytes(pickle.dumps(world))
+                kept.with_suffix(".new").replace(kept)      # never leaves a half-written file
 
 
 def sort(hunters: Genomes, what: str) -> Genomes:
