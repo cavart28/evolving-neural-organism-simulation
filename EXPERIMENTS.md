@@ -2112,3 +2112,25 @@ away what the hunters had gained. Births per world cannot tell whether learning 
 Fourth trial (`runs/exp51`, `analysis/same_world.py`): learners and hunters that cannot learn live in the same world and meet the same prey. Every newborn hunter draws by lot which it is, so neither half can spread.
 Poisons with a smell (cheap, dear), poisons without one, and the single poison of round 53; 4 worlds each, 20,000 steps. Expected, before the run: with smells, learners have more children per step lived in at
 least 7 of 8 worlds and by at least a third; without smells there is no clear difference.
+
+Results from step 5,000 on (children per 1,000 steps that hunters lived; 4 worlds each; `python3 analysis/same_world.py runs/exp51`):
+
+| | can learn | cannot learn | ratio (geometric mean) | learners ahead |
+|---|---|---|---|---|
+| Smells, cheap poison | 2.86 | 0.41 | **7.7** | 4 of 4 |
+| Smells, dear poison | 6.11 | 1.83 | **3.5** | 4 of 4 |
+| Three poisons without smell | 2.17 | 0.55 | 3.3 | 4 of 4 |
+| One poison without smell (round 53) | 8.26 | 3.38 | 2.6 | 4 of 4 |
+
+(The first world without smells had only 6 births in all and says nothing by itself.)
+
+**Right** for the smells: learners are ahead in 8 of 8 worlds, by far more than a third. **Wrong** for the others: I expected no clear difference, and learners have about three times as many children there too. So
+learning is worth a lot to a single hunter in every one of these worlds, although worlds of learners have no more births than worlds without them: the prey takes the gain away. That is a race in which
+each side must run to stay in place.
+
+But that learners also win where no smell tells of poison shows that part of it is no skill. Hunters steer and strike by the taste they have learnt, which is 0 for those that cannot learn: these do not know
+that prey is food at all. An inborn taste could tell them.
+
+Fifth trial (`runs/exp52`): the same four worlds, but every hunter inherits a taste for each coat (`inborn_taste_sd=0.1`, -1 to 1, from its mother). It works through the same channels as what is learnt;
+learners begin with it and correct it. Now those that cannot learn have a fair rival to learning. Expected, before the run: without smells the learners' lead shrinks below 1.5. With smells it also shrinks,
+but they stay ahead in at least 6 of 8 worlds and by at least 1.3, because poisons and antidotes change too fast for an inborn taste.

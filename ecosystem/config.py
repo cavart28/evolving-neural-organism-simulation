@@ -128,6 +128,8 @@ class EcoConfig(Config):
                                     # first two, but what they learnt about prey steers them by the scents of all
     poison_cost: float = 0.03       # energy per step a grazer pays for making poison
     n_poisons: int = 1              # kinds of poison, at most 4. A grazer makes one or none, and each needs its own antidote
+    inborn_taste_sd: float = 0.0    # > 0: hunters are born with a taste for each coat, -1..1, where learning starts from
+                                    # and what fades returns to. This is how much it changes per division
     poison_smells: bool = False     # True: each poison has its own scent, so a grazer's coat is its poison (coat a: none).
                                     # Needs n_coats = n_poisons + 1
     antidote_sd: float = 0.0        # > 0: hunters can evolve an antidote, 0..1, and this is how much it changes per

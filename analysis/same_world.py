@@ -36,7 +36,7 @@ class Halves(World):
         self.count["births"] += self._split(self.alive & (self.energy >= self.divide_at))
         super()._divide()
         cannot = self.genes.handicap & self.is_hunter       # nor do they get what their mother had learnt
-        self.learned[cannot], self.value[cannot] = 0, 0
+        self.learned[cannot], self.value[cannot] = self._inborn(cannot), 0
 
     def _kill(self, slots, cause):
         who = np.zeros(len(self.alive), bool)

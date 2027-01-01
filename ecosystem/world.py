@@ -106,6 +106,12 @@ class World:
         for a in (self.age, self.kills, self.hidden, self.motors, self.pain, self.before,
                   self.learned, self.stir, self.value, self.smelled, self.usual):
             a[slots] = 0
+        if self.cfg.inborn_taste_sd:
+            self.learned[slots] = self._inborn(slots)
+
+    def _inborn(self, slots) -> np.ndarray:
+        """What hunters think of each coat at birth. Nothing for grazers, who learn about berries here."""
+        return self.genes.taste[slots, :self.learned.shape[1]] * self.is_hunter[slots, None]
 
     def _drop_load(self, slots):
         flat, tile = self.water.loose.reshape(-1), self.water.tiles(self.pos[slots])
@@ -448,6 +454,8 @@ class World:
         """A hunter remembers how prey of each coat turned out: +1 for food, minus its sensitivity to pain for
         poison. What made it sick is clear to it, unlike in _associate: animals blame the last thing they ate."""
         self.learned[hunters] *= 1 - self.cfg.taste_fades
+        if self.cfg.inborn_taste_sd:
+            self.learned[hunters] += self.cfg.taste_fades * self._inborn(hunters)
         rate = self.genes.body[hunters, LEARNING] * (torn > 0.1) * self.cfg.learning * ~self._lack(hunters, "learning")
         outcome = np.where(bad, -self._sensitivity(hunters), 1)
         self.learned[hunters, coat] += rate * (outcome - self.learned[hunters, coat])

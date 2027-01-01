@@ -869,3 +869,24 @@ def test_a_poison_with_a_smell_gives_its_maker_away():
         w.step()
     g = np.flatnonzero(w.alive & ~w.is_hunter)
     assert (w.genes.coat[g] == w.genes.toxic[g]).all() and len(np.unique(w.genes.coat[g])) == 4
+
+
+def test_hunters_can_be_born_with_a_taste():
+    from ecosystem.experiment import CONDITIONS, QUICK
+    cfg = replace(EcoConfig(), **CONDITIONS[QUICK + ", plastic, own poison"], n_coats=4, inborn_taste_sd=0.1)
+    child = mutate(np.random.default_rng(0), random_genomes(np.random.default_rng(0), 400, cfg, True), cfg)
+    assert child.taste[:, :4].any(0).all() and not child.taste[:, 4:].any()
+    w = World(cfg, 1)
+    h = np.flatnonzero(w.alive & w.is_hunter)[:1]
+    mother = w.genes[h]
+    mother.taste[:], mother.body[:, LEARNING], mother.body[:, PAIN] = 0.5, 1, 1
+    w._place(h, mother, w.pos[h], 1, 0)
+    assert (w.learned[h] == 0.5).all()
+    w._remember_taste(h, np.array([2]), np.array([1.0]), np.array([True]))
+    assert w.learned[h, 2] < 0.3 and np.allclose(w.learned[h, [0, 1, 3]], 0.5)
+    for _ in range(2000):                               # what it learnt fades, what it was born with stays
+        w._remember_taste(h, np.array([0]), np.array([0.0]), np.array([False]))
+    assert np.allclose(w.learned[h], 0.5, atol=0.01)
+    grazers = np.flatnonzero(w.alive & ~w.is_hunter)
+    w.genes.taste[grazers] = 1
+    assert not w._inborn(grazers).any()

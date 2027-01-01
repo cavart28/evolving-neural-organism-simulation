@@ -32,6 +32,7 @@ MOTORS = ["thrust", "turn", "strike", "build", "call"]
 N_IN, N_OUT = len(SENSORS), len(MOTORS)
 SPEED, SPIKE, ARMOUR, LEARNING, PAIN, MIXING = range(6)
 MAX_POISONS = 4
+MAX_COATS = 8
 
 
 @dataclass
@@ -52,6 +53,7 @@ class Genomes:
     coat: np.ndarray        # [n]: 0, 1, ..: which scent its skin has
     antidote: np.ndarray    # [n, poisons]: 0 = prey with this poison does full harm to this hunter .. 1 = it is food
     toxic: np.ndarray       # [n]: 0, or the kind of poison (1, 2, ..) that it makes, which harms hunters that bite it
+    taste: np.ndarray       # [n, coats]: what a hunter expects of prey with this coat before it has tried any, -1..1
 
     def __getitem__(self, i) -> "Genomes":
         return Genomes(*(getattr(self, f.name)[i] for f in fields(self)))
@@ -85,7 +87,8 @@ def empty(n: int, cfg: EcoConfig) -> Genomes:
                    np.zeros((n, h), bool),
                    np.ones((n, h), np.float32),
                    z(n, 6), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool), np.ones(n, np.float32),
-                   np.zeros(n, np.int8), np.zeros((n, MAX_POISONS), np.float32), np.zeros(n, np.int8))
+                   np.zeros(n, np.int8), np.zeros((n, MAX_POISONS), np.float32), np.zeros(n, np.int8),
+                   np.zeros((n, MAX_COATS), np.float32))
 
 
 def _silence_missing(g: Genomes):
@@ -153,7 +156,8 @@ def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
 def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genomes:
     """Children with each trait from one of two parents, at random. A neuron is passed on whole,
     with its connections and pace. The family colour, the mixing gene and the handicap always come
-    from the mother, and so do the coat, the poison, the antidote and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
+    from the mother, and so do the coat, the poison, the
+    antidote, the inborn taste and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
     on them shows whether mixed children do better."""
     g, n = mothers[np.arange(len(mothers))], len(mothers)
     swap = rng.random(g.active.shape) < 0.5
@@ -257,6 +261,9 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
             if cfg.antidote_total < cfg.n_poisons:      # more of one is less of the others
                 total = g.antidote.sum(1, keepdims=True)
                 g.antidote *= cfg.antidote_total / np.maximum(total, cfg.antidote_total)
+        if cfg.inborn_taste_sd:
+            g.taste[:, :cfg.n_coats] += rng.normal(0, cfg.inborn_taste_sd, (n, cfg.n_coats)).astype(np.float32)
+            np.clip(g.taste, -1, 1, out=g.taste)
     return g
 
 
