@@ -1,4 +1,4 @@
-"""Rounds M1, M4, M6 to M9 and M12 to M15: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter | gates | few-senses | longer | all-senses]
+"""Rounds M1, M4, M6 to M9 and M12 to M15 and M17: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter | gates | few-senses | longer | all-senses | seasons]
 
 All lineages of all four worlds share one pool. A stopped run goes on where it was when started again."""
 import json
@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from ecosystem.arena import contest                                                       # noqa: E402
 from ecosystem.config import EcoConfig                                                    # noqa: E402
 from ecosystem.experiment import CONDITIONS, TESTED_IN, _keep, _key, without             # noqa: E402
+from ecosystem.genome import SENSORS, Genomes                                            # noqa: E402
 from ecosystem.world import World                                                         # noqa: E402
 
 # name -> worlds (slowest first), seeds, results
@@ -40,22 +41,35 @@ ROUNDS = {"full": (["large, gentle rewiring", "large", "gentle rewiring", "every
           "few-senses": (["day and night, stairs, large, gates, few senses", "day and night, stairs, large, gates, few senses, no reflexes",
                           "day and night, stairs, large, few senses"], range(341, 349), Path("runs/exp_few_senses/brains_complexity.json")),
           "longer": (["day and night, stairs, large, gates, few senses, no reflexes"], range(341, 349), Path("runs/exp_longer/brains_complexity.json")),
-          "all-senses": (["day and night, stairs, large, gates, no reflexes"], range(341, 349), Path("runs/exp_all_senses/brains_complexity.json"))}
+          "all-senses": (["day and night, stairs, large, gates, no reflexes"], range(341, 349), Path("runs/exp_all_senses/brains_complexity.json")),
+          # "schooled": the first cells come from round M15's populations after 90,000 steps of day and night
+          "seasons": (["seasons, large, schooled", "seasons, large"], range(341, 349), Path("runs/exp_seasons/brains_complexity.json"))}
 WORLDS, SEEDS, OUT = ROUNDS[sys.argv[2] if len(sys.argv) > 2 else "full"]
-MOMENTS, N_WORLDS = [30_000, 60_000, 90_000] if sys.argv[2:] == ["longer"] else [12_000, 30_000], 12
+MOMENTS, N_WORLDS = [30_000, 60_000, 90_000] if sys.argv[2:] == ["longer"] else [30_000, 60_000] if sys.argv[2:] == ["seasons"] else [12_000, 30_000], 12
+
+
+def school(seed: int) -> list:
+    """Cells that have evolved with day and night, and now sense warmth too. No wire leads there yet."""
+    with np.load(f"runs/exp_longer/natives_{seed}.npz") as f:
+        found = [Genomes(**{k: f[f"{s}/{k}"].astype(np.float32) if f[f"{s}/{k}"].dtype == np.float16 else f[f"{s}/{k}"]
+                            for k in Genomes.__dataclass_fields__}) for s in ("grazer", "hunter")]
+    for g in found:
+        g.acuity[:, SENSORS.index("warmth")] = 1
+    return found
 
 
 def lineage(job) -> dict:
     """One lineage at several moments: how much is lost without the neurons, memory, learning or whole brain?"""
     condition, seed, moments, n_worlds = job
-    cfg = replace(EcoConfig(), **CONDITIONS[condition])
-    small = replace(EcoConfig(), **CONDITIONS[TESTED_IN.get(condition, condition)])
-    half_way = Path("runs/lineages") / f"{_key(cfg, seed, moments, n_worlds, 'complexity')}.pkl"
+    schooled = condition.endswith(", schooled")
+    cfg = replace(EcoConfig(), **CONDITIONS[condition.removesuffix(", schooled")])
+    small = replace(EcoConfig(), **CONDITIONS[TESTED_IN.get(condition.removesuffix(", schooled"), condition)])
+    half_way = Path("runs/lineages") / f"{_key(cfg, seed, moments, n_worlds, 'complexity', *['schooled'] * schooled)}.pkl"
     half_way.parent.mkdir(parents=True, exist_ok=True)
     if half_way.exists():
         world, row, past = pickle.loads(half_way.read_bytes())          # only ever written below
     else:
-        world, row, past = World(cfg, seed), {"condition": condition, "seed": seed}, []
+        world, row, past = World(cfg, seed, school(seed) if schooled else None), {"condition": condition, "seed": seed}, []
 
     def keep():
         half_way.with_suffix(".new").write_bytes(pickle.dumps((world, row, past)))
@@ -71,7 +85,7 @@ def lineage(job) -> dict:
             if world.t % 2000 == 0:
                 keep()
         g, h = (world.genes[r[world.alive[r]]] for r in world.ranges)
-        _keep(Path("runs/lineages") / f"{_key(cfg, seed, m)}.npz", (g, h))      # brains, for later tests
+        _keep(Path("runs/lineages") / f"{_key(cfg, seed, m, *['schooled'] * schooled)}.npz", (g, h))      # brains, for later tests
         mean = lambda a, b: [float(v) for v in np.mean(
             [contest((small, k, a, b, True, ((), ()))) for k in range(n_worlds)], 0)]
         whole = mean(g, h)

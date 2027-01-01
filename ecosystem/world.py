@@ -45,6 +45,8 @@ SENSE_GROUPS = {
 ABILITIES += [name for name in SENSE_GROUPS if name not in ABILITIES]
 
 
+WARMTH = SENSORS.index("warmth")
+
 # Senses that show the way at once, without memory
 SIDE_SENSES = [k for k, name in enumerate(SENSORS) if name.endswith(("left-right", "change"))]
 
@@ -63,6 +65,7 @@ class World:
         self.reproduce, self.blocked = reproduce, [list(b) for b in blocked]
         self.t = self.next_id = 0
         self.dawn = seed % 2 * cfg.day_length // 2      # worlds with odd seeds start at night: a fair test needs both
+        self.spring = seed // 2 % 2 * cfg.berry_season // 2    # and every other pair of worlds in the cold
         self.tally = Counter()          # events since the last reset, for the log
         n = cfg.max_grazers + cfg.max_hunters
         self.is_hunter = np.arange(n) >= cfg.max_grazers
@@ -293,6 +296,8 @@ class World:
                       level[14], side[14], water.shell_feel(self.pos[i]),
                       *np.zeros((len(PHANTOMS), n))], 1)
         s = np.clip(s, -3, 3).astype(np.float32)
+        if self.cfg.berry_season:      # the same everywhere, and as strong as the light
+            s[:, WARMTH], s[:, WARMTH + 1] = self.warm * np.log1p(8), 0
         s[:, PHANTOMS] = self.rng.normal(0, 1, (n, len(PHANTOMS)))
         if self.cfg.evolving_senses:
             acuity = self.genes.acuity[i]
@@ -463,7 +468,8 @@ class World:
         g, h = (r[self.alive[r]] for r in self.ranges)
         if cfg.day_length:
             self.day = cfg.day_length < 0 or (self.t + self.dawn) % cfg.day_length < cfg.day_length / 2
-            water.good_kind = 0 if self.day else 1
+            self.warm = not cfg.berry_season or (self.t + self.spring) % cfg.berry_season < cfg.berry_season / 2
+            water.good_kind = 0 if self.day == self.warm else 1
         water.step(self.t, (self.pos[g], self.pos[h]))
         if cfg.poison:
             water.spread_coats(self.pos[g], self.genes.coat[g])

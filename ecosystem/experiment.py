@@ -179,6 +179,11 @@ for c in ("day and night, stairs", "day and night, stairs, large"):
     TESTED_IN |= {k: "day and night, stairs, gates" for k in CONDITIONS if k.startswith(c) and "few senses" in k}
 CONDITIONS["day and night, stairs, large, gates, no reflexes"] = CONDITIONS["day and night, stairs, large, gates"] | {"reflexes": False}
 TESTED_IN["day and night, stairs, large, gates, no reflexes"] = "day and night, stairs, gates"
+# Warm and cold seasons as well. Which berry is good depends on light and warmth together, so it takes more neurons
+SEASONS = {"berry_season": 400, "only_senses": FEW_SENSES["only_senses"] + ("warmth",)}
+CONDITIONS |= {"seasons": CONDITIONS["day and night, stairs, gates, few senses, no reflexes"] | SEASONS,
+               "seasons, large": CONDITIONS["day and night, stairs, large, gates, few senses, no reflexes"] | SEASONS}
+TESTED_IN["seasons, large"] = "seasons"
 # A quarter of everything that changes a child, apart from the gene for mixing
 CONDITIONS["day and night, stairs, quarter mutation"] = CONDITIONS["day and night, stairs"] | {
     k: getattr(replace(EcoConfig(), **DAYS), k) / 4 for k in (

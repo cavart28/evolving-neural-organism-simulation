@@ -59,6 +59,9 @@ class EcoConfig(Config):
                                     # poisons at night, B the other way round, and the light level sense tells day (1)
                                     # from night (0) everywhere. Which smell to follow then depends on another sense.
                                     # < 0: it is always day, a control
+    berry_season: int = 0           # > 0: warm and cold seasons take turns too, each half of this many steps, and the warmth
+                                    # level sense tells them apart everywhere. In the cold the berries swap roles: A feeds on
+                                    # warm days and in cold nights. Neither light nor warmth alone tells which is good
 
     # Shells: rich food that must be hammered open with the strike motor. A shell heals, so a cell has
     # to stay and keep at it. The content is shared by all grazers that touch it, workers or not.

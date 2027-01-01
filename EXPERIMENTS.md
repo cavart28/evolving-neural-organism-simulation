@@ -2630,3 +2630,24 @@ overestimate, as the order is not the best possible. Predictions, written down b
 1. After 90,000 steps cells need fewer than half of their neurons in at least six of eight lineages.
 2. They need more neurons after 90,000 steps than after 30,000 in at least five of eight.
 3. After 90,000 steps the mean need is between 2 and 5. Hand-made brains do well with two.
+
+## Round M17: a harder riddle, and whether an easier one prepares for it
+Now warm and cold seasons take turns as well (`berry_season` 400, half of it cold, next to days of 200). A is good on warm days and in cold nights, B on cold days and in warm nights. Cells can sense warmth as they sense
+light, and neither tells enough by itself. Hand-made brains in shared worlds (`python3 analysis/stairs.py seasons`, 32 worlds, harm 1, net berry energy per cell):
+
+| swims blindly | follows both | A by day, B at night | both, B not on warm days | both, B only on warm nights | two neurons, one each | three neurons | four neurons |
+|---|---|---|---|---|---|---|---|
+| 59 ± 7 | 213 ± 25 | 190 ± 33 | 134 ± 14 | 256 ± 28 | 298 ± 32 | 479 ± 29 | 912 ± 52 |
+
+So four neurons pay, each open at one of the four times, and what round M15's cells know is worth no more here than following both. The first steps from there are not clearly uphill: "both, B only on warm nights" beats "follows both" in 19 of 32 worlds.
+
+Evolution in the large world, no reflexes, gates, eight senses (the seven and warmth), 60,000 steps, seeds 341-348 (`python3 analysis/complexity.py run seasons`, `analysis/seasons.py`, `runs/exp_seasons`):
+
+- **Schooled:** the first cells come from round M15's lineage with the same seed after 90,000 steps, and sense warmth, without a wire from it.
+- **From random cells**, as always. The schooled ones have had more time altogether. So this asks whether a ladder of riddles gets further, not whether it saves time.
+
+"Right" at one of the four times: at least twice as many good berries as bad ones (16 worlds). Predictions, written down before the run:
+
+1. After 60,000 steps the schooled have more food than those from random cells, same seed, in at least six of eight.
+2. At least two of eight schooled lineages are right at all four times after 60,000 steps, and at most one of those from random cells.
+3. Schooled cells have more neurons after 60,000 steps than they began with in at least five of eight.

@@ -962,3 +962,21 @@ def test_worlds_with_few_senses_have_no_others(rng):
         assert w[:, :, :N_IN][:, :, there].any() and not w[:, :, :N_IN][:, :, ~there].any()
     with pytest.raises(ValueError):
         random_genomes(rng, 5, replace(CFG, only_senses=("smell of cheese",)), False)
+
+
+def test_seasons_swap_what_day_and_night_mean():
+    from ecosystem.experiment import CONDITIONS
+    cfg = replace(CFG, **CONDITIONS["seasons"])
+    light, warmth, seen = SENSORS.index("light level"), SENSORS.index("warmth"), set()
+    for seed in range(4):
+        w = World(cfg, seed)
+        w.step()
+        seen.add((w.day, w.warm))
+    assert len(seen) == 4                       # worlds begin in all four combinations
+    for _ in range(4):
+        for _ in range(cfg.day_length // 2):
+            w.step()
+        assert w.water.good_kind == (0 if w.day == w.warm else 1)
+        live = w.alive & (w.age > 1)
+        sharp = live & (w.genes.acuity[:, warmth] == 1)
+        assert sharp.any() and np.allclose(w.sensors[sharp, warmth], w.warm * np.log1p(8))
