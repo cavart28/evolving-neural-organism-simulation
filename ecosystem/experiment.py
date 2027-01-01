@@ -159,6 +159,9 @@ TESTED_IN |= {c: "everything" for c in ("large", "gentle rewiring", "large, gent
 DAYS = {"food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 36.0, "n_berries": 3600, "corpse_energy": 0.0,
         "grazer_chemistry": 0.0, "learning": False, "day_length": 600, "wire_change": 0.1,
         "berry_patches": 48, "patch_radius": 3.5}        # patches near each other, so that changing over costs little
+DAYS_LARGE = DAYS | {k: getattr(larger(replace(EcoConfig(), **DAYS)), k) for k in ("size", "grid", *GROWS)}
+TESTED_IN["day and night, large"] = "day and night"
+CONDITIONS |= {"always day": DAYS | {"day_length": -1}, "day and night, large": DAYS_LARGE}
 CONDITIONS |= {"day and night": DAYS, "day and night, few weights": DAYS | {"weight_changes": 2.0}}
 
 

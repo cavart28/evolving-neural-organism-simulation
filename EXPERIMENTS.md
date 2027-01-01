@@ -2311,3 +2311,27 @@ Predictions, written down before the run:
 3. The reflex brain ends below 0.15.
 
 If the first two hold, evolution is run. If not, the energy and births of the implanted cells are measured first.
+
+Result of step 2 (`runs/exp_days/implant.json`), share of descendants, mean of eight lineages:
+
+| Brain | After 500 steps | After 1,000 | At the end | Per lineage |
+|---|---|---|---|---|
+| Reflexes | 0.38 | 0.33 | 0.43 | 0.20 0.00 0.50 0.50 0.50 0.80 0.92 0.01 |
+| Neurons | 0.93 | 1.00 | **1.00** | 1.00 in all eight |
+
+1. **Right:** 1.00, in all 16 worlds.
+2. **Right:** higher in eight of eight.
+3. **Wrong:** 0.43. The tuned reflex brain is also better than many natives of 6,000 steps, mostly in worlds that start by day.
+
+The first hand-made brain in rounds M2 to M7 that takes over everywhere. Its cells die less often than natives (0.75 against 1.12 per 100 cell steps, away
+from dusk and dawn) **and** have more children (0.84 against 0.63). Mutation goes on in all of this; whether its late descendants still use both neurons was not tested.
+
+**Step 3, can evolution find it?** From random cells, seeds 331-338, 30,000 steps, three worlds: "day and night", the same four times as large, and
+"always day", a control where A always feeds, so that the riddle is gone and all else is equal (`python3 analysis/complexity.py run days`).
+Predictions, written down before the run, for grazers after 30,000 steps:
+
+1. By day and night they use their neurons (lose at least 15 % of food without them) in at least five of eight lineages.
+2. Where it is always day, in at most three of eight.
+3. In the large world in at least as many lineages as in the small one.
+4. In at least three of eight lineages by day and night cells really change over: the good berries each living cell eats per step at night are
+   at least half of those by day, or the other way round (to be measured on the brains kept). A specialist gets hardly any in one of the two.

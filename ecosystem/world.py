@@ -462,7 +462,7 @@ class World:
             self._guard_against_extinction()
         g, h = (r[self.alive[r]] for r in self.ranges)
         if cfg.day_length:
-            self.day = (self.t + self.dawn) % cfg.day_length < cfg.day_length / 2
+            self.day = cfg.day_length < 0 or (self.t + self.dawn) % cfg.day_length < cfg.day_length / 2
             water.good_kind = 0 if self.day else 1
         water.step(self.t, (self.pos[g], self.pos[h]))
         if cfg.poison:

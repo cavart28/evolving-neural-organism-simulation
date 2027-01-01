@@ -909,3 +909,14 @@ def test_day_and_night_decide_which_berry_feeds_and_light_tells():
             assert np.allclose(w._sense(i)[:, light], np.log1p(8) * day)
             seen.add(day)
     assert seen == {True, False}
+
+
+def test_control_without_night_and_large_world_with_days():
+    from ecosystem.experiment import CONDITIONS
+    small, large = (replace(EcoConfig(), **CONDITIONS[c]) for c in ("always day", "day and night, large"))
+    for seed in (1, 2):
+        w = World(small, seed)
+        w.step()
+        assert w.day and w.water.good_kind == 0
+    assert large.size == 2 * small.size and large.berry_patches == 4 * small.berry_patches
+    assert large.berry_growth == 4 * small.berry_growth and large.day_length == 600
