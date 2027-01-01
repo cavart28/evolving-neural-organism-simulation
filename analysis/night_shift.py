@@ -1,7 +1,9 @@
-"""Round M7: do evolved grazers really change over between day and night?   python3 analysis/night_shift.py [check]
+"""Rounds M7 and M9: do evolved grazers really change over between day and night?   python3 analysis/night_shift.py [check | stairs]
 
 Good and bad berries per 1,000 steps of living cells, by day and at night, for the brains kept by `analysis/complexity.py run days`.
-A specialist gets hardly any good ones in one of the two. `check` measures the two hand-made brains instead."""
+A specialist gets hardly any good ones in one of the two. `check` measures the two hand-made brains instead.
+`stairs` measures round M9. Evenness alone means little: blind swimmers are even too. Cells change over if they find at least twice
+as much as without a brain in both halves, and no longer do so without their neurons."""
 import json
 import logging
 import os
@@ -20,8 +22,17 @@ from ecosystem.genome import random_genomes                                     
 from ecosystem.implant import brain                                                       # noqa: E402
 from ecosystem.world import World                                                         # noqa: E402
 
-OUT, N_WORLDS = Path("runs/exp_days/night_shift.json"), 12
-CFG = replace(EcoConfig(), **CONDITIONS["day and night"])
+STAIRS, N_WORLDS = sys.argv[1:] == ["stairs"], 12
+OUT = Path("runs/exp_stairs/night_shift.json" if STAIRS else "runs/exp_days/night_shift.json")
+CFG = replace(EcoConfig(), **CONDITIONS["day and night, stairs" if STAIRS else "day and night"])
+WORLDS, SEEDS = (("day and night, stairs", "day and night, stairs, large", "always day, stairs"), range(341, 349)) if STAIRS else (
+    ("day and night", "day and night, large", "always day"), range(331, 339))
+MOMENTS = [30_000] if STAIRS else [12_000, 30_000]
+
+
+def changes_over(r) -> bool:
+    both = lambda x: all(x[k] >= 2 * r["without brain"][k] for k in ("night good", "day good"))
+    return both(r) and not both(r["without neurons"])
 
 
 def shift(g, h) -> dict:
@@ -48,21 +59,22 @@ def measure(job) -> dict:
     else:
         g, h = _evolve((condition, seed, step))         # read from disk
     return {"condition": condition, "seed": seed, "step": step, **shift(g, h),
-            "without neurons": shift(without(g, "neurons"), h)}
+            "without neurons": shift(without(g, "neurons"), h), "without brain": shift(without(g, "brain"), h)}
 
 
 def main():
     check = sys.argv[1:] == ["check"]
     jobs = [("hand-made", k, 0) for k in ("reflexes", "neurons")] if check else [
-        (c, s, m) for m in (12_000, 30_000) for c in ("day and night", "day and night, large", "always day") for s in range(331, 339)]
+        (c, s, m) for m in MOMENTS for c in WORLDS for s in SEEDS]
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", os.cpu_count()))) as pool:
         rows = []
         for r in pool.map(measure, jobs):
             rows.append(r)
             x = r["without neurons"]
             logging.info("%-21s %-9s %5d  night %5.1f good %5.1f bad   day %5.1f good %5.1f bad   evenness %.2f   "
-                         "without neurons: night %5.1f, day %5.1f, evenness %.2f", r["condition"], r["seed"], r["step"], r["night good"],
-                         r["night bad"], r["day good"], r["day bad"], r["evenness"], x["night good"], x["day good"], x["evenness"])
+                         "without neurons: night %5.1f, day %5.1f   without brain: night %5.1f, day %5.1f   changes over: %s", r["condition"], r["seed"], r["step"], r["night good"],
+                         r["night bad"], r["day good"], r["day bad"], r["evenness"], x["night good"], x["day good"],
+                         r["without brain"]["night good"], r["without brain"]["day good"], changes_over(r))
     if not check:
         OUT.write_text(json.dumps(rows, indent=1))
 

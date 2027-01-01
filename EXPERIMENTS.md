@@ -2351,6 +2351,24 @@ Predictions, written down before the run, for grazers after 30,000 steps:
 4. In at least three of eight lineages by day and night cells really change over: the good berries each living cell eats per step at night are
    at least half of those by day, or the other way round (to be measured on the brains kept). A specialist gets hardly any in one of the two.
 
+Result of step 3 (`runs/exp_days/brains_complexity.json`), grazers after 30,000 steps:
+
+| World | Food | Without neurons | Without brain | Use their neurons | Food per lineage (seeds 331-338) |
+|---|---|---|---|---|---|
+| Day and night | 57 ± 5 | 63 ± 6 | 42 ± 6 | 0 of 8 | 42 46 72 41 53 67 57 77 |
+| Day and night, large | 69 ± 5 | 68 ± 4 | 45 ± 3 | 1 of 8 | 89 69 65 42 62 68 77 80 |
+| Always day | 359 ± 55 | 213 ± 67 | 38 ± 3 | 4 of 8 | 473 498 428 326 37 342 269 501 |
+
+1. **Wrong:** none of eight, not five. Evolution did not find the two neurons, which get 555.
+2. **Wrong:** four of eight, not at most three.
+3. **Right, but hollow:** one against none.
+4. **Met as written, but the measure was bad.** The two halves are about even in the evolved lineages measured because these cells swim nearly blindly, not
+   because they change over. Found with `analysis/night_shift.py`; round M9 uses a stricter one.
+
+Two lessons. A brain that takes over every population once it is there can still be out of reach (round M9 asks why). And the control shows a fault in the
+measure used since round M1: where it is always day a reflex from A to the turn motor is enough, yet four of eight lineages lose 39 to 90 % without their neurons.
+They send a simple signal through a neuron instead of straight. So "uses its neurons" does not mean that a brain does more than reflexes could.
+
 ## Round M8: does learning take the place of neurons here too?
 In round M4 learning synapses made neurons useless. By day and night a learner could do without them as well: taste a berry after dusk, learn that the
 other kind now feeds, unlearn it at dawn. But each change costs it poison, which two neurons avoid. So "day and night" with learning
@@ -2360,6 +2378,15 @@ Predictions, written down before this run and before round M7 step 3 had any res
 1. Grazers use their neurons in at most two of eight lineages.
 2. They depend on learning (lose at least 15 % of food without it) in at least six of eight.
 3. They find more food than the lineage with the same seed that cannot learn in at least five of eight.
+
+Result (`runs/exp_days_learn/brains_complexity.json`), grazers after 30,000 steps: food 120 ± 8, without neurons 123 ± 7, without learning 52 ± 3, without brain 50 ± 1.
+
+1. **Right:** none of eight use their neurons.
+2. **Right:** all eight depend on learning.
+3. **Right:** more food than the lineage with the same seed that cannot learn in eight of eight (140 116 136 127 81 146 108 107 against the small world above).
+
+Learning is again the way evolution finds, and again without neurons. It gets twice as much as cells that cannot learn, and a fifth of what two neurons get.
+(In this world most cells see at most one change, so learners need not pay for it often.)
 
 ## Round M9: a staircase to two neurons
 Seen while round M7 step 3 was running: after 12 of its 24 lineages evolution had not found the two neurons. Evolved grazers got 41 to 89 food, hand-made ones 555. Two
@@ -2387,3 +2414,10 @@ Predictions, written down before the run, for grazers after 30,000 steps:
 2. Where it is always day in at most three of eight.
 3. In the large world in at least as many lineages as in the small one.
 4. By day and night they find at least three times as much food as without their brain in at least five of eight (round M7 so far: one of fourteen).
+
+Added while the run was going on (5 of 24 lineages done, no result looked at), because round M7 showed that prediction 1 can be met by a simple detour. A lineage
+"changes over" if its grazers find at least twice as many good berries per step lived as without a brain **both** by day and at night, and no longer do so
+without their neurons (`python3 analysis/night_shift.py stairs`; of the hand-made brains the one with neurons does, the reflex brain does not):
+
+5. By day and night, in the small world, at least three of eight lineages change over.
+6. Where it is always day, none does.
