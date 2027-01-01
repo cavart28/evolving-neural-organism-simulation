@@ -2402,3 +2402,37 @@ Predictions, written down before the run:
 2. With both, whole hunters kill at least twice as often as brainless ones (all four worlds together; round 59: 1.13).
 3. The prey answers: with both, more than half of the grazers turn away from hunters in at least 2 of 4 worlds.
 4. The brain then needs its senses: without vibration hunters kill at least a third less.
+
+Results (`runs/exp61`, 4 worlds each, mean ± standard error):
+
+| | neither (round 59) | gut | body plan | both |
+|---|---|---|---|---|
+| Hunters that turn towards prey, per world | 0 0 0 .02 | 0 0 0 0 | **1.0 .93 .87 .95** | .05 0 1.0 .95 |
+| Grazers that turn away from hunters | 0 .01 0 0 | .01 0 .02 .01 | .13 .19 .44 .55 | .58 .39 .28 .22 |
+| Kills per 1000 steps, whole hunters | 6.8 ± 1.8 | 2.3 ± .2 | 7.3 ± .6 | 2.3 ± .6 |
+| ... without brain | 6.0 ± 2.1 | 1.8 ± .2 | 4.9 ± .4 | 1.6 ± .4 |
+| ... without vibration | 6.7 ± 1.5 | 2.3 ± .2 | 4.5 ± .3 | 1.6 ± .3 |
+| Whole against brainless, all worlds together | 1.13 | 1.22 | **1.50** | 1.48 |
+| Energy per 100 steps, whole / without brain | 25 / 23 | 12 / 10 | 24 / 16 | 10 / 8 |
+
+1. **Two of three right**: with the body plan alone hunters chase in 4 of 4 worlds (at least 2 expected), with the gut alone in none. With both it is 2 of 4, not 3.
+2. **Wrong**: 1.48 times, not twice.
+3. **Wrong**: more than half of the grazers turn away in 1 of 4. But a good part does in every world with the body plan, and hardly any without it.
+4. **Wrong** for both together, by a hair (30 % fewer kills without vibration), and right for the body plan alone (38 % fewer).
+
+The chase has evolved, in every world where the body plan works alone, without anybody being told whom to follow. It is the first sense of hunters that matters to them at all. The gut does not help the discovery: with slow
+digestion hunters have a third of the children, so a third of the trials. Grazers use the body plan too: in nearly all worlds they turn towards food and away from their own kind, who eat it.
+
+Less good: learning is now worth nothing to hunters (7.3 and 7.2 kills).
+
+## Round 64: who drives whom?
+Now that hunters chase, does the prey answer, and the hunters in turn? The world of "body plan" alone, new seeds 5-8, 60,000 steps (`analysis/red_queen.py`, `runs/exp62`). Hunters from 15, 30, 45 and 60 thousand steps are
+then set on prey from each of these times, in 10 worlds each.
+
+Predictions, written down before the run:
+
+1. More than half of the hunters chase in at least 3 of 4 worlds, at step 15,000 and at 60,000.
+2. More than half of the grazers turn away from hunters at the end in at least 3 of 4.
+3. Hunters from the end kill at least 1.3 times as much of the prey of step 15,000 as the hunters of that time did.
+4. The prey of the end loses at most .75 times as much to the hunters of step 15,000 as the prey of that time did.
+5. And yet hunters and prey of the same time stay even: the kills at the end are between .7 and 1.4 times those at step 15,000 (the Red Queen: both run to stay in place).
