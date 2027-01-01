@@ -55,6 +55,9 @@ class EcoConfig(Config):
     berry_energy: float = 5.0
     berry_harm: float = 5.0
     berry_swap: float = 1000.0      # mean steps between swaps; 0 = never, a control
+    day_length: int = 0             # > 0: day and night take turns, each half of this many steps. Berry A feeds by day and
+                                    # poisons at night, B the other way round, and the light level sense tells day (1)
+                                    # from night (0) everywhere. Which smell to follow then depends on another sense
 
     # Shells: rich food that must be hammered open with the strike motor. A shell heals, so a cell has
     # to stay and keep at it. The content is shared by all grazers that touch it, workers or not.

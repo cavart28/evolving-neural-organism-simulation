@@ -255,6 +255,8 @@ class World:
         if self.cfg.poison:             # hunters smell the coats of their prey instead of berries
             coats = water.sample(water.coats, points)
             smell[12:14] = np.where(both, coats[:2], smell[12:14])
+        if self.cfg.day_length:
+            smell[6] = self.day         # the same everywhere
         smell = np.log1p(8 * smell)
         level = (smell[:, :n] + smell[:, n:]) / 2
         side = 4 * (smell[:, :n] - smell[:, n:])
@@ -458,6 +460,9 @@ class World:
         if self.reproduce:
             self._guard_against_extinction()
         g, h = (r[self.alive[r]] for r in self.ranges)
+        if cfg.day_length:
+            self.day = self.t % cfg.day_length < cfg.day_length / 2
+            water.good_kind = 0 if self.day else 1
         water.step(self.t, (self.pos[g], self.pos[h]))
         if cfg.poison:
             water.spread_coats(self.pos[g], self.genes.coat[g])

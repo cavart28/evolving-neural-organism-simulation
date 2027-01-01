@@ -179,7 +179,7 @@ class Water(Environment):
 
     def _update_berries(self):
         cfg, rng = self.cfg, self.rng
-        if cfg.berry_swap and rng.random() < 1 / cfg.berry_swap:
+        if cfg.berry_swap and not cfg.day_length and rng.random() < 1 / cfg.berry_swap:
             self.good_kind = 1 - self.good_kind
         empty = np.flatnonzero(~self.berry_alive)
         new = rng.permutation(empty)[:rng.poisson(cfg.berry_growth)]

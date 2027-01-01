@@ -154,6 +154,11 @@ CONDITIONS |= {"shells, plastic": SHELLS | LEARNS, "shells, large, gentle rewiri
                "shells, large, gentle rewiring, plastic": SHELLS_LARGE | LEARNS}
 TESTED_IN |= {"shells, large, gentle rewiring": "shells", "shells, large, gentle rewiring, plastic": "shells, plastic"}
 TESTED_IN |= {c: "everything" for c in ("large", "gentle rewiring", "large, gentle rewiring")}
+# Berries whose meaning depends on another sense: A feeds by day, B at night. No sum of separate senses tells which smell to
+# follow, so reflexes alone cannot do it, and nobody learns
+DAYS = {"food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 36.0, "n_berries": 3600, "corpse_energy": 0.0,
+        "grazer_chemistry": 0.0, "learning": False, "day_length": 200, "wire_change": 0.1}
+CONDITIONS |= {"day and night": DAYS, "day and night, few weights": DAYS | {"weight_changes": 2.0}}
 
 
 def without(g: Genomes, what: str) -> Genomes:

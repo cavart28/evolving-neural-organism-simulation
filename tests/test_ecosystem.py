@@ -894,3 +894,18 @@ def test_each_poison_needs_its_own_antidote():
     assert (w._fight()[1][h] > 0).tolist() == [False, True, False]
     row = w.summary()
     assert round(row["poison_1"] + row["poison_2"] + row["poison_3"], 2) == row["toxic"] == 1 and row["antidote_2"] == 1
+
+
+def test_day_and_night_decide_which_berry_feeds_and_light_tells():
+    from ecosystem.experiment import CONDITIONS
+    w = World(replace(EcoConfig(), **CONDITIONS["day and night"]), 1)
+    light, seen = SENSORS.index("light level"), set()
+    for t in range(201):
+        w.step()
+        day = t % 200 < 100
+        assert w.day == day and w.water.good_kind == (0 if day else 1)
+        i = np.flatnonzero(w.alive & (w.genes.acuity[:, light] == 1))
+        if len(i):
+            assert np.allclose(w._sense(i)[:, light], np.log1p(8) * day)
+            seen.add(day)
+    assert seen == {True, False}

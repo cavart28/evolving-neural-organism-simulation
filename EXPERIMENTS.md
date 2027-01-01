@@ -2251,3 +2251,15 @@ Predictions, written down before the run, after 30,000 steps:
 1. Grazers use their neurons (lose at least 15 % of food without them) in at least six of eight lineages (M1: 3).
 2. Hunters do in at least five of eight (M1: 2).
 3. Brains are bigger: more wires on average than in M1, in both species (66 and 52).
+
+## Round M7: a riddle that reflexes cannot solve
+Round M4 showed that learning takes the place of neurons where each smell has one meaning at a time. So here the meaning of a smell depends on
+another sense: berry A feeds by day and poisons at night, berry B the other way round (`day_length` 200), and the light sense tells day from
+night everywhere. A reflex adds up senses, so it can follow A and rest at night, but not follow A by day **and** B at night. Two neurons
+that light switches on and off can. Each of the two halves pays by itself. Nothing to eat but berries, nobody learns ("day and night").
+
+Three steps as in round M2, each only if the one before succeeds.
+
+**Step 1, a contest** (`python3 analysis/days.py`, `runs/exp_days`): reflexes only, or the same with two neurons, tuned with equal effort. Before
+tuning, in 4 shared worlds: reflexes that follow A 81, that also rest at night 189, neurons 138. Prediction, written down before the tuning:
+with neurons at least 1.3 times as much food as with reflexes only, in 32 new worlds.
