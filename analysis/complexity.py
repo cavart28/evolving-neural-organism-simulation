@@ -1,4 +1,4 @@
-"""Rounds M1, M4, M6 to M9 and M12 to M14: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter | gates | few-senses]
+"""Rounds M1, M4, M6 to M9 and M12 to M15: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter | gates | few-senses | longer | all-senses]
 
 All lineages of all four worlds share one pool. A stopped run goes on where it was when started again."""
 import json
@@ -38,9 +38,11 @@ ROUNDS = {"full": (["large, gentle rewiring", "large", "gentle rewiring", "every
                     Path("runs/exp_gates/brains_complexity.json")),
           # the same seeds again
           "few-senses": (["day and night, stairs, large, gates, few senses", "day and night, stairs, large, gates, few senses, no reflexes",
-                          "day and night, stairs, large, few senses"], range(341, 349), Path("runs/exp_few_senses/brains_complexity.json"))}
+                          "day and night, stairs, large, few senses"], range(341, 349), Path("runs/exp_few_senses/brains_complexity.json")),
+          "longer": (["day and night, stairs, large, gates, few senses, no reflexes"], range(341, 349), Path("runs/exp_longer/brains_complexity.json")),
+          "all-senses": (["day and night, stairs, large, gates, no reflexes"], range(341, 349), Path("runs/exp_all_senses/brains_complexity.json"))}
 WORLDS, SEEDS, OUT = ROUNDS[sys.argv[2] if len(sys.argv) > 2 else "full"]
-MOMENTS, N_WORLDS = [12_000, 30_000], 12
+MOMENTS, N_WORLDS = [30_000, 60_000, 90_000] if sys.argv[2:] == ["longer"] else [12_000, 30_000], 12
 
 
 def lineage(job) -> dict:

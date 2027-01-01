@@ -177,6 +177,8 @@ for c in ("day and night, stairs", "day and night, stairs, large"):
     CONDITIONS |= {c + ", few senses": CONDITIONS[c] | FEW_SENSES, c + ", gates, few senses": CONDITIONS[c + ", gates"] | FEW_SENSES,
                    c + ", gates, few senses, no reflexes": CONDITIONS[c + ", gates"] | FEW_SENSES | {"reflexes": False}}
     TESTED_IN |= {k: "day and night, stairs, gates" for k in CONDITIONS if k.startswith(c) and "few senses" in k}
+CONDITIONS["day and night, stairs, large, gates, no reflexes"] = CONDITIONS["day and night, stairs, large, gates"] | {"reflexes": False}
+TESTED_IN["day and night, stairs, large, gates, no reflexes"] = "day and night, stairs, gates"
 # A quarter of everything that changes a child, apart from the gene for mixing
 CONDITIONS["day and night, stairs, quarter mutation"] = CONDITIONS["day and night, stairs"] | {
     k: getattr(replace(EcoConfig(), **DAYS), k) / 4 for k in (

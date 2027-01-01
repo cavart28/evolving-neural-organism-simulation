@@ -2572,3 +2572,32 @@ shut; and few senses without gates, as a control. Predictions, written down befo
 4. With gates and few senses food is higher than in round M13's large world with the same seed in at least seven of eight.
 
 If 1 and 2 fail although the gate turns up, the explanation is wrong.
+
+Results (`runs/exp_few_senses`), after 30,000 steps in the large worlds:
+
+| World | Food | Better than round M13 (large), same seed | Tell good from bad | Food without neurons |
+|---|---|---|---|---|
+| few senses, no gates | 146 ± 7 | 5 of 8 | 0 of 8 | 129 |
+| few senses, gates | 210 ± 37 | 5 of 8 | 1 of 8 | 152 |
+| few senses, gates, no reflexes | 273 ± 44 | 8 of 8 | 1 of 8 | 59 |
+
+- Prediction 3 was right (0 of 8 without gates). 1 and 2 were wrong: one lineage of eight each, not four and five. 4 was wrong too: five of eight, not seven.
+- **All the same, this is the first time that evolution from random cells found the switch.** Both lineages with seed 347 follow A by day and B at night. Good and bad berries per 1,000 steps: 382 and 177 at night, 393 and
+  112 by day with reflexes; 386 and 154, 415 and 112 without. With reflexes the same cells without neurons find 97 at night, no more than blind ones. Without reflexes the test without neurons says nothing, since nothing else connects senses and motors.
+- Four more lineages are part of the way: 344 in both worlds with gates, and 345 and 346 without reflexes. They find more good than bad berries in both halves, though in at least one of them not twice as many.
+- **Food follows the gate.** In the 16 lineages with gates, the six whose strongest light gate (times acuity) averages 0.5 or more have food 311 to 498, and the ten others 111 to 200. This split was chosen after
+  seeing the numbers.
+- In the nine where fewer than half of the cells have a light gate of 0.1, none has food above 200. So it still fails to spread in many lineages, and the explanation of round M13 holds for a part only.
+
+## Round M15: more time, and was it the senses or the reflexes?
+Two questions, seeds 341-348 again, large staircase world with gates (`runs/exp_longer`, `runs/exp_all_senses`):
+
+- **More time.** The lineages with few senses and no reflexes run on to 90,000 steps (`python3 analysis/complexity.py run longer`; they start anew, and the same seed gives the same first 30,000 steps).
+- **All senses.** No reflexes, but all 47 senses, 30,000 steps (`run all-senses`). Round M14 changed both things at once in its best world.
+
+Predictions, written down before the run:
+
+1. After 90,000 steps at least five of eight lineages tell good from bad (after 30,000: one).
+2. None that told good from bad after 30,000 steps has lost it (that is only lineage 347).
+3. With all senses at most one of eight tells good from bad after 30,000 steps, and food is lower than with few senses and no reflexes in at least six of eight.
+4. Grazers in the longer run have more neurons after 90,000 steps than after 30,000 in at least five of eight (mean then: 7.0).

@@ -1,4 +1,4 @@
-"""Rounds M7 and M9: do evolved grazers really change over between day and night?   python3 analysis/night_shift.py [check | stairs | stairs-quarter | gates | few-senses]
+"""Rounds M7 and M9: do evolved grazers really change over between day and night?   python3 analysis/night_shift.py [check | stairs | stairs-quarter | gates | few-senses | longer | all-senses]
 
 Good and bad berries per 1,000 steps of living cells, by day and at night, for the brains kept by `analysis/complexity.py run days`.
 A specialist gets hardly any good ones in one of the two. `check` measures the two hand-made brains instead.
@@ -24,7 +24,8 @@ from ecosystem.world import World                                               
 
 QUARTER, N_WORLDS = sys.argv[1:] == ["stairs-quarter"], 12
 FEW = sys.argv[1:] == ["few-senses"]
-GATES = FEW or sys.argv[1:] == ["gates"]
+LONGER, ALL = (sys.argv[1:] == [k] for k in ("longer", "all-senses"))
+GATES = FEW or LONGER or ALL or sys.argv[1:] == ["gates"]
 STAIRS = QUARTER or GATES or sys.argv[1:] == ["stairs"]
 OUT = Path("runs/exp_stairs/night_shift.json" if STAIRS else "runs/exp_days/night_shift.json")
 CFG = replace(EcoConfig(), **CONDITIONS["day and night, stairs, gates" if GATES else "day and night, stairs" if STAIRS else "day and night"])
@@ -38,7 +39,10 @@ if FEW:
     OUT = Path("runs/exp_few_senses/night_shift.json")
     WORLDS = ["day and night, stairs, large, gates, few senses", "day and night, stairs, large, gates, few senses, no reflexes",
               "day and night, stairs, large, few senses"]
-MOMENTS = [30_000] if STAIRS else [12_000, 30_000]
+if LONGER or ALL:
+    OUT = Path("runs/exp_longer/night_shift.json" if LONGER else "runs/exp_all_senses/night_shift.json")
+    WORLDS = [f"day and night, stairs, large, gates,{' few senses,' * LONGER} no reflexes"]
+MOMENTS = [30_000, 60_000, 90_000] if LONGER else [30_000] if STAIRS else [12_000, 30_000]
 
 
 def changes_over(r) -> bool:
