@@ -1825,3 +1825,46 @@ Predictions, written down before the run:
 1. At least 6 of 8 lineages depend on learning (round 41: 1).
 2. At least 0.3 kills per hunter on average (round 41: 0.43, small world with learning synapses: 0.19).
 3. Calm food is above 75, more than in the small world (70) and in the large one with a wire (67).
+
+Result (`runs/exp42`), after 30,000 steps (± standard error):
+
+| | large, learning synapses (8) | large, usual wire (8, round 41) | small, learning synapses (16, round 46) |
+|---|---|---|---|
+| Calm food with / without learning | **85 ± 3 / 57** | 67 ± 4 / 65 | 70 ± 3 / 44 |
+| Mean loss without learning | 33 ± 6 % | 4 ± 3 % | 36 ± 4 % |
+| Lineages that lose at least 15 % | **7** | 1 | 13 of 16 |
+| Kills per hunter with / without brain | 0.23 ± 0.07 / 0.09 | 0.43 ± 0.10 / 0.05 | 0.19 ± 0.04 / 0.09 |
+| Lineages with real hunting | 2 | 4 | 3 of 16 |
+
+Predictions 1 and 3 are right, prediction 2 is **wrong**. Grazers are better than in any earlier world: space and learning each help and add up.
+Hunters are not: fewer kills than in the large world with a wire, though with eight lineages each (0.20 ± 0.12 apart) that can be chance. One possible
+reason, not tested: hunters have the synapses as well, but nothing worth learning, so what they pick up pulls them off course. In
+round 49 below, hand-made hunters that learn about everything kill 10 to 16 % less than hunters that learn nothing.
+
+## Round 49: poisonous prey, something to learn for hunters
+Prey always smelled of prey, so hunters had nothing to learn. Now every grazer has one of two inherited coats with its own scent (a child has the
+other one in 1 of 10 divisions). At any time one of the coats is poisonous for hunters, and which one changes at random, every 300
+steps on average. So no inborn taste is right for long, as with berries. Only hunters smell the coats.
+
+Getting this right took five tries with hand-made hunters that swim at prey and bite (`analysis/poison.py`, 40 worlds each):
+
+1. Steering by learnt smells only: no gain. Good and bad prey swim side by side, so turning away from one is turning away from both.
+2. What helps is **not biting**. So learning works on the strike motor as well.
+3. By the learnt value of smells, a hunter did not learn that the coat was bad. The blame is spread over all 15 smells. Now it
+   remembers how prey of each coat turned out when bitten, as animals blame the last thing they ate. It fades (half in 140
+   steps), so a hunter tries again after a change.
+4. Poison of 1 per unit bitten killed most hunters at their first mistake, before they could use what they learnt.
+5. With half of the prey off the menu hunters starved and were rescued ten times as often as born. Good meat is now worth twice as much
+   (`digest` 1.7), with poison 1.5.
+
+Energy per hunter from prey, less what the poison cost, in the final world (fixed seeds, learning gene 0.8): no learning 11 ± 2, learning
+without the taste memory 9 ± 2, with it **20 ± 2**. In short trials of evolution 16 to 27 % of the bites went into poisonous prey, against 40 % for
+hunters without the taste memory.
+
+Condition "..., quick swaps, plastic, poison", seeds 281-296, 30,000 steps, `runs/exp43`.
+
+Predictions, written down before the run:
+
+1. Hunters come to depend on learning: in at least 10 of 16 lineages they get at least 15 % less from prey without the learning gene.
+2. The mean learning gene of hunters over lineages is above 0.5 and higher than in round 46 (0.46 ± 0.06).
+3. Grazers still depend on learning in at least 10 of 16 lineages (round 46: 13).

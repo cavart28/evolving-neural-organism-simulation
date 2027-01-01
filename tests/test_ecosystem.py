@@ -5,7 +5,7 @@ import pytest
 
 from ecosystem.chemistry import ENERGY, N_MOL, N_SITES, TOXICITY, metabolise
 from ecosystem.config import EcoConfig
-from ecosystem.genome import ARMOUR, LEARNING, MIXING, N_IN, SPIKE, mix, mutate, random_genomes, think
+from ecosystem.genome import ARMOUR, LEARNING, MIXING, N_IN, PAIN, SENSORS, SPIKE, mix, mutate, random_genomes, think
 from ecosystem.water import Water
 from ecosystem.world import World
 
@@ -717,3 +717,49 @@ def test_rival_minds_keep_their_descent_and_without_mutation_their_wires():
     row = rival_minds(("no mutation", 1, 20, 100, 5, 100))
     assert len(row["share"]) == 1 and len(row["share"][0]) == len(MINDS)
     assert abs(sum(row["share"][0]) - 1) < 0.01 and row["learnt reflex"] == 2.5
+
+
+def test_hunters_learn_which_prey_is_poisonous_and_hold_back():
+    from ecosystem.experiment import CONDITIONS, QUICK
+    cfg = replace(EcoConfig(), **CONDITIONS[QUICK + ", plastic, poison"], poison_swap=1e9)
+    w = World(cfg, 1)
+    bad, good = w.bad_coat, 1 - w.bad_coat
+    g, h = (np.flatnonzero(w.alive & (w.is_hunter == s))[:2] for s in (0, 1))
+    w.alive[:] = False
+    w.alive[np.concatenate([g, h])] = True
+    w.pos[g] = w.pos[h] = [[10, 10], [40, 40]]
+    w.pos[h, 0] -= 1                                    # right behind their prey, and facing it
+    w.angle[h], w.motors[h, 2], w.energy[g] = 0, 1, 30
+    w.genes.coat[g] = bad, good
+    w.genes.body[h, LEARNING], w.genes.body[h, PAIN] = 0.5, 1
+    assert (w._learnt_bite(h, None) == 0).all()         # nothing learnt yet
+    _, gain, _ = w._fight()
+    assert gain[h[0]] < 0 < gain[h[1]]                  # the same bite harms one and feeds the other
+    sick, fed = w._learnt_bite(h, None)
+    assert sick < 0 < fed
+    before = np.abs(w.learned[h]).sum()
+    w.motors[h, 2] = 0
+    w._fight()
+    assert np.abs(w.learned[h]).sum() < before          # it fades
+    assert (w._learnt_bite(g, None) == 0).all()         # grazers bite as before
+
+
+def test_coats_are_inherited_change_now_and_then_and_only_hunters_smell_them():
+    cfg = replace(CFG, poison=1.0)
+    parents = random_genomes(np.random.default_rng(0), 400, cfg, False)
+    assert 150 < parents.coat.sum() < 250 and not random_genomes(np.random.default_rng(0), 9, CFG, False).coat.any()
+    child = mutate(np.random.default_rng(1), parents[np.arange(400)], cfg)
+    assert 20 < (child.coat != parents.coat).sum() < 65
+    w = World(cfg, 2)
+    for _ in range(5):
+        w.step()
+    assert w.water.coats.min() >= 0 and w.water.coats.max() > 0
+    live = np.flatnonzero(w.alive)
+    k = [SENSORS.index("berry A level"), SENSORS.index("berry B level")]
+    w.genes.acuity[:] = 1
+    smell = lambda: w._sense(live)[:, k]
+    w.water.coats[:] = 0
+    none = smell()
+    w.water.coats[:] = 1
+    some, hunter = smell(), w.is_hunter[live]
+    assert (some[hunter] > none[hunter]).all() and np.array_equal(some[~hunter], none[~hunter])

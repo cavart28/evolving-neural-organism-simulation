@@ -101,6 +101,9 @@ TESTED_IN[QUICK + ", gentle rewiring"] = QUICK
 CONDITIONS[QUICK + ", plastic"] = CONDITIONS[QUICK] | {"plastic": 2.5}
 CONDITIONS[QUICK + ", plastic, large"] = CONDITIONS[QUICK + ", large"] | {"plastic": 2.5}
 TESTED_IN[QUICK + ", plastic, large"] = QUICK + ", plastic"
+# Something to learn for hunters as well: whom not to eat
+CONDITIONS[QUICK + ", plastic, poison"] = CONDITIONS[QUICK + ", plastic"] | {
+    "poison": 1.5, "digest": 1.7, "bite_learns": "taste"}
 # Nobody sets the rate: it is inherited, starts as usual and evolves
 CONDITIONS[QUICK + ", evolving rewiring"] = CONDITIONS[QUICK] | {"care_sd": 0.1}
 TESTED_IN[QUICK + ", evolving rewiring"] = QUICK
@@ -135,7 +138,7 @@ def _abilities(cfg, g, h, n_worlds) -> dict:
     }
     out = {}
     for name, (a, b, blocked) in tests.items():
-        food, eaten, kills, _ = np.mean([contest((cfg, s, a, b, True, blocked))
+        food, eaten, kills, *_ = np.mean([contest((cfg, s, a, b, True, blocked))
                                       for s in range(n_worlds)], 0)
         out[name] = {"food": float(food), "eaten": float(eaten), "kills": float(kills)}
     return out
@@ -388,6 +391,8 @@ def _worth(job) -> dict:
             "calm food without learning": world_mean(without(g, "learning"), blind)[0],
             "kills in own body": world_mean(g, h, False)[2],
             "kills in own body without brain": world_mean(g, without(h, "brain"), False)[2],
+            "meal": whole[4], "meal without brain": world_mean(g, blind)[4],
+            "meal without learning": world_mean(g, without(h, "learning"))[4],
             "hunter spike": float(h.body[:, SPIKE].mean()), "hunters rescued": rescued}
         rescued, past = 0, []
     half_way.unlink(missing_ok=True)

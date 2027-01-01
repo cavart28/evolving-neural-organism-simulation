@@ -48,6 +48,7 @@ class Genomes:
     hue: np.ndarray         # [n]: family colour, also the mark on structures
     handicap: np.ndarray    # [n]: inherited loss of one ability, used only in selection tests
     care: np.ndarray        # [n]: how much of the usual rewiring this cell's children get. Small = careful copies
+    coat: np.ndarray        # [n]: 0 or 1, which of two scents its skin has
 
     def __getitem__(self, i) -> "Genomes":
         return Genomes(*(getattr(self, f.name)[i] for f in fields(self)))
@@ -80,7 +81,8 @@ def empty(n: int, cfg: EcoConfig) -> Genomes:
     return Genomes(z(n, h, N_IN + 1), z(n, h, h), z(n, N_OUT, h + 1), z(n, N_OUT, N_IN),
                    np.zeros((n, h), bool),
                    np.ones((n, h), np.float32),
-                   z(n, 6), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool), np.ones(n, np.float32))
+                   z(n, 6), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool), np.ones(n, np.float32),
+                   np.zeros(n, np.int8))
 
 
 def _silence_missing(g: Genomes):
@@ -113,6 +115,8 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
         learnt = SENSORS.index("learnt scent left-right")
         g.acuity[:, learnt], g.reflex[:, MOTORS.index("turn"), learnt] = 1, 2.5
     g.hue[:] = rng.random(n)
+    if cfg.poison:
+        g.coat[:] = rng.integers(2, size=n)
     _silence_missing(g)
     return g
 
@@ -142,7 +146,7 @@ def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
 def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genomes:
     """Children with each trait from one of two parents, at random. A neuron is passed on whole,
     with its connections and pace. The family colour, the mixing gene and the handicap always come
-    from the mother, and so does the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
+    from the mother, and so do the coat and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
     on them shows whether mixed children do better."""
     g, n = mothers[np.arange(len(mothers))], len(mothers)
     swap = rng.random(g.active.shape) < 0.5
@@ -226,12 +230,14 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
     if cfg.care_sd:             # the mutation rate mutates too
         g.care *= np.exp(rng.normal(0, cfg.care_sd, n))
         np.clip(g.care, *cfg.care_limits, out=g.care)
+    if cfg.poison:
+        g.coat ^= rng.random(n) < cfg.coat_change
     return g
 
 
-def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray, turn=None):
-    """Run every brain once. Returns (new hidden state, motors), in [-1, 1]. turn is what connections
-    made by learning add to the turn motor."""
+def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray, turn=None, strike=None):
+    """Run every brain once. Returns (new hidden state, motors), in [-1, 1]. turn and strike are
+    what connections made by learning add to those motors."""
     used = np.flatnonzero(g.active.any(0))
     k = used[-1] + 1 if len(used) else 1            # skip slots that nobody uses
     drive = (g.w_in[:, :k, :-1] @ sensors[:, :, None])[:, :, 0] + g.w_in[:, :k, -1]
@@ -242,4 +248,6 @@ def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray, turn=None):
             + (g.reflex @ sensors[:, :, None])[:, :, 0])
     if turn is not None:
         push[:, MOTORS.index("turn")] += turn
+    if strike is not None:
+        push[:, MOTORS.index("strike")] += strike
     return now, np.tanh(push)

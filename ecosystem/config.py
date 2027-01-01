@@ -112,6 +112,16 @@ class EcoConfig(Config):
     plastic: float = 0.0            # > 0: connections from smells to the turn motor change with experience, as
                                     # synapses do: each works by this times the learnt value of its smell. A
                                     # learner then needs no special wire that mutation could cut
+    # Poisonous prey: every grazer has one of two inherited coats, each with its own scent. At any time one
+    # coat is poisonous for hunters, and which one changes at random moments, so no inborn taste is right for
+    # long. Only hunters smell the coats, in place of the two berries, which are no use to them.
+    poison: float = 0.0             # energy lost per unit bitten out of a poisonous grazer. 0 = no coats
+    poison_swap: float = 300.0      # mean steps between changes
+    bite_learns: str = "no"         # with plastic, the strike motor of hunters can learn too. "smell": by the learnt
+                                    # value of all it smells. "taste": by how prey with the coat it touches
+                                    # turned out when bitten. Their learnt scent is then about prey only
+    taste_fades: float = 0.005      # share of that experience forgotten per step, so that it tries again
+    coat_change: float = 0.1        # chance per division that the child has the other coat
     pleasure_half: float = 2.0      # energy eaten in one step that pleases half as strongly as possible
     habituation: float = 0.1        # how fast a smell that is always there stops being noticed
     keep_experience: bool = False   # True: when a cell splits, both halves keep what it has learnt and
