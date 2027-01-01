@@ -53,7 +53,10 @@ class EcoClip:
         d["food"].append(np.concatenate([food, berries]))
         # 0 food, 1 sugar, 2 and 3 the berry kinds, 4 and 5 the same while poisonous
         kind = w.water.berry_kind
-        berry = 2 + kind + 2 * (kind != w.water.good_kind)
+        bad = kind != w.water.good_kind
+        if w.cfg.cold_places:
+            bad ^= ~w._warm_at(w.water.berry_pos)
+        berry = 2 + kind + 2 * bad
         d["sweet"].append(np.concatenate([w.water.is_sugar, berry]).astype(np.uint8))
         if (len(self.counts) - 1) % self.FIELD_EVERY == 0:
             chem = w.water.chem

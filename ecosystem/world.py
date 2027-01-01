@@ -59,6 +59,8 @@ class World:
         handicap: the ability that cells with the handicap gene lack."""
         if handicap not in ABILITIES:
             raise ValueError(handicap)
+        if cfg.cold_places and (cfg.learning or cfg.berry_season or not cfg.day_length):
+            raise ValueError("cold places need day and night, and no learning or seasons")
         self.lacking = handicap
         self.cfg, self.rng = cfg, np.random.default_rng(seed)
         self.water = Water(cfg, self.rng)
@@ -298,8 +300,8 @@ class World:
                       level[14], side[14], water.shell_feel(self.pos[i]),
                       *np.zeros((len(PHANTOMS), n))], 1)
         s = np.clip(s, -3, 3).astype(np.float32)
-        if self.cfg.berry_season:      # the same everywhere, and as strong as the light
-            s[:, WARMTH], s[:, WARMTH + 1] = self.warm * np.log1p(8), 0
+        if self.cfg.berry_season or self.cfg.cold_places:       # as strong as the light
+            s[:, WARMTH], s[:, WARMTH + 1] = self._warm_at(self.pos[i]) * np.log1p(8), 0
         s[:, PHANTOMS] = self.rng.normal(0, 1, (n, len(PHANTOMS)))
         if self.cfg.evolving_senses:
             acuity = self.genes.acuity[i]
@@ -466,7 +468,10 @@ class World:
         cfg = self.cfg
         self.day = cfg.day_length < 0 or (self.t + self.dawn) % cfg.day_length < cfg.day_length / 2
         self.warm = not cfg.berry_season or (self.t + self.spring) % cfg.berry_season < cfg.berry_season * (1 - cfg.cold_share)
-        self.water.good_kind = 0 if self.day == self.warm else 1
+        self.water.good_kind = 0 if self.day == self.warm else 1        # with cold places: in the warm ones
+
+    def _warm_at(self, pos):
+        return pos[:, 0] >= self.cfg.cold_share * self.cfg.size if self.cfg.cold_places else np.full(len(pos), self.warm)
 
     # ---- one tick --------------------------------------------------------------------
     def step(self):
@@ -539,6 +544,12 @@ class World:
             picked[eaters] = water.eat_berries(self.pos[i[eaters]], cfg.cell_radius + 0.4)
             self._learn(i, picked)
             good, bad = picked[:, water.good_kind], picked[:, 1 - water.good_kind]
+            if cfg.cold_places:
+                cold = ~self._warm_at(self.pos[i])
+                good, bad = np.where(cold, bad, good), np.where(cold, good, bad)
+                self.tally["good_berries_cold"] += int(good[cold].sum())
+                self.tally["bad_berries_cold"] += int(bad[cold].sum())
+                self.tally["grazer_steps_cold"] += int((cold & ~hunter).sum())
             food += good * cfg.berry_energy
             sick += bad * cfg.berry_harm
             if cfg.n_shells:

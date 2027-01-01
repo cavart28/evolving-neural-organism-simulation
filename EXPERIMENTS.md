@@ -2692,3 +2692,34 @@ Here the way leads up from the old answer to three and four neurons. Evolution a
 1. After 60,000 steps at least four of eight schooled lineages are right on warm days and in warm nights, and at least one of eight from random cells.
 2. After 60,000 steps the schooled have more food than those from random cells, same seed, in at least six of eight.
 3. At least two of eight schooled lineages are right at three or four of the four times, and none from random cells.
+
+Results (`runs/exp_short_winters`), eight lineages each:
+
+| First cells | Steps | Food | Neurons | Right on warm days and in warm nights | Right at three or four times |
+|---|---|---|---|---|---|
+| schooled | 30,000 | 180 ± 16 | 11.4 | 0 of 8 | 0 of 8 |
+| schooled | 60,000 | 170 ± 13 | 12.9 | 0 of 8 | 0 of 8 |
+| random | 30,000 | 161 ± 5 | 8.5 | 0 of 8 | 0 of 8 |
+| random | 60,000 | 138 ± 8 | 8.8 | 0 of 8 | 0 of 8 |
+
+- Prediction 1 was wrong: none. The best, one of each kind, are right at two of four times, by following A always.
+- 2 was right: more food in six of eight, equal in one (344).
+- 3 was wrong for the schooled and right for those from random cells.
+- The schooled lost the old answer again, though hand-made brains said it pays here. The first cells do have it: in this world they find 280 to 445 good berries per 1,000 steps in the warmth and 105 to 179 bad ones.
+  It fades over about 12,000 steps (lineages run anew to 2,000, 6,000 and 12,000 steps).
+
+**Why: the contest misled.** It counts food in 600 steps without births or deaths. `analysis/rivals.py` lets two kinds of hand-made grazers breed in one world instead, without mutations, half each, against "follows both". The gain is the
+log of the odds per 1,000 steps (16 worlds of 2,000 steps, mean ± standard error):
+
+| Brain | always warm | short winters | half cold (M17) |
+|---|---|---|---|
+| A by day, B at night | +0.65 ± 0.10 | **-0.90 ± 0.26** | **-2.64 ± 0.21** |
+| A only on warm days | +0.77 ± 0.20 | +0.10 ± 0.13 | -1.11 ± 0.31 |
+| both only in the warmth | +0.56 ± 0.09 | +0.47 ± 0.05 | +0.22 ± 0.07 |
+| day and night, and A in cold nights | +0.87 ± 0.23 | +0.18 ± 0.12 | -0.45 ± 0.24 |
+| three neurons | +0.68 ± 0.12 | +1.15 ± 0.23 | +1.59 ± 0.31 |
+| four neurons | +0.64 ± 0.15 | +1.40 ± 0.26 | +2.87 ± 0.19 |
+
+- Cells that know only day and night find more on average but die in the winter, when they pick the wrong berry. The mean over the year hides that. So in both worlds with winters the old answer is a valley, and evolution was right to drop it.
+- Round M17's explanation ("worth no more than following both") was too kind: there it is far worse.
+- From now on a new world is judged by rivals that breed, not by the contest alone.

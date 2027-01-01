@@ -63,6 +63,7 @@ class EcoConfig(Config):
                                     # level sense tells them apart everywhere. In the cold the berries swap roles: A feeds on
                                     # warm days and in cold nights. Neither light nor warmth alone tells which is good
     cold_share: float = 0.5         # share of each berry_season that is cold. Less: what holds in the warmth is worth more
+    cold_places: bool = False       # no seasons: this share of the world (a strip) is always cold and the rest always warm
 
     # Shells: rich food that must be hammered open with the strike motor. A shell heals, so a cell has
     # to stay and keep at it. The content is shared by all grazers that touch it, workers or not.

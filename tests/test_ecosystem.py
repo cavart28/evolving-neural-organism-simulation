@@ -995,3 +995,24 @@ def test_short_winters_are_a_quarter_of_every_test():
             w._tell_time()
             times[w.day, w.warm] += 1
     assert times[True, False] == times[False, False] == 600 and times[True, True] == times[False, True] == 1800
+
+
+def test_berries_swap_roles_in_cold_places():
+    from ecosystem.experiment import CONDITIONS
+    cfg = replace(CFG, **CONDITIONS["cold places"])
+    w = World(cfg, 0, reproduce=False)
+    grazers, warmth = w.ranges[0][w.alive[w.ranges[0]]], SENSORS.index("warmth")
+    w.pos[grazers, 0] = np.where(np.arange(len(grazers)) % 2, 0.6, 0.1) * cfg.size      # half of them in the cold
+    w.alive[w.ranges[1]] = False
+    w.water.eat_berries = lambda pos, reach: np.tile([1., 0.], (len(pos), 1))           # everyone eats one A, by day
+    w.step()
+    assert w.day and w.water.good_kind == 0
+    cold = int((~w._warm_at(w.pos[grazers])).sum())
+    assert 0 < cold < len(grazers)
+    assert w.tally["good_berries"] == len(grazers) - w.tally["bad_berries"] and w.tally["good_berries_cold"] == 0
+    assert w.tally["bad_berries"] == w.tally["bad_berries_cold"] == w.tally["grazer_steps_cold"]
+    w._sense(grazers)
+    sharp = w.genes.acuity[grazers, warmth] == 1
+    assert np.allclose(w._sense(grazers)[sharp][:, warmth], w._warm_at(w.pos[grazers[sharp]]) * np.log1p(8))
+    with pytest.raises(ValueError):
+        World(replace(cfg, learning=True), 0)
