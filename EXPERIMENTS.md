@@ -2638,7 +2638,7 @@ Results (`runs/exp_needed`), one grazer per lineage:
 | needs, of all its neurons, after 30,000 steps | 1 of 6 | 1 of 3 | 2 of 9 | 5 of 14 | 3 of 5 | 2 of 5 | 4 of 7 | 3 of 4 | 2.6 of 6.6 |
 | after 90,000 steps | 2 of 8 | 2 of 13 | 2 of 16 | 3 of 19 | 5 of 10 | 6 of 12 | 4 of 23 | 2 of 9 | 3.3 of 13.8 |
 
-- Predictions 1 and 3 were right: fewer than half in six of eight, and 3.3 on average. Prediction 2 was wrong: cells need more neurons after 90,000 steps in four of eight, fewer in three.
+- Predictions 1 and 3 were right: fewer than half in six of eight, and 3.3 on average. Prediction 2 was wrong: cells need more neurons after 90,000 steps in four of eight, fewer in two and as many in two.
 - **So most of the growth of brains in round M15 is not complexity.** Brains doubled, what they need hardly changed. The cell of lineage 343 finds as much with two of its 16 neurons as with all.
 - That fits the riddle, which two neurons solve. Food rose because those few work better. This counts one cell per lineage, and a reserve of spare neurons may still help later evolution. That was not tested.
 - From now on the number of neurons needed is the measure of complexity, not the number there are.
