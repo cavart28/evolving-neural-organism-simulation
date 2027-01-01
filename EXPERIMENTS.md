@@ -2328,3 +2328,7 @@ Predictions, written down before the run:
 1. Chasers make up more than half of the hunters at the end in at least 9 of 12 worlds, the "same" in at most 3.
 2. Grafted hunters too, in at least 7 of 12: one useful connection is enough, whatever else is in the brain.
 3. Where chasers take over there are fewer grazers at the end than in the "same" world.
+
+Two starts failed (a wrong folder, then a crash, because brains without any neuron cannot divide); no shares were seen. They led to two changes before the real run. Chasers get an idle neuron. And since every child loses
+about one connection, a brain with only one would lose its skill in every child, whatever it is worth (evolved hunters have 30 to 210 connections and hardly notice). So chasers are copied a hundred times as carefully
+(`care` .01), and a fourth kind, "careful", shows what that alone is worth to evolved hunters. Added prediction: careful ones make up more than half in at most 4 of 12.

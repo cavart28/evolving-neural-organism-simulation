@@ -16,13 +16,18 @@ from own_ground import join
 from reach import SEEDS, WORLDS, settings
 
 log = logging.getLogger(__name__)
-# chaser: the hand-made brain. grafted: the evolved brain with only the turn towards prey added. same: unchanged, to show luck
-KINDS, SHARE, EVERY = ("same", "grafted", "chaser"), 0.2, 500
+# chaser: the hand-made brain. grafted: the evolved brain with only the turn towards prey added. same: unchanged, to show luck.
+# A child loses about one connection, which would be the only one of a chaser. So chasers are copied a hundred times as
+# carefully (the gene `care`), and "careful" shows what that alone is worth to evolved hunters.
+KINDS, SHARE, EVERY = ("same", "careful", "grafted", "chaser"), 0.2, 500
 
 
 def newcomers(hunters: Genomes, kind: str) -> Genomes:
+    if kind in ("careful", "chaser"):
+        hunters.care[:] = 0.01
     if kind == "chaser":
-        return handmade(hunters, "chaser")
+        hunters = handmade(hunters, "chaser")
+        hunters.active[:, 0] = True         # an idle neuron, since division needs one to copy
     if kind == "grafted":
         hunters.reflex[:, TURN, FELT], hunters.acuity[:, FELT] = 2, 1
     return hunters
