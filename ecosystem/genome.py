@@ -29,6 +29,7 @@ SENSORS = [
 ]
 PHANTOMS = [k for k, name in enumerate(SENSORS) if name.startswith("phantom")]
 MOTORS = ["thrust", "turn", "strike", "build", "call"]
+LEFT_RIGHT = [k for k, name in enumerate(SENSORS) if name.endswith("left-right")]
 N_IN, N_OUT = len(SENSORS), len(MOTORS)
 SPEED, SPIKE, ARMOUR, LEARNING, PAIN, MIXING = range(6)
 MAX_POISONS = 4
@@ -145,12 +146,17 @@ def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
     # A brain with few connections left loses fewer, and a full one gains fewer
     change = cfg.wire_change * g.care
     lose = (change / np.maximum(n_there, 1))[:, None, None]
-    gain = (change / np.maximum(n_absent, 1))[:, None, None]
+    gain = ((1 - cfg.body_plan) * change / np.maximum(n_absent, 1))[:, None, None]
     for (w, _), old, free in zip(parts, there, absent):
         dice = rng.random(w.shape)
         w[old & (dice < lose)] = 0
         new = free & (dice < gain)
         w[new] = rng.normal(0, 0.5, new.sum())
+    if cfg.body_plan and cfg.reflexes:
+        lucky = np.flatnonzero(rng.random(len(change)) < cfg.body_plan * change)
+        sense = rng.choice(LEFT_RIGHT, len(lucky))
+        g.reflex[lucky, MOTORS.index("turn"), sense] = rng.normal(0, 2, len(lucky))
+        g.acuity[lucky, sense] = np.maximum(g.acuity[lucky, sense], 0.5)    # with the sense, if it was missing
 
 
 def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genomes:

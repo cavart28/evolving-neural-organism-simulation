@@ -2367,3 +2367,38 @@ Predictions, written down before the run:
 
 (Before the run I saw 400 steps of two worlds each, to check the program: 1.6 and 3.3 families without, 3.5 and 5.5 with a gut. So prediction 1 is no longer quite blind. They also show a crash to 40 hunters within 200 steps,
 when all founders have used up what they started with.)
+
+Results (`runs/exp60`, 12 worlds of each kind):
+
+| | with a gut | without (round 61 again) |
+|---|---|---|
+| Hunter families left after 500 / 1000 / 3000 steps | 4.9 / 2.9 / 1.4 | 3.4 / 2.1 / 1.1 |
+| Grazer families left after 500 / 1000 / 3000 steps | 14.2 / 7.4 / 2.3 | 11.6 / 5.8 / 2.2 |
+| Hunters born per 500 steps | 155 | 427 |
+| Over half at the end: same | 1 of 12 | 0 of 12 |
+| grafted | 7 of 12 | 4 of 12 |
+| chaser | 7 of 12 | 6 of 12 |
+
+1. **Wrong**: 1.4 times as many families, not twice.
+2. **Half right**: the grafted reach their 7, the chasers 7 instead of 9.
+3. **Right**, just: 6 of 12.
+
+The gut helps a little, and differences of one to three worlds in 12 may be luck themselves. Most of the lottery has another cause: even of about 1000 grazers only six or seven families are left after 1000 steps. Children are
+born next to their mother, so whoever sits where food springs up fills that place with its family. That is how life on a surface works, and I leave it.
+
+If luck stays, useful changes must be tried more often. A connection from one left-right sense to turning is one of several hundred possible ones and starts weak. Roughly one hunter in a thousand gets the one
+that makes it chase, so about 15 in 20,000 steps, and most of these families die out by accident.
+
+## Round 63: connections that follow the body
+In animals wiring is not laid at random between any two parts: what is felt on one side grows towards the muscles of a side. New setting `body_plan`: this share of new connections runs from one of the left-right senses
+straight to turning, strong (sd 2 instead of .5), and brings the sense along if it is missing. Towards or away is left to chance, and so is which sense. The number of new connections stays the same.
+
+The large world with shorter bites (3.0), 20,000 steps, seeds 1-4, tested as in round 59 (`runs/exp61`, `python3 analysis/reach.py make folder plan`): body plan .2 and gut 20, body plan alone, gut alone. The fourth corner
+is "shorter" of round 59, where no hunter and no grazer worth mentioning turns by the movement it feels.
+
+Predictions, written down before the run:
+
+1. With body plan and gut more than half of the hunters turn towards prey in at least 3 of 4 worlds, with the body plan alone in at least 2, with the gut alone in at most 1.
+2. With both, whole hunters kill at least twice as often as brainless ones (all four worlds together; round 59: 1.13).
+3. The prey answers: with both, more than half of the grazers turn away from hunters in at least 2 of 4 worlds.
+4. The brain then needs its senses: without vibration hunters kill at least a third less.

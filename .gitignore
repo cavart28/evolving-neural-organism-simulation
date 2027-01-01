@@ -102,3 +102,4 @@ runs/long2/*
 !runs/exp*/watched.json
 !runs/exp*/chaser.json
 !runs/exp*/release.json
+!runs/exp*/*/release.json

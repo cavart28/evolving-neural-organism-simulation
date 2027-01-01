@@ -70,6 +70,8 @@ class EcoConfig(Config):
     # connections are gained as lost, so brains only get complex if that pays.
     evolving_wiring: bool = True    # False: everything is connected to everything, for free
     start_wiring: float = 0.4       # share of all connections that the first cells have
+    body_plan: float = 0.0          # share of the new connections that follow the body: from a left-right sense straight to
+                                    # turning, strong, towards or away at random. 0 = any two parts, weak at first
     wire_change: float = 1.0        # connections gained, and lost, per division, on average
     wire_cost: float = 0.0001       # energy per connection per step
     care_sd: float = 0.0            # > 0: the rewiring rate is inherited and evolves too, as in real cells,
