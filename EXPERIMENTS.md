@@ -2058,3 +2058,21 @@ becomes common: a race without end, in which what is inborn is always a little o
 
 First a trial (`runs/exp48`): 20,000 steps, 4 worlds each, antidote cost 0.06 per kind: one poison; three poisons; three poisons with antidotes that do nothing (chance alone). If there is a race, the
 commonest poison changes more often with working antidotes than with the useless ones, and a poison gains while the antidote against it is low.
+
+Results from step 5,000 on (4 worlds each, mean ± standard error; `analysis/race_read.py runs/exp48`):
+
+| | one poison | three poisons | three, useless antidotes |
+|---|---|---|---|
+| Share of prey that is poisonous | .39 | .74 | .75 |
+| All antidotes of a hunter together | .84 of 1 | 2.15 of 3 | .72 of 3 |
+| Hunters born / rescued per 500 steps | 441 / 17 | 258 / 57 | 25 / 211 |
+| Commonest poison replaced (in 30 periods) | | 11.5 ± 1.4 | 9.3 ± .5 |
+| A poison gains where the antidote against it is low (correlation) | | **.31 ± .01** | .03 ± .05 |
+| An antidote rises where the poison is common (correlation) | | .09 ± .09 | -.06 ± .02 |
+
+Half a race. The prey does run: in all 4 worlds the poisons spread against which hunters are weak, and with useless antidotes nothing of the kind happens. But hunters do not chase: they simply pay for all
+three antidotes and keep them all high. The price does not make them choose, and the commonest poison is not clearly replaced more often. Small populations turn over by chance anyway.
+
+Second trial (`runs/exp49`): a body has room for one full antidote only (`antidote_total=1`): more of one is less of the others. Same length and seeds, with working antidotes, useless antidotes, and
+working antidotes but hunters that cannot learn. Expected, before the run: antidotes now rise against the common poison (correlation above .2), the commonest poison is replaced more often than with useless
+ones, and hunters that learn have more births than those that cannot, since they cannot be safe from everything by birth.

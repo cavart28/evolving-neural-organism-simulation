@@ -250,6 +250,9 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
         if cfg.antidote_sd:
             g.antidote[:, :cfg.n_poisons] += rng.normal(0, cfg.antidote_sd, (n, cfg.n_poisons)).astype(np.float32)
             np.clip(g.antidote, 0, 1, out=g.antidote)
+            if cfg.antidote_total < cfg.n_poisons:      # more of one is less of the others
+                total = g.antidote.sum(1, keepdims=True)
+                g.antidote *= cfg.antidote_total / np.maximum(total, cfg.antidote_total)
     return g
 
 

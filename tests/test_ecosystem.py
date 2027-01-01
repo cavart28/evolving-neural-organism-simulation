@@ -843,6 +843,10 @@ def test_each_poison_needs_its_own_antidote():
     child = mutate(np.random.default_rng(1), parents[np.arange(400)], replace(cfg, poison_gene_change=0.5))
     assert 150 < (child.toxic != parents.toxic).sum() < 250 and child.toxic.min() == 0 and child.toxic.max() == 3
     assert child.antidote[:, :3].any(0).all() and not child.antidote[:, 3].any()
+    limited = replace(cfg, antidote_total=1.0, antidote_sd=1.0)
+    child = mutate(np.random.default_rng(1), child, limited)
+    total = child.antidote.sum(1)
+    assert total.max() < 1.0001 and (total > 0.999).sum() > 100 and (total < 0.9).any()
     w = World(cfg, 1)
     g, h = (np.flatnonzero(w.alive & (w.is_hunter == s))[:3] for s in (0, 1))
     w.alive[:] = False

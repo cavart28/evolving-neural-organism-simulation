@@ -131,6 +131,7 @@ class EcoConfig(Config):
     antidote_sd: float = 0.0        # > 0: hunters can evolve an antidote, 0..1, and this is how much it changes per
                                     # division. With 1 poisonous prey is food like any other, with 0 it does full harm
     antidote_cost: float = 0.05     # energy per step for a full antidote, for each kind of poison
+    antidote_total: float = 4.0     # all antidotes of a hunter together are at most this: below n_poisons it has to choose
     antidote_works: bool = True     # False: it costs but does nothing, to see what chance alone does to the gene
     poison_gene_change: float = 0.02    # chance per division that the child gains or loses the poison
     pleasure_half: float = 2.0      # energy eaten in one step that pleases half as strongly as possible
