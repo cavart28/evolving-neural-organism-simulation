@@ -2332,3 +2332,38 @@ Predictions, written down before the run:
 Two starts failed (a wrong folder, then a crash, because brains without any neuron cannot divide); no shares were seen. They led to two changes before the real run. Chasers get an idle neuron. And since every child loses
 about one connection, a brain with only one would lose its skill in every child, whatever it is worth (evolved hunters have 30 to 210 connections and hardly notice). So chasers are copied a hundred times as carefully
 (`care` .01), and a fourth kind, "careful", shows what that alone is worth to evolved hunters. Added prediction: careful ones make up more than half in at most 4 of 12.
+
+Results (`runs/exp59`), share of the 20 newcomers' descendants among the hunters after 3000 steps:
+
+| | usual bites | shorter | short | over half |
+|---|---|---|---|---|
+| same | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | 0 of 12 |
+| careful | 0 0 0 0 | 0 0 0 0 | 0 1 0 0 | 1 of 12 |
+| grafted | 0 0 0 0 | 0 0 0 1 | 1 1 1 .12 | 4 of 12 |
+| chaser | 0 1 0 1 | 1 .16 1 1 | 0 0 1 0 | 6 of 12 |
+
+1. **Wrong**: 6 of 12, not 9, though against 0 of the same and 1 of the careful ones.
+2. **Wrong**: 4 of 12, not 7. With short bites, where chasing is most needed, 3 of 4.
+3. **Right**, but barely: fewer grazers than in the same world in 4 of these 6.
+
+The added one is **right**: 1 of 12.
+
+Chasing spreads, 10 times in 24 against once in 24, so the living world does not punish it. What surprised me is that nearly every world ends with all or nothing, and mostly within 1000 steps, about ten generations, even where the
+newcomers are no different at all. Without luck 20 of 100 would stay near 20 for long. So a world of about 90 hunters behaves as if only a handful of them had children. A hunter that gets three times the food still loses half of
+the draws when it starts with 20 cells, and would nearly always lose as a single new mutant. This may be what has kept hunters simple since round 40.
+
+My guess at the cause: a bite tears out up to 20 energy in one step and a hunter divides at 45, so whoever lands in a crowd of prey can have several children within a few steps, and its children sit in the same crowd.
+
+## Round 62: hunters with a gut
+New settings `gut` (what is torn out goes there first; the fuller it is, the weaker the bite) and `gut_flow` (energy per step passed on to the body). With a gut of 20 and a flow of 1 a hunter in a crowd can have about one child in
+25 steps. An average hunter gets .2 to .9 per step, so the gut hardly limits it. The release of round 61 again with and without a gut (kinds same, grafted, chaser), and now the founders' families are counted:
+"families" is the number of equally large families that would be as diverse (inverse Simpson index).
+
+Predictions, written down before the run:
+
+1. After 1000 steps hunters with a gut have at least twice as many families left as those without.
+2. Chasers take over (more than half) in at least 9 of 12 worlds with a gut, the grafted in at least 7.
+3. The "same" ones still make up between 5 and 50 % after 1000 steps in at least 6 of 12 worlds with a gut.
+
+(Before the run I saw 400 steps of two worlds each, to check the program: 1.6 and 3.3 families without, 3.5 and 5.5 with a gut. So prediction 1 is no longer quite blind. They also show a crash to 40 hunters within 200 steps,
+when all founders have used up what they started with.)

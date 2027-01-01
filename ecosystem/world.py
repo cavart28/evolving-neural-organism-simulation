@@ -77,6 +77,7 @@ class World:
         self.generation = np.zeros(n, np.int64)
         self.kills = np.zeros(n, np.int64)
         self.stir = np.zeros(n, np.float32)             # how strongly it swam in the last step, 0..1
+        self.gut = np.zeros(n, np.float32)              # energy that a hunter has eaten but not yet digested
         self.load = np.zeros(n, np.float32)             # building material carried
         self.hidden = np.zeros((n, cfg.max_neurons), np.float32)
         self.learned = np.zeros((n, max(2, cfg.n_coats)), np.float32)   # -1..1: experience with each berry, or coat of prey
@@ -104,7 +105,7 @@ class World:
         self.generation[slots] = generation
         self.angle[slots] = self.rng.uniform(-np.pi, np.pi, n)
         for a in (self.age, self.kills, self.hidden, self.motors, self.pain, self.before,
-                  self.learned, self.stir, self.value, self.smelled, self.usual):
+                  self.learned, self.stir, self.value, self.smelled, self.usual, self.gut):
             a[slots] = 0
         if self.cfg.inborn_taste_sd:
             self.learned[slots] = self._inborn(slots)
@@ -181,9 +182,11 @@ class World:
             if len(parents):
                 self.tally[f"{SPECIES[s]}_births"] += len(parents)
                 self.energy[parents] /= 2
+                self.gut[parents] /= 2
                 self._place(slots, mutate(self.rng, self._conceive(parents, r), self.cfg),
                             self.pos[parents] + self.rng.normal(0, 1, (len(parents), 2)),
                             self.energy[parents], self.generation[parents] + 1)
+                self.gut[slots] = self.gut[parents]
                 if self.cfg.keep_experience:
                     for a in (self.learned, self.hidden, self.before, self.value, self.usual):
                         a[slots] = a[parents]
@@ -391,7 +394,8 @@ class World:
             spike = self.genes.body[me, SPIKE]
             aim = np.clip(facing / np.maximum(d, 1e-6), 0, 1)
             hit = (d < self._reach(me)) & (aim > 0.3)
-            force = (cfg.bite_power * aim**cfg.strike_aim * np.maximum(self.motors[me, 2], 0) * spike
+            hunger = np.maximum(1 - self.gut[me] / cfg.gut, 0) if cfg.gut else 1
+            force = (cfg.bite_power * aim**cfg.strike_aim * np.maximum(self.motors[me, 2], 0) * spike * hunger
                      * (1 - 0.8 * self.genes.body[target, ARMOUR]) / (1 + cover[target])) * hit
             wound += np.bincount(target, force, len(wound)).astype(np.float32)
             killer[target[force > 0]] = me[force > 0]
@@ -564,7 +568,13 @@ class World:
         self.tally["meal"] += float(meat.sum())
         poison = poison - np.minimum(meat[i], 0)
         meat = np.maximum(meat, 0)
-        self.energy[i] += food + released + meat[i] - upkeep - poison - burn - chill - wound[i]
+        if cfg.gut:                     # taste and learning go by the bite, growth by what is digested
+            self.gut += meat
+            digested = np.minimum(self.gut, cfg.gut_flow)
+            self.gut -= digested
+        else:
+            digested = meat
+        self.energy[i] += food + released + digested[i] - upkeep - poison - burn - chill - wound[i]
         if not self.reproduce:
             self.energy[i] = np.minimum(self.energy[i], self.divide_at[i])
         harm, ache = poison + burn + chill + wound[i], cfg.pain_decay * self.pain[i]

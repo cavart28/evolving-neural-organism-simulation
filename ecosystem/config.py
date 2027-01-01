@@ -167,6 +167,9 @@ class EcoConfig(Config):
     bite_power: float = 6.0         # energy torn out per step at spike length 1
     digest: float = 0.85            # share of torn-out energy a hunter keeps
     corpse_energy: float = 20.0     # extra energy in the body of a killed grazer
+    gut: float = 0.0                # > 0: what a hunter tears out goes to its gut, which holds this much energy. The fuller
+                                    # it is, the weaker the hunter bites. 0 = it can use any amount at once
+    gut_flow: float = 1.0           # energy per step that the gut passes on to the body
     strike_cost: float = 0.02       # effort of striking, times spike length
     spike_cost: float = 0.02        # upkeep per unit of spike length
     armour_cost: float = 0.06
