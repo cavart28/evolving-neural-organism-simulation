@@ -388,6 +388,13 @@ class World:
             self._remember_taste(hunters, self.genes.coat[victims], bites * scale, bad)
             self.tally["bites"] += float((bites * scale).sum())
             self.tally["bad_bites"] += float((bites * scale)[bad].sum())
+            if cfg.makes_poison:        # who is bitten: coat a or b, harmless (0) or toxic (1)
+                kind = 2 * self.genes.coat + self.genes.toxic
+                here = np.bincount(kind[g], minlength=4)
+                torn = np.bincount(kind[victims], bites * scale, 4)
+                for k, name in enumerate(("a0", "a1", "b0", "b1")):
+                    self.tally["time_" + name] += int(here[k])
+                    self.tally["torn_" + name] += float(torn[k])
         return wound, gain, killer
 
     def _sensitivity(self, i) -> np.ndarray:
@@ -594,6 +601,9 @@ class World:
                     mine = toxic[coat == c]
                     row[f"toxic_coat_{'ab'[c]}"] = mine.mean() if len(mine) else 0
                 row["bad_bites"] = t["bad_bites"] / max(t["bites"], 1e-6)
+                for k in ("a0", "a1", "b0", "b1"):      # energy lost to bites per cell in 100 steps
+                    row["torn_" + k] = 100 * t["torn_" + k] / max(t["time_" + k], 1)
+                    row["time_" + k] = t["time_" + k]
             row[f"{name}_displaced"] = t[f"{name}_displaced"]
             row[f"{name}_rescued"] = t[f"{name}_rescued"]
         for k in ("food_energy", "sugar_energy", "chem_energy"):

@@ -15,5 +15,5 @@ while w.t<steps:
     w.step()
     if w.t%500==0:
         h=w.genes.body[w.alive&w.is_hunter,LEARNING]; r=w.summary()
-        row={k:r[k] for k in ('toxic','coat_b','toxic_coat_a','toxic_coat_b','bad_bites','grazers','hunters','grazer_births','hunter_births','hunter_rescued','grazer_eaten')}
+        row={k:r[k] for k in ('toxic','coat_b','toxic_coat_a','toxic_coat_b','bad_bites','grazers','hunters','grazer_births','hunter_births','hunter_rescued','grazer_eaten',*(x+k for x in ('torn_','time_') for k in ('a0','a1','b0','b1')))}
         print(json.dumps({'seed':seed,'mode':mode,'set':sys.argv[4],'t':w.t,'hunter learning':round(float(h.mean()),3) if len(h) else 0}|row),file=out,flush=True)

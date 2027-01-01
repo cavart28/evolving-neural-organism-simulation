@@ -782,6 +782,7 @@ def test_grazers_can_make_their_own_poison_at_a_cost():
     w.genes.coat[g], w.genes.toxic[g] = 0, (1, 0)       # the same scent: one honest, one a mimic
     gain = w._fight()[1]
     assert gain[h[0]] < 0 < gain[h[1]]
+    assert w.tally["torn_a0"] > 0 and w.tally["torn_a1"] > 0 and w.tally["time_a0"] == 1 and not w.tally["torn_b0"]
 
     def energy_after_a_step(toxic):
         w = World(cfg, 3)

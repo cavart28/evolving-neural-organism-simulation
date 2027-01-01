@@ -1887,3 +1887,31 @@ changes did what 48 rounds of better prey did not.
 But they are poor hunters: 0.08 ± 0.01 kills per hunter (round 46: 0.19), no lineage with real hunting, and about three times as many rescues
 as in round 46 (3246 against 1108). A hunter that learns gets little from it in absolute terms (5 energy in 600 steps), because half of the prey
 is useless and it must be poisoned to find out which half. The selection for learning is clear, but the living of hunters depends on rescue.
+
+## Round 50: prey that makes its own poison
+Until now the program decided which coat was poisonous. Now every grazer inherits whether it makes poison (gained or lost in 2 % of
+divisions). Poison costs energy at every step, in return for which hunters that bite the cell get sick. Coats are passed on faithfully
+(the other one in 1 % of divisions). Poison and coat both come from the mother, so a pair can stay together. Two things known from nature can now evolve, or not:
+
+- a **warning scent**: poison is common in one coat and rare in the other, so learning whom not to eat pays;
+- **mimics**: harmless cells with the warning coat, protected by what others pay for.
+
+Short trials (`analysis/mimicry.py`, 4 worlds each, 6,000 steps, mean over the last 4,000), share of grazers with poison:
+
+| cost per step | hunters learn | hunters cannot learn |
+|---|---|---|
+| 0.01 | .74 ± .06 | .53 ± .07 |
+| 0.03 | .57 ± .11 | .35 ± .09 |
+| 0.08 | .25 ± .02 | .26 ± .08 |
+
+Dear poison is rare, and hunters then live without much rescue (161 births and 28 rescues in 500 steps, against 77 and 95 at cost 0.03).
+
+The long run: cost 0.03, seeds 1-12, 20,000 steps, hunters that learn or cannot (their learning gene is set to 0), `runs/exp44`. Measured from step 5,000 on.
+
+Predictions, written down before the run:
+
+1. Poison is more common where hunters learn: by at least 0.1 on average, and more than 2 standard errors.
+2. The coats tell more about poison where hunters learn: the difference in share of poison between the coats is larger than with hunters that cannot learn, by more
+   than 2 standard errors. (In the trials .29 and .25. I am not sure of this one.)
+3. Mimicry pays: where hunters learn, harmless cells in the more poisonous coat lose less to bites than harmless cells in the other coat, in at least 9 of 12 worlds.
+   Where they cannot learn, there is no such difference.
