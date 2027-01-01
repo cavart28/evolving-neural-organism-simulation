@@ -24,7 +24,7 @@ CONDITION = QUICK + ", plastic, smelling poisons, large"
 SEEDS, MOMENT, N_STEPS = range(313, 329), 30000, 300
 GROUPS = ("whole", "brain", "memory", "learning", "prey smell", "vibration")
 N_GRAZERS, N_EACH = 1000, 15        # as at home: about 1000 and 90
-COUNTS = ("steps", "near", "bitten", "bitten poisonous", "energy", "kills")
+COUNTS = ("steps", "near", "bitten", "bitten poisonous", "energy", "kills", "swimming")
 LOST_SENSES = {"prey smell": ("rival scent", "rival left", "rival change", "learnt scent"), "vibration": ("vibration",)}
 
 
@@ -51,6 +51,7 @@ class Watched(World):
             self.seen[h, 0] += 1
             self.seen[h, 1] += dist.min(0) < self._reach(h)
             self.seen[h, 4] += gain[h]
+            self.seen[h, 6] += self.cfg.move_cost * (self.stir[h] * self.genes.body[h, 0])**2
         return wound, gain, killer
 
     def _remember_taste(self, hunters, coat, torn, bad):
@@ -59,17 +60,18 @@ class Watched(World):
         self.seen[hunters, 3] += torn * (coat > 0)      # the coat is the kind of poison here
 
 
-def watch(cfg: EcoConfig, grazers: Genomes, hunters: Genomes, seed: int, number: int) -> list:
-    """One world. Returns the counts [group, COUNTS]."""
+def watch(cfg: EcoConfig, grazers: Genomes, hunters: Genomes, seed: int, number: int,
+          groups=GROUPS, change=lacking) -> list:
+    """One world. Returns the counts [group, COUNTS]. change: makes the hunters of a group out of evolved ones."""
     rng = np.random.default_rng(1000 * seed + number)
-    chosen = [lacking(hunters[rng.choice(len(hunters), N_EACH)], what) for what in GROUPS]
+    chosen = [change(hunters[rng.choice(len(hunters), N_EACH)], what) for what in groups]
     world = Watched(cfg, 90_000 + number, [grazers[rng.choice(len(grazers), N_GRAZERS)], join(chosen)], reproduce=False)
     world.seen = np.zeros((len(world.alive), len(COUNTS)))
-    slots = world.ranges[1][:N_EACH * len(GROUPS)]
+    slots = world.ranges[1][:N_EACH * len(groups)]
     for _ in range(N_STEPS):
         world.step()
     world.seen[:, 5] = world.kills
-    return world.seen[slots].reshape(len(GROUPS), N_EACH, -1).sum(1).tolist()
+    return world.seen[slots].reshape(len(groups), N_EACH, -1).sum(1).tolist()
 
 
 def hunt(job) -> list:

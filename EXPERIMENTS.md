@@ -2283,3 +2283,48 @@ Predictions, written down before the run (a try of 500 steps showed only that ne
 2. With shorter bites whole hunters have prey in reach more often than brainless ones in at least 3 of 4 worlds, which they do not with usual ones.
 3. With shorter bites the senses for prey (smell or vibration) are worth at least a fifth of the kills.
 4. With short bites hunters live mostly on rescue (more rescued than born) in at least 2 of 4 worlds: it may be too hard.
+
+Results (4 worlds each, mean ± standard error):
+
+| | usual bites (4.8) | shorter (3.0) | short (1.8) |
+|---|---|---|---|
+| Kills per 1000 steps, whole / without brain | 13.3 / 11.5 | 6.8 / 6.0 | 1.8 / 1.3 |
+| Share of time with prey in reach, whole / without brain | .252 / .262 | .119 / .126 | .056 / .062 |
+| Energy per 100 steps, whole / without brain | 24 / 22 | 25 / 23 | 10 / 9 |
+| Hunters born / rescued per 500 steps | 426 / 21 | 336 / 19 | 214 / 27 |
+| Speed gene of hunters / grazers | 1.0 / 1.5 | 1.0 / 1.5 | .9 / 1.5 |
+| Share of prey that is poisonous | .34 | .26 | .18 |
+
+1. **Wrong**: all kills of four worlds taken together, whole hunters kill 1.15, 1.13 and 1.34 times as often as brainless ones. Nowhere near 2 or 3.
+2. **Wrong**: in none of 4 (shorter) and 1 of 4 (short).
+3. **Wrong**: neither smell nor vibration is worth a fifth of the kills at any length of bite.
+4. **Wrong**, for the better: hunters with short bites live on their own.
+
+So making the chase necessary did not bring it about.
+
+## Round 60: would chasing pay at all?
+Not evolved but built by hand (`analysis/chaser.py`, no prediction was written down): in the final worlds of round 59 some hunters get a brain of one single connection, "turn towards the movement you feel", and otherwise
+swim and bite at full strength. The cruiser is the same without that connection. "Fast" means the highest speed gene, 1.8. Per 100 steps, 12 tests in each of 4 worlds (`runs/exp58/chaser.json`):
+
+| | usual: kills | energy left | shorter: kills | energy left | short: kills | energy left |
+|---|---|---|---|---|---|---|
+| evolved hunter | 1.2 | 12 ± 1 | .6 | 16 ± 3 | .20 | 8 ± 1 |
+| cruiser | 1.7 | 5 ± 7 | .9 | 20 ± 6 | .29 | 0 ± 5 |
+| chaser | **4.3** | **31 ± 8** | **1.9** | **46 ± 11** | **.76** | **16 ± 6** |
+| chaser, fast | 5.3 | 31 ± 7 | 3.0 | 54 ± 16 | 1.6 | 27 ± 8 |
+
+"Energy left" is what the prey gave less what swimming cost.
+
+One connection makes a hunter kill three to four times as often and leaves it with two to three times the energy. Chasing pays at every length of bite; evolution just has not found it. In 11 of the 12 worlds hardly any hunter
+has a path from the feeling of movement to its turning (`reflex`, or through a neuron), and in several most hunters have even lost the sense itself. In the twelfth (usual bites, seed 3) evolution did find it: 77 % turn
+towards prey. So the obstacle is the search, not the world. Either the connection appears too seldom, or it does not spread when it appears.
+
+## Round 61: chasers released among evolved hunters
+`analysis/release.py`: the 12 worlds of round 59 go on living for 3000 steps with 100 hunters, of which 20 get the hand-made brain ("chaser"), or keep their evolved brain and get only the connection and the sense ("grafted"),
+or stay as they are ("same", to show luck). A label without effect follows their descendants; mixing of genes is off so that it stays true.
+
+Predictions, written down before the run:
+
+1. Chasers make up more than half of the hunters at the end in at least 9 of 12 worlds, the "same" in at most 3.
+2. Grafted hunters too, in at least 7 of 12: one useful connection is enough, whatever else is in the brain.
+3. Where chasers take over there are fewer grazers at the end than in the "same" world.
