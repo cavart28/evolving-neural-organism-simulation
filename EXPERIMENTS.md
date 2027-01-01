@@ -1915,3 +1915,38 @@ Predictions, written down before the run:
    than 2 standard errors. (In the trials .29 and .25. I am not sure of this one.)
 3. Mimicry pays: where hunters learn, harmless cells in the more poisonous coat lose less to bites than harmless cells in the other coat, in at least 9 of 12 worlds.
    Where they cannot learn, there is no such difference.
+
+Results from step 5,000 on (12 worlds each, mean ± standard error; `analysis/mimicry_read.py`):
+
+| | hunters learn | hunters cannot learn | difference |
+|---|---|---|---|
+| Share of grazers with poison | .61 ± .02 | .48 ± .02 | **.13 ± .03** |
+| Share of bites that are bad | .29 ± .01 | .36 ± .02 | -.06 ± .02 |
+| Difference in share of poison between the coats | .22 ± .01 | .23 ± .02 | -.01 ± .02 |
+| How much the coat tells about poison (0 nothing, 1 all) | .06 ± .01 | .07 ± .01 | -.01 ± .01 |
+| Bites into toxic cells, per bites into harmless ones of the same coat | .17 | .45 | |
+| Bites into mimics, per bites into harmless cells of the other coat | .92 | 1.05 | |
+| Worlds where mimics lose less | 9 of 12 | 6 of 12 | |
+
+1. **Right.** Learning enemies make poison worth its cost. A hunter that learns lets go of what made it sick, so the cell that pays for the poison
+   is the one that is saved.
+2. **Wrong.** No warning scent evolved: the coat tells next to nothing, with or without learning. In hindsight this has to be so. With two coats, whatever
+   scent means "poison" is free for harmless cells to take, they pay nothing for it, and toxic cells have nowhere to go.
+3. **Right by the count, but weak.** 9 of 12 is what I asked for; the size of the advantage (8 %) is only 1.3 standard errors from none, and it does not differ
+   clearly from that with hunters that cannot learn. I do not count this as shown.
+
+So poison evolved and is held up by learning, but as a defence and not as a signal. A lasting signal probably needs more than two scents, so that honest cells can move on
+when mimics arrive.
+
+## Round 51: dear poison, and hunters that live by themselves
+In rounds 49 and 50 hunters were rescued more often than born. In the trials with poison at 0.08 per step only a quarter of the prey was poisonous and hunters had
+161 births for 28 rescues. Do both species still need learning there, and do hunters become better at it?
+
+Condition "..., quick swaps, plastic, dear poison" (poison cost 0.08, otherwise as round 50), seeds 281-296, 30,000 steps, `runs/exp45`.
+
+Predictions, written down before the run:
+
+1. Hunters are rescued less than half as often as in round 49 (3246 per lineage).
+2. Hunters depend on learning in at least 10 of 16 lineages. Fewer than in round 49 (16), because less of the prey is bad.
+3. Kills per hunter above 0.15 (round 49: 0.08), but real hunting in at most 4 of 16.
+4. Grazers depend on learning in at least 10 of 16.
