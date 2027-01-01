@@ -2095,3 +2095,20 @@ Third trial (`runs/exp50`): each poison has its own smell (`poison_smells`, `n_c
 changes from mother to child, so a hunter has to find out what it can eat. Poison costs 0.03 or 0.08 per step; hunters can learn or cannot; 4 worlds each, 20,000 steps. Expected, before the run: where hunters
 learn they have at least 1.5 times as many births, at both prices, and the share of bad bites is lower. A caution: by single senses hunters smell only the first two coats, the others only as learnt scent. If
 learning wins, an inborn taste for each smell has to be tested as a fair rival.
+
+Results from step 5,000 on (4 worlds each, mean ± standard error; `analysis/race_read.py` and `analysis/warning_read.py runs/exp50`):
+
+| | cheap poison: learn | cheap: cannot | dear poison: learn | dear: cannot |
+|---|---|---|---|---|
+| Hunters born per 500 steps | 39 ± 9 | 34 ± 11 | 115 ± 14 | 144 ± 17 |
+| Share of bad bites | .68 | .63 | .36 | .24 |
+| Share of prey that is poisonous | .85 ± .04 | .73 ± .09 | **.61 ± .05** | **.32 ± .06** |
+| Bitten out of a poisonous cell / out of a harmless one | **.28** | .53 | **.29** | .53 |
+
+Both predictions **wrong**: hunters that learn have no more births and no fewer bad bites. But the last two lines show why, and they are the first sign of warning colours (here smells) in this project. Where hunters
+learn, prey that smells of poison is bitten much less: the ratio is lower than in the world without learning in 8 of 8 pairs. So poison pays better, more prey makes it (twice as much when it is dear), and that takes
+away what the hunters had gained. Births per world cannot tell whether learning is good for a hunter, because the prey answers.
+
+Fourth trial (`runs/exp51`, `analysis/same_world.py`): learners and hunters that cannot learn live in the same world and meet the same prey. Every newborn hunter draws by lot which it is, so neither half can spread.
+Poisons with a smell (cheap, dear), poisons without one, and the single poison of round 53; 4 worlds each, 20,000 steps. Expected, before the run: with smells, learners have more children per step lived in at
+least 7 of 8 worlds and by at least a third; without smells there is no clear difference.
