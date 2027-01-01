@@ -96,3 +96,9 @@ runs/long2/*
 !runs/long2/config.json
 # The populations of round 35 after 30,000 steps, used in rounds 36 to 40
 !runs/exp29/quick_swaps_*.npz
+# The populations of round 59, used in rounds 60 and 61, and the tables of rounds 51 and later
+!runs/exp57/*.npz
+!runs/exp*/own_ground.json
+!runs/exp*/watched.json
+!runs/exp*/chaser.json
+!runs/exp*/release.json
