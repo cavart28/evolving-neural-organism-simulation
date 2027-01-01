@@ -1,4 +1,4 @@
-"""Rounds M1, M4, M6 to M9: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs]
+"""Rounds M1, M4, M6 to M9 and M12: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter]
 
 All lineages of all four worlds share one pool. A stopped run goes on where it was when started again."""
 import json
@@ -30,7 +30,10 @@ ROUNDS = {"full": (["large, gentle rewiring", "large", "gentle rewiring", "every
           # the same seeds again
           "days-learn": (["day and night, plastic"], range(331, 339), Path("runs/exp_days_learn/brains_complexity.json")),
           "stairs": (["day and night, stairs, large", "day and night, stairs", "always day, stairs"], range(341, 349),
-                     Path("runs/exp_stairs/brains_complexity.json"))}
+                     Path("runs/exp_stairs/brains_complexity.json")),
+          # the same seeds again
+          "stairs-quarter": (["day and night, stairs, quarter mutation"], range(341, 349),
+                             Path("runs/exp_stairs_quarter/brains_complexity.json"))}
 WORLDS, SEEDS, OUT = ROUNDS[sys.argv[2] if len(sys.argv) > 2 else "full"]
 MOMENTS, N_WORLDS = [12_000, 30_000], 12
 

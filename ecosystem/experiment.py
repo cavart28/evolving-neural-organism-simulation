@@ -167,6 +167,11 @@ STAIRS = {"berry_harm": 1.0, "day_length": 200}
 CONDITIONS |= {"day and night, stairs": DAYS | STAIRS, "day and night, stairs, large": DAYS_LARGE | STAIRS,
                "always day, stairs": DAYS | STAIRS | {"day_length": -1}}
 TESTED_IN["day and night, stairs, large"] = "day and night, stairs"
+# A quarter of everything that changes a child, apart from the gene for mixing
+CONDITIONS["day and night, stairs, quarter mutation"] = CONDITIONS["day and night, stairs"] | {
+    k: getattr(replace(EcoConfig(), **DAYS), k) / 4 for k in (
+        "mutation_rate", "neuron_change", "wire_change", "pace_sd", "sense_gain", "sense_sd", "body_sd", "enzyme_gain", "enzyme_sd")}
+TESTED_IN["day and night, stairs, quarter mutation"] = "day and night, stairs"
 CONDITIONS["day and night, plastic"] = DAYS | {"learning": True, "learn_everything": True, "plastic": 2.5}
 CONDITIONS |= {"day and night": DAYS, "day and night, few weights": DAYS | {"weight_changes": 2.0}}
 

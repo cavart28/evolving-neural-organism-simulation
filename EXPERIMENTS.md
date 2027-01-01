@@ -2454,6 +2454,23 @@ Predictions, written down before the run (a trial of 300 steps with seed 321 onl
 2. They find at least 400 food on average (rounds M7: 555 hand-made, 57 evolved).
 3. Nothing is built on top: fewer than three of eight lineages find more food than at the start.
 
+Result (`runs/exp_keep/brains_keep.json`), means of eight lineages:
+
+| After steps | Food | Change over | Neurons of the lineages that still do |
+|---|---|---|---|
+| 0 | 546 ± 5 | 8 of 8 | 2.0 |
+| 3,000 | 360 ± 26 | 8 of 8 | 2.3 to 4.0 |
+| 12,000 | 224 ± 37 | 6 of 8 | 4.5 to 7.5 |
+| 24,000 | 177 ± 50 | 4 of 8 (321, 323, 324, 326) | 7.5 to 9.7 |
+
+1. **Wrong:** four of eight, not six. The other four find no more than blind swimmers.
+2. **Wrong:** 177.
+3. **Right:** none finds more food than at the start.
+
+Food mixes two things, though. In the four lineages that keep the brain, cells find as many good berries per step lived as at the start (mean of night and day 352 to 433
+per 1,000 steps, 381 to 390 at the start), so the brain itself hardly wore. They live shorter in these tests, and the hunters they meet are those of the same moment, which may have
+become better. That was not separated. What is clear is that half of the populations lost a brain that is worth almost four times the berries of a blind swimmer, and never got it back.
+
 ## Round M11: are there too many copying errors for a brain to last?
 Seen while round M10 was half done: food falls from about 550 to 250 to 430 within 3,000 steps, and two of the first four lineages lost the brain altogether. Theory
 says that selection can only keep what it can repair: above some number of errors per copy even the best brain melts away. Here a child of this brain with its 13 wires
@@ -2466,3 +2483,14 @@ Predictions, written down before the run, after 24,000 steps:
 1. With a quarter of the mutation at least seven of eight lineages still change over, and food is higher than in round M10 in at least six of eight.
 2. With a sixteenth all eight change over and average food is above 450.
 3. With less mutation something is built on top: at a quarter, at least three of eight lineages find more food than at the start.
+
+## Round M12: does evolution climb further with fewer copying errors?
+Fewer errors should make a good brain easier to keep (round M11 tests that), but new things also turn up less often. So the small staircase world of round M9, same
+seeds 341-348, with a quarter of everything that changes a child ("day and night, stairs, quarter mutation", `python3 analysis/complexity.py run
+stairs-quarter`, `runs/exp_stairs_quarter`), 30,000 steps.
+
+Predictions, written down before this run and before round M11 had any result:
+
+1. Grazers find more food than the lineage with the same seed in round M9 in at least six of eight.
+2. At least two of eight lineages really change over: both by day and at night at least twice as many good berries as without a brain, and at least twice
+   as many good ones as bad ones. In round M9 none did.
