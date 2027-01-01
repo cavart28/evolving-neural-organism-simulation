@@ -2468,7 +2468,7 @@ food for hunters means more hunters for a moment, then less prey, then a crash.
 
 ## Round 65: losing less
 If the number of hunters cannot grow, they could at least break less. A child still loses one connection on average. Now it loses a quarter of that, while new connections that follow the body stay as common as they were
-(`wire_change` .25, `body_plan` .8, so .2 per child). The price: only a quarter as many, .05 instead of .8, new connections of any other kind, so brains may stay simple.
+(`wire_change` .25, `body_plan` .8, so .2 per child). The price: only a sixteenth as many, .05 instead of .8 per child, new connections of any other kind, so brains may stay simple.
 
 "careful" with seeds 5-12 against the "body plan" world with seeds 5-8 (done) and 9-12 (to run), 45,000 steps (`runs/exp63`).
 
