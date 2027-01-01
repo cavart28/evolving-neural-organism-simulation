@@ -24,6 +24,8 @@ SHORTER = WORLDS["shorter"]
 SETS = {"reach": WORLDS,
         "plan": {"gut and plan": SHORTER | {"gut": 20.0, "body_plan": 0.2}, "plan": SHORTER | {"body_plan": 0.2},
                  "gut": SHORTER | {"gut": 20.0}}}
+# A child loses a quarter of the usual number of connections. New ones that follow the body are as common as before (.2)
+SETS["careful"] = {"careful": SHORTER | {"wire_change": 0.25, "body_plan": 0.8}}
 ALL = {name: world for worlds in SETS.values() for name, world in worlds.items()}
 SEEDS, N_STEPS = (1, 2, 3, 4), 20_000
 NOTED = ("grazers", "hunters", "toxic", "hunter_births", "hunter_rescued", "grazer_eaten", "grazer_lifespan",

@@ -2436,3 +2436,45 @@ Predictions, written down before the run:
 3. Hunters from the end kill at least 1.3 times as much of the prey of step 15,000 as the hunters of that time did.
 4. The prey of the end loses at most .75 times as much to the hunters of step 15,000 as the prey of that time did.
 5. And yet hunters and prey of the same time stay even: the kills at the end are between .7 and 1.4 times those at step 15,000 (the Red Queen: both run to stay in place).
+
+Results (`runs/exp62`), share of hunters that turn towards prey, and kills per 1000 steps (mean of 4 worlds; whole hunters):
+
+| World | step 15,000 | 30,000 | 45,000 | 60,000 |
+|---|---|---|---|---|
+| 5 | .99 | .96 | .98 | 1.0 |
+| 6 | .05 | .02 | .78 | 0 |
+| 7 | .83 | .95 | .98 | .01 |
+| 8 | .43 | 1.0 | .47 | .61 |
+
+| | hunters of 15,000 | 30,000 | 45,000 | 60,000 |
+|---|---|---|---|---|
+| Prey of 15,000 | **5.1** | 10.8 | 10.2 | 11.8 |
+| Prey of 30,000 | 4.5 | **9.6** | 9.6 | 11.5 |
+| Prey of 45,000 | 4.6 | 9.6 | **10.0** | 12.6 |
+| Prey of 60,000 | 4.0 | 8.9 | 8.8 | **11.1** |
+
+1. **Wrong**: 2 of 4 at step 15,000 and 2 of 4 at the end.
+2. **Wrong**: .13 to .42 of the grazers turn away at the end, nowhere more than half.
+3. **Right**: late hunters kill 2.3 times as much of the early prey as early hunters, and more in all 4 worlds.
+4. **Wrong**, by a hair: late prey loses .78 times as much, not .75.
+5. **Wrong**: hunters are winning. At the end they kill 2.2 times as much of their own prey as at step 15,000.
+
+So it is a race, but a lopsided one: hunters have doubled, prey has gained a fifth. Most of the hunters' gain comes before step 30,000, and brainless hunters gained nearly as much (2.9 to 7.5), so much of it is in the body and in
+steady swimming and biting, not in steering.
+
+The chase is found again and again and lost again and again: on average twice per world between step 10,000 and 45,000. In that time most hunters chase for .56 ± .11 of the time (`analysis/keeping.py`). There are only
+77 hunters, often down to the 40 that are kept alive. I tried six ways to have more or steadier ones in 4000 steps (smaller hunters, cheaper ones, both, reefs, leaner meals, weaker bites): none helped clearly. More
+food for hunters means more hunters for a moment, then less prey, then a crash.
+
+## Round 65: losing less
+If the number of hunters cannot grow, they could at least break less. A child still loses one connection on average. Now it loses a quarter of that, while new connections that follow the body stay as common as they were
+(`wire_change` .25, `body_plan` .8, so .2 per child). The price: only a quarter as many, .05 instead of .8, new connections of any other kind, so brains may stay simple.
+
+"careful" with seeds 5-12 against the "body plan" world with seeds 5-8 (done) and 9-12 (to run), 45,000 steps (`runs/exp63`).
+
+Predictions, written down before the run:
+
+1. Most hunters chase for at least .8 of the time between step 10,000 and 45,000 (now .56).
+2. The chase is lost at most half as often (now 2.0 times per world).
+3. Grazers keep their flight too: many (a net share of .3) turn away at least twice as much of the time (now .11).
+4. The price shows: at most three quarters as many connections in hunters and grazers.
