@@ -170,6 +170,13 @@ TESTED_IN["day and night, stairs, large"] = "day and night, stairs"
 # Senses can open and shut neurons, so that "only at night" takes one connection
 CONDITIONS |= {c + ", gates": CONDITIONS[c] | {"gates": True} for c in ("day and night, stairs", "day and night, stairs, large", "always day, stairs")}
 TESTED_IN["day and night, stairs, large, gates"] = "day and night, stairs, gates"
+# Only the senses that matter there (the last two for hunters, and to flee from them), so that the connection that helps turns up far more often
+FEW_SENSES = {"only_senses": ("light level", "berry A level", "berry A left-right", "berry B level", "berry B left-right",
+                               "rival scent", "rival left-right")}
+for c in ("day and night, stairs", "day and night, stairs, large"):
+    CONDITIONS |= {c + ", few senses": CONDITIONS[c] | FEW_SENSES, c + ", gates, few senses": CONDITIONS[c + ", gates"] | FEW_SENSES,
+                   c + ", gates, few senses, no reflexes": CONDITIONS[c + ", gates"] | FEW_SENSES | {"reflexes": False}}
+    TESTED_IN |= {k: "day and night, stairs, gates" for k in CONDITIONS if k.startswith(c) and "few senses" in k}
 # A quarter of everything that changes a child, apart from the gene for mixing
 CONDITIONS["day and night, stairs, quarter mutation"] = CONDITIONS["day and night, stairs"] | {
     k: getattr(replace(EcoConfig(), **DAYS), k) / 4 for k in (

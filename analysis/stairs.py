@@ -1,4 +1,4 @@
-"""Rounds M9 and M13: does every step on the way to the two-neuron brain of round M7 pay?   python3 analysis/stairs.py [gates]
+"""Rounds M9 and M13: does every step on the way to the two-neuron brain of round M7 pay?   python3 analysis/stairs.py [gates | weak-gates]
 
 Hand-made brains, each one part further than the one before, share worlds with the same number of cells each. Evolution can only
 climb if each does better than the last. `gates`: the same with connections that open and shut neurons, where each step
@@ -53,6 +53,11 @@ if sys.argv[1:] == ["gates"]:
              "round M7's best": BEST}
 
 
+if sys.argv[1:] == ["weak-gates"]:          # how strong must a new gate be to pay?
+    OUT = Path("runs/exp_gates/brains_weak_gates.json")
+    STEPS = {"follows both": gated(2, 2), **{f"B shut by light, {x}": gated(2, 2, gate_b=(-x, 0)) for x in (.05, .1, .25, .5)}}
+
+
 def race(job):
     """Net berry energy per cell for each brain."""
     harm, length, seed = job
@@ -77,7 +82,7 @@ def race(job):
 
 
 def main(n=16):
-    worlds, found = [(h, d) for d in (600, 200) for h in (5., 1.)] if sys.argv[1:] == ["gates"] else [(h, d) for d in (600, 200) for h in (5., 2., 1., 0.)], []
+    worlds, found = [(h, d) for d in (600, 200) for h in (5., 1.)] if sys.argv[1:] == ["gates"] else [(1., 200)] if sys.argv[1:] == ["weak-gates"] else [(h, d) for d in (600, 200) for h in (5., 2., 1., 0.)], []
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", os.cpu_count()))) as pool:
         y = np.array(list(pool.map(race, [(*w, s) for w in worlds for s in range(n)]))).reshape(len(worlds), n, -1)
     for (harm, length), x in zip(worlds, y):

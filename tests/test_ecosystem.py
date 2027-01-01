@@ -947,3 +947,18 @@ def test_gates_evolve_only_where_allowed_and_cost_like_other_wires(rng):
     g.acuity[:] = 1
     bare = replace(g, gate=np.zeros_like(g.gate))
     assert ((g.wires - bare.wires) == (g.gate != 0).sum((1, 2))).all()
+
+
+def test_worlds_with_few_senses_have_no_others(rng):
+    names = ("light level", "berry A left-right")
+    cfg = replace(CFG, only_senses=names, gates=True, sense_gain=0.5, wire_change=20.0)
+    there = np.isin(SENSORS, names)
+    g = random_genomes(rng, 50, cfg, False)
+    assert (g.acuity[:, there] == 1).all()
+    for _ in range(5):
+        g = mutate(rng, g[np.arange(50)], cfg)
+    assert (g.acuity[:, there] > 0).any() and not g.acuity[:, ~there].any()
+    for w in (g.w_in, g.reflex, g.gate):
+        assert w[:, :, :N_IN][:, :, there].any() and not w[:, :, :N_IN][:, :, ~there].any()
+    with pytest.raises(ValueError):
+        random_genomes(rng, 5, replace(CFG, only_senses=("smell of cheese",)), False)

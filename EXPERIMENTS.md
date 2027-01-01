@@ -2540,3 +2540,35 @@ bad": by day and at night at least twice as many good berries as without a brain
 1. In the small world at least three of eight lineages tell good from bad (round M9: none).
 2. In the large world at least four of eight, since new wires turn up four times as often there.
 3. Food is higher than in round M9 with the same seed in at least six of eight lineages, in both worlds.
+
+Results (`runs/exp_gates`). All three predictions were wrong:
+
+| World | Food | Food in round M9, same seeds | Higher than in M9 | Tell good from bad |
+|---|---|---|---|---|
+| small, gates | 135 ± 12 | 152 | 3 of 8 | 0 of 8 |
+| large, gates | 135 ± 12 | 190 | 0 of 8 | 0 of 8 |
+
+Why, looked up afterwards in the evolved cells:
+
+- **The gate never turned up, so it was never refused.** After 30,000 steps 0 to 10 % of the grazers of a lineage have any gate driven by light, with a strength (gate times acuity) of 0.06 at most, on average.
+  In 12 of 16 lineages fewer than half of the grazers sense light at all. A sense that no wire uses only costs energy.
+- **It would have paid.** Hand-made cells that follow both berries earn 159 ± 22; with a gate of only -0.1 from light to the neuron for B 277 ± 28 (better in 14 of 16 worlds), with -0.25 425 ± 35 (16 of 16;
+  `python3 analysis/stairs.py weak-gates`).
+- **It is rare.** Of 1.5 million children of a cell that follows both with neurons and senses light, one in 10,000 gets such a gate: there are 47 senses, and nearly all new wires lead to useless ones.
+- **Often there was nothing to shut.** In many lineages the smell of a berry reaches the turn motor by reflex, and gates act on neurons only. In the large world of round M9, 12 of the 13 halves (day or night) in which
+  a lineage finds twice as much as without a brain keep at least 80 % of that without neurons.
+
+Why food fell in the large world is not known. Useless gates cost energy and take a share of the new wires; that was not tested.
+
+## Round M14: fewer senses, so that the useful connection turns up
+A test of that explanation. In a world with only seven senses (light, level and side of both berries, and the scent and side of the other species, which hunters need), every first cell has
+all of them (`only_senses`). The gate above then turns up in one of 1,700 children, six times as often. Three large staircase worlds, same seeds 341-348, 30,000 steps (`python3
+analysis/complexity.py run few-senses`, `analysis/night_shift.py few-senses`, `runs/exp_few_senses`): few senses with gates; the same without reflexes, so that there is always a neuron to
+shut; and few senses without gates, as a control. Predictions, written down before the run:
+
+1. With gates at least four of eight lineages tell good from bad (round M13: none).
+2. Without reflexes at least five of eight.
+3. Without gates at most one of eight.
+4. With gates and few senses food is higher than in round M13's large world with the same seed in at least seven of eight.
+
+If 1 and 2 fail although the gate turns up, the explanation is wrong.

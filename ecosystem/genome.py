@@ -101,6 +101,14 @@ def _silence_missing(g: Genomes):
     g.w_out[:, :, :-1] *= a[:, None, :]
 
 
+def _exist(cfg: EcoConfig) -> np.ndarray:
+    """Which senses there are in this world."""
+    unknown = set(cfg.only_senses) - set(SENSORS)
+    if unknown:
+        raise ValueError(f"no such senses: {unknown}")
+    return np.array([not cfg.only_senses or name in cfg.only_senses for name in SENSORS])
+
+
 def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: bool) -> Genomes:
     g = empty(n, cfg)
     g.w_in[:] = rng.normal(0, 0.7, g.w_in.shape)
@@ -121,6 +129,11 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
     g.body[:, [LEARNING, PAIN, MIXING]] = rng.random((n, 3))
     has = rng.random(g.acuity.shape) < cfg.start_senses
     g.acuity[:] = has * rng.uniform(0.2, 1, g.acuity.shape)
+    if cfg.only_senses:
+        there = _exist(cfg)
+        g.acuity[:] = there
+        for w in (g.w_in[:, :, :-1], g.reflex, g.gate[:, :, :-1]):
+            w *= there
     if cfg.head_start:
         learnt = SENSORS.index("learnt scent left-right")
         g.acuity[:, learnt], g.reflex[:, MOTORS.index("turn"), learnt] = 1, 2.5
@@ -144,6 +157,10 @@ def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
         parts.append((g.gate, a[:, :, None]))
     there = [w != 0 for w, _ in parts]
     absent = [(w == 0) & allowed for w, allowed in parts]
+    if cfg.only_senses:                     # no connections to senses that do not exist
+        for k, ((w, _), free) in enumerate(zip(parts, absent)):
+            if k == 0 or w is g.reflex or w is g.gate:
+                free[:, :, :N_IN] &= _exist(cfg)
     n_there = sum(x.sum((1, 2)) for x in there)
     n_absent = sum(x.sum((1, 2)) for x in absent)
     # A brain with few connections left loses fewer, and a full one gains fewer
@@ -232,6 +249,8 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
     a = g.acuity
     a += (a > 0) * rng.normal(0, cfg.sense_sd, a.shape)
     new = (a <= 0) & (rng.random(a.shape) < cfg.sense_gain)
+    if cfg.only_senses:
+        new &= _exist(cfg)
     a[new] = 0.2
     if cfg.wired_senses:
         for i, k in np.argwhere(new):

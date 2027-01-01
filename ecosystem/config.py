@@ -103,6 +103,8 @@ class EcoConfig(Config):
     start_senses: float = 0.3       # share of the senses that the first cells have
     sense_cost: float = 0.0015      # energy per step for a perfect sense
     sense_noise: float = 0.7        # noise of a sense with acuity near 0
+    only_senses: tuple = ()         # names of the senses that exist in this world. Every first cell has them all, perfect.
+                                    # (): all senses exist. Fewer of them mean fewer useless connections to try out
     sense_gain: float = 0.01        # chance per missing sense of gaining it, per division
     side_senses: bool = True        # False: cells are too small to compare left with right, like real
                                     # bacteria, and no sense reports change. To find the way they

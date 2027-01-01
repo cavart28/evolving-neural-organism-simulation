@@ -1,4 +1,4 @@
-"""Rounds M7 and M9: do evolved grazers really change over between day and night?   python3 analysis/night_shift.py [check | stairs | stairs-quarter]
+"""Rounds M7 and M9: do evolved grazers really change over between day and night?   python3 analysis/night_shift.py [check | stairs | stairs-quarter | gates | few-senses]
 
 Good and bad berries per 1,000 steps of living cells, by day and at night, for the brains kept by `analysis/complexity.py run days`.
 A specialist gets hardly any good ones in one of the two. `check` measures the two hand-made brains instead.
@@ -23,13 +23,21 @@ from ecosystem.implant import brain                                             
 from ecosystem.world import World                                                         # noqa: E402
 
 QUARTER, N_WORLDS = sys.argv[1:] == ["stairs-quarter"], 12
-STAIRS = QUARTER or sys.argv[1:] == ["stairs"]
+FEW = sys.argv[1:] == ["few-senses"]
+GATES = FEW or sys.argv[1:] == ["gates"]
+STAIRS = QUARTER or GATES or sys.argv[1:] == ["stairs"]
 OUT = Path("runs/exp_stairs/night_shift.json" if STAIRS else "runs/exp_days/night_shift.json")
-CFG = replace(EcoConfig(), **CONDITIONS["day and night, stairs" if STAIRS else "day and night"])
+CFG = replace(EcoConfig(), **CONDITIONS["day and night, stairs, gates" if GATES else "day and night, stairs" if STAIRS else "day and night"])
 WORLDS, SEEDS = (("day and night, stairs", "day and night, stairs, large", "always day, stairs"), range(341, 349)) if STAIRS else (
     ("day and night", "day and night, large", "always day"), range(331, 339))
 if QUARTER:
     OUT, WORLDS = Path("runs/exp_stairs_quarter/night_shift.json"), ["day and night, stairs, quarter mutation"]
+if GATES:
+    OUT, WORLDS = Path("runs/exp_gates/night_shift.json"), ["day and night, stairs, gates", "day and night, stairs, large, gates"]
+if FEW:
+    OUT = Path("runs/exp_few_senses/night_shift.json")
+    WORLDS = ["day and night, stairs, large, gates, few senses", "day and night, stairs, large, gates, few senses, no reflexes",
+              "day and night, stairs, large, few senses"]
 MOMENTS = [30_000] if STAIRS else [12_000, 30_000]
 
 
