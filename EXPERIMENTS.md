@@ -2270,6 +2270,21 @@ Predictions, written down before the run, after 30,000 steps:
 2. Hunters do in at least five of eight (M1: 2).
 3. Brains are bigger: more wires on average than in M1, in both species (66 and 52).
 
+Result (`runs/exp_few/brains_complexity.json`), after 30,000 steps, mean of eight lineages:
+
+| | Grazers: food | use their neurons | wires | Hunters: kills | use their neurons | wires |
+|---|---|---|---|---|---|---|
+| Usual mutation (round M1) | 242 ± 20 | 3 of 8 | 66 | 0.54 ± 0.16 | 2 of 8 | 52 |
+| Two weights per division | 270 ± 34 | 1 of 8 | 68 | 0.45 ± 0.16 | 2 of 8 | 107 ± 39 |
+
+1. **Wrong:** one of eight, not six. After 12,000 steps it was four; the lineages lost it again.
+2. **Wrong:** two of eight, not five.
+3. **Right in numbers only:** grazers have two wires more, which is nothing. Hunters have twice as many, in six of eight seeds more than in M1, but the
+   mean owes much to one lineage with 367 wires, and hunters do not use their neurons more often.
+
+So mutation that spares big brains lets them grow a little in hunters, but does not make them useful. Space (M1), gentle rewiring (M1), learning (M4) and
+mutation (M5, M6) all failed to give brains that do more. What is left is what the world asks for: round M7.
+
 ## Round M7: a riddle that reflexes cannot solve
 Round M4 showed that learning takes the place of neurons where each smell has one meaning at a time. So here the meaning of a smell depends on
 another sense: berry A feeds by day and poisons at night, berry B the other way round (`day_length` 200), and the light sense tells day from
@@ -2335,3 +2350,13 @@ Predictions, written down before the run, for grazers after 30,000 steps:
 3. In the large world in at least as many lineages as in the small one.
 4. In at least three of eight lineages by day and night cells really change over: the good berries each living cell eats per step at night are
    at least half of those by day, or the other way round (to be measured on the brains kept). A specialist gets hardly any in one of the two.
+
+## Round M8: does learning take the place of neurons here too?
+In round M4 learning synapses made neurons useless. By day and night a learner could do without them as well: taste a berry after dusk, learn that the
+other kind now feeds, unlearn it at dawn. But each change costs it poison, which two neurons avoid. So "day and night" with learning
+synapses ("day and night, plastic", `plastic` 2.5), the same seeds 331-338, 30,000 steps (`python3 analysis/complexity.py run days-learn`, `runs/exp_days_learn`).
+Predictions, written down before this run and before round M7 step 3 had any result:
+
+1. Grazers use their neurons in at most two of eight lineages.
+2. They depend on learning (lose at least 15 % of food without it) in at least six of eight.
+3. They find more food than the lineage with the same seed that cannot learn in at least five of eight.

@@ -162,6 +162,7 @@ DAYS = {"food_growth": 0.0, "sugar_growth": 0.0, "berry_growth": 36.0, "n_berrie
 DAYS_LARGE = DAYS | {k: getattr(larger(replace(EcoConfig(), **DAYS)), k) for k in ("size", "grid", *GROWS)}
 TESTED_IN["day and night, large"] = "day and night"
 CONDITIONS |= {"always day": DAYS | {"day_length": -1}, "day and night, large": DAYS_LARGE}
+CONDITIONS["day and night, plastic"] = DAYS | {"learning": True, "learn_everything": True, "plastic": 2.5}
 CONDITIONS |= {"day and night": DAYS, "day and night, few weights": DAYS | {"weight_changes": 2.0}}
 
 
