@@ -2217,3 +2217,38 @@ Predictions, written down before the run:
 2. Hunters depend on learning in at least 10 of 16, though they keep their inborn taste in the test.
 3. Grazers depend on learning in at least 12 of 16.
 4. Fewer than 2000 hunters are rescued per lineage (round 55: 6155), although the world is four times as large.
+
+Results after 30,000 steps (16 lineages, mean ± standard error):
+
+| | round 55, small world | round 57, large world |
+|---|---|---|
+| Hunters: energy from prey, with / without learning | 4.3 / 2.9 | 9.1 ± .9 / 7.9 ± 1.1 |
+| Lineages where hunters depend on learning | 10 of 16 | 9 of 16 |
+| Kills per hunter, with / without brain | .10 / .09 | .15 ± .02 / .11 ± .02 |
+| Real hunting | 0 of 16 | **0 of 16** |
+| Hunters rescued | 6155 | **1160 ± 192** |
+| Grazers: calm food, with / without learning | 77 / 46 | 85 ± 2 / 62 ± 3 |
+| Lineages where grazers depend on learning | 14 of 16 | 14 of 16 |
+| Share of prey that is poisonous | .72 | .32 |
+
+1. **Wrong**: no real hunting in any lineage.
+2. **Wrong**, by one: 9 of 16 (10 at step 12,000).
+3. **Right**: 14 of 16.
+4. **Right**: 1160, though the world is four times as large.
+
+In 14 of 16 lineages hunters are again born liking the harmless smell most (.52 against -.11).
+
+But the test itself is in doubt. The arena has 60 grazers in a quarter of the space, where the large world has about 1000 in all, so there is about a quarter of the prey per area. Hunters get a standard body, and many must
+starve half-way, after which they still count. What a hunter tears out there (9 energy in 600 steps) would not even pay its basic upkeep (42), and yet at home the same hunters live and multiply. So the arena does
+not show how they hunt at home.
+
+## Round 58: hunters tested where they live
+`analysis/own_ground.py`: the hunters of round 57 at step 30,000 with their own bodies, among 1000 of their own grazers in the large world, 300 steps, no births, 12 worlds per lineage. In each world there are 15 whole
+hunters and 15 each without brain, memory, learning, the smell of prey (with what they learnt about it), and the sense of vibration. Everything is counted per step that a hunter lives.
+
+Predictions, written down before the run (only one trial world, of lineage 313, was seen, to check that the program works):
+
+1. Whole hunters kill at least 1.5 times as often as those without a brain, on average, and at least twice as often in 5 or more of 16 lineages.
+2. Whole hunters get more energy than those without learning in at least 12 of 16.
+3. They bite into poison less often than those without learning in at least 12 of 16.
+4. The smell of prey is worth more energy than the sense of vibration.
