@@ -2238,6 +2238,24 @@ Predictions, written down before the run, for the remembering brain:
 2. Where nobody mutates it ends above 0.5 as well.
 3. The reflex brain stays below 0.15 in both: it is merit that wins, not protection.
 
+Result (`runs/exp_wear/implant.json`), share of descendants, mean of eight lineages:
+
+| While they are followed | Reflex brain, end | Remembering, after 500 steps | Remembering, end | Per lineage (seeds 263-270) |
+|---|---|---|---|---|
+| As it is (round M3) | 0.02 | 0.23 | 0.12 | 0.00 0.00 0.07 0.09 0.00 0.79 0.00 0.00 |
+| New brain protected | 0.07 | 0.22 | 0.28 | 0.25 0.00 0.54 0.49 0.00 0.92 0.00 0.00 |
+| Nobody mutates | 0.00 | 0.32 | 0.20 | 0.14 0.00 0.08 0.64 0.00 0.71 0.00 0.00 |
+| Few weights | 0.03 | 0.16 | 0.08 | 0.05 0.00 0.00 0.31 0.00 0.30 0.00 0.00 |
+
+1. **Wrong:** 0.28, not above 0.5.
+2. **Wrong:** 0.20, and it falls from 0.32 although nothing mutates.
+3. **Right:** 0.07 and 0.00.
+
+Mutation may cost the brain something (protected it does better in all four lineages where it survives at all), but it is not what stops it. In
+every variant it dies out in the same four lineages (264, 267, 269, 270), so what decides is the population it lands in. Its cells die less often in all
+variants (0.68 against 0.94 per 100 cell steps when protected) and yet do not spread, so they must have fewer children. Why was not measured.
+Fewer mutated weights did not help here.
+
 ## Round M6: the same number of mutations for big and small brains
 Every weight changes with probability 0.15 per division, so a brain with 60 wires gets about 9 changes in each child and one with 200 about
 30. Bigger brains are scrambled faster, which works against complexity whatever the world asks for. Real genomes get roughly the same
@@ -2263,3 +2281,20 @@ Three steps as in round M2, each only if the one before succeeds.
 **Step 1, a contest** (`python3 analysis/days.py`, `runs/exp_days`): reflexes only, or the same with two neurons, tuned with equal effort. Before
 tuning, in 4 shared worlds: reflexes that follow A 81, that also rest at night 189, neurons 138. Prediction, written down before the tuning:
 with neurons at least 1.3 times as much food as with reflexes only, in 32 new worlds.
+
+Result of step 1 (`runs/exp_days/brains_days_first.json`): **wrong.** Reflexes 217 ± 7, neurons 177 ± 4. Looking for the reason showed a fault in
+the test: nearly all cells die before a contest ends and every contest began at dawn, so nights hardly counted. Now worlds with odd seeds
+begin at night. Then the same two brains without new tuning, and the reflex brain rewired from outside at every dusk and dawn, which shows what
+changing over is worth (net berry energy per cell, 8 worlds):
+
+| Day length, patches of berries | Reflexes | Neurons | Rewired from outside |
+|---|---|---|---|
+| 200, 12 | 128 ± 19 | 157 ± 9 | 138 ± 7 |
+| 200, 48 small ones | 194 ± 19 | 277 ± 9 | 264 ± 16 |
+| 600, 12 | 222 ± 62 | 483 ± 25 | 428 ± 22 |
+| **600, 48 small ones** | 233 ± 64 | **596 ± 26** | 544 ± 27 |
+
+Changing over costs a journey and poison on the way, so it pays when days are long and patches near. "Day and night" is now the last of these.
+
+**Step 1b**, because this was the best of four: both brains tuned anew in that world, tested in 32 new worlds. Prediction, written down
+before the run: with neurons at least 1.5 times as much food as with reflexes only. If so, step 2 is the implant test and step 3 evolution.

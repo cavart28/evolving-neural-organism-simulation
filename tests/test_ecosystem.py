@@ -898,11 +898,11 @@ def test_each_poison_needs_its_own_antidote():
 
 def test_day_and_night_decide_which_berry_feeds_and_light_tells():
     from ecosystem.experiment import CONDITIONS
-    w = World(replace(EcoConfig(), **CONDITIONS["day and night"]), 1)
+    w = World(replace(EcoConfig(), **CONDITIONS["day and night"]), 1)     # an odd seed starts at night
     light, seen = SENSORS.index("light level"), set()
-    for t in range(201):
+    for t in range(301):
         w.step()
-        day = t % 200 < 100
+        day = t >= 300
         assert w.day == day and w.water.good_kind == (0 if day else 1)
         i = np.flatnonzero(w.alive & (w.genes.acuity[:, light] == 1))
         if len(i):

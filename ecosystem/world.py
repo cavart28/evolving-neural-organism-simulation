@@ -62,6 +62,7 @@ class World:
         self.water = Water(cfg, self.rng)
         self.reproduce, self.blocked = reproduce, [list(b) for b in blocked]
         self.t = self.next_id = 0
+        self.dawn = seed % 2 * cfg.day_length // 2      # worlds with odd seeds start at night: a fair test needs both
         self.tally = Counter()          # events since the last reset, for the log
         n = cfg.max_grazers + cfg.max_hunters
         self.is_hunter = np.arange(n) >= cfg.max_grazers
@@ -461,7 +462,7 @@ class World:
             self._guard_against_extinction()
         g, h = (r[self.alive[r]] for r in self.ranges)
         if cfg.day_length:
-            self.day = self.t % cfg.day_length < cfg.day_length / 2
+            self.day = (self.t + self.dawn) % cfg.day_length < cfg.day_length / 2
             water.good_kind = 0 if self.day else 1
         water.step(self.t, (self.pos[g], self.pos[h]))
         if cfg.poison:

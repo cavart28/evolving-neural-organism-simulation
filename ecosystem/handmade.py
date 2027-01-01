@@ -17,6 +17,8 @@ from .genome import SENSORS, empty, random_genomes
 log = logging.getLogger(__name__)
 ONE_NOSE, TWO_NOSES = EcoConfig(side_senses=False), EcoConfig()
 FOOD, SIDE = SENSORS.index("food level"), SENSORS.index("food left-right")
+LIGHT, A, SIDE_A, B, SIDE_B = (SENSORS.index(s) for s in (
+    "light level", "berry A level", "berry A left-right", "berry B level", "berry B left-right"))
 
 
 def grazer(p, cfg):
@@ -29,6 +31,21 @@ def grazer(p, cfg):
     g.w_in[:, 0, FOOD], g.pace[:] = 0.4, p[6]
     g.w_out[:, 0, -1], g.reflex[:, 0, FOOD], g.w_out[:, 1, -1], g.reflex[:, 1, FOOD] = p[:4]
     g.w_out[:, 0, 0], g.w_out[:, 1, 0], g.reflex[:, 1, SIDE] = p[4] / 0.4, p[5] / 0.4, p[7]
+    return g
+
+
+def day_grazer(p, cfg):
+    """For worlds where day and night decide which berry feeds. p: thrust: rest, light, A, B; turn: rest, light, side A, side B;
+    a neuron for the day: from side A, from side B, light, rest; one for the night: the same four; to turn: both."""
+    g = empty(1, cfg)
+    g.active[:, :2] = True
+    g.body[:] = (1.2, 0, 0, 0, 0, 0)
+    g.acuity[:, [LIGHT, A, SIDE_A, B, SIDE_B]] = 1
+    g.w_out[:, 0, -1], g.reflex[:, 0, [LIGHT, A, B]] = p[0], p[1:4]
+    g.w_out[:, 1, -1], g.reflex[:, 1, [LIGHT, SIDE_A, SIDE_B]] = p[4], p[5:8]
+    for k in (0, 1):
+        g.w_in[:, k, [SIDE_A, SIDE_B, LIGHT, -1]] = p[8 + 4 * k:12 + 4 * k]
+    g.w_out[:, 1, :2] = p[16:]
     return g
 
 

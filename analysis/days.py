@@ -17,11 +17,10 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from ecosystem.arena import N_GRAZERS, N_HUNTERS, N_STEPS, contest, pick                   # noqa: E402
 from ecosystem.config import EcoConfig                                                    # noqa: E402
 from ecosystem.experiment import CONDITIONS                                               # noqa: E402
-from ecosystem.genome import SENSORS, Genomes, empty, random_genomes                      # noqa: E402
+from ecosystem.genome import Genomes, random_genomes                                      # noqa: E402
+from ecosystem.handmade import day_grazer as brain                                        # noqa: E402
 from ecosystem.world import World                                                         # noqa: E402
 
-LIGHT, A, SIDE_A, B, SIDE_B = (SENSORS.index(s) for s in (
-    "light level", "berry A level", "berry A left-right", "berry B level", "berry B left-right"))
 OUT = Path("runs/exp_days/brains_days.json")
 DAY = np.log1p(8)               # what the light sense reports by day; 0 at night
 # Reflexes. thrust: rest, light, A, B; turn: rest, light, side A, side B
@@ -29,19 +28,6 @@ DAY = np.log1p(8)               # what the light sense reports by day; 0 at nigh
 START = {False: np.array([-1, 1.2, 0, 0, 0, 0, 1, 0] + [0.] * 10),       # goes to A by day and rests at night
          True: np.array([1.5, 0, 0, 0, 2, -4 / DAY, 0, 0, 1, -1, 4 / DAY, -4, -1, 1, 4 / DAY, 0, 2, 2])}
 STEP = np.array([.5, .3, .3, .3, .3, .3, .6, .6, .4, .4, .5, .6, .4, .4, .5, .6, .5, .5])
-
-
-def brain(p, cfg):
-    g = empty(1, cfg)
-    g.active[:, :2] = True
-    g.body[:] = (1.2, 0, 0, 0, 0, 0)
-    g.acuity[:, [LIGHT, A, SIDE_A, B, SIDE_B]] = 1
-    g.w_out[:, 0, -1], g.reflex[:, 0, [LIGHT, A, B]] = p[0], p[1:4]
-    g.w_out[:, 1, -1], g.reflex[:, 1, [LIGHT, SIDE_A, SIDE_B]] = p[4], p[5:8]
-    for k in (0, 1):
-        g.w_in[:, k, [SIDE_A, SIDE_B, LIGHT, -1]] = p[8 + 4 * k:12 + 4 * k]
-    g.w_out[:, 1, :2] = p[16:]
-    return g
 
 
 def setting(length):
@@ -110,7 +96,7 @@ def main():
     begin, found = time.time(), []
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", os.cpu_count()))) as pool:
-        for length in map(int, sys.argv[1:] or [200]):
+        for length in map(int, sys.argv[1:] or [600]):
             for neurons in (False, True):
                 p, y = tune(pool, length, neurons)
                 found.append({"day length": length, "neurons": neurons, "p": p.tolist(), "food": y.tolist()})
