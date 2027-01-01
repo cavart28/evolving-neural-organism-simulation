@@ -2432,3 +2432,16 @@ Predictions, written down before the run (a trial of 300 steps with seed 321 onl
 1. After 24,000 steps at least six of eight lineages still change over, by the measure of round M9.
 2. They find at least 400 food on average (rounds M7: 555 hand-made, 57 evolved).
 3. Nothing is built on top: fewer than three of eight lineages find more food than at the start.
+
+## Round M11: are there too many copying errors for a brain to last?
+Seen while round M10 was half done: food falls from about 550 to 250 to 430 within 3,000 steps, and two of the first four lineages lost the brain altogether. Theory
+says that selection can only keep what it can repair: above some number of errors per copy even the best brain melts away. Here a child of this brain with its 13 wires
+has about two changed weights, and besides that every pace, sense and body trait changes a little each time; real genomes of microbes get about one
+change in 300 copies. So round M10 again, same seeds, with everything that changes a child scaled to a quarter and to a sixteenth, for both species
+(`python3 analysis/keep_brain.py 0.25 0.0625`, `runs/exp_keep/brains_keep_mutation.json`). Natives come from evolution with usual mutation.
+
+Predictions, written down before the run, after 24,000 steps:
+
+1. With a quarter of the mutation at least seven of eight lineages still change over, and food is higher than in round M10 in at least six of eight.
+2. With a sixteenth all eight change over and average food is above 450.
+3. With less mutation something is built on top: at a quarter, at least three of eight lineages find more food than at the start.
