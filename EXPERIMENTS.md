@@ -2587,7 +2587,7 @@ Results (`runs/exp_few_senses`), after 30,000 steps in the large worlds:
 - Four more lineages are part of the way: 344 in both worlds with gates, and 345 and 346 without reflexes. They find more good than bad berries in both halves, though in at least one of them not twice as many.
 - **Food follows the gate.** In the 16 lineages with gates, the six whose strongest light gate (times acuity) averages 0.5 or more have food 311 to 498, and the ten others 111 to 200. This split was chosen after
   seeing the numbers.
-- In the nine where fewer than half of the cells have a light gate of 0.1, none has food above 200. So it still fails to spread in many lineages, and the explanation of round M13 holds for a part only.
+- In the eight where fewer than half of the cells have a light gate of 0.1, none has food above 200. So it still fails to spread in many lineages, and the explanation of round M13 holds for a part only.
 
 ## Round M15: more time, and was it the senses or the reflexes?
 Two questions, seeds 341-348 again, large staircase world with gates (`runs/exp_longer`, `runs/exp_all_senses`):
