@@ -49,6 +49,7 @@ class Genomes:
     handicap: np.ndarray    # [n]: inherited loss of one ability, used only in selection tests
     care: np.ndarray        # [n]: how much of the usual rewiring this cell's children get. Small = careful copies
     coat: np.ndarray        # [n]: 0 or 1, which of two scents its skin has
+    toxic: np.ndarray       # [n]: 0 or 1, makes poison that harms hunters which bite it
 
     def __getitem__(self, i) -> "Genomes":
         return Genomes(*(getattr(self, f.name)[i] for f in fields(self)))
@@ -82,7 +83,7 @@ def empty(n: int, cfg: EcoConfig) -> Genomes:
                    np.zeros((n, h), bool),
                    np.ones((n, h), np.float32),
                    z(n, 6), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool), np.ones(n, np.float32),
-                   np.zeros(n, np.int8))
+                   np.zeros(n, np.int8), np.zeros(n, np.int8))
 
 
 def _silence_missing(g: Genomes):
@@ -117,6 +118,8 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
     g.hue[:] = rng.random(n)
     if cfg.poison:
         g.coat[:] = rng.integers(2, size=n)
+        if cfg.makes_poison and not hunter:
+            g.toxic[:] = rng.integers(2, size=n)
     _silence_missing(g)
     return g
 
@@ -146,7 +149,7 @@ def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
 def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genomes:
     """Children with each trait from one of two parents, at random. A neuron is passed on whole,
     with its connections and pace. The family colour, the mixing gene and the handicap always come
-    from the mother, and so do the coat and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
+    from the mother, and so do the coat, the poison and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
     on them shows whether mixed children do better."""
     g, n = mothers[np.arange(len(mothers))], len(mothers)
     swap = rng.random(g.active.shape) < 0.5
@@ -232,6 +235,8 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
         np.clip(g.care, *cfg.care_limits, out=g.care)
     if cfg.poison:
         g.coat ^= rng.random(n) < cfg.coat_change
+        if cfg.makes_poison:
+            g.toxic ^= rng.random(n) < cfg.poison_gene_change
     return g
 
 

@@ -382,7 +382,8 @@ class World:
         scale = np.minimum(1, self.energy[victims] / np.maximum(wound[victims], 1e-6))
         gain[hunters] = cfg.digest * bites * scale
         if cfg.poison:                  # a negative gain: what was torn out made the hunter sick
-            bad = self.genes.coat[victims] == self.bad_coat
+            bad = (self.genes.toxic[victims] > 0 if cfg.makes_poison
+                   else self.genes.coat[victims] == self.bad_coat)
             gain[hunters[bad]] = -cfg.poison * (bites * scale)[bad]
             self._remember_taste(hunters, self.genes.coat[victims], bites * scale, bad)
             self.tally["bites"] += float((bites * scale).sum())
@@ -485,6 +486,8 @@ class World:
                   + cfg.evolving_senses * cfg.sense_cost * genes.acuity.sum(1)
                   + cfg.evolving_wiring * cfg.wire_cost * genes.wires
                   + cfg.enzyme_cost * genes.enzymes.sum((1, 2)))
+        if cfg.makes_poison:
+            upkeep += cfg.poison_cost * genes.toxic
 
         # Feeding (grazers) and chemistry (everyone)
         eaters = np.flatnonzero(~hunter)
@@ -584,6 +587,13 @@ class World:
             row[f"{name}_call"] = t[f"{name}_call"] / max(t[f"{name}_time"], 1)
             row[f"{name}_mixed"] = t[f"{name}_mixed"] / max(t[f"{name}_births"], 1)
             row[f"{name}_births"] = t[f"{name}_births"]
+            if s == 0 and self.cfg.makes_poison:
+                coat, toxic = self.genes.coat[live], self.genes.toxic[live]
+                row["toxic"], row["coat_b"] = (x.mean() if len(live) else 0 for x in (toxic, coat))
+                for c in (0, 1):        # a coat that tells of poison has a share far from the other's
+                    mine = toxic[coat == c]
+                    row[f"toxic_coat_{'ab'[c]}"] = mine.mean() if len(mine) else 0
+                row["bad_bites"] = t["bad_bites"] / max(t["bites"], 1e-6)
             row[f"{name}_displaced"] = t[f"{name}_displaced"]
             row[f"{name}_rescued"] = t[f"{name}_rescued"]
         for k in ("food_energy", "sugar_energy", "chem_energy"):

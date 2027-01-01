@@ -1868,3 +1868,22 @@ Predictions, written down before the run:
 1. Hunters come to depend on learning: in at least 10 of 16 lineages they get at least 15 % less from prey without the learning gene.
 2. The mean learning gene of hunters over lineages is above 0.5 and higher than in round 46 (0.46 ± 0.06).
 3. Grazers still depend on learning in at least 10 of 16 lineages (round 46: 13).
+
+Results after 30,000 steps (16 lineages, mean ± standard error; `analysis/poison_kept.py`):
+
+| | with everything | without learning | depend on learning |
+|---|---|---|---|
+| Hunters: energy from prey, less poison | 5.0 ± 0.4 | 0.5 ± 0.1 | 16 of 16 |
+| Grazers: calm food | 82 ± 3 | 54 ± 4 | 14 of 16 |
+
+Mean learning gene of hunters 0.71 ± 0.05 (round 46: 0.46 ± 0.06), above half in 13 of 16. At 12,000 steps it was the same: 0.70 and 16 of 16.
+
+In the living world, started from the evolved populations and run for 800 steps (`analysis/bad_bites.py`), 22 ± 1 % of what hunters bite out is poisonous,
+against 34 ± 2 % when their learning gene is removed. They then have 201 ± 18 births and 111 ± 13 rescues, against 154 ± 18 and 178 ± 21.
+
+All three predictions were right. **This is the first world in which both species need to learn.** Giving hunters a question whose answer
+changes did what 48 rounds of better prey did not.
+
+But they are poor hunters: 0.08 ± 0.01 kills per hunter (round 46: 0.19), no lineage with real hunting, and about three times as many rescues
+as in round 46 (3246 against 1108). A hunter that learns gets little from it in absolute terms (5 energy in 600 steps), because half of the prey
+is useless and it must be poisoned to find out which half. The selection for learning is clear, but the living of hunters depends on rescue.

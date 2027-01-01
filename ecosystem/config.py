@@ -122,6 +122,10 @@ class EcoConfig(Config):
                                     # turned out when bitten. Their learnt scent is then about prey only
     taste_fades: float = 0.005      # share of that experience forgotten per step, so that it tries again
     coat_change: float = 0.1        # chance per division that the child has the other coat
+    makes_poison: bool = False      # True: poison is not tied to a coat but to an inherited gene of the grazer, has or has
+                                    # not, so that warning scents and harmless mimics of them can evolve
+    poison_cost: float = 0.03       # energy per step a grazer pays for making poison
+    poison_gene_change: float = 0.02    # chance per division that the child gains or loses the poison
     pleasure_half: float = 2.0      # energy eaten in one step that pleases half as strongly as possible
     habituation: float = 0.1        # how fast a smell that is always there stops being noticed
     keep_experience: bool = False   # True: when a cell splits, both halves keep what it has learnt and

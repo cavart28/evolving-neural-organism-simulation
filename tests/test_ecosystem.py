@@ -763,3 +763,32 @@ def test_coats_are_inherited_change_now_and_then_and_only_hunters_smell_them():
     w.water.coats[:] = 1
     some, hunter = smell(), w.is_hunter[live]
     assert (some[hunter] > none[hunter]).all() and np.array_equal(some[~hunter], none[~hunter])
+
+
+def test_grazers_can_make_their_own_poison_at_a_cost():
+    from ecosystem.experiment import CONDITIONS, QUICK
+    cfg = replace(EcoConfig(), **CONDITIONS[QUICK + ", plastic, own poison"])
+    parents = random_genomes(np.random.default_rng(0), 400, cfg, False)
+    assert 150 < parents.toxic.sum() < 250 and not random_genomes(np.random.default_rng(0), 9, cfg, True).toxic.any()
+    child = mutate(np.random.default_rng(1), parents[np.arange(400)], cfg)
+    assert 1 <= (child.toxic != parents.toxic).sum() < 25
+    w = World(cfg, 1)
+    g, h = (np.flatnonzero(w.alive & (w.is_hunter == s))[:2] for s in (0, 1))
+    w.alive[:] = False
+    w.alive[np.concatenate([g, h])] = True
+    w.pos[g] = w.pos[h] = [[10, 10], [40, 40]]
+    w.pos[h, 0] -= 1
+    w.angle[h], w.motors[h, 2], w.energy[g] = 0, 1, 30
+    w.genes.coat[g], w.genes.toxic[g] = 0, (1, 0)       # the same scent: one honest, one a mimic
+    gain = w._fight()[1]
+    assert gain[h[0]] < 0 < gain[h[1]]
+
+    def energy_after_a_step(toxic):
+        w = World(cfg, 3)
+        w.genes.toxic[:] = toxic
+        w.alive[w.is_hunter] = False
+        w.reproduce = False
+        w.energy[:] = 5                 # far from the limit where they divide
+        w.step()
+        return w.energy[~w.is_hunter & w.alive].mean()
+    assert abs(energy_after_a_step(0) - energy_after_a_step(1) - cfg.poison_cost) < 1e-4

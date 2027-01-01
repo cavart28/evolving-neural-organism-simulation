@@ -104,6 +104,9 @@ TESTED_IN[QUICK + ", plastic, large"] = QUICK + ", plastic"
 # Something to learn for hunters as well: whom not to eat
 CONDITIONS[QUICK + ", plastic, poison"] = CONDITIONS[QUICK + ", plastic"] | {
     "poison": 1.5, "digest": 1.7, "bite_learns": "taste"}
+# The prey makes its own poison, at a cost, and coats are passed on faithfully: warning scents and mimics can evolve
+CONDITIONS[QUICK + ", plastic, own poison"] = CONDITIONS[QUICK + ", plastic, poison"] | {
+    "makes_poison": True, "coat_change": 0.01}
 # Nobody sets the rate: it is inherited, starts as usual and evolves
 CONDITIONS[QUICK + ", evolving rewiring"] = CONDITIONS[QUICK] | {"care_sd": 0.1}
 TESTED_IN[QUICK + ", evolving rewiring"] = QUICK

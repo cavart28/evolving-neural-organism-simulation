@@ -81,10 +81,10 @@ def load_snapshots(path: Path) -> dict:
     parts = Genomes.__dataclass_fields__
 
     def part(name, p):
-        if p in ("care", "coat") and f"{name}/{p}" not in data:     # saved before this gene existed
+        if p in ("care", "coat", "toxic") and f"{name}/{p}" not in data:     # saved before this gene existed
             n = len(data[name + "/hue"])
             return np.ones(n, np.float32) if p == "care" else np.zeros(n, np.int8)
-        return data[f"{name}/{p}"].astype({"active": bool, "coat": np.int8}.get(p, np.float32))
+        return data[f"{name}/{p}"].astype({"active": bool, "coat": np.int8, "toxic": np.int8}.get(p, np.float32))
     return {s: [Genomes(**{p: part(f"{s}/{name}", p) for p in parts}) for name in SPECIES] for s in steps}
 
 
