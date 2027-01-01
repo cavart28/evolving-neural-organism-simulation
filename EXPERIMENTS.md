@@ -2028,3 +2028,33 @@ Predictions, written down before the run:
 2. Inborn antidote replaces learning: hunters depend on learning in at most 8 of 16 lineages (round 51: 16).
 3. Hunters become better: at least 0.2 kills each on average, and real hunting in at least 4 of 16 (round 51: .09 and none).
 4. Grazers still depend on learning in at least 10 of 16.
+
+Results after 30,000 steps (16 lineages, mean ± standard error; hunters keep their inherited antidote in the test):
+
+| | round 51, no antidote | with antidote |
+|---|---|---|
+| Hunters: energy from prey, with / without learning | 4.5 / 1.3 | **15.8 ± 2.4 / 10.6 ± 2.3** |
+| Lineages where hunters depend on learning | 16 of 16 | 14 of 16 |
+| Kills per hunter, with / without brain | .09 | **.31 ± .05 / .08 ± .01** |
+| Real hunting (at least .3 kills and twice as many as without brain) | 0 of 16 | **7 of 16** |
+| Hunters rescued | 3161 ± 285 | 1553 ± 277 |
+| Grazers: calm food, with / without learning | 77 / 43 | 66 ± 3 / 47 ± 5 |
+| Lineages where grazers depend on learning | 16 of 16 | 13 of 16 |
+
+The antidote stands at .83 on average (.58 to .92), and 43 % of the prey is poisonous (2 to 94 %).
+
+1. **Wrong.** Hunters are rescued half as often, not a quarter as often. After 12,000 steps it was still 844 per lineage.
+2. **Wrong, and luckily so**: 14 of 16 still depend on learning. The antidote did not replace it: what learning adds is as large as before (5.2 energy, round 51: 3.2), on top of much more
+   that is inborn. Relative to what they catch, learning matters less.
+3. **Right**: .31 kills each, and real hunting in 7 of 16.
+4. **Right**: 13 of 16.
+
+What exactly the hunters now learn is open. With a good antidote poisonous prey tastes good, so there is little left to avoid. Learning may rather tell them that the scent of prey is worth following,
+which could in principle be inborn.
+
+## Round 54: several poisons, each with its own antidote
+One antidote settles the matter for the hunters. With three kinds of poison (`n_poisons=3`) and a price for each antidote, a hunter can hardly afford all three. Then the rarest poison should protect best until it
+becomes common: a race without end, in which what is inborn is always a little out of date, and learning stays useful.
+
+First a trial (`runs/exp48`): 20,000 steps, 4 worlds each, antidote cost 0.06 per kind: one poison; three poisons; three poisons with antidotes that do nothing (chance alone). If there is a race, the
+commonest poison changes more often with working antidotes than with the useless ones, and a poison gains while the antidote against it is low.
