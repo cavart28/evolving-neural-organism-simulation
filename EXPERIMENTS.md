@@ -2191,3 +2191,29 @@ danger for the prey never falls, whatever it does, and poison always pays. In na
 Trial (`runs/exp54`, `analysis/few_hunters.py`), the world of round 55, 20,000 steps, 4 worlds each: at least 40 hunters (as before); at least 10; and at least 40 in a world of four times the size, which is the same density as
 10 but with less luck. Expected, before the run: with 10 and in the large world less of the prey is poisonous (below .5, against about .7), and hunters are born more often than they are rescued. The number of
 hunters and the share of poison go up and down, poison following the hunters: the correlation of the number of hunters with the change of the share of poison over the next 1,000 steps is above .2.
+
+Results from step 5,000 on (4 worlds each, mean ± standard error; `python3 analysis/few_hunters.py read runs/exp54`):
+
+| | at least 40 | at least 10 | four times the space, at least 40 |
+|---|---|---|---|
+| Share of prey that is poisonous | .78 ± .05 | .45 ± .04 | **.34 ± .02** |
+| Hunters born / rescued per 500 steps | 68 / 167 | 89 / 18 | **426 / 21** |
+| Share of bad bites | .53 | .20 | .17 |
+| Number of hunters, lowest to highest | 39 to 121 | 9 to 122 | 39 to 347 |
+| Poison rises when hunters are many (correlation) | .37 ± .06 | .30 ± .04 | .19 ± .09 |
+
+The first two predictions are **right**: with hunters that may become few, poison drops below .5, and hunters are born far more often than rescued, 20 times as often in the large world. So round 55 was lost by the
+prey's opponent because of my rescue rule, not because of the poisons. The third is **right** for 10 hunters and just missed in the large world (.19, expected .2), and says little anyway, since it holds
+with 40 hunters as well: even there poison follows the hunters.
+
+The large world is now the most natural one so far. Nobody is kept alive by the program except in the deepest troughs, the number of hunters goes up and down tenfold, and poison rises and falls between 10 and 64 %.
+
+## Round 57: the living large world at full length
+Condition "..., plastic, smelling poisons, large": four times the space, at least 40 hunters, otherwise round 55. Seeds 313-328, 30,000 steps, `runs/exp55`, tested in the same small world as round 55.
+
+Predictions, written down before the run:
+
+1. Real hunting in at least 5 of 16 lineages (round 55: none).
+2. Hunters depend on learning in at least 10 of 16, though they keep their inborn taste in the test.
+3. Grazers depend on learning in at least 12 of 16.
+4. Fewer than 2000 hunters are rescued per lineage (round 55: 6155), although the world is four times as large.

@@ -115,6 +115,10 @@ CONDITIONS[QUICK + ", plastic, antidote"] = CONDITIONS[QUICK + ", plastic, own p
 CONDITIONS[QUICK + ", plastic, smelling poisons"] = CONDITIONS[QUICK + ", plastic, antidote"] | {
     "poison_cost": 0.08, "n_poisons": 3, "antidote_total": 1.0, "poison_smells": True, "n_coats": 4,
     "inborn_taste_sd": 0.1}
+# The same in four times the space, where hunters may become few: starving hunters then give the prey a rest from them
+CONDITIONS[QUICK + ", plastic, smelling poisons, large"] = CONDITIONS[QUICK + ", plastic, smelling poisons"] | {
+    k: CONDITIONS[QUICK + ", large"][k] for k in ("size", "grid", *GROWS)} | {"min_hunters": 40}
+TESTED_IN[QUICK + ", plastic, smelling poisons, large"] = QUICK + ", plastic, smelling poisons"
 # Nobody sets the rate: it is inherited, starts as usual and evolves
 CONDITIONS[QUICK + ", evolving rewiring"] = CONDITIONS[QUICK] | {"care_sd": 0.1}
 TESTED_IN[QUICK + ", evolving rewiring"] = QUICK
