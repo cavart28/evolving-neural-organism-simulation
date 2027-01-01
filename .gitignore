@@ -104,4 +104,5 @@ runs/long2/*
 !runs/exp*/release.json
 !runs/exp*/*/release.json
 !runs/exp61/*.npz
+!runs/exp62/*.npz
 !runs/exp*/met.json
