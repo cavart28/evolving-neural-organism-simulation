@@ -2063,3 +2063,32 @@ Predictions, written down before the run:
 1. The remembering brain ends above 0.25 on average (0.10 at the start).
 2. It ends higher than the reflex brain in at least six of eight lineages.
 3. The reflex brain, which has no advantage, ends below 0.15 on average (0.25 in the small world).
+
+Result (`runs/exp_large_nose/implant.json`), share of descendants, mean of eight lineages:
+
+| Brain | After 500 steps | After 1,500 | After 3,000 | At the end, per lineage (seeds 263-270) |
+|---|---|---|---|---|
+| Reflex | 0.08 | 0.06 | 0.02 | 0.00 0.00 0.00 0.00 0.00 0.14 0.00 0.00 |
+| Remembering | 0.23 | 0.17 | 0.12 | 0.00 0.00 0.07 0.09 0.00 0.79 0.00 0.00 |
+
+1. **Wrong:** 0.12, not above 0.25.
+2. **Wrong:** higher in three of eight lineages (265, 266, 268); in the other five both vanished.
+3. **Right:** the reflex brain ends at 0.02. Useless brains no longer take over by luck, as they did in four of eight small lineages.
+
+More space does make the test fairer, and the answer is that this memory does not last. It is ahead of the reflex brain after 500 steps in
+seven of eight lineages and its cells die less often (0.63 against 0.97 per 100 cell steps), but then it fades. Not tested: mutation may
+wear it out, since one slow neuron with a few exact weights has to stay whole, or the natives, which go on evolving, catch up. Evolution
+was not run here. This line ends; the next challenge is one whose parts each pay by themselves.
+
+## Round M4: does a skill of several parts evolve more often with space, gentle rewiring and learning synapses?
+Opening shells takes three things: go there, stop, hammer. Each part added pays (round 23), and hand-made openers spread in four of four
+lineages, but evolution found the skill in few: one lineage of eight got a fifth of its food from shells. Here three worlds with shells:
+as in round 23; four times as large with gentle rewiring; and that with learning about everything in the synapses (`plastic` 2.5, round
+46). Eight lineages each, seeds 311-318, 30,000 steps, tested at the usual size (`python3 analysis/complexity.py run shells`, `runs/exp_shells`).
+
+Predictions, written down before the run:
+
+1. In the large, gentle world at least four of eight lineages get a fifth or more of their food from shells, and more than in the
+   usual shell world.
+2. With learning synapses as well it is at least as many.
+3. Without their neurons grazers of the large worlds lose 15 % of their shell food in at most half of the lineages: reflexes do most of it.

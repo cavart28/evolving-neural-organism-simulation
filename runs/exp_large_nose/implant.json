@@ -1,0 +1,562 @@
+[
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, reflex",
+  "seed": 265,
+  "world": 26500,
+  "share": [
+   0.011,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    382.0,
+    14247.0
+   ],
+   [
+    0.0,
+    155.0
+   ]
+  ],
+  "lived": [
+   [
+    63572.0,
+    2397677.0
+   ],
+   [
+    0.0,
+    18248.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, reflex",
+  "seed": 266,
+  "world": 26600,
+  "share": [
+   0.132,
+   0.166,
+   0.096,
+   0.013,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    437.0,
+    14358.0
+   ],
+   [
+    8.0,
+    1767.0
+   ]
+  ],
+  "lived": [
+   [
+    73556.0,
+    2441129.0
+   ],
+   [
+    939.0,
+    227229.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, memory",
+  "seed": 265,
+  "world": 26500,
+  "share": [
+   0.29,
+   0.331,
+   0.331,
+   0.19,
+   0.068,
+   0.065
+  ],
+  "change": {},
+  "died": [
+   [
+    436.0,
+    11842.0
+   ],
+   [
+    181.0,
+    3318.0
+   ]
+  ],
+  "lived": [
+   [
+    83265.0,
+    2089254.0
+   ],
+   [
+    34535.0,
+    526634.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, reflex",
+  "seed": 263,
+  "world": 26300,
+  "share": [
+   0.064,
+   0.004,
+   0.009,
+   0.053,
+   0.029,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    590.0,
+    16540.0
+   ],
+   [
+    30.0,
+    621.0
+   ]
+  ],
+  "lived": [
+   [
+    79083.0,
+    1950034.0
+   ],
+   [
+    4216.0,
+    64646.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, memory",
+  "seed": 263,
+  "world": 26300,
+  "share": [
+   0.22,
+   0.017,
+   0.081,
+   0.081,
+   0.003,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    852.0,
+    17788.0
+   ],
+   [
+    85.0,
+    927.0
+   ]
+  ],
+  "lived": [
+   [
+    76084.0,
+    1563154.0
+   ],
+   [
+    15714.0,
+    125424.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, memory",
+  "seed": 266,
+  "world": 26600,
+  "share": [
+   0.44,
+   0.452,
+   0.349,
+   0.126,
+   0.113,
+   0.086
+  ],
+  "change": {},
+  "died": [
+   [
+    659.0,
+    11096.0
+   ],
+   [
+    202.0,
+    4513.0
+   ]
+  ],
+  "lived": [
+   [
+    109604.0,
+    1873994.0
+   ],
+   [
+    26347.0,
+    780437.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, reflex",
+  "seed": 264,
+  "world": 26400,
+  "share": [
+   0.271,
+   0.519,
+   0.292,
+   0.084,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    1074.0,
+    14273.0
+   ],
+   [
+    359.0,
+    3842.0
+   ]
+  ],
+  "lived": [
+   [
+    97089.0,
+    1175886.0
+   ],
+   [
+    39058.0,
+    356323.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, memory",
+  "seed": 264,
+  "world": 26400,
+  "share": [
+   0.12,
+   0.014,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    1317.0,
+    18870.0
+   ],
+   [
+    61.0,
+    477.0
+   ]
+  ],
+  "lived": [
+   [
+    139240.0,
+    1542016.0
+   ],
+   [
+    3569.0,
+    52443.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, memory",
+  "seed": 267,
+  "world": 26700,
+  "share": [
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    816.0,
+    18155.0
+   ],
+   [
+    6.0,
+    254.0
+   ]
+  ],
+  "lived": [
+   [
+    44743.0,
+    1381402.0
+   ],
+   [
+    453.0,
+    15928.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, reflex",
+  "seed": 267,
+  "world": 26700,
+  "share": [
+   0.003,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    735.0,
+    18977.0
+   ],
+   [
+    4.0,
+    185.0
+   ]
+  ],
+  "lived": [
+   [
+    58157.0,
+    1447558.0
+   ],
+   [
+    532.0,
+    9804.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, memory",
+  "seed": 269,
+  "world": 26900,
+  "share": [
+   0.298,
+   0.247,
+   0.238,
+   0.076,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    105.0,
+    15666.0
+   ],
+   [
+    0.0,
+    2442.0
+   ]
+  ],
+  "lived": [
+   [
+    14294.0,
+    1303106.0
+   ],
+   [
+    0.0,
+    267245.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, reflex",
+  "seed": 270,
+  "world": 27000,
+  "share": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    1406.0,
+    18578.0
+   ],
+   [
+    29.0,
+    120.0
+   ]
+  ],
+  "lived": [
+   [
+    81894.0,
+    1283556.0
+   ],
+   [
+    1055.0,
+    8200.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, reflex",
+  "seed": 269,
+  "world": 26900,
+  "share": [
+   0.002,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    388.0,
+    18008.0
+   ],
+   [
+    20.0,
+    383.0
+   ]
+  ],
+  "lived": [
+   [
+    27556.0,
+    1565299.0
+   ],
+   [
+    985.0,
+    19537.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, reflex",
+  "seed": 268,
+  "world": 26800,
+  "share": [
+   0.145,
+   0.144,
+   0.079,
+   0.085,
+   0.177,
+   0.14
+  ],
+  "change": {},
+  "died": [
+   [
+    357.0,
+    14944.0
+   ],
+   [
+    60.0,
+    1967.0
+   ]
+  ],
+  "lived": [
+   [
+    56823.0,
+    2433777.0
+   ],
+   [
+    7891.0,
+    321955.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, memory",
+  "seed": 270,
+  "world": 27000,
+  "share": [
+   0.121,
+   0.002,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "change": {},
+  "died": [
+   [
+    281.0,
+    19231.0
+   ],
+   [
+    6.0,
+    493.0
+   ]
+  ],
+  "lived": [
+   [
+    19760.0,
+    1393955.0
+   ],
+   [
+    262.0,
+    52634.0
+   ]
+  ]
+ },
+ {
+  "condition": "no side senses, food only, harmless light, large",
+  "brain": "one nose, memory",
+  "seed": 268,
+  "world": 26800,
+  "share": [
+   0.314,
+   0.39,
+   0.395,
+   0.544,
+   0.673,
+   0.79
+  ],
+  "change": {},
+  "died": [
+   [
+    269.0,
+    9279.0
+   ],
+   [
+    138.0,
+    6628.0
+   ]
+  ],
+  "lived": [
+   [
+    42653.0,
+    1451789.0
+   ],
+   [
+    26212.0,
+    1216879.0
+   ]
+  ]
+ }
+]

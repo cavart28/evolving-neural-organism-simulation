@@ -1,4 +1,4 @@
-"""Round M1: do more space and gentler rewiring give brains that do more?   python3 analysis/complexity.py run | table
+"""Rounds M1 and M4: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells]
 
 All lineages of all four worlds share one pool. A stopped run goes on where it was when started again."""
 import json
@@ -18,9 +18,13 @@ from ecosystem.config import EcoConfig                                          
 from ecosystem.experiment import CONDITIONS, TESTED_IN, _keep, _key, without             # noqa: E402
 from ecosystem.world import World                                                         # noqa: E402
 
-WORLDS = ["large, gentle rewiring", "large", "gentle rewiring", "everything"]             # slowest first
-SEEDS, MOMENTS, N_WORLDS = range(301, 309), [12_000, 30_000], 12
-OUT = Path("runs/exp_full/brains_complexity.json")
+# name -> worlds (slowest first), seeds, results
+ROUNDS = {"full": (["large, gentle rewiring", "large", "gentle rewiring", "everything"], range(301, 309),
+                   Path("runs/exp_full/brains_complexity.json")),
+          "shells": (["shells, large, gentle rewiring, plastic", "shells, large, gentle rewiring", "shells"],
+                     range(311, 319), Path("runs/exp_shells/brains_complexity.json"))}
+WORLDS, SEEDS, OUT = ROUNDS[sys.argv[2] if len(sys.argv) > 2 else "full"]
+MOMENTS, N_WORLDS = [12_000, 30_000], 12
 
 
 def lineage(job) -> dict:
@@ -53,10 +57,13 @@ def lineage(job) -> dict:
         mean = lambda a, b: [float(v) for v in np.mean(
             [contest((small, k, a, b, True, ((), ()))) for k in range(n_worlds)], 0)]
         whole = mean(g, h)
-        found = {"food": whole[0], "kills": whole[2]}
+        found = {"food": whole[0], "kills": whole[2], "shell food": whole[3]}
         for part in ("neurons", "memory", "brain"):
-            found |= {f"food without {part}": mean(without(g, part), h)[0], f"kills without {part}": mean(g, without(h, part))[2]}
-        found["food without learning"] = mean(without(g, "learning"), h)[0]
+            less = mean(without(g, part), h)
+            found |= {f"food without {part}": less[0], f"shell food without {part}": less[3],
+                      f"kills without {part}": mean(g, without(h, part))[2]}
+        less = mean(without(g, "learning"), h)
+        found |= {"food without learning": less[0], "shell food without learning": less[3]}
         for name, x in (("grazer", g), ("hunter", h)):
             found |= {f"{name} neurons": float(x.size.mean()), f"{name} most neurons": int(x.size.max()),
                       f"{name} wires": float(x.wires.mean())}
@@ -91,9 +98,13 @@ def table(out=OUT):
             x = lambda k: np.array([r[k] for r in rows])
             show = lambda v: f"{v.mean():.3g} ± {v.std(ddof=1) / len(v)**.5:.2g}" if len(v) > 1 else f"{v[0]:.3g}"
             print(f"{c} ({len(rows)})")
-            for who, what in (("grazer", "food"), ("hunter", "kills")):
+            for who, what in (("grazer", "food"), ("grazer", "shell food"), ("hunter", "kills")):
+                if what not in rows[0] or not x(what).any():
+                    continue
                 whole = x(what)
                 print(f"  {who}s: neurons {show(x(who + ' neurons'))}, wires {show(x(who + ' wires'))}, {what} {show(whole)}")
+                if what == "shell food":
+                    print(f"    share of all food, per lineage: {' '.join(f'{v:.0%}' for v in whole / x('food'))}")
                 for part in ("neurons", "memory", "learning", "brain"):
                     if what + " without " + part in rows[0]:
                         less = x(what + " without " + part)

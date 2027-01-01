@@ -138,6 +138,14 @@ CALM = f"{NOSE}, food only, harmless light"
 CONDITIONS[CALM + ", large"] = CONDITIONS[CALM] | {
     k: getattr(larger(replace(EcoConfig(), **CONDITIONS[CALM])), k) for k in ("size", "grid", *GROWS)}
 TESTED_IN[CALM + ", large"] = CALM
+# A skill of several parts (go to a shell, stop, hammer) with more space, fewer broken wires and learning in the synapses
+SHELLS = CONDITIONS["shells"]
+SHELLS_LARGE = SHELLS | {"wire_change": 0.1} | {
+    k: getattr(larger(replace(EcoConfig(), **SHELLS)), k) for k in ("size", "grid", *GROWS)}
+LEARNS = {"learn_everything": True, "plastic": 2.5}
+CONDITIONS |= {"shells, plastic": SHELLS | LEARNS, "shells, large, gentle rewiring": SHELLS_LARGE,
+               "shells, large, gentle rewiring, plastic": SHELLS_LARGE | LEARNS}
+TESTED_IN |= {"shells, large, gentle rewiring": "shells", "shells, large, gentle rewiring, plastic": "shells, plastic"}
 TESTED_IN |= {c: "everything" for c in ("large", "gentle rewiring", "large, gentle rewiring")}
 
 
