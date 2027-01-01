@@ -49,6 +49,7 @@ class Genomes:
     handicap: np.ndarray    # [n]: inherited loss of one ability, used only in selection tests
     care: np.ndarray        # [n]: how much of the usual rewiring this cell's children get. Small = careful copies
     coat: np.ndarray        # [n]: 0, 1, ..: which scent its skin has
+    antidote: np.ndarray    # [n]: 0 = poisonous prey does full harm to this hunter .. 1 = it is food
     toxic: np.ndarray       # [n]: 0 or 1, makes poison that harms hunters which bite it
 
     def __getitem__(self, i) -> "Genomes":
@@ -83,7 +84,7 @@ def empty(n: int, cfg: EcoConfig) -> Genomes:
                    np.zeros((n, h), bool),
                    np.ones((n, h), np.float32),
                    z(n, 6), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool), np.ones(n, np.float32),
-                   np.zeros(n, np.int8), np.zeros(n, np.int8))
+                   np.zeros(n, np.int8), np.zeros(n, np.float32), np.zeros(n, np.int8))
 
 
 def _silence_missing(g: Genomes):
@@ -149,7 +150,7 @@ def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
 def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genomes:
     """Children with each trait from one of two parents, at random. A neuron is passed on whole,
     with its connections and pace. The family colour, the mixing gene and the handicap always come
-    from the mother, and so do the coat, the poison and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
+    from the mother, and so do the coat, the poison, the antidote and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
     on them shows whether mixed children do better."""
     g, n = mothers[np.arange(len(mothers))], len(mothers)
     swap = rng.random(g.active.shape) < 0.5
@@ -241,6 +242,9 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
             g.coat[new] = (g.coat[new] + rng.integers(1, cfg.n_coats, new.sum())) % cfg.n_coats
         if cfg.makes_poison:
             g.toxic ^= rng.random(n) < cfg.poison_gene_change
+        if cfg.antidote_sd:
+            g.antidote += rng.normal(0, cfg.antidote_sd, n).astype(np.float32)
+            np.clip(g.antidote, 0, 1, out=g.antidote)
     return g
 
 

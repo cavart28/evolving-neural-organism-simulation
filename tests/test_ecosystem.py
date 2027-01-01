@@ -813,3 +813,23 @@ def test_many_coats_are_tasted_and_smelled_apart():
     w.learned[h, 5] = 1                                 # knows that prey with the last coat is good
     w._sense(h)
     assert (still == 0).all() and np.abs(w.pull[:len(h)]).max() > 0
+
+
+def test_an_antidote_turns_poisonous_prey_into_food():
+    from ecosystem.experiment import CONDITIONS, QUICK
+    cfg = replace(EcoConfig(), **CONDITIONS[QUICK + ", plastic, own poison"], antidote_sd=0.1)
+    child = mutate(np.random.default_rng(0), random_genomes(np.random.default_rng(0), 400, cfg, True), cfg)
+    assert child.antidote.min() == 0 and 0.02 < child.antidote.mean() < 0.06
+    for works in (True, False):
+        w = World(replace(cfg, antidote_works=works), 1)
+        g, h = (np.flatnonzero(w.alive & (w.is_hunter == s))[:3] for s in (0, 1))
+        w.alive[:] = False
+        w.alive[np.concatenate([g, h])] = True
+        w.pos[g] = w.pos[h] = [[10, 10], [40, 40], [70, 70]]
+        w.pos[h, 0] -= 1
+        w.angle[h], w.motors[h, 2], w.energy[g] = 0, 1, 30
+        w.genes.toxic[g], w.genes.coat[g], w.genes.antidote[h] = (1, 1, 0), 0, (0, 1, 1)
+        w.genes.body[h, LEARNING], w.genes.body[h, PAIN] = 0.5, 1
+        none, full, harmless = w._fight()[1][h]
+        assert none < 0 < harmless and np.isclose(full, harmless if works else none)
+        assert (w.learned[h, 0] > 0).tolist() == [False, works, True]

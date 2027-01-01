@@ -1985,3 +1985,22 @@ Predictions, written down before the run:
 2. Mimics are protected where hunters learn: harmless cells in coats where more than half of the cells are toxic lose less to bites than harmless cells in the other coats, in
    at least 9 of 12 worlds and by at least 20 % on average.
 3. The coats turn over faster where hunters learn: the commonest coat is replaced by another more often.
+
+Results (12 worlds each, mean ± standard error; `analysis/coats_read.py`):
+
+| | hunters learn | hunters cannot learn | difference |
+|---|---|---|---|
+| Share of grazers with poison | .65 ± .02 | .53 ± .03 | .12 ± .04 |
+| How much the coat tells about poison | .13 ± .02 | .16 ± .02 | -.03 ± .02 |
+| Bites into harmless cells in mostly toxic coats, per bites into harmless cells in other coats | .71 (11 of 12 worlds) | .68 (12 of 12) | |
+| Chance that the commonest coat is another one 500 steps later | .15 ± .03 | .15 ± .02 | .00 ± .03 |
+| Coats in use (effective number, of 8) | 1.8 ± .1 | 1.9 ± .1 | |
+
+All three predictions were **wrong**. The coat tells more than with two coats, but no more where hunters learn, so that is chance and descent, not selection for a signal.
+
+The second one is a warning to me. Taken alone, mimics lose 29 % less in 11 of 12 worlds, just as predicted. But the same is true where no hunter
+can learn, so it is not what hunters know about the coat. Likely cells in such coats live among toxic relatives, where hunters are sick or dead.
+Without the control I would have reported mimicry.
+
+What did repeat is that learning hunters make poison commoner (.13 in round 50, .12 now). Poison saves its owner at the first bite, so it needs no advertising. I leave
+warning scents here.

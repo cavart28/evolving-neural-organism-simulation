@@ -127,6 +127,10 @@ class EcoConfig(Config):
     n_coats: int = 2                # kinds of coat. Hunters taste and remember each. By single senses they only smell the
                                     # first two, but what they learnt about prey steers them by the scents of all
     poison_cost: float = 0.03       # energy per step a grazer pays for making poison
+    antidote_sd: float = 0.0        # > 0: hunters can evolve an antidote, 0..1, and this is how much it changes per
+                                    # division. With 1 poisonous prey is food like any other, with 0 it does full harm
+    antidote_cost: float = 0.05     # energy per step for a full antidote
+    antidote_works: bool = True     # False: it costs but does nothing, to see what chance alone does to the gene
     poison_gene_change: float = 0.02    # chance per division that the child gains or loses the poison
     pleasure_half: float = 2.0      # energy eaten in one step that pleases half as strongly as possible
     habituation: float = 0.1        # how fast a smell that is always there stops being noticed
