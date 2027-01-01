@@ -131,21 +131,24 @@ def follow(job) -> dict:
     cfg = replace(EcoConfig(), **settings)
     g = implant(np.random.default_rng(world_seed), natives, brain(kind, cfg))
     world, shares = World(cfg, 40_000 + world_seed, [g, hunters]), []
-    died, lived, since = np.zeros((2, 2)), np.zeros((2, 2)), JUST
+    died, lived, born, since = np.zeros((2, 2)), np.zeros((2, 2)), np.zeros(2), JUST
     for _ in range(steps):
         k = np.flatnonzero(world.alive[world.ranges[0]])
         who, new, kind_then = world.id[k].copy(), world.genes.handicap[k].copy(), world.water.good_kind
+        last = world.next_id
         world.step()
         since = 0 if world.water.good_kind != kind_then else since + 1
+        r = world.ranges[0]
+        fresh = r[world.alive[r] & (world.id[r] >= last)]             # also the few that were added to prevent extinction
+        born += np.bincount(world.genes.handicap[fresh].astype(int), minlength=2)
         dead = ~world.alive[k] | (world.id[k] != who)
         for m in (0, 1):
             died[m, int(since >= JUST)] += (dead & (new == m)).sum()
             lived[m, int(since >= JUST)] += (new == m).sum()
         if world.t % 500 == 0:
-            r = world.ranges[0]
             shares.append(round(float(world.genes.handicap[r[world.alive[r]]].mean()), 3))
     return {"condition": condition, "brain": kind, "seed": seed, "world": world_seed, "share": shares,
-            "change": change, "died": died.tolist(), "lived": lived.tolist()}
+            "change": change, "died": died.tolist(), "born": born.tolist(), "lived": lived.tolist()}
 
 
 def main():
@@ -184,6 +187,8 @@ def main():
         rate = 100 * np.sum([r["died"] for r in rows], 0) / np.maximum(np.sum([r["lived"] for r in rows], 0), 1)
         log.info("    deaths per 100 cells and step: natives %.2f just after a swap, %.2f later; new brain %.2f and %.2f",
                  *rate.ravel())
+        log.info("    births per 100 cells and step: natives %.2f, new brain %.2f",
+                 *100 * np.sum([r["born"] for r in rows], 0) / np.maximum(np.sum([r["lived"] for r in rows], 0).sum(1), 1))
 
 
 if __name__ == "__main__":
