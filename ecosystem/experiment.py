@@ -111,6 +111,10 @@ CONDITIONS[QUICK + ", plastic, dear poison"] = CONDITIONS[QUICK + ", plastic, ow
 # and hunters can answer with an antidote, at a cost
 CONDITIONS[QUICK + ", plastic, antidote"] = CONDITIONS[QUICK + ", plastic, own poison"] | {
     "antidote_sd": 0.08, "antidote_cost": 0.06}
+# Three dear poisons, each with a smell. A hunter has room for one antidote, and is born with a taste for each smell
+CONDITIONS[QUICK + ", plastic, smelling poisons"] = CONDITIONS[QUICK + ", plastic, antidote"] | {
+    "poison_cost": 0.08, "n_poisons": 3, "antidote_total": 1.0, "poison_smells": True, "n_coats": 4,
+    "inborn_taste_sd": 0.1}
 # Nobody sets the rate: it is inherited, starts as usual and evolves
 CONDITIONS[QUICK + ", evolving rewiring"] = CONDITIONS[QUICK] | {"care_sd": 0.1}
 TESTED_IN[QUICK + ", evolving rewiring"] = QUICK

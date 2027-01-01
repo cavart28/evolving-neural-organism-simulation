@@ -2134,3 +2134,31 @@ that prey is food at all. An inborn taste could tell them.
 Fifth trial (`runs/exp52`): the same four worlds, but every hunter inherits a taste for each coat (`inborn_taste_sd=0.1`, -1 to 1, from its mother). It works through the same channels as what is learnt;
 learners begin with it and correct it. Now those that cannot learn have a fair rival to learning. Expected, before the run: without smells the learners' lead shrinks below 1.5. With smells it also shrinks,
 but they stay ahead in at least 6 of 8 worlds and by at least 1.3, because poisons and antidotes change too fast for an inborn taste.
+
+Results from step 5,000 on (children per 1,000 steps that hunters lived; 4 worlds each; `python3 analysis/same_world.py runs/exp52`):
+
+| | can learn | inborn taste only | ratio (geometric mean) | before, without inborn taste | learners ahead |
+|---|---|---|---|---|---|
+| Smells, cheap poison | 1.70 | 1.06 | **1.63** | 7.7 | 4 of 4 |
+| Smells, dear poison | 4.54 | 3.54 | **1.29** | 3.5 | 4 of 4 |
+| Three poisons without smell | 3.38 | 1.90 | **1.72** | 3.3 | 4 of 4 |
+| One poison without smell | 7.83 | 6.25 | **1.26** | 2.6 | 4 of 4 |
+
+The inborn taste takes most of the lead away, as suspected: much of it was only knowing that prey is food. What remains is real: **learners are ahead in 16 of 16 worlds**, by 26 to 72 %. This is the strictest
+test of learning so far: same world, same prey, same brains, drawn by lot, and a rival that inherits its knowledge.
+
+- With smells: **right**, ahead in 8 of 8 (6 expected), by 1.45 on average over both prices (1.3 expected), though with dear poison alone it is 1.29.
+- Without smells: half **wrong**. The lead is below 1.5 with one poison, but 1.72 with three.
+- So a smell for each poison does not make learning more useful than it is without. Without smells learners probably still profit because families share a coat and a poison, so a coat tells something about poison
+  in one place for a while. I have not tested that.
+
+## Round 55: the smelling poisons at full length
+Condition "..., quick swaps, plastic, smelling poisons": three dear poisons (0.08) with a smell each, room for one antidote, inborn tastes. Seeds 297-312, 30,000 steps, `runs/exp53`. In the test "without learning"
+hunters keep their inborn taste, so the bar is higher than in rounds 49 to 53.
+
+Predictions, written down before the run:
+
+1. Hunters depend on learning in at least 8 of 16 lineages.
+2. Real hunting in at least 3 of 16, fewer than in round 53 (7), because hunters cannot be safe from all poisons.
+3. Grazers depend on learning in at least 10 of 16.
+4. Hunters are rescued more often than in round 53 (1553 per lineage) but less than in round 51 (3161).
