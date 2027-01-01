@@ -2360,3 +2360,30 @@ Predictions, written down before this run and before round M7 step 3 had any res
 1. Grazers use their neurons in at most two of eight lineages.
 2. They depend on learning (lose at least 15 % of food without it) in at least six of eight.
 3. They find more food than the lineage with the same seed that cannot learn in at least five of eight.
+
+## Round M9: a staircase to two neurons
+Seen while round M7 step 3 was running: after 12 of its 24 lineages evolution had not found the two neurons. Evolved grazers got 41 to 89 food, hand-made ones 555. Two
+reasons. Cells live about 100 steps and a day phase 300, so most meet only one of the two, and what is right by day kills at night. And the
+parts do not pay one by one: hand-made brains, each one part further, in shared worlds (`python3 analysis/stairs.py`, net berry energy per cell, 16 worlds):
+
+| Harm, day length | swims blindly | follows A | follows both | A, rests at night | A, and B at night | both neurons |
+|---|---|---|---|---|---|---|
+| 5, 600 | 25 ± 6 | 181 ± 58 | 53 ± 12 | 267 ± 59 | 300 ± 60 | 760 ± 47 |
+| 2, 600 | 37 ± 6 | 252 ± 72 | 138 ± 17 | 374 ± 72 | 536 ± 73 | 955 ± 55 |
+| 1, 600 | 54 ± 8 | 264 ± 69 | 270 ± 28 | 387 ± 80 | 762 ± 41 | 1086 ± 65 |
+| 0, 600 | 75 ± 11 | 372 ± 71 | 607 ± 41 | 418 ± 83 | 1036 ± 68 | 1109 ± 51 |
+| 5, 200 | 16 ± 4 | 48 ± 18 | 44 ± 9 | 230 ± 29 | 167 ± 32 | 374 ± 23 |
+| 2, 200 | 39 ± 7 | 60 ± 19 | 116 ± 16 | 348 ± 39 | 471 ± 42 | 585 ± 53 |
+| 1, 200 | 53 ± 7 | 108 ± 24 | 209 ± 29 | 362 ± 37 | 636 ± 58 | 744 ± 56 |
+| 0, 200 | 73 ± 11 | 389 ± 40 | 567 ± 39 | 419 ± 42 | 929 ± 66 | 834 ± 52 |
+
+At harm 5 following both berries is worse than following A (a valley), and when days are short neither gets much. At harm 1 and days of 200 each step is
+better than the one before. So evolution from random cells there ("day and night, stairs"), four times as large, and with the control "always day,
+stairs", seeds 341-348, 30,000 steps (`python3 analysis/complexity.py run stairs`, `runs/exp_stairs`).
+
+Predictions, written down before the run, for grazers after 30,000 steps:
+
+1. By day and night they use their neurons in at least four of eight lineages.
+2. Where it is always day in at most three of eight.
+3. In the large world in at least as many lineages as in the small one.
+4. By day and night they find at least three times as much food as without their brain in at least five of eight (round M7 so far: one of fourteen).

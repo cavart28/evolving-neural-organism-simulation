@@ -1,0 +1,72 @@
+"""Round M9: does every step on the way to the two-neuron brain of round M7 pay?   python3 analysis/stairs.py
+
+Hand-made brains, each one part further than the one before, share worlds with the same number of cells each. Evolution can only
+climb if each does better than the last. Varied: how much the wrong berry harms, and how long a day is."""
+import json
+import logging
+import os
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from ecosystem.arena import N_GRAZERS, N_HUNTERS, N_STEPS, pick                            # noqa: E402
+from ecosystem.config import EcoConfig                                                    # noqa: E402
+from ecosystem.experiment import CONDITIONS                                               # noqa: E402
+from ecosystem.genome import Genomes, random_genomes                                      # noqa: E402
+from ecosystem.handmade import day_grazer                                                 # noqa: E402
+from ecosystem.implant import DAY_CELLS                                                   # noqa: E402
+from ecosystem.world import World                                                         # noqa: E402
+
+BEST, NONE = DAY_CELLS["neurons"], [0.] * 10
+STEPS = {"swims blindly": [1.5, 0, 0, 0, 0, 0, 0, 0] + NONE,
+         "follows A": [1.5, 0, 0, 0, 0, 0, 2, 0] + NONE,
+         "follows both": [1.5, 0, 0, 0, 0, 0, 2, 2] + NONE,
+         "A, rests at night": DAY_CELLS["reflexes"],
+         # one neuron that lets B through at night only, next to a reflex to A that is always on
+         "A, and B at night": [1.5, 0, 0, 0, 0, -2 / 2.2, 1.5, 0] + [0, 0, 0, 0, 0, 1.5, 4 / 2.2, 0, 0, 2],
+         "both neurons": BEST}
+OUT = Path("runs/exp_stairs/brains_stairs.json")
+
+
+def race(job):
+    """Net berry energy per cell for each brain."""
+    harm, length, seed = job
+    cfg = replace(EcoConfig(), **CONDITIONS["day and night"] | {"day_length": length, "berry_harm": harm})
+    rng, parts = np.random.default_rng(seed), [day_grazer(np.array(p, float), cfg).as_dict() for p in STEPS.values()]
+    who = np.arange(N_GRAZERS) % len(parts)
+    grazers = Genomes(**{k: np.concatenate([x[k] for x in parts])[who] for k in parts[0]})
+    hunters = random_genomes(np.random.default_rng(0), 40, cfg, True)
+    w = World(cfg, 50_000 + seed, [grazers, pick(hunters, N_HUNTERS, rng, True, True)], reproduce=False)
+    got, eat = np.zeros(N_GRAZERS), w.water.eat_berries
+
+    def count(pos, reach):
+        cells, berries = w.ranges[0][w.alive[w.ranges[0]]], eat(pos, reach)
+        good = w.water.good_kind
+        got[cells] += berries[:, good] * cfg.berry_energy - berries[:, 1 - good] * cfg.berry_harm
+        return berries
+
+    w.water.eat_berries = count
+    for _ in range(N_STEPS):
+        w.step()
+    return np.bincount(who, got) / np.bincount(who)
+
+
+def main(n=16):
+    worlds, found = [(h, d) for d in (600, 200) for h in (5., 2., 1., 0.)], []
+    with ProcessPoolExecutor(int(os.environ.get("WORKERS", os.cpu_count()))) as pool:
+        y = np.array(list(pool.map(race, [(*w, s) for w in worlds for s in range(n)]))).reshape(len(worlds), n, -1)
+    for (harm, length), x in zip(worlds, y):
+        logging.info("harm %g, day %d: %s", harm, length, "   ".join(
+            f"{k} {m:.0f} ± {e:.0f}" for k, m, e in zip(STEPS, x.mean(0), x.std(0, ddof=1) / n**.5)))
+        found.append({"harm": harm, "day length": length, **{k: v.tolist() for k, v in zip(STEPS, x.T)}})
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(found, indent=1))
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    main()
