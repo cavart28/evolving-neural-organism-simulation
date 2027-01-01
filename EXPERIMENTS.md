@@ -2478,3 +2478,33 @@ Predictions, written down before the run:
 2. The chase is lost at most half as often (now 2.0 times per world).
 3. Grazers keep their flight too: many (a net share of .3) turn away at least twice as much of the time (now .11).
 4. The price shows: at most three quarters as many connections in hunters and grazers.
+
+Results (`runs/exp62`, `runs/exp63`; 8 worlds each, mean ± standard error between worlds for "careful"; the two halves of the comparison are shown apart):
+
+| | usual, seeds 5-8 | usual, seeds 9-12 | usual, all 8 | fewer losses, 8 worlds |
+|---|---|---|---|---|
+| Time most hunters chase | .56 | .57 | .57 | .68 ± .06 |
+| Losses of the chase per world | 2.0 | 1.25 | 1.6 | 2.0 ± .5 |
+| Time many grazers turn away | .11 | .26 | .19 | .23 ± .04 |
+| Connections per hunter | 39 | 42 | 41 | 29 ± 7 |
+| Connections per grazer | 37 | 38 | 37 | 26 ± 6 |
+| Hunters | 77 | 88 | 82 | 86 ± 5 |
+
+1. **Wrong**: .68, not .8. More than .57, but worlds differ so much that this may be luck.
+2. **Wrong**: the chase is lost as often as before.
+3. **Wrong**: after the first four worlds it looked like twice as much, but the four new ones show that this was luck.
+4. **Right**: .71 and .68 times as many connections.
+
+Cutting the losses by four does not keep the chase, so worn-out wiring is not the main way it is lost. Nor does it fade: it goes from nearly all hunters to none within 1000 to 3000 steps. That is what happens when a
+family without it takes over.
+
+## Round 66: is the chase worth having?
+Why would a family without the chase win? Either the chase hardly pays once hunters and prey have evolved together, or it pays and is lost by luck, since so few hunters are alive. All saved populations of rounds 64 and 65
+in which at least three quarters chase are put to the test (24). Hunters are 50 of their chasers and 50 copies of the same that no longer use the feeling of prey to the left or right (`analysis/worth.py`).
+They live, breed and die for 1500 steps, in the usual space (two races each) and in four times the space with four times as many of everything (one race each), where luck weighs less.
+
+Predictions, written down before the run:
+
+1. The chase pays: in the usual space the chasers' share is at least .6 after 1500 steps.
+2. But luck often beats it: they are ahead in at most three quarters of these races.
+3. With four times the space they are ahead in at least .85 of the races.
