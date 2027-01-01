@@ -2542,3 +2542,41 @@ Predictions, written down before the run:
 4. Grazers, who were never as few, gain less: many of them turn away at most 1.5 times as much of the time (usual: .19).
 5. Brains grow: at least 1.25 times as many connections in hunters (usual: 41), since selection can hold on to small gains when luck is smaller.
 6. Something of learning comes back: at step 45,000 hunters kill at least 1.1 times as often as the same hunters without learning (round 63: no difference).
+
+Results (`runs/exp65`, mean ± standard error between worlds; the last rows from `analysis/skills.py`, each population in 32 test worlds):
+
+| | usual space, 8 worlds | four times the space, 4 worlds |
+|---|---|---|
+| Time most hunters chase | .57 | .75 ± .07 |
+| Losses of the chase per world | 1.6 | 1.25 ± .5 |
+| Found before step 10,000 | 5 of 8 | 3 of 4 |
+| Time many grazers turn away | .19 | .01 ± .01 |
+| Connections per hunter | 41 | 39 ± 9 |
+| Kills per 1000 steps, whole hunters | 8.0 ± 1.2 | 13.7 ± 3.4 |
+| ... without brain | 6.4 ± .9 | 6.3 ± 2.0 |
+| ... without vibration | 6.6 ± .9 | 7.5 ± 2.1 |
+| ... without learning | 7.5 ± 1.2 | 13.0 ± 3.3 |
+| Energy per 100 steps, whole hunters | 23.8 ± 2.9 | 39.0 ± 4.1 |
+| ... without brain | 20.5 ± 2.0 | 18.0 ± 3.9 |
+| ... without learning | 23.1 ± 3.1 | 33.5 ± 4.3 |
+
+1. **Wrong**, though nearer: .75.
+2. **Wrong**: 1.25.
+3. **Wrong**: 3 of 4; the fourth found it at step 12,000.
+4. **Right**, but for a bad reason: grazers hardly turn away at all.
+5. **Wrong**: as many connections as before.
+6. **Wrong** as written: 1.05 times as many kills. But learning brings 17 % more energy, in all four worlds (usual space: 3 %, in 4 of 8): hunters that learn tear out more and bite a little less into poison.
+
+Five predictions of six failed, and still this is the largest step so far. Without their brain these hunters are as good as those of the usual space. With it they kill 2.2 times as often (usual: 1.26 times) and gain twice the energy.
+So space did not make more hunters chase, or bigger brains; it made the same number of connections work better. In the usual space luck undoes the fine adjustments.
+
+## Round 68: would it pay grazers to flee?
+Hunters kill ever more, and grazers do not turn away. Either flight does not pay, or evolution does not find it. As in round 66, half of 1000 grazers are as they evolved and the other half are their copies with a hand-made reflex:
+"turn" turns away from a hunter it feels, "dash" also swims harder when the hunter is behind and slower when it is ahead. "same" changes nothing. 1500 steps against evolved hunters, grazers and hunters from step 45,000 of
+the four large worlds, 6 races each (`analysis/flight.py`, `runs/exp66`).
+
+Predictions, written down before the run:
+
+1. Turning away pays: a share of at least .6 after 1500 steps.
+2. Dashing pays more: at least .7.
+3. Flight wins clearly against all four kinds of hunters: the mean share of "dash" is above .5 in each.
