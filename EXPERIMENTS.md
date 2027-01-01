@@ -2601,3 +2601,32 @@ Predictions, written down before the run:
 2. None that told good from bad after 30,000 steps has lost it (that is only lineage 347).
 3. With all senses at most one of eight tells good from bad after 30,000 steps, and food is lower than with few senses and no reflexes in at least six of eight.
 4. Grazers in the longer run have more neurons after 90,000 steps than after 30,000 in at least five of eight (mean then: 7.0).
+
+Results (`runs/exp_longer`, `runs/exp_all_senses`):
+
+| World, without reflexes | Steps | Food | Tell good from bad | Neurons | Wires |
+|---|---|---|---|---|---|
+| few senses | 30,000 | 273 ± 44 | 1 of 8 | 7.0 | 43 |
+| few senses | 60,000 | 377 ± 42 | 4 of 8 | 10.3 | 60 |
+| few senses | 90,000 | 461 ± 36 | **6 of 8** | 13.3 | 73 |
+| all senses | 30,000 | 214 ± 39 | 0 of 8 | 7.8 | 93 |
+
+- Prediction 1 was right: six of eight after 90,000 steps. The other two find more good than bad berries in both halves, 1.7 to 2.6 times as many. The first 30,000 steps gave the same food as in round M14 to the last digit.
+- 2 was right, but only just: lineage 347 missed the mark at 60,000 steps (1.7 times as many at night) and passed again at 90,000. Lineage 346 passed at 60,000 and missed at 90,000. So the measure flickers near its limit.
+- 3 was half wrong. With all senses none of eight passes, but food is lower in three of eight lineages only, not six. Two (341, 344) have a strong light gate and food 371 and 379 after 30,000 steps. So fewer senses are not
+  needed to find the gate. Without reflexes food is higher than in round M13's world with them (214 against 135, five of eight seeds), which is no clear difference either.
+- 4 was right: more neurons after 90,000 steps than after 30,000 in eight of eight. Whether they do anything is another question, see round M16.
+- What gates do in lineage 347: by day 434 good and 107 bad berries per 1,000 steps lived, at night 448 and 129. Without gates 103 and 399 by day, 405 and 84 at night: it then follows B all the time
+  (`python3 -m ecosystem.day_replay runs/day_replay` measures this and makes an animation).
+
+So much of what looked like a dead end in rounds M9 and M13 was partly lack of time: 30,000 steps were too short.
+
+## Round M16: do the new neurons do anything?
+Neurons are gained and lost at the same rate, and a brain cannot have fewer than one, so chance alone could make brains bigger. The test (`analysis/needed.py`, `runs/exp_needed`): in each lineage of round M15
+with few senses, after 30,000 and 90,000 steps, take the best of twelve random grazers (by food of its clones), and remove its neurons one by one, the least important first. Importance is the food lost
+without that neuron, in six worlds. Food is then measured in twelve other worlds after each removal. A cell needs as many neurons as the smallest brain in that row that, with all bigger ones, keeps 85 % of the food. This may
+overestimate, as the order is not the best possible. Predictions, written down before the run:
+
+1. After 90,000 steps cells need fewer than half of their neurons in at least six of eight lineages.
+2. They need more neurons after 90,000 steps than after 30,000 in at least five of eight.
+3. After 90,000 steps the mean need is between 2 and 5. Hand-made brains do well with two.

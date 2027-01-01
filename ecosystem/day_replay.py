@@ -19,7 +19,7 @@ from .experiment import CONDITIONS, _evolve
 from .world import World
 
 log = logging.getLogger(__name__)
-LINEAGE = ("day and night, stairs, large, gates, few senses, no reflexes", 347, 30_000)
+LINEAGE = ("day and night, stairs, large, gates, few senses, no reflexes", 347, 90_000)
 TEST = "day and night, stairs, gates"           # the small world, as in all tests
 SEED, EVERY, FOOD_EVERY, N_TESTS = 10, 2, 6, 12
 
