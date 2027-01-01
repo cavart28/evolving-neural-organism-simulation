@@ -2422,6 +2422,27 @@ without their neurons (`python3 analysis/night_shift.py stairs`; of the hand-mad
 5. By day and night, in the small world, at least three of eight lineages change over.
 6. Where it is always day, none does.
 
+Result (`runs/exp_stairs/brains_complexity.json`, `night_shift.json`), grazers after 30,000 steps:
+
+| World | Food | Without neurons | Without brain | Use their neurons | Change over, as defined | Good berries at least twice the bad ones, by day and at night |
+|---|---|---|---|---|---|---|
+| Day and night, stairs | 152 ± 12 | 115 ± 15 | 56 ± 7 | 5 of 8 | 2 of 8 | 0 of 8 |
+| The same, large | 190 ± 5 | 172 ± 18 | 65 ± 3 | 2 of 8 | 0 of 8 | 0 of 8 |
+| Always day, stairs | 699 ± 56 | 563 ± 140 | 59 ± 6 | 3 of 8 | 0 of 8 | 0 of 8 |
+
+1. **Right:** five of eight. But see round M7, these may be detours.
+2. **Right:** three of eight.
+3. **Wrong:** two of eight, fewer than in the small world.
+4. **Wrong:** 2 of eight.
+5. **Wrong:** two of eight (342, 348).
+6. **Right:** none.
+
+The measure of prediction 5 still had a hole: 342 and 348 eat about as many bad berries as good ones (243 and 239 per 1,000 steps at night), so they follow both and do not
+change over. The last column, added afterwards, closes it; the hand-made brain has 307 good and 17 bad at night, 445 and 39 by day. No lineage comes near.
+
+So the staircase works as far as its third step. All large lineages follow both berries about equally, and half of the small ones mostly one. The next step, doing something
+else at night, needs the light sense and at least two wires that fit each other, and nobody took it in 30,000 steps.
+
 ## Round M10: does evolution keep two neurons once it has them, or build on them?
 In round M7 descendants of the two-neuron brain took over every population within 1,000 steps, but shares of descendants do not tell whether they still use it
 later. Mutation wears brains out (learning was lost that way in rounds 41 to 45). Here all grazers of a population get the brain, natives of 6,000
