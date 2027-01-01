@@ -48,7 +48,7 @@ class Genomes:
     hue: np.ndarray         # [n]: family colour, also the mark on structures
     handicap: np.ndarray    # [n]: inherited loss of one ability, used only in selection tests
     care: np.ndarray        # [n]: how much of the usual rewiring this cell's children get. Small = careful copies
-    coat: np.ndarray        # [n]: 0 or 1, which of two scents its skin has
+    coat: np.ndarray        # [n]: 0, 1, ..: which scent its skin has
     toxic: np.ndarray       # [n]: 0 or 1, makes poison that harms hunters which bite it
 
     def __getitem__(self, i) -> "Genomes":
@@ -117,7 +117,7 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
         g.acuity[:, learnt], g.reflex[:, MOTORS.index("turn"), learnt] = 1, 2.5
     g.hue[:] = rng.random(n)
     if cfg.poison:
-        g.coat[:] = rng.integers(2, size=n)
+        g.coat[:] = rng.integers(cfg.n_coats, size=n)
         if cfg.makes_poison and not hunter:
             g.toxic[:] = rng.integers(2, size=n)
     _silence_missing(g)
@@ -234,7 +234,11 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
         g.care *= np.exp(rng.normal(0, cfg.care_sd, n))
         np.clip(g.care, *cfg.care_limits, out=g.care)
     if cfg.poison:
-        g.coat ^= rng.random(n) < cfg.coat_change
+        if cfg.n_coats == 2:
+            g.coat ^= rng.random(n) < cfg.coat_change
+        else:                           # any of the other coats
+            new = rng.random(n) < cfg.coat_change
+            g.coat[new] = (g.coat[new] + rng.integers(1, cfg.n_coats, new.sum())) % cfg.n_coats
         if cfg.makes_poison:
             g.toxic ^= rng.random(n) < cfg.poison_gene_change
     return g

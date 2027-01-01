@@ -793,3 +793,23 @@ def test_grazers_can_make_their_own_poison_at_a_cost():
         w.step()
         return w.energy[~w.is_hunter & w.alive].mean()
     assert abs(energy_after_a_step(0) - energy_after_a_step(1) - cfg.poison_cost) < 1e-4
+
+
+def test_many_coats_are_tasted_and_smelled_apart():
+    from ecosystem.experiment import CONDITIONS, QUICK
+    cfg = replace(EcoConfig(), **CONDITIONS[QUICK + ", plastic, own poison"], n_coats=6)
+    parents = random_genomes(np.random.default_rng(0), 600, cfg, False)
+    assert (np.bincount(parents.coat, minlength=6) > 60).all() and parents.coat.max() == 5
+    child = mutate(np.random.default_rng(1), parents[np.arange(600)], replace(cfg, coat_change=0.5))
+    assert 240 < (child.coat != parents.coat).sum() < 360 and child.coat.min() == 0 and child.coat.max() == 5
+    w = World(cfg, 2)
+    for _ in range(5):
+        w.step()
+    assert w.water.coats.shape[0] == 6 and (w.water.coats.max((1, 2)) > 0).all()
+    h = np.flatnonzero(w.alive & w.is_hunter)
+    w.learned[:] = 0
+    w._sense(h)
+    still = w.pull[:len(h)].copy()
+    w.learned[h, 5] = 1                                 # knows that prey with the last coat is good
+    w._sense(h)
+    assert (still == 0).all() and np.abs(w.pull[:len(h)]).max() > 0

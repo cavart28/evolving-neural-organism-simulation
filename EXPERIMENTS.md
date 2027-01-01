@@ -1950,3 +1950,38 @@ Predictions, written down before the run:
 2. Hunters depend on learning in at least 10 of 16 lineages. Fewer than in round 49 (16), because less of the prey is bad.
 3. Kills per hunter above 0.15 (round 49: 0.08), but real hunting in at most 4 of 16.
 4. Grazers depend on learning in at least 10 of 16.
+
+Results after 30,000 steps (16 lineages, mean ± standard error):
+
+| | round 49, the program decides | dear poison |
+|---|---|---|
+| Hunters: energy from prey, with / without learning | 5.0 / 0.5 | 4.5 ± 1.1 / 1.3 ± 0.6 |
+| Lineages where hunters depend on learning | 16 of 16 | 16 of 16 |
+| Kills per hunter | .08 ± .01 | .09 ± .01 |
+| Hunters rescued | 3246 ± 146 | 3161 ± 285 |
+| Grazers: calm food, with / without learning | 82 / 54 | 77 ± 4 / 43 ± 3 |
+| Lineages where grazers depend on learning | 14 of 16 | **16 of 16** |
+
+1. **Wrong.** Hunters were rescued as often as before.
+2. **Right**: 16 of 16.
+3. **Wrong** about kills (.09, not above .15), right that real hunting is rare: none.
+4. **Right**: 16 of 16, the first time that every lineage of both species needs to learn.
+
+Why the trial misled me: it lasted 6,000 steps, and poison went on spreading. After 30,000 steps 47 % of the prey makes it, though it is dear, and not 25 %.
+The lineages differ much, from 9 to 84 %, and where the prey is poisonous hunters get little: the correlation of the share of poison with the
+energy hunters get is -0.82 over the 16 lineages, with their kills -0.68. (The share of poison also works in the test itself, so part of this is not
+evolution but the menu.) The prey found a defence and the hunters have no answer to it. Something must let hunters strike back, or the race is over.
+
+## Round 52: eight coats instead of two
+With two coats no warning scent evolved (round 50), perhaps because toxic cells could not move away from their mimics. Now there are eight coats (`n_coats`). A child
+has one of the other seven in 1 % of divisions. Hunters taste and remember each coat, and what they learnt steers them by all eight scents.
+
+Poison cost 0.03, seeds 1-12, 20,000 steps, hunters that learn or cannot, `runs/exp46`, to compare with `runs/exp44`. Measured from step 5,000 on.
+With more coats, small groups differ more by chance, so only the difference from hunters that cannot learn counts.
+
+Predictions, written down before the run:
+
+1. The coat tells more about poison where hunters learn than where they cannot, by more than 2 standard errors.
+2. Mimics are protected where hunters learn: harmless cells in coats where more than half of the cells are toxic lose less to bites than harmless cells in the other coats, in
+   at least 9 of 12 worlds and by at least 20 % on average.
+3. The coats turn over faster where hunters learn: the commonest coat is replaced by another more often.

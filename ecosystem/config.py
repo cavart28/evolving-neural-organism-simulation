@@ -124,6 +124,8 @@ class EcoConfig(Config):
     coat_change: float = 0.1        # chance per division that the child has the other coat
     makes_poison: bool = False      # True: poison is not tied to a coat but to an inherited gene of the grazer, has or has
                                     # not, so that warning scents and harmless mimics of them can evolve
+    n_coats: int = 2                # kinds of coat. Hunters taste and remember each. By single senses they only smell the
+                                    # first two, but what they learnt about prey steers them by the scents of all
     poison_cost: float = 0.03       # energy per step a grazer pays for making poison
     poison_gene_change: float = 0.02    # chance per division that the child gains or loses the poison
     pleasure_half: float = 2.0      # energy eaten in one step that pleases half as strongly as possible
