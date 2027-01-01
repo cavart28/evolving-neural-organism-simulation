@@ -108,6 +108,9 @@ CONDITIONS[QUICK + ", plastic, poison"] = CONDITIONS[QUICK + ", plastic"] | {
 CONDITIONS[QUICK + ", plastic, own poison"] = CONDITIONS[QUICK + ", plastic, poison"] | {
     "makes_poison": True, "coat_change": 0.01}
 CONDITIONS[QUICK + ", plastic, dear poison"] = CONDITIONS[QUICK + ", plastic, own poison"] | {"poison_cost": 0.08}
+# and hunters can answer with an antidote, at a cost
+CONDITIONS[QUICK + ", plastic, antidote"] = CONDITIONS[QUICK + ", plastic, own poison"] | {
+    "antidote_sd": 0.08, "antidote_cost": 0.06}
 # Nobody sets the rate: it is inherited, starts as usual and evolves
 CONDITIONS[QUICK + ", evolving rewiring"] = CONDITIONS[QUICK] | {"care_sd": 0.1}
 TESTED_IN[QUICK + ", evolving rewiring"] = QUICK

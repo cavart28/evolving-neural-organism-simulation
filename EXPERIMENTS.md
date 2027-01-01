@@ -2004,3 +2004,27 @@ Without the control I would have reported mimicry.
 
 What did repeat is that learning hunters make poison commoner (.13 in round 50, .12 now). Poison saves its owner at the first bite, so it needs no advertising. I leave
 warning scents here.
+
+## Round 53: hunters answer with an antidote
+Hunters can inherit an antidote (0 to 1, changes by about 0.08 per division), which costs energy. At 0 poisonous prey does full harm, at 1 it is food like any other.
+
+Trials of 15,000 steps, 3 worlds each, means over the last 2,500 steps:
+
+| | antidote | hunter births per 500 steps | rescued |
+|---|---|---|---|
+| full antidote costs 0.02 | .92, .72, .86 | 567, 278, 349 | 0, 26, 22 |
+| costs 0.06 (nearly the base cost of a hunter, 0.07) | .84, .74, .91 | 510, 486, 458 | 13, 19, 11 |
+| costs 0.02 but does nothing (chance alone) | .29, .31, .33 | 70, 131, 32 | 122, 105, 199 |
+
+The antidote rises in every world within a few thousand steps, far above chance, and for the first time since poison came hunters live without being rescued. Poison does not vanish, and
+nothing goes round in circles in this time.
+
+Condition "..., quick swaps, plastic, antidote" (poison 0.03, antidote 0.06), seeds 281-296, 30,000 steps, `runs/exp47`. Now that hunters live by
+what they catch, selection on their brains should be stronger. But what is inborn need not be learnt.
+
+Predictions, written down before the run:
+
+1. Hunters are rescued less than a quarter as often as in round 51 (3161 per lineage).
+2. Inborn antidote replaces learning: hunters depend on learning in at most 8 of 16 lineages (round 51: 16).
+3. Hunters become better: at least 0.2 kills each on average, and real hunting in at least 4 of 16 (round 51: .09 and none).
+4. Grazers still depend on learning in at least 10 of 16.
