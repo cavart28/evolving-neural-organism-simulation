@@ -2621,3 +2621,32 @@ Predictions, written down before the run:
 2. Hunters keep the chase in "big": most chase for at least .8 of the time after step 5000.
 3. Grazers use learning more: their learning gene ends higher in "big" than in the control in at least 3 of 4 pairs.
 4. The prey answers: hunters of the start kill at most .8 times as much of the prey of the end as of the prey of the start, in "big"; in the control there is less of a change.
+
+Results so far (`runs/exp67`; worlds 13, 14, 15, 16):
+
+| | "big" | control |
+|---|---|---|
+| Grazers that turn away minus those that turn towards, at the end | .29 .30 .13 .38 | .09 .00 -.03 .06 |
+| ... at the start | .19 .15 .15 .19 | the same |
+| Time most hunters chase after step 5000 | .93 1 1 1 | 1 .93 1 .87 |
+| Learning gene of grazers at the end | .70 .71 .63 .68 | .52 .59 .57 .48 |
+| Hunters rescued per 1000 steps after step 5000 | 960 29 610 27 | 163 153 94 140 |
+
+1. **Right**, but barely: .303 and .376 are above .3, in the control none.
+2. **Right**.
+3. **Right**: in 4 of 4 pairs. That does not show yet that learning helps.
+4. The test (`analysis/answer.py`) is still running.
+
+A weak spot: in two of the four "big" worlds hunters have to be rescued far more often than in the control.
+
+## Round 70: is learning worth more in a long life?
+Learning about berries takes a few bad meals, and a cell that lives 70 steps has little time to use what it knows. In "big" it lives 250. So 4000 grazers of the end of round 69 live in four times the space with the hunters of the same
+world; half of them lack learning, or memory, and so do their descendants. With "nothing" no one lacks anything, which shows luck. 1000 steps in the usual settings and 3000 in "big", about 13 lifetimes in both; 4 worlds, 3 races each
+(`analysis/gift.py`, `runs/exp68`).
+
+Predictions, written down before the run:
+
+1. Learning pays in "big": grazers that learn are at least .7 of all at the end.
+2. It pays more than in the usual settings, by at least .1.
+3. Memory pays less than learning in both (at most .6).
+4. With four times the space, luck is small: "nothing" ends between .4 and .6 in at least 9 of 12 races of each kind.
