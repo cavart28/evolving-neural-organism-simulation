@@ -2500,7 +2500,7 @@ family without it takes over.
 
 ## Round 66: is the chase worth having?
 Why would a family without the chase win? Either the chase hardly pays once hunters and prey have evolved together, or it pays and is lost by luck, since so few hunters are alive. All saved populations of rounds 64 and 65
-in which at least three quarters chase are put to the test (24). Hunters are 50 of their chasers and 50 copies of the same that no longer use the feeling of prey to the left or right (`analysis/worth.py`).
+in which at least three quarters chase are put to the test (26). Hunters are 50 of their chasers and 50 copies of the same that no longer use the feeling of prey to the left or right (`analysis/worth.py`).
 They live, breed and die for 1500 steps, in the usual space (two races each) and in four times the space with four times as many of everything (one race each), where luck weighs less.
 
 Predictions, written down before the run:
