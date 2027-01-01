@@ -1,6 +1,6 @@
-"""Round M17: do grazers pick the right berry on warm and cold days and nights?   python3 analysis/seasons.py
+"""Rounds M17 and M18: do grazers pick the right berry on warm and cold days and nights?   python3 analysis/seasons.py [short-winters]
 
-Good and bad berries per 1,000 steps lived in each of the four, for the brains kept by `analysis/complexity.py run seasons`."""
+Good and bad berries per 1,000 steps lived in each of the four, for the brains kept by `analysis/complexity.py run seasons | short-winters`."""
 import json
 import logging
 import os
@@ -18,8 +18,9 @@ from ecosystem.experiment import CONDITIONS, SPECIES, _key                      
 from ecosystem.genome import Genomes                                                      # noqa: E402
 from ecosystem.world import World                                                         # noqa: E402
 
-OUT, N_WORLDS = Path("runs/exp_seasons/four_times.json"), 16       # worlds begin in all four equally often
-LARGE, CFG = (replace(EcoConfig(), **CONDITIONS[c]) for c in ("seasons, large", "seasons"))
+SHORT = sys.argv[1:] == ["short-winters"]
+OUT, N_WORLDS = Path("runs/exp_short_winters" if SHORT else "runs/exp_seasons") / "four_times.json", 16       # worlds begin in all four equally often
+LARGE, CFG = (replace(EcoConfig(), **CONDITIONS[c]) for c in (("short winters, large", "short winters") if SHORT else ("seasons, large", "seasons")))
 TIMES = ("cold night", "warm night", "cold day", "warm day")
 
 

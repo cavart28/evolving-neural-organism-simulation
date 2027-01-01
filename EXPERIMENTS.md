@@ -2663,3 +2663,32 @@ Evolution in the large world, no reflexes, gates, eight senses (the seven and wa
 1. After 60,000 steps the schooled have more food than those from random cells, same seed, in at least six of eight.
 2. At least two of eight schooled lineages are right at all four times after 60,000 steps, and at most one of those from random cells.
 3. Schooled cells have more neurons after 60,000 steps than they began with in at least five of eight.
+
+Results (`runs/exp_seasons`), eight lineages each:
+
+| First cells | Steps | Food | Neurons | Right at all four times |
+|---|---|---|---|---|
+| schooled | 30,000 | 163 ± 8 | 14.0 | 0 of 8 |
+| schooled | 60,000 | 147 ± 15 | 16.7 | 0 of 8 |
+| random | 30,000 | 156 ± 7 | 8.6 | 0 of 8 |
+| random | 60,000 | 147 ± 9 | 11.6 | 0 of 8 |
+
+- Prediction 1 was wrong: the schooled have more food in five of eight, and the same on average.
+- 2 was wrong: no lineage of either kind is right at all four times. Only one (schooled, 344) is right at even one of them. Most follow both berries, a few lean to A.
+- 3 was right (six of eight), but those neurons do not get them more food. Food did not rise from 30,000 to 60,000 steps.
+- **The schooled lost what they knew.** Here it is worth no more than following both, so nothing kept it. A harder riddle only builds on an old one if the old answer still pays.
+
+## Round M18: a harder riddle in which the old answer still pays
+The same riddle, but mostly warm: only one day and night in four is cold (`berry_season` 800, `cold_share` 0.25). What round M15's cells know is then right three quarters of the time, and the cold is an exception to add.
+Hand-made brains in shared worlds (`python3 analysis/stairs.py short-winters`, 32 worlds, net berry energy per cell):
+
+| follows both | A by day, B at night | A only on warm days | both only in the warmth | day and night, and A in cold nights | three neurons | four neurons |
+|---|---|---|---|---|---|---|
+| 209 ± 22 | 338 ± 44 | 439 ± 53 | 447 ± 42 | 392 ± 34 | 603 ± 34 | 726 ± 54 |
+
+Here the way leads up from the old answer to three and four neurons. Evolution as in round M17, with the same seeds, schooled and from random cells (`analysis/complexity.py run short-winters`, `analysis/seasons.py short-winters`,
+`runs/exp_short_winters`). Predictions, written down before the run:
+
+1. After 60,000 steps at least four of eight schooled lineages are right on warm days and in warm nights, and at least one of eight from random cells.
+2. After 60,000 steps the schooled have more food than those from random cells, same seed, in at least six of eight.
+3. At least two of eight schooled lineages are right at three or four of the four times, and none from random cells.

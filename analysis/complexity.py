@@ -1,4 +1,4 @@
-"""Rounds M1, M4, M6 to M9 and M12 to M15 and M17: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter | gates | few-senses | longer | all-senses | seasons]
+"""Rounds M1, M4, M6 to M9 and M12 to M15, M17 and M18: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter | gates | few-senses | longer | all-senses | seasons | short-winters]
 
 All lineages of all four worlds share one pool. A stopped run goes on where it was when started again."""
 import json
@@ -43,9 +43,10 @@ ROUNDS = {"full": (["large, gentle rewiring", "large", "gentle rewiring", "every
           "longer": (["day and night, stairs, large, gates, few senses, no reflexes"], range(341, 349), Path("runs/exp_longer/brains_complexity.json")),
           "all-senses": (["day and night, stairs, large, gates, no reflexes"], range(341, 349), Path("runs/exp_all_senses/brains_complexity.json")),
           # "schooled": the first cells come from round M15's populations after 90,000 steps of day and night
-          "seasons": (["seasons, large, schooled", "seasons, large"], range(341, 349), Path("runs/exp_seasons/brains_complexity.json"))}
+          "seasons": (["seasons, large, schooled", "seasons, large"], range(341, 349), Path("runs/exp_seasons/brains_complexity.json")),
+          "short-winters": (["short winters, large, schooled", "short winters, large"], range(341, 349), Path("runs/exp_short_winters/brains_complexity.json"))}
 WORLDS, SEEDS, OUT = ROUNDS[sys.argv[2] if len(sys.argv) > 2 else "full"]
-MOMENTS, N_WORLDS = [30_000, 60_000, 90_000] if sys.argv[2:] == ["longer"] else [30_000, 60_000] if sys.argv[2:] == ["seasons"] else [12_000, 30_000], 12
+MOMENTS, N_WORLDS = [30_000, 60_000, 90_000] if sys.argv[2:] == ["longer"] else [30_000, 60_000] if sys.argv[2:] in (["seasons"], ["short-winters"]) else [12_000, 30_000], 12
 
 
 def school(seed: int) -> list:

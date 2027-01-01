@@ -1,3 +1,4 @@
+from collections import Counter
 from dataclasses import replace
 
 import numpy as np
@@ -980,3 +981,17 @@ def test_seasons_swap_what_day_and_night_mean():
         live = w.alive & (w.age > 1)
         sharp = live & (w.genes.acuity[:, warmth] == 1)
         assert sharp.any() and np.allclose(w.sensors[sharp, warmth], w.warm * np.log1p(8))
+
+
+def test_short_winters_are_a_quarter_of_every_test():
+    from ecosystem.experiment import CONDITIONS
+    cfg = replace(CFG, **CONDITIONS["short winters"])
+    assert cfg.berry_season * cfg.cold_share % cfg.day_length == 0      # whole days and nights
+    times = Counter()
+    for seed in range(8):
+        w = World(cfg, seed, reproduce=False)
+        for _ in range(600):
+            w.t += 1
+            w._tell_time()
+            times[w.day, w.warm] += 1
+    assert times[True, False] == times[False, False] == 600 and times[True, True] == times[False, True] == 1800

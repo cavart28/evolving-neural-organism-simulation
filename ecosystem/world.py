@@ -66,6 +66,8 @@ class World:
         self.t = self.next_id = 0
         self.dawn = seed % 2 * cfg.day_length // 2      # worlds with odd seeds start at night: a fair test needs both
         self.spring = seed // 2 % 2 * cfg.berry_season // 2    # and every other pair of worlds in the cold
+        if cfg.cold_share != 0.5:       # four beginnings, so that short tests see the cold as often as evolution does
+            self.spring = seed // 2 % 4 * cfg.berry_season // 4
         self.tally = Counter()          # events since the last reset, for the log
         n = cfg.max_grazers + cfg.max_hunters
         self.is_hunter = np.arange(n) >= cfg.max_grazers
@@ -460,6 +462,12 @@ class World:
         outcome = np.where(bad, -self._sensitivity(hunters), 1)
         self.learned[hunters, coat] += rate * (outcome - self.learned[hunters, coat])
 
+    def _tell_time(self):
+        cfg = self.cfg
+        self.day = cfg.day_length < 0 or (self.t + self.dawn) % cfg.day_length < cfg.day_length / 2
+        self.warm = not cfg.berry_season or (self.t + self.spring) % cfg.berry_season < cfg.berry_season * (1 - cfg.cold_share)
+        self.water.good_kind = 0 if self.day == self.warm else 1
+
     # ---- one tick --------------------------------------------------------------------
     def step(self):
         cfg, water = self.cfg, self.water
@@ -467,9 +475,7 @@ class World:
             self._guard_against_extinction()
         g, h = (r[self.alive[r]] for r in self.ranges)
         if cfg.day_length:
-            self.day = cfg.day_length < 0 or (self.t + self.dawn) % cfg.day_length < cfg.day_length / 2
-            self.warm = not cfg.berry_season or (self.t + self.spring) % cfg.berry_season < cfg.berry_season / 2
-            water.good_kind = 0 if self.day == self.warm else 1
+            self._tell_time()
         water.step(self.t, (self.pos[g], self.pos[h]))
         if cfg.poison:
             water.spread_coats(self.pos[g], self.genes.coat[g])

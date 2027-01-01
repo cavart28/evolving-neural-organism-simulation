@@ -1,4 +1,4 @@
-"""Rounds M9 and M13: does every step on the way to the two-neuron brain of round M7 pay?   python3 analysis/stairs.py [gates | weak-gates | seasons]
+"""Rounds M9 and M13: does every step on the way to the two-neuron brain of round M7 pay?   python3 analysis/stairs.py [gates | weak-gates | seasons | short-winters]
 
 Hand-made brains, each one part further than the one before, share worlds with the same number of cells each. Evolution can only
 climb if each does better than the last. `gates`: the same with connections that open and shut neurons, where each step
@@ -22,7 +22,8 @@ from ecosystem.handmade import LIGHT, SIDE_A, SIDE_B, day_grazer                
 from ecosystem.implant import DAY_CELLS                                                   # noqa: E402
 from ecosystem.world import World                                                         # noqa: E402
 
-SEASONS, WARMTH = sys.argv[1:] == ["seasons"], SENSORS.index("warmth")
+SHORT = sys.argv[1:] == ["short-winters"]
+SEASONS, WARMTH = SHORT or sys.argv[1:] == ["seasons"], SENSORS.index("warmth")
 BEST, NONE = DAY_CELLS["neurons"], [0.] * 10
 STEPS = {"swims blindly": [1.5, 0, 0, 0, 0, 0, 0, 0] + NONE,
          "follows A": [1.5, 0, 0, 0, 0, 0, 2, 0] + NONE,
@@ -83,12 +84,19 @@ if SEASONS:                                     # light and warmth are 0 or 2.2
              "both, B only on warm nights": seasonal((0, 0, 0, 0), WARM_NIGHT),
              "two neurons, one each": seasonal(WARM_DAY, WARM_NIGHT), "three neurons": seasonal(WARM_DAY, COLD_NIGHT, WARM_NIGHT),
              "four neurons": seasonal(WARM_DAY, COLD_NIGHT, WARM_NIGHT, COLD_DAY)}
+    if SHORT:                                   # from what day and night teach to the whole riddle
+        OUT = Path("runs/exp_short_winters/brains_stairs.json")
+        BY_DAY, AT_NIGHT = (0, .5, 0, -1), (1, -.5, 0, 0)
+        STEPS = {"follows both": STEPS["follows both"], "A by day, B at night": seasonal(BY_DAY, AT_NIGHT),
+                 "A only on warm days": seasonal(WARM_DAY, AT_NIGHT), "both only in the warmth": seasonal(WARM_DAY, WARM_NIGHT),
+                 "day and night, and A in cold nights": seasonal(BY_DAY, AT_NIGHT, COLD_NIGHT),
+                 "three neurons": STEPS["three neurons"], "four neurons": STEPS["four neurons"]}
 
 
 def race(job):
     """Net berry energy per cell for each brain."""
     harm, length, seed = job
-    cfg = replace(EcoConfig(), **CONDITIONS["day and night"] | {"day_length": length, "berry_harm": harm} | ({"berry_season": 2 * length} if SEASONS else {}))
+    cfg = replace(EcoConfig(), **CONDITIONS["day and night"] | {"day_length": length, "berry_harm": harm} | ({"berry_season": 800, "cold_share": .25} if SHORT else {"berry_season": 2 * length} if SEASONS else {}))
     rng, parts = np.random.default_rng(seed), [(p(cfg) if callable(p) else day_grazer(np.array(p, float), cfg)).as_dict() for p in STEPS.values()]
     who = np.arange(N_GRAZERS) % len(parts)
     grazers = Genomes(**{k: np.concatenate([x[k] for x in parts])[who] for k in parts[0]})

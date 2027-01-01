@@ -184,6 +184,9 @@ SEASONS = {"berry_season": 400, "only_senses": FEW_SENSES["only_senses"] + ("war
 CONDITIONS |= {"seasons": CONDITIONS["day and night, stairs, gates, few senses, no reflexes"] | SEASONS,
                "seasons, large": CONDITIONS["day and night, stairs, large, gates, few senses, no reflexes"] | SEASONS}
 TESTED_IN["seasons, large"] = "seasons"
+# Mostly warm: one day and night in four is cold
+CONDITIONS |= {"short winters" + x: CONDITIONS["seasons" + x] | {"berry_season": 800, "cold_share": 0.25} for x in ("", ", large")}
+TESTED_IN["short winters, large"] = "short winters"
 # A quarter of everything that changes a child, apart from the gene for mixing
 CONDITIONS["day and night, stairs, quarter mutation"] = CONDITIONS["day and night, stairs"] | {
     k: getattr(replace(EcoConfig(), **DAYS), k) / 4 for k in (
