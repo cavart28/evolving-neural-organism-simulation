@@ -2723,3 +2723,24 @@ log of the odds per 1,000 steps (16 worlds of 2,000 steps, mean ± standard erro
 - Cells that know only day and night find more on average but die in the winter, when they pick the wrong berry. The mean over the year hides that. So in both worlds with winters the old answer is a valley, and evolution was right to drop it.
 - Round M17's explanation ("worth no more than following both") was too kind: there it is far worse.
 - From now on a new world is judged by rivals that breed, not by the contest alone.
+
+## Round M19: cold places instead of winters
+Who cannot deal with a winter dies in it. Now there are no seasons: a strip of the world is always cold, the rest always warm (`cold_places`, `cold_share`), and in the cold the berries swap roles as before. Who knows only day and night
+has a home in the warmth. Rivals that breed (`python3 analysis/rivals.py cold-places`, `runs/exp_cold_places`), each against "follows both", 16 worlds:
+
+| Brain | a quarter cold | half cold |
+|---|---|---|
+| A by day, B at night | +0.08 ± 0.09 | -0.47 ± 0.20 |
+| A only on warm days | +0.07 ± 0.07 | -0.33 ± 0.09 |
+| both only in the warmth | +0.22 ± 0.10 | -0.00 ± 0.10 |
+| day and night, and A in cold nights | +0.18 ± 0.07 | -0.28 ± 0.07 |
+| three neurons | +0.61 ± 0.11 | +0.29 ± 0.05 |
+| four neurons | +0.74 ± 0.13 | +0.72 ± 0.08 |
+
+With a quarter cold the valley is gone, but the old answer wins nothing either, so mutations may still wear it down. With less cold it should pay more, and the new steps less. So evolution runs with a quarter and with an eighth cold: large world,
+no reflexes, gates, eight senses, 60,000 steps, seeds 341-348, all schooled as in round M17 (`analysis/complexity.py run cold-places`, `analysis/places.py`). Nobody starts from random cells this time: first it must work at all.
+Predictions, written down before the run:
+
+1. With an eighth cold at least five of eight lineages are still right in the warmth, by day and at night, after 60,000 steps. With a quarter at least three of eight.
+2. At least two of the sixteen lineages are right at three or four of the four after 60,000 steps.
+3. Cells of more lineages are right at three or four with a quarter cold than with an eighth.

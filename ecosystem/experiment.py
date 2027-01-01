@@ -189,7 +189,8 @@ CONDITIONS |= {"short winters" + x: CONDITIONS["seasons" + x] | {"berry_season":
 TESTED_IN["short winters, large"] = "short winters"
 # Cold places instead: who cannot deal with the cold still has a home
 CONDITIONS |= {"cold places" + x: CONDITIONS["seasons" + x] | {"berry_season": 0, "cold_places": True, "cold_share": 0.25} for x in ("", ", large")}
-TESTED_IN["cold places, large"] = "cold places"
+CONDITIONS |= {"small cold places" + x: CONDITIONS["cold places" + x] | {"cold_share": 0.125} for x in ("", ", large")}
+TESTED_IN |= {"cold places, large": "cold places", "small cold places, large": "small cold places"}
 # A quarter of everything that changes a child, apart from the gene for mixing
 CONDITIONS["day and night, stairs, quarter mutation"] = CONDITIONS["day and night, stairs"] | {
     k: getattr(replace(EcoConfig(), **DAYS), k) / 4 for k in (
