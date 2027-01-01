@@ -21,6 +21,7 @@ from reach import NOTED, load, settings, steering
 log = logging.getLogger(__name__)
 WORLD, SEEDS, MOMENTS, TESTS = "plan", (5, 6, 7, 8), (15_000, 30_000, 45_000, 60_000), 10
 EVERY, KEEP = 1000, 5000
+FOUNDERS = ""                           # file with the population that seed {} starts from. Empty: cells with random genes
 
 
 def chase(world: World, species: int) -> float:
@@ -33,7 +34,7 @@ def evolve_one(job) -> None:
     """Long runs can be stopped: the whole world is kept every 5000 steps in seed.world, and the next call goes on from there."""
     seed, folder = job
     kept, rows = folder / f"{seed}.world", folder / f"{seed}.jsonl"
-    world = pickle.loads(kept.read_bytes()) if kept.exists() else World(settings(WORLD), seed)
+    world = pickle.loads(kept.read_bytes()) if kept.exists() else World(settings(WORLD), seed, FOUNDERS and load(Path(FOUNDERS.format(seed))))
     lines = rows.read_text().splitlines()[:world.t // EVERY] if world.t else []
     with rows.open("w") as out:
         print(*lines, sep="\n", end="\n" if lines else "", file=out, flush=True)

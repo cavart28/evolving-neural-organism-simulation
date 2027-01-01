@@ -1,5 +1,6 @@
 """Round 65: do hunters keep the chase when children lose fewer connections?
 PYTHONPATH=. python3 analysis/keeping.py evolve folder world seed [seed ...]      world: a name in reach.py, such as careful
+PYTHONPATH=. python3 analysis/keeping.py go_on folder world seed [seed ...]       20,000 steps more for the populations of round 67
 PYTHONPATH=. python3 analysis/keeping.py read folder [folder ...]"""
 import json
 import logging
@@ -20,6 +21,17 @@ def evolve(folder: Path, world: str, seeds: list) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(4) as pool:
         list(pool.map(partial(one, folder, world), seeds))
+
+
+def go_on(folder: Path, world: str, seeds: list) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    with ProcessPoolExecutor(4) as pool:
+        list(pool.map(partial(one_more, folder, world), seeds))
+
+
+def one_more(folder: Path, world: str, seed: int) -> None:
+    red_queen.WORLD, red_queen.MOMENTS, red_queen.FOUNDERS = world, (10_000, 20_000), "runs/exp65/{}_45000.npz"
+    red_queen.evolve_one((seed, folder))
 
 
 def one(folder: Path, world: str, seed: int) -> None:
@@ -53,7 +65,7 @@ def read(folders: list) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    if sys.argv[1] == "evolve":
-        evolve(Path(sys.argv[2]), sys.argv[3], list(map(int, sys.argv[4:])))
+    if sys.argv[1] in ("evolve", "go_on"):
+        {"evolve": evolve, "go_on": go_on}[sys.argv[1]](Path(sys.argv[2]), sys.argv[3], list(map(int, sys.argv[4:])))
     else:
         read(sys.argv[2:])

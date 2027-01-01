@@ -112,3 +112,6 @@ runs/long2/*
 !runs/exp65/*.npz
 !runs/exp65/skills*.json
 !runs/exp66/*.json
+!runs/exp67/*/*.npz
+!runs/exp67/*/*.jsonl
+!runs/exp66/prey.txt

@@ -1,0 +1,10 @@
+usual                    grazers  963  hunters  63  lifespan  71  hunters rescued per 1000 steps 164  deaths {'starved': 0.41, 'poisoned': 0.44, 'burned': 0.08, 'eaten': 0.07, 'speared': 0.0, 'frozen': 0.0}
+mild berries             grazers  968  hunters 102  lifespan  84  hunters rescued per 1000 steps  57  deaths {'starved': 0.45, 'poisoned': 0.32, 'burned': 0.1, 'eaten': 0.13, 'speared': 0.0, 'frozen': 0.0}
+grazers x2               grazers  588  hunters  70  lifespan 108  hunters rescued per 1000 steps 191  deaths {'starved': 0.31, 'poisoned': 0.55, 'burned': 0.06, 'eaten': 0.08, 'speared': 0.0, 'frozen': 0.0}
+grazers x4               grazers  477  hunters  60  lifespan 192  hunters rescued per 1000 steps 337  deaths {'starved': 0.27, 'poisoned': 0.62, 'burned': 0.05, 'eaten': 0.07, 'speared': 0.0, 'frozen': 0.0}
+x4, hunters x2           grazers  486  hunters 103  lifespan 189  hunters rescued per 1000 steps  82  deaths {'starved': 0.25, 'poisoned': 0.58, 'burned': 0.04, 'eaten': 0.13, 'speared': 0.0, 'frozen': 0.0}
+x4, hunters x2, mild     grazers  484  hunters  96  lifespan 244  hunters rescued per 1000 steps 112  deaths {'starved': 0.3, 'poisoned': 0.44, 'burned': 0.06, 'eaten': 0.2, 'speared': 0.0, 'frozen': 0.0}
+x4, hunters x2, frugal   grazers  408  hunters  61  lifespan 165  hunters rescued per 1000 steps 190  deaths {'starved': 0.25, 'poisoned': 0.62, 'burned': 0.04, 'eaten': 0.09, 'speared': 0.0, 'frozen': 0.0}
+both x4                  grazers  378  hunters  60  lifespan 167  hunters rescued per 1000 steps 211  deaths {'starved': 0.26, 'poisoned': 0.57, 'burned': 0.05, 'eaten': 0.12, 'speared': 0.0, 'frozen': 0.0}
+both x4, mild            grazers  545  hunters  61  lifespan 253  hunters rescued per 1000 steps 178  deaths {'starved': 0.35, 'poisoned': 0.45, 'burned': 0.05, 'eaten': 0.15, 'speared': 0.0, 'frozen': 0.0}
+both x4, mild, frugal    grazers  488  hunters  92  lifespan 244  hunters rescued per 1000 steps  44  deaths {'starved': 0.35, 'poisoned': 0.39, 'burned': 0.06, 'eaten': 0.2, 'speared': 0.0, 'frozen': 0.0}

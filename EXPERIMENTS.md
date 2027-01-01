@@ -2580,3 +2580,44 @@ Predictions, written down before the run:
 1. Turning away pays: a share of at least .6 after 1500 steps.
 2. Dashing pays more: at least .7.
 3. Flight wins clearly against all four kinds of hunters: the mean share of "dash" is above .5 in each.
+
+Results (`runs/exp66/flight.json`, share of the changed grazers' descendants after 1500 steps, 24 races each):
+
+| | share ± standard error | ahead at the end | against hunters of world 13, 14, 15, 16 |
+|---|---|---|---|
+| same (no change) | .39 ± .06 | 8 of 24 | .36 .51 .27 .43 |
+| turn | .56 ± .06 | 14 of 24 | .48 .72 .64 .40 |
+| dash | .56 ± .06 | 15 of 24 | .65 .66 .48 .45 |
+
+All three predictions are **wrong**: flight does not clearly pay. The unchanged half should come out at .5 and came out at .39, so luck alone moves these numbers by about a tenth, and .56 says little.
+
+Why not? I counted what grazers die of (`analysis/prey.py`, 3000 steps with the four populations): 44 % of poison, bad berries above all, 41 % of hunger, 8 % of toxin or heat ("burned") and only **7 % of hunters**. A grazer lives 70 steps. Whoever escapes a
+hunter is still most likely to starve or to eat the wrong berry soon. The race looks lopsided because hunters are everything to the hunters' success and almost nothing to the grazers'.
+
+## Round 69: bigger cells that live longer
+What gives hunters more weight? Short tries of 3000 steps in the usual space with the evolved populations:
+
+| | grazers | hunters | lifespan | hunters rescued per 1000 | share of dead grazers that were eaten |
+|---|---|---|---|---|---|
+| usual | 963 | 63 | 71 | 164 | .07 |
+| bad berries do half the harm | 968 | 102 | 84 | 57 | .13 |
+| grazers divide at 2x the energy | 588 | 70 | 108 | 191 | .08 |
+| grazers at 4x | 477 | 60 | 192 | 337 | .07 |
+| grazers 4x, hunters 2x | 486 | 103 | 189 | 82 | .13 |
+| ... and mild berries | 484 | 96 | 244 | 112 | .20 |
+| ... and hunters that need half to live | 408 | 61 | 165 | 190 | .09 |
+| both 4x | 378 | 60 | 167 | 211 | .12 |
+| ... and mild berries | 545 | 61 | 253 | 178 | .15 |
+| ... and hunters that need half to live ("big") | 488 | 92 | 244 | 44 | .20 |
+
+In "big" hunters cause three times as large a part of the deaths, they have to be rescued a quarter as often, and grazers live 3.4 times as long, which also gives them more time to use what they learn.
+
+The four populations of round 67 now live 20,000 steps more in four times the space, once in "big" and once as before (`runs/exp67`, `python3 analysis/keeping.py go_on folder "larger big" 13 14 15 16`).
+Lives are longer, so these are only about a third as many generations as before.
+
+Predictions, written down before the run:
+
+1. In "big" more than .3 of the grazers (net) turn away from hunters at the end in at least 2 of 4 worlds, as before in none.
+2. Hunters keep the chase in "big": most chase for at least .8 of the time after step 5000.
+3. Grazers use learning more: their learning gene ends higher in "big" than in the control in at least 3 of 4 pairs.
+4. The prey answers: hunters of the start kill at most .8 times as much of the prey of the end as of the prey of the start, in "big"; in the control there is less of a change.
