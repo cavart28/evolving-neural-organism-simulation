@@ -2631,6 +2631,18 @@ overestimate, as the order is not the best possible. Predictions, written down b
 2. They need more neurons after 90,000 steps than after 30,000 in at least five of eight.
 3. After 90,000 steps the mean need is between 2 and 5. Hand-made brains do well with two.
 
+Results (`runs/exp_needed`), one grazer per lineage:
+
+| Seed | 341 | 342 | 343 | 344 | 345 | 346 | 347 | 348 | mean |
+|---|---|---|---|---|---|---|---|---|---|
+| needs, of all its neurons, after 30,000 steps | 1 of 6 | 1 of 3 | 2 of 9 | 5 of 14 | 3 of 5 | 2 of 5 | 4 of 7 | 3 of 4 | 2.6 of 6.6 |
+| after 90,000 steps | 2 of 8 | 2 of 13 | 2 of 16 | 3 of 19 | 5 of 10 | 6 of 12 | 4 of 23 | 2 of 9 | 3.3 of 13.8 |
+
+- Predictions 1 and 3 were right: fewer than half in six of eight, and 3.3 on average. Prediction 2 was wrong: cells need more neurons after 90,000 steps in four of eight, fewer in three.
+- **So most of the growth of brains in round M15 is not complexity.** Brains doubled, what they need hardly changed. The cell of lineage 343 finds as much with two of its 16 neurons as with all.
+- That fits the riddle, which two neurons solve. Food rose because those few work better. This counts one cell per lineage, and a reserve of spare neurons may still help later evolution. That was not tested.
+- From now on the number of neurons needed is the measure of complexity, not the number there are.
+
 ## Round M17: a harder riddle, and whether an easier one prepares for it
 Now warm and cold seasons take turns as well (`berry_season` 400, half of it cold, next to days of 200). A is good on warm days and in cold nights, B on cold days and in warm nights. Cells can sense warmth as they sense
 light, and neither tells enough by itself. Hand-made brains in shared worlds (`python3 analysis/stairs.py seasons`, 32 worlds, harm 1, net berry energy per cell):
