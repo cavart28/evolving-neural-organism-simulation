@@ -72,6 +72,9 @@ class EcoConfig(Config):
     start_wiring: float = 0.4       # share of all connections that the first cells have
     wire_change: float = 1.0        # connections gained, and lost, per division, on average
     wire_cost: float = 0.0001       # energy per connection per step
+    weight_changes: float = 0.0     # > 0: on average so many weights change per division, however many there are, as
+                                    # real genomes get about the same number of mutations whatever their size. 0: each
+                                    # weight changes with mutation_rate, so that bigger brains are scrambled faster
     care_sd: float = 0.0            # > 0: the rewiring rate is inherited and evolves too, as in real cells,
                                     # whose repair genes decide how often DNA is copied wrongly. Relative
     care_limits: tuple = (0.01, 100.0)  # least and most, times wire_change. Equally far from 1, so

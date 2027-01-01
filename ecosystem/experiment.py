@@ -122,6 +122,9 @@ TESTED_IN[QUICK + ", evolving rewiring"] = QUICK
 LARGE = {k: getattr(larger(EcoConfig()), k) for k in ("size", "grid", *GROWS)}
 CONDITIONS |= {"large": LARGE, "gentle rewiring": {"wire_change": 0.1},
                "large, gentle rewiring": LARGE | {"wire_change": 0.1}}
+# The same, and as many weights change per division in big brains as in small ones
+CONDITIONS["large, gentle rewiring, few weights"] = CONDITIONS["large, gentle rewiring"] | {"weight_changes": 2.0}
+TESTED_IN["large, gentle rewiring, few weights"] = "everything"
 # One nose: a brain that remembers finds twice the food. Light that does not burn, where food grows, and children that
 # lose fewer wires may let such brains live on
 NOSE = "no side senses"

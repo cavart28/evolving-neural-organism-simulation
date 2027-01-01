@@ -16,9 +16,10 @@ from pathlib import Path
 
 import numpy as np
 
+from . import world as world_module
 from .config import EcoConfig
 from .experiment import CONDITIONS, _evolve
-from .genome import LEARNING, MOTORS, PAIN, SENSORS, Genomes, empty
+from .genome import LEARNING, MOTORS, PAIN, SENSORS, Genomes, empty, mutate
 from .handmade import grazer
 from .nose_replay import CELLS
 from .world import World
@@ -27,6 +28,11 @@ log = logging.getLogger(__name__)
 JUST = 40               # steps that count as just after a swap
 SHARE = 0.1             # of the grazers get the hand-made brain
 MIND = ("w_in", "w_rec", "w_out", "reflex", "active", "pace", "acuity")
+FROZEN = dict(mutation_rate=0.0, neuron_change=0.0, wire_change=0.0, pace_sd=0.0, sense_gain=0.0, sense_sd=0.0,
+              body_sd=0.0, enzyme_gain=0.0, enzyme_sd=0.0)
+# What mutates while the implanted cells are followed. With "protected" their descendants stay exact copies
+MUTATION = {"as it is": {}, "new brain protected": {"protected": True}, "nobody mutates": FROZEN,
+            "few weights": {"weight_changes": 2.0}}
 # condition -> (the simple brain, the clever brain, sometimes a third)
 TESTS = {
     "no side senses": ("one nose, reflex", "one nose, memory"),
@@ -100,13 +106,23 @@ def implant(rng, natives: Genomes, new: Genomes) -> Genomes:
     return g
 
 
+def spare_marked(rng, parents: Genomes, cfg: EcoConfig) -> Genomes:
+    """Mutation that leaves cells with the mark as they are."""
+    k = np.flatnonzero(parents.handicap)
+    kept, children = parents[k], mutate(rng, parents, cfg)
+    children[k] = kept
+    return children
+
+
 def follow(job) -> dict:
     """Share of the grazers that descend from implanted cells, every 500 steps, and how many of them and
     of the others die, just after the berries swap and at other times."""
     condition, kind, seed, evolve_steps, steps, world_seed, change = job
     natives, hunters = _evolve((condition, seed, evolve_steps))
     # Without mixing, so that the mark stays with the brain
-    cfg = replace(EcoConfig(), **{**CONDITIONS[condition], "mixing": False, **change})
+    settings = {**CONDITIONS[condition], "mixing": False, **change}
+    world_module.mutate = spare_marked if settings.pop("protected", False) else mutate      # each job sets its own
+    cfg = replace(EcoConfig(), **settings)
     g = implant(np.random.default_rng(world_seed), natives, brain(kind, cfg))
     world, shares = World(cfg, 40_000 + world_seed, [g, hunters]), []
     died, lived, since = np.zeros((2, 2)), np.zeros((2, 2)), JUST
@@ -137,6 +153,7 @@ def main():
     p.add_argument("--worlds", type=int, default=2)
     p.add_argument("--setting", help="a number in config.py that is changed after the evolution")
     p.add_argument("--values", type=float, nargs="+")
+    p.add_argument("--mutation", nargs="+", choices=MUTATION, default=["as it is"])
     p.add_argument("--workers", type=int, default=os.cpu_count())
     a = p.parse_args()
     seeds, done = range(a.first_seed, a.first_seed + a.seeds), []
@@ -146,7 +163,7 @@ def main():
     with ProcessPoolExecutor(a.workers) as pool:
         list(pool.map(_evolve, [(c, s, a.evolve_steps) for s in seeds for c in tests]))
         log.info("Evolved the native populations")
-        changes = [{a.setting: v} for v in a.values] if a.setting else [{}]
+        changes = [{a.setting: v} for v in a.values] if a.setting else [MUTATION[m] for m in a.mutation]
         jobs = [(c, kind, s, a.evolve_steps, a.steps, 100 * s + w, change)
                 for change in changes for s in seeds for w in range(a.worlds) for c, kinds in tests.items() for kind in kinds]
         for f in as_completed([pool.submit(follow, j) for j in jobs]):

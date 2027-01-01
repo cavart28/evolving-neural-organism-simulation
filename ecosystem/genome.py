@@ -175,8 +175,12 @@ def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genome
 def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genomes:
     """parents must already be a copy (indexing with an array makes one)."""
     g, n = parents, len(parents)
+    rate = cfg.mutation_rate
+    if cfg.weight_changes:
+        there = sum((w != 0).sum((1, 2)) for w in (g.w_in, g.w_rec, g.w_out, g.reflex))
+        rate = np.minimum(rate, cfg.weight_changes / np.maximum(there, 1))[:, None, None]
     for w in (g.w_in, g.w_rec, g.w_out, g.reflex):
-        change = rng.random(w.shape) < cfg.mutation_rate
+        change = rng.random(w.shape) < rate
         if cfg.evolving_wiring or w is g.reflex:        # missing connections stay missing
             keep = w != 0
             if w is g.w_in or w is g.w_out:

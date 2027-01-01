@@ -19,14 +19,12 @@ import numpy as np
 from .config import EcoConfig
 from .experiment import CONDITIONS, QUICK, _evolve
 from .genome import LEARNING, MOTORS, SENSORS, Genomes
-from .implant import MIND, value_grazer
+from .implant import FROZEN, MIND, value_grazer
 from .world import World
 
 log = logging.getLogger(__name__)
 MINDS = ("learns", "loves A", "loves B", "loves both")
 TURN, LEARNT = MOTORS.index("turn"), SENSORS.index("learnt scent left-right")
-FROZEN = dict(mutation_rate=0.0, neuron_change=0.0, wire_change=0.0, pace_sd=0.0, sense_gain=0.0, sense_sd=0.0,
-              body_sd=0.0, enzyme_gain=0.0, enzyme_sd=0.0)
 ALONE = dict(bite_power=0.0, min_hunters=0)
 SETTINGS = {
     "no mutation": FROZEN,

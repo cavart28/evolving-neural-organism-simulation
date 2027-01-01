@@ -811,3 +811,24 @@ def test_grazers_can_make_their_own_poison_at_a_cost():
         w.step()
         return w.energy[~w.is_hunter & w.alive].mean()
     assert abs(energy_after_a_step(0) - energy_after_a_step(1) - cfg.poison_cost) < 1e-4
+
+
+def test_big_and_small_brains_can_get_the_same_number_of_weight_changes(rng):
+    still = dict(neuron_change=0.0, wire_change=0.0, sense_gain=0.0)
+    small = random_genomes(rng, 400, EcoConfig(start_neurons=2), False)
+    big = random_genomes(rng, 400, EcoConfig(start_neurons=16), False)
+
+    def changes(g, **settings):
+        new = mutate(np.random.default_rng(1), g[np.arange(len(g))], EcoConfig(**still, **settings))
+        return sum((getattr(new, k) != getattr(g, k)).sum() for k in ("w_in", "w_rec", "w_out", "reflex")) / len(g)
+    assert changes(big) > 3 * changes(small)
+    assert abs(changes(big, weight_changes=2.0) - 2) < 0.3 and abs(changes(small, weight_changes=2.0) - 2) < 0.3
+
+
+def test_protected_implants_stay_exact_copies_and_others_mutate(rng):
+    from ecosystem.implant import spare_marked
+    g = random_genomes(rng, 40, EcoConfig(), False)
+    g.handicap[:20] = True
+    new = spare_marked(rng, g[np.arange(40)], EcoConfig())
+    assert np.array_equal(new.w_in[:20], g.w_in[:20]) and np.array_equal(new.body[:20], g.body[:20])
+    assert not np.array_equal(new.w_in[20:], g.w_in[20:]) and not np.array_equal(new.body[20:], g.body[20:])

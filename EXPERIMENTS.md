@@ -2092,3 +2092,29 @@ Predictions, written down before the run:
    usual shell world.
 2. With learning synapses as well it is at least as many.
 3. Without their neurons grazers of the large worlds lose 15 % of their shell food in at most half of the lineages: reflexes do most of it.
+
+## Round M5: why does memory fade?
+In round M3 cells that remember are ahead at first and then fade. Either mutation wears the brain out, or the world does not reward it once the
+natives have adapted. So the same test, same seeds, with other mutation while the cells are followed (`python3 -m ecosystem.implant
+--mutation ... --out runs/exp_wear`): the new brain's descendants stay exact copies while natives mutate; nobody mutates; and "few
+weights", see round M6. "As it is" is round M3.
+
+Predictions, written down before the run, for the remembering brain:
+
+1. Protected from mutation it ends above 0.5 on average (round M3: 0.12).
+2. Where nobody mutates it ends above 0.5 as well.
+3. The reflex brain stays below 0.15 in both: it is merit that wins, not protection.
+
+## Round M6: the same number of mutations for big and small brains
+Every weight changes with probability 0.15 per division, so a brain with 60 wires gets about 9 changes in each child and one with 200 about
+30. Bigger brains are scrambled faster, which works against complexity whatever the world asks for. Real genomes get roughly the same
+number of mutations per copy whatever their size (Drake's rule). `weight_changes` 2 does that: two weights per division on average, in any brain.
+
+World "large, gentle rewiring, few weights", seeds 301-308, 30,000 steps, against "large, gentle rewiring" of round M1 with the same seeds
+(`python3 analysis/complexity.py run few`, `runs/exp_few`).
+
+Predictions, written down before the run, after 30,000 steps:
+
+1. Grazers use their neurons (lose at least 15 % of food without them) in at least six of eight lineages (M1: 3).
+2. Hunters do in at least five of eight (M1: 2).
+3. Brains are bigger: more wires on average than in M1, in both species (66 and 52).

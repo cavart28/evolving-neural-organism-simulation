@@ -1,4 +1,4 @@
-"""Rounds M1 and M4: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells]
+"""Rounds M1, M4 and M6: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few]
 
 All lineages of all four worlds share one pool. A stopped run goes on where it was when started again."""
 import json
@@ -22,7 +22,9 @@ from ecosystem.world import World                                               
 ROUNDS = {"full": (["large, gentle rewiring", "large", "gentle rewiring", "everything"], range(301, 309),
                    Path("runs/exp_full/brains_complexity.json")),
           "shells": (["shells, large, gentle rewiring, plastic", "shells, large, gentle rewiring", "shells"],
-                     range(311, 319), Path("runs/exp_shells/brains_complexity.json"))}
+                     range(311, 319), Path("runs/exp_shells/brains_complexity.json")),
+          # the same seeds as "full", to compare with "large, gentle rewiring"
+          "few": (["large, gentle rewiring, few weights"], range(301, 309), Path("runs/exp_few/brains_complexity.json"))}
 WORLDS, SEEDS, OUT = ROUNDS[sys.argv[2] if len(sys.argv) > 2 else "full"]
 MOMENTS, N_WORLDS = [12_000, 30_000], 12
 
