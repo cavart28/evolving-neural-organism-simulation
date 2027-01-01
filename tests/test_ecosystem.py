@@ -859,3 +859,13 @@ def test_each_poison_needs_its_own_antidote():
     assert (w._fight()[1][h] > 0).tolist() == [False, True, False]
     row = w.summary()
     assert round(row["poison_1"] + row["poison_2"] + row["poison_3"], 2) == row["toxic"] == 1 and row["antidote_2"] == 1
+
+
+def test_a_poison_with_a_smell_gives_its_maker_away():
+    from ecosystem.experiment import CONDITIONS, QUICK
+    cfg = replace(EcoConfig(), **CONDITIONS[QUICK + ", plastic, own poison"], n_poisons=3, n_coats=4, poison_smells=True)
+    w = World(cfg, 1)
+    for _ in range(150):
+        w.step()
+    g = np.flatnonzero(w.alive & ~w.is_hunter)
+    assert (w.genes.coat[g] == w.genes.toxic[g]).all() and len(np.unique(w.genes.coat[g])) == 4

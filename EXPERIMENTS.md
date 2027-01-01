@@ -2076,3 +2076,22 @@ three antidotes and keep them all high. The price does not make them choose, and
 Second trial (`runs/exp49`): a body has room for one full antidote only (`antidote_total=1`): more of one is less of the others. Same length and seeds, with working antidotes, useless antidotes, and
 working antidotes but hunters that cannot learn. Expected, before the run: antidotes now rise against the common poison (correlation above .2), the commonest poison is replaced more often than with useless
 ones, and hunters that learn have more births than those that cannot, since they cannot be safe from everything by birth.
+
+Results from step 5,000 on (4 worlds each, mean ± standard error; `analysis/race_read.py runs/exp49`):
+
+| | working antidotes | working, hunters cannot learn | useless antidotes |
+|---|---|---|---|
+| Share of prey that is poisonous | .78 | .71 | .71 |
+| A poison gains where the antidote against it is low (correlation) | .31 ± .06 | .29 ± .03 | -.09 ± .03 |
+| An antidote rises where the poison is common (correlation) | .16 ± .11 | .22 ± .09 | .02 ± .02 |
+| Commonest poison replaced (in 30 periods) | 12.3 ± 1.7 | 10.5 ± 2.1 | 6.3 ± 2.0 |
+| Hunters born / rescued per 500 steps | 65 / 176 | 79 / 171 | 34 / 207 |
+
+Now both sides chase each other: with working antidotes (8 worlds, both columns) antidotes follow the common poison in 6 of 8 worlds, .19 ± .07 on average, and the commonest poison is replaced about 11
+times instead of 6. That is the race I was looking for, if a noisy one. But **learning does not help** (65 births against 79, no difference), and hunters live by rescue again. The reason is plain
+afterwards: three quarters of the prey is poisonous and nothing tells a hunter which poison it has before it. There is nothing to learn.
+
+Third trial (`runs/exp50`): each poison has its own smell (`poison_smells`, `n_coats=4`: coat a is harmless, b to d are the three poisons). What a smell means then depends on the hunter's own antidote, which
+changes from mother to child, so a hunter has to find out what it can eat. Poison costs 0.03 or 0.08 per step; hunters can learn or cannot; 4 worlds each, 20,000 steps. Expected, before the run: where hunters
+learn they have at least 1.5 times as many births, at both prices, and the share of bad bites is lower. A caution: by single senses hunters smell only the first two coats, the others only as learnt scent. If
+learning wins, an inborn taste for each smell has to be tested as a fair rival.

@@ -122,6 +122,8 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
         g.coat[:] = rng.integers(cfg.n_coats, size=n)
         if cfg.makes_poison and not hunter:
             g.toxic[:] = rng.integers(cfg.n_poisons + 1, size=n)
+            if cfg.poison_smells:
+                g.coat[:] = g.toxic
     _silence_missing(g)
     return g
 
@@ -247,6 +249,8 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
                 g.toxic ^= new
             else:                       # no poison, or any of the other kinds
                 g.toxic[new] = (g.toxic[new] + rng.integers(1, cfg.n_poisons + 1, new.sum())) % (cfg.n_poisons + 1)
+        if cfg.poison_smells:
+            g.coat[:] = g.toxic
         if cfg.antidote_sd:
             g.antidote[:, :cfg.n_poisons] += rng.normal(0, cfg.antidote_sd, (n, cfg.n_poisons)).astype(np.float32)
             np.clip(g.antidote, 0, 1, out=g.antidote)
