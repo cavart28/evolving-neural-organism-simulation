@@ -2484,6 +2484,22 @@ Predictions, written down before the run, after 24,000 steps:
 2. With a sixteenth all eight change over and average food is above 450.
 3. With less mutation something is built on top: at a quarter, at least three of eight lineages find more food than at the start.
 
+Result (`runs/exp_keep/brains_keep_mutation.json`), eight lineages each:
+
+| Mutation | Keep the brain | Food, start | 3,000 | 12,000 | 24,000 | Good berries per 1,000 steps lived, start and end | Neurons, wires at the end |
+|---|---|---|---|---|---|---|---|
+| Usual (round M10) | 4 of 8 | 546 | 360 | 224 | 177 ± 50 | 384, 255 | |
+| A quarter | **8 of 8** | 546 | 518 | 446 | 390 ± 28 | 384, 468 | 5.6, 28 |
+| A sixteenth | **8 of 8** | 546 | 602 | 547 | 528 ± 14 | 384, 495 | 2.8, 15 |
+
+1. **Right:** all eight keep the brain and food is higher than in round M10 in six of eight, as predicted. (The two others, 321 and 323, kept it in M10 as well.)
+2. **Right:** all eight, 528.
+3. **Wrong:** none finds more food than at the start.
+
+All 16 lineages with fewer errors keep the brain, against four of eight (Fisher's exact test, p = 0.007). So copying errors are what destroys it. Seen afterwards: per step lived all 16 find
+more good berries than at the start, by 22 and 29 % on average, so evolution does improve this brain; food in the test falls with a quarter because cells live
+shorter there. Extra neurons and wires pile up faster the more mutation there is, and that alone is no sign of progress.
+
 ## Round M12: does evolution climb further with fewer copying errors?
 Fewer errors should make a good brain easier to keep (round M11 tests that), but new things also turn up less often. So the small staircase world of round M9, same
 seeds 341-348, with a quarter of everything that changes a child ("day and night, stairs, quarter mutation", `python3 analysis/complexity.py run

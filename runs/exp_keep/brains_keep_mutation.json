@@ -1,0 +1,1794 @@
+[
+ {
+  "seed": 321,
+  "mutation": 0.0625,
+  "0": {
+   "food": 559.6041666666665,
+   "food without neurons": 45.93055555555555,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 383,
+   "changes over": true,
+   "night good": 309.58388116982337,
+   "night bad": 16.58611989623681,
+   "day good": 470.8018694741856,
+   "day bad": 43.06538198199986,
+   "evenness": 0.6575672299593494,
+   "without neurons": {
+    "night good": 85.86962945452396,
+    "night bad": 21.098043850836238,
+    "day good": 114.96977598672514,
+    "day bad": 22.816166883963493,
+    "evenness": 0.7468887254719779
+   },
+   "without brain": {
+    "night good": 77.31196054254008,
+    "night bad": 19.05055487053021,
+    "day good": 76.86716336543704,
+    "day bad": 19.837664304318857,
+    "evenness": 0.9942467223184918
+   }
+  },
+  "3000": {
+   "food": 664.5347222222222,
+   "food without neurons": 42.39305555555556,
+   "neurons": 2.0048899755501224,
+   "wires": 12.364303178484107,
+   "grazers": 409,
+   "changes over": true,
+   "night good": 484.9360254873639,
+   "night bad": 39.22472520155301,
+   "day good": 497.1108105807696,
+   "day bad": 45.281305856874,
+   "evenness": 0.9755089110229125,
+   "without neurons": {
+    "night good": 92.80632411067194,
+    "night bad": 22.102766798418973,
+    "day good": 103.25291828793775,
+    "day bad": 25.46303501945525,
+    "evenness": 0.8988251920576834
+   },
+   "without brain": {
+    "night good": 81.82217481332748,
+    "night bad": 20.298676036895277,
+    "day good": 84.59901897051002,
+    "day bad": 19.59104071863365,
+    "evenness": 0.9671764023865276
+   }
+  },
+  "12000": {
+   "food": 582.6819444444444,
+   "food without neurons": 34.113888888888894,
+   "neurons": 2.0918635170603674,
+   "wires": 12.354330708661417,
+   "grazers": 381,
+   "changes over": true,
+   "night good": 485.3809406434499,
+   "night bad": 50.70601077502729,
+   "day good": 533.9989632401001,
+   "day bad": 52.15353061822444,
+   "evenness": 0.9089548370999546,
+   "without neurons": {
+    "night good": 89.84450609716755,
+    "night bad": 21.420736821730433,
+    "day good": 118.50095665917976,
+    "day bad": 62.88994260044922,
+    "evenness": 0.7581753652467892
+   },
+   "without brain": {
+    "night good": 82.77256500173759,
+    "night bad": 20.598363504249203,
+    "day good": 84.06116791367336,
+    "day bad": 19.61427251319045,
+    "evenness": 0.9846706518132237
+   }
+  },
+  "24000": {
+   "food": 540.2624999999999,
+   "food without neurons": 37.8125,
+   "neurons": 2.0494791666666665,
+   "wires": 12.5,
+   "grazers": 384,
+   "changes over": true,
+   "night good": 466.67164662234507,
+   "night bad": 54.4060157864595,
+   "day good": 514.581623571024,
+   "day bad": 46.87156843480171,
+   "evenness": 0.9068952820036601,
+   "without neurons": {
+    "night good": 86.65753936150351,
+    "night bad": 20.660899869313585,
+    "day good": 94.84086242299794,
+    "day bad": 24.640657084188913,
+    "evenness": 0.9137152188157448
+   },
+   "without brain": {
+    "night good": 82.22321371661674,
+    "night bad": 20.651411817196763,
+    "day good": 78.91111643507426,
+    "day bad": 18.657163392429325,
+    "evenness": 0.959718221511535
+   }
+  }
+ },
+ {
+  "seed": 322,
+  "mutation": 0.0625,
+  "0": {
+   "food": 530.9666666666666,
+   "food without neurons": 43.31666666666666,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 301,
+   "changes over": true,
+   "night good": 314.4095959642453,
+   "night bad": 14.323983466661756,
+   "day good": 458.7333874350516,
+   "day bad": 41.103253480602426,
+   "evenness": 0.6853863367613722,
+   "without neurons": {
+    "night good": 87.61853480510933,
+    "night bad": 19.8929073558886,
+    "day good": 100.06302710165372,
+    "day bad": 21.429214562261773,
+    "evenness": 0.8756334616590995
+   },
+   "without brain": {
+    "night good": 78.42463614217003,
+    "night bad": 21.331750890124304,
+    "day good": 83.22091062394604,
+    "day bad": 18.521641371557056,
+    "evenness": 0.9423669550619418
+   }
+  },
+  "3000": {
+   "food": 522.8375,
+   "food without neurons": 42.92638888888889,
+   "neurons": 1.9458762886597938,
+   "wires": 12.72680412371134,
+   "grazers": 388,
+   "changes over": true,
+   "night good": 344.59811467272175,
+   "night bad": 17.368995311255933,
+   "day good": 473.97104093033863,
+   "day bad": 43.31319119826701,
+   "evenness": 0.7270446607799582,
+   "without neurons": {
+    "night good": 84.64187545417207,
+    "night bad": 20.820827146061735,
+    "day good": 102.26777781004094,
+    "day bad": 21.10978832137983,
+    "evenness": 0.8276495027729222
+   },
+   "without brain": {
+    "night good": 82.66169319922733,
+    "night bad": 21.24825151535336,
+    "day good": 80.36529680365297,
+    "day bad": 18.382677861246133,
+    "evenness": 0.9722193399784385
+   }
+  },
+  "12000": {
+   "food": 522.6,
+   "food without neurons": 32.4625,
+   "neurons": 2.123529411764706,
+   "wires": 13.897058823529411,
+   "grazers": 340,
+   "changes over": true,
+   "night good": 432.2513231719783,
+   "night bad": 27.360697817050177,
+   "day good": 508.34687168203857,
+   "day bad": 50.912719225307974,
+   "evenness": 0.8503078257209054,
+   "without neurons": {
+    "night good": 86.77434373097446,
+    "night bad": 23.42155212548795,
+    "day good": 86.95177434030937,
+    "day bad": 21.728844404003638,
+    "evenness": 0.9979594365879128
+   },
+   "without brain": {
+    "night good": 99.24207379995018,
+    "night bad": 23.59178735366331,
+    "day good": 84.0211858577521,
+    "day bad": 19.087907552620717,
+    "evenness": 0.8466286791539647
+   }
+  },
+  "24000": {
+   "food": 444.6875,
+   "food without neurons": 35.18333333333333,
+   "neurons": 2.0038022813688214,
+   "wires": 12.946768060836503,
+   "grazers": 263,
+   "changes over": true,
+   "night good": 441.49462987973504,
+   "night bad": 34.29159431474693,
+   "day good": 462.04741257953714,
+   "day bad": 58.40700489892449,
+   "evenness": 0.9555180223062841,
+   "without neurons": {
+    "night good": 89.59614870286173,
+    "night bad": 20.69403583845948,
+    "day good": 89.63050423669954,
+    "day bad": 27.434365884150576,
+    "evenness": 0.9996166981974454
+   },
+   "without brain": {
+    "night good": 90.80495678433823,
+    "night bad": 21.243361449547017,
+    "day good": 79.81967647838769,
+    "day bad": 19.689737470167064,
+    "evenness": 0.8790233408508681
+   }
+  }
+ },
+ {
+  "seed": 323,
+  "mutation": 0.0625,
+  "0": {
+   "food": 561.7180555555555,
+   "food without neurons": 49.00416666666666,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 338,
+   "changes over": true,
+   "night good": 313.006879947983,
+   "night bad": 14.752787565131053,
+   "day good": 450.7237059980909,
+   "day bad": 37.02296768160832,
+   "evenness": 0.6944539987193591,
+   "without neurons": {
+    "night good": 86.30969609261939,
+    "night bad": 21.38929088277858,
+    "day good": 116.44764144418315,
+    "day bad": 22.27140683358694,
+    "evenness": 0.7411888727174455
+   },
+   "without brain": {
+    "night good": 79.29046563192905,
+    "night bad": 19.778270509977826,
+    "day good": 76.1819855055792,
+    "day bad": 17.629126883699527,
+    "evenness": 0.9607962937085073
+   }
+  },
+  "3000": {
+   "food": 606.9486111111111,
+   "food without neurons": 40.61666666666667,
+   "neurons": 2.093841642228739,
+   "wires": 13.1524926686217,
+   "grazers": 341,
+   "changes over": true,
+   "night good": 433.3125023671553,
+   "night bad": 30.763549596636746,
+   "day good": 453.9020735460878,
+   "day bad": 43.273124898752634,
+   "evenness": 0.9546387373424459,
+   "without neurons": {
+    "night good": 80.62121392089321,
+    "night bad": 21.023874569426297,
+    "day good": 92.19570198080102,
+    "day bad": 23.8392158000058,
+    "evenness": 0.8744574008198549
+   },
+   "without brain": {
+    "night good": 85.74036451432441,
+    "night bad": 18.87347996348968,
+    "day good": 74.0287889734897,
+    "day bad": 19.14633468571111,
+    "evenness": 0.8634065109569473
+   }
+  },
+  "12000": {
+   "food": 519.9305555555555,
+   "food without neurons": 44.80277777777778,
+   "neurons": 2.697732997481108,
+   "wires": 14.7632241813602,
+   "grazers": 397,
+   "changes over": true,
+   "night good": 425.66723715250475,
+   "night bad": 44.90263194412322,
+   "day good": 516.5186588275811,
+   "day bad": 51.105753855993704,
+   "evenness": 0.8241081515210016,
+   "without neurons": {
+    "night good": 71.8013558592489,
+    "night bad": 17.486279995695686,
+    "day good": 103.94460649347108,
+    "day bad": 20.66352261265436,
+    "evenness": 0.6907655748714471
+   },
+   "without brain": {
+    "night good": 74.19150285351934,
+    "night bad": 20.201105172569978,
+    "day good": 79.60943237142003,
+    "day bad": 18.05967307640003,
+    "evenness": 0.9319436233055501
+   }
+  },
+  "24000": {
+   "food": 538.8902777777777,
+   "food without neurons": 39.86111111111111,
+   "neurons": 3.0,
+   "wires": 14.689826302729529,
+   "grazers": 403,
+   "changes over": true,
+   "night good": 490.61441587559034,
+   "night bad": 51.34045699565902,
+   "day good": 513.495360581109,
+   "day bad": 58.72036617826314,
+   "evenness": 0.9554407956488158,
+   "without neurons": {
+    "night good": 77.60631868904068,
+    "night bad": 19.366444613092728,
+    "day good": 104.81303452150571,
+    "day bad": 31.275360509395092,
+    "evenness": 0.7404262174387984
+   },
+   "without brain": {
+    "night good": 70.37266530937417,
+    "night bad": 19.710247558348826,
+    "day good": 75.53680981595092,
+    "day bad": 17.583260297984225,
+    "evenness": 0.9316340666337454
+   }
+  }
+ },
+ {
+  "seed": 324,
+  "mutation": 0.0625,
+  "0": {
+   "food": 542.5722222222222,
+   "food without neurons": 46.406944444444456,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 439,
+   "changes over": true,
+   "night good": 308.1997780244173,
+   "night bad": 14.321864594894562,
+   "day good": 453.2352970963854,
+   "day bad": 43.24532352970964,
+   "evenness": 0.6799995057729921,
+   "without neurons": {
+    "night good": 83.92428228296923,
+    "night bad": 21.846048267185175,
+    "day good": 108.25313005706498,
+    "day bad": 21.548420066433863,
+    "evenness": 0.7752596367304027
+   },
+   "without brain": {
+    "night good": 76.0406811731315,
+    "night bad": 18.891911069063386,
+    "day good": 88.47177396523414,
+    "day bad": 19.421323820848198,
+    "evenness": 0.8594908609271523
+   }
+  },
+  "3000": {
+   "food": 579.0430555555555,
+   "food without neurons": 46.03055555555556,
+   "neurons": 2.1066945606694563,
+   "wires": 13.0418410041841,
+   "grazers": 478,
+   "changes over": true,
+   "night good": 411.9838154235399,
+   "night bad": 33.39323902370458,
+   "day good": 497.8598561560608,
+   "day bad": 47.641462960733016,
+   "evenness": 0.827509610042546,
+   "without neurons": {
+    "night good": 85.0308995193408,
+    "night bad": 19.51247425040055,
+    "day good": 113.10725739398978,
+    "day bad": 24.14182206912935,
+    "evenness": 0.7517722688929696
+   },
+   "without brain": {
+    "night good": 79.44261312556188,
+    "night bad": 19.95804614923584,
+    "day good": 82.19445529090198,
+    "day bad": 18.937914877001173,
+    "evenness": 0.9665203430620617
+   }
+  },
+  "12000": {
+   "food": 566.3180555555556,
+   "food without neurons": 37.737500000000004,
+   "neurons": 2.228,
+   "wires": 13.276,
+   "grazers": 500,
+   "changes over": true,
+   "night good": 477.4859181162447,
+   "night bad": 50.198105859643974,
+   "day good": 506.9173674073378,
+   "day bad": 42.361535209282664,
+   "evenness": 0.9419403413980031,
+   "without neurons": {
+    "night good": 79.38734946802292,
+    "night bad": 20.92832924120192,
+    "day good": 90.50173928424032,
+    "day bad": 20.25234361181534,
+    "evenness": 0.8771914230144213
+   },
+   "without brain": {
+    "night good": 81.87016868300813,
+    "night bad": 19.282163280554037,
+    "day good": 80.26465643473074,
+    "day bad": 18.412061391615598,
+    "evenness": 0.9803895329140734
+   }
+  },
+  "24000": {
+   "food": 537.7833333333334,
+   "food without neurons": 40.10277777777778,
+   "neurons": 2.7710280373831777,
+   "wires": 16.16355140186916,
+   "grazers": 428,
+   "changes over": true,
+   "night good": 487.7805915472181,
+   "night bad": 50.94288594399233,
+   "day good": 502.72448699757956,
+   "day bad": 50.62657239265998,
+   "evenness": 0.9702741842960328,
+   "without neurons": {
+    "night good": 83.87208496882937,
+    "night bad": 20.116601246825212,
+    "day good": 104.68769636797788,
+    "day bad": 27.491516903355535,
+    "evenness": 0.801164681989166
+   },
+   "without brain": {
+    "night good": 75.84818861414607,
+    "night bad": 20.040253018976422,
+    "day good": 79.87051042335277,
+    "day bad": 18.921106242848772,
+    "evenness": 0.9496394628269379
+   }
+  }
+ },
+ {
+  "seed": 325,
+  "mutation": 0.0625,
+  "0": {
+   "food": 558.5666666666666,
+   "food without neurons": 45.23055555555556,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 296,
+   "changes over": true,
+   "night good": 330.4841733759788,
+   "night bad": 17.42582993272306,
+   "day good": 464.7576426476369,
+   "day bad": 40.680152802556115,
+   "evenness": 0.711089271159206,
+   "without neurons": {
+    "night good": 90.27193720213064,
+    "night bad": 22.209762327508333,
+    "day good": 117.2739708991419,
+    "day bad": 24.5927123492103,
+    "evenness": 0.7697525419324841
+   },
+   "without brain": {
+    "night good": 85.48893790522024,
+    "night bad": 21.68972662255197,
+    "day good": 80.0990916597853,
+    "day bad": 19.328990427256322,
+    "evenness": 0.9369527054902642
+   }
+  },
+  "3000": {
+   "food": 625.4166666666667,
+   "food without neurons": 43.57916666666666,
+   "neurons": 2.1707317073170733,
+   "wires": 13.321951219512195,
+   "grazers": 205,
+   "changes over": true,
+   "night good": 401.36388484809174,
+   "night bad": 25.14662688669193,
+   "day good": 483.92454620951474,
+   "day bad": 39.5064657729268,
+   "evenness": 0.8293935242423549,
+   "without neurons": {
+    "night good": 92.95922786611396,
+    "night bad": 23.44861721215121,
+    "day good": 110.09203327113444,
+    "day bad": 22.35997343369493,
+    "evenness": 0.8443774277215333
+   },
+   "without brain": {
+    "night good": 85.81550977562,
+    "night bad": 20.568166907230022,
+    "day good": 78.58303738036477,
+    "day bad": 20.25522181424186,
+    "evenness": 0.915720684825321
+   }
+  },
+  "12000": {
+   "food": 552.7472222222224,
+   "food without neurons": 40.15972222222223,
+   "neurons": 2.3233532934131738,
+   "wires": 12.940119760479043,
+   "grazers": 167,
+   "changes over": true,
+   "night good": 507.46792544178163,
+   "night bad": 59.501331396756235,
+   "day good": 491.47707426123003,
+   "day bad": 41.496867941224416,
+   "evenness": 0.9684889421008617,
+   "without neurons": {
+    "night good": 89.26955180852134,
+    "night bad": 22.057591096510343,
+    "day good": 114.6898949998312,
+    "day bad": 27.92126675444816,
+    "evenness": 0.7783558595868688
+   },
+   "without brain": {
+    "night good": 82.54460310655278,
+    "night bad": 20.380569204893973,
+    "day good": 76.67670841921674,
+    "day bad": 18.582527350562867,
+    "evenness": 0.9289124368341626
+   }
+  },
+  "24000": {
+   "food": 567.0194444444445,
+   "food without neurons": 36.69305555555555,
+   "neurons": 2.004405286343612,
+   "wires": 13.114537444933921,
+   "grazers": 227,
+   "changes over": true,
+   "night good": 497.222702248994,
+   "night bad": 59.27370577924803,
+   "day good": 531.3595727388831,
+   "day bad": 43.93358876117497,
+   "evenness": 0.9357556121292193,
+   "without neurons": {
+    "night good": 88.58620003976934,
+    "night bad": 23.76217935971366,
+    "day good": 92.32378710605467,
+    "day bad": 20.04053877337518,
+    "evenness": 0.9595165321588046
+   },
+   "without brain": {
+    "night good": 80.59749959408995,
+    "night bad": 20.360448124695566,
+    "day good": 77.0268151168261,
+    "day bad": 19.507605457111495,
+    "evenness": 0.9556973293806043
+   }
+  }
+ },
+ {
+  "seed": 326,
+  "mutation": 0.0625,
+  "0": {
+   "food": 538.6263888888888,
+   "food without neurons": 42.65277777777778,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 497,
+   "changes over": true,
+   "night good": 318.5548127117868,
+   "night bad": 16.292700796776263,
+   "day good": 450.16090268442707,
+   "day bad": 40.50063139028066,
+   "evenness": 0.7076465566248895,
+   "without neurons": {
+    "night good": 79.40128296507484,
+    "night bad": 19.8431931575196,
+    "day good": 103.66854720754604,
+    "day bad": 22.566490552520822,
+    "evenness": 0.765914880683263
+   },
+   "without brain": {
+    "night good": 79.34434018291958,
+    "night bad": 18.915548164865186,
+    "day good": 80.37038073125018,
+    "day bad": 19.47016532855904,
+    "evenness": 0.9872335985098594
+   }
+  },
+  "3000": {
+   "food": 620.6569444444444,
+   "food without neurons": 44.81805555555555,
+   "neurons": 2.061176470588235,
+   "wires": 12.56235294117647,
+   "grazers": 425,
+   "changes over": true,
+   "night good": 479.1265117658272,
+   "night bad": 42.31885285832292,
+   "day good": 494.5818023292022,
+   "day bad": 40.792177866351125,
+   "evenness": 0.9687507900804493,
+   "without neurons": {
+    "night good": 83.08127208480565,
+    "night bad": 20.636042402826856,
+    "day good": 104.03740151799371,
+    "day bad": 23.231652766153935,
+    "evenness": 0.7985711952872677
+   },
+   "without brain": {
+    "night good": 81.34679735852409,
+    "night bad": 20.373715537919395,
+    "day good": 79.63833837196283,
+    "day bad": 17.859142313290786,
+    "evenness": 0.9789978334484212
+   }
+  },
+  "12000": {
+   "food": 510.425,
+   "food without neurons": 43.94305555555555,
+   "neurons": 2.596825396825397,
+   "wires": 14.377777777777778,
+   "grazers": 315,
+   "changes over": true,
+   "night good": 471.6536458333333,
+   "night bad": 59.778645833333336,
+   "day good": 509.08957361636493,
+   "day bad": 45.34381235692338,
+   "evenness": 0.9264649489536743,
+   "without neurons": {
+    "night good": 85.2219074598678,
+    "night bad": 22.51534466477809,
+    "day good": 113.67859497692261,
+    "day bad": 27.18336030689924,
+    "evenness": 0.7496741798855653
+   },
+   "without brain": {
+    "night good": 78.67415664245169,
+    "night bad": 20.528807976235992,
+    "day good": 75.81418692839617,
+    "day bad": 18.179790318982825,
+    "evenness": 0.9636479139261301
+   }
+  },
+  "24000": {
+   "food": 524.4777777777778,
+   "food without neurons": 45.137499999999996,
+   "neurons": 3.0270880361173815,
+   "wires": 15.496613995485328,
+   "grazers": 443,
+   "changes over": true,
+   "night good": 497.6108442521942,
+   "night bad": 52.49855393204738,
+   "day good": 543.1815163988846,
+   "day bad": 63.85606161200372,
+   "evenness": 0.9161041552945156,
+   "without neurons": {
+    "night good": 88.07925667555764,
+    "night bad": 20.95729401764516,
+    "day good": 106.8498037816625,
+    "day bad": 28.689499345938874,
+    "evenness": 0.8243277344293425
+   },
+   "without brain": {
+    "night good": 73.22102817310486,
+    "night bad": 19.89544002323555,
+    "day good": 73.43008651967625,
+    "day bad": 18.22495115824728,
+    "evenness": 0.9971529606394325
+   }
+  }
+ },
+ {
+  "seed": 327,
+  "mutation": 0.0625,
+  "0": {
+   "food": 523.8569444444444,
+   "food without neurons": 47.229166666666664,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 350,
+   "changes over": true,
+   "night good": 307.9949329146446,
+   "night bad": 15.424279189266343,
+   "day good": 427.36419734322277,
+   "day bad": 39.88205611453932,
+   "evenness": 0.7206849212670221,
+   "without neurons": {
+    "night good": 87.2182158877974,
+    "night bad": 22.14525012776106,
+    "day good": 110.78948862023951,
+    "day bad": 23.92303762983143,
+    "evenness": 0.7872426976060976
+   },
+   "without brain": {
+    "night good": 79.51097363381942,
+    "night bad": 19.708351745470615,
+    "day good": 76.61256412412749,
+    "day bad": 18.697614442295293,
+    "evenness": 0.963547050460729
+   }
+  },
+  "3000": {
+   "food": 593.9611111111111,
+   "food without neurons": 40.581944444444446,
+   "neurons": 2.060846560846561,
+   "wires": 12.78042328042328,
+   "grazers": 378,
+   "changes over": true,
+   "night good": 461.39646451478336,
+   "night bad": 37.34682171351098,
+   "day good": 468.1694275529461,
+   "day bad": 40.74229398196687,
+   "evenness": 0.9855330941331132,
+   "without neurons": {
+    "night good": 75.49052211506485,
+    "night bad": 21.102276506333705,
+    "day good": 102.17971396875843,
+    "day bad": 22.78655593200012,
+    "evenness": 0.7388014624717599
+   },
+   "without brain": {
+    "night good": 79.91038088125467,
+    "night bad": 20.22404779686333,
+    "day good": 79.71482302747916,
+    "day bad": 19.11471636680046,
+    "evenness": 0.9975527853625663
+   }
+  },
+  "12000": {
+   "food": 594.1305555555556,
+   "food without neurons": 41.016666666666666,
+   "neurons": 2.5887323943661973,
+   "wires": 14.732394366197184,
+   "grazers": 355,
+   "changes over": true,
+   "night good": 477.0787117155832,
+   "night bad": 46.65559414162766,
+   "day good": 510.32508036531624,
+   "day bad": 40.06556958252613,
+   "evenness": 0.9348525676497546,
+   "without neurons": {
+    "night good": 83.04055261120705,
+    "night bad": 20.574048710772345,
+    "day good": 100.02686486970538,
+    "day bad": 23.312736933225874,
+    "evenness": 0.8301824986654871
+   },
+   "without brain": {
+    "night good": 82.13268915537917,
+    "night bad": 19.3253386247951,
+    "day good": 80.44714760376189,
+    "day bad": 18.55606239792758,
+    "evenness": 0.9794778233983237
+   }
+  },
+  "24000": {
+   "food": 564.6152777777778,
+   "food without neurons": 42.25138888888889,
+   "neurons": 2.7900943396226414,
+   "wires": 15.242924528301886,
+   "grazers": 424,
+   "changes over": true,
+   "night good": 485.53893821128526,
+   "night bad": 50.05064648751713,
+   "day good": 518.4183649784133,
+   "day bad": 46.9569657861752,
+   "evenness": 0.9365774266725735,
+   "without neurons": {
+    "night good": 84.05509443041021,
+    "night bad": 21.833273186575244,
+    "day good": 111.9608442948914,
+    "day bad": 31.32456408687672,
+    "evenness": 0.7507543816748934
+   },
+   "without brain": {
+    "night good": 82.6672339908215,
+    "night bad": 21.183478710148012,
+    "day good": 86.88903856854189,
+    "day bad": 20.323893753477613,
+    "evenness": 0.9514115399678402
+   }
+  }
+ },
+ {
+  "seed": 328,
+  "mutation": 0.0625,
+  "0": {
+   "food": 553.8986111111111,
+   "food without neurons": 44.32638888888889,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 446,
+   "changes over": true,
+   "night good": 306.2290654180697,
+   "night bad": 16.56997148010271,
+   "day good": 460.9146712164892,
+   "day bad": 40.98762526720402,
+   "evenness": 0.6643942676197337,
+   "without neurons": {
+    "night good": 84.55871731908132,
+    "night bad": 19.73133034811498,
+    "day good": 103.20789100691331,
+    "day bad": 21.665557837493854,
+    "evenness": 0.8193047691810427
+   },
+   "without brain": {
+    "night good": 76.5999579945393,
+    "night bad": 19.202496324522187,
+    "day good": 75.35728520184479,
+    "day bad": 19.615099925980754,
+    "evenness": 0.9837771086926301
+   }
+  },
+  "3000": {
+   "food": 600.7041666666667,
+   "food without neurons": 43.62777777777777,
+   "neurons": 2.303030303030303,
+   "wires": 13.545454545454545,
+   "grazers": 264,
+   "changes over": true,
+   "night good": 449.40593322200124,
+   "night bad": 40.67522576664929,
+   "day good": 477.2385233069037,
+   "day bad": 36.56380990859048,
+   "evenness": 0.9416799174298764,
+   "without neurons": {
+    "night good": 86.481726111845,
+    "night bad": 21.34155291354763,
+    "day good": 105.89752046292688,
+    "day bad": 24.79537073126855,
+    "evenness": 0.8166548728789259
+   },
+   "without brain": {
+    "night good": 75.60075055989347,
+    "night bad": 19.702197203559106,
+    "day good": 78.33715147790133,
+    "day bad": 20.39447952170755,
+    "evenness": 0.9650689249432335
+   }
+  },
+  "12000": {
+   "food": 524.4277777777778,
+   "food without neurons": 40.484722222222224,
+   "neurons": 3.345549738219895,
+   "wires": 17.342931937172775,
+   "grazers": 382,
+   "changes over": true,
+   "night good": 476.7910811991061,
+   "night bad": 52.67281461121529,
+   "day good": 535.5087332966318,
+   "day bad": 54.06386066763425,
+   "evenness": 0.8903516442466671,
+   "without neurons": {
+    "night good": 86.77998969790625,
+    "night bad": 21.08899190982638,
+    "day good": 92.50214604978835,
+    "day bad": 22.141313678477342,
+    "evenness": 0.9381402854285974
+   },
+   "without brain": {
+    "night good": 78.8395200047174,
+    "night bad": 19.164430816404753,
+    "day good": 76.8351899457298,
+    "day bad": 18.394744358754643,
+    "evenness": 0.9745770895248008
+   }
+  },
+  "24000": {
+   "food": 509.2652777777777,
+   "food without neurons": 42.387499999999996,
+   "neurons": 4.47985347985348,
+   "wires": 20.076923076923077,
+   "grazers": 273,
+   "changes over": true,
+   "night good": 466.3346291903171,
+   "night bad": 52.96039148957311,
+   "day good": 496.920325849394,
+   "day bad": 51.0505662626664,
+   "evenness": 0.9384494956876714,
+   "without neurons": {
+    "night good": 84.79110309588218,
+    "night bad": 22.452660054102797,
+    "day good": 105.91103710751665,
+    "day bad": 21.43791627021884,
+    "evenness": 0.8005879784729673
+   },
+   "without brain": {
+    "night good": 78.90807000776536,
+    "night bad": 19.47314975210561,
+    "day good": 79.03500934123954,
+    "day bad": 18.49294668724447,
+    "evenness": 0.9983938847539562
+   }
+  }
+ },
+ {
+  "seed": 321,
+  "mutation": 0.25,
+  "0": {
+   "food": 559.6041666666665,
+   "food without neurons": 45.93055555555555,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 383,
+   "changes over": true,
+   "night good": 309.58388116982337,
+   "night bad": 16.58611989623681,
+   "day good": 470.8018694741856,
+   "day bad": 43.06538198199986,
+   "evenness": 0.6575672299593494,
+   "without neurons": {
+    "night good": 85.86962945452396,
+    "night bad": 21.098043850836238,
+    "day good": 114.96977598672514,
+    "day bad": 22.816166883963493,
+    "evenness": 0.7468887254719779
+   },
+   "without brain": {
+    "night good": 77.31196054254008,
+    "night bad": 19.05055487053021,
+    "day good": 76.86716336543704,
+    "day bad": 19.837664304318857,
+    "evenness": 0.9942467223184918
+   }
+  },
+  "3000": {
+   "food": 516.9263888888889,
+   "food without neurons": 41.75277777777777,
+   "neurons": 2.2780898876404496,
+   "wires": 13.365168539325843,
+   "grazers": 356,
+   "changes over": true,
+   "night good": 393.14652864536856,
+   "night bad": 39.33606996252008,
+   "day good": 473.4954551328997,
+   "day bad": 37.543617800370484,
+   "evenness": 0.8303068685950133,
+   "without neurons": {
+    "night good": 74.152779331171,
+    "night bad": 17.19606308019237,
+    "day good": 104.53873279490388,
+    "day bad": 24.65589807757934,
+    "evenness": 0.7093330610449666
+   },
+   "without brain": {
+    "night good": 85.81396657475662,
+    "night bad": 19.8356873558044,
+    "day good": 83.28338691222143,
+    "day bad": 19.17942570696889,
+    "evenness": 0.9705108647980899
+   }
+  },
+  "12000": {
+   "food": 451.2986111111111,
+   "food without neurons": 37.69444444444444,
+   "neurons": 4.233516483516484,
+   "wires": 20.3489010989011,
+   "grazers": 364,
+   "changes over": true,
+   "night good": 371.14315738829873,
+   "night bad": 37.10925135788714,
+   "day good": 495.4639809333436,
+   "day bad": 48.57640757540811,
+   "evenness": 0.7490820153851504,
+   "without neurons": {
+    "night good": 81.720801658604,
+    "night bad": 19.695922598479612,
+    "day good": 91.3726354222404,
+    "day bad": 19.797928928897424,
+    "evenness": 0.8943684428162273
+   },
+   "without brain": {
+    "night good": 78.78843338213763,
+    "night bad": 19.735236700829674,
+    "day good": 80.22210011856907,
+    "day bad": 18.10347320628127,
+    "evenness": 0.9821287807934164
+   }
+  },
+  "24000": {
+   "food": 290.1222222222222,
+   "food without neurons": 29.306944444444444,
+   "neurons": 6.338983050847458,
+   "wires": 29.129943502824858,
+   "grazers": 177,
+   "changes over": true,
+   "night good": 462.19063954913014,
+   "night bad": 74.00147022788532,
+   "day good": 525.8395826540593,
+   "day bad": 56.366155852624715,
+   "evenness": 0.8789574896897735,
+   "without neurons": {
+    "night good": 107.04050439434467,
+    "night bad": 26.604891096675583,
+    "day good": 94.63990343779338,
+    "day bad": 20.742992534310876,
+    "evenness": 0.8841503874938162
+   },
+   "without brain": {
+    "night good": 100.49523453560082,
+    "night bad": 25.04204821528686,
+    "day good": 94.18846745722821,
+    "day bad": 20.23173712320087,
+    "evenness": 0.9372431229449153
+   }
+  }
+ },
+ {
+  "seed": 322,
+  "mutation": 0.25,
+  "0": {
+   "food": 530.9666666666666,
+   "food without neurons": 43.31666666666666,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 301,
+   "changes over": true,
+   "night good": 314.4095959642453,
+   "night bad": 14.323983466661756,
+   "day good": 458.7333874350516,
+   "day bad": 41.103253480602426,
+   "evenness": 0.6853863367613722,
+   "without neurons": {
+    "night good": 87.61853480510933,
+    "night bad": 19.8929073558886,
+    "day good": 100.06302710165372,
+    "day bad": 21.429214562261773,
+    "evenness": 0.8756334616590995
+   },
+   "without brain": {
+    "night good": 78.42463614217003,
+    "night bad": 21.331750890124304,
+    "day good": 83.22091062394604,
+    "day bad": 18.521641371557056,
+    "evenness": 0.9423669550619418
+   }
+  },
+  "3000": {
+   "food": 507.3486111111111,
+   "food without neurons": 36.02777777777778,
+   "neurons": 2.068075117370892,
+   "wires": 13.650234741784038,
+   "grazers": 426,
+   "changes over": true,
+   "night good": 458.23769147889635,
+   "night bad": 29.840258584344404,
+   "day good": 477.698975571316,
+   "day bad": 50.02626740215393,
+   "evenness": 0.9592603604201905,
+   "without neurons": {
+    "night good": 87.97653958944281,
+    "night bad": 21.597377954114197,
+    "day good": 110.6726588476013,
+    "day bad": 29.705140852789654,
+    "evenness": 0.7949256890140179
+   },
+   "without brain": {
+    "night good": 85.1771097687386,
+    "night bad": 21.553418879794116,
+    "day good": 86.311574940107,
+    "day bad": 19.625217419841817,
+    "evenness": 0.98685616416853
+   }
+  },
+  "12000": {
+   "food": 385.49722222222226,
+   "food without neurons": 33.6875,
+   "neurons": 3.9257142857142857,
+   "wires": 19.645714285714284,
+   "grazers": 175,
+   "changes over": true,
+   "night good": 468.96455093176405,
+   "night bad": 38.62500583812059,
+   "day good": 461.0452496243112,
+   "day bad": 53.431290699615964,
+   "evenness": 0.9831132197695576,
+   "without neurons": {
+    "night good": 92.25854941751221,
+    "night bad": 22.923712889891018,
+    "day good": 90.01161440185831,
+    "day bad": 22.033203525312565,
+    "evenness": 0.9756452379769652
+   },
+   "without brain": {
+    "night good": 87.96730286099967,
+    "night bad": 22.723011736473058,
+    "day good": 89.17868429656,
+    "day bad": 18.634894111664064,
+    "evenness": 0.9864162445867454
+   }
+  },
+  "24000": {
+   "food": 341.3,
+   "food without neurons": 39.48888888888889,
+   "neurons": 5.819905213270142,
+   "wires": 28.24170616113744,
+   "grazers": 211,
+   "changes over": true,
+   "night good": 494.4099561622878,
+   "night bad": 35.21727617758687,
+   "day good": 327.62623331398726,
+   "day bad": 44.22518862449216,
+   "evenness": 0.6626610755517339,
+   "without neurons": {
+    "night good": 105.69717965131603,
+    "night bad": 25.567646948073953,
+    "day good": 103.8405822704307,
+    "day bad": 21.587817545843198,
+    "evenness": 0.9824347500377015
+   },
+   "without brain": {
+    "night good": 101.4450231056994,
+    "night bad": 22.848969412455073,
+    "day good": 95.05689772768065,
+    "day bad": 20.102667193165093,
+    "evenness": 0.9370286961109692
+   }
+  }
+ },
+ {
+  "seed": 323,
+  "mutation": 0.25,
+  "0": {
+   "food": 561.7180555555555,
+   "food without neurons": 49.00416666666666,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 338,
+   "changes over": true,
+   "night good": 313.006879947983,
+   "night bad": 14.752787565131053,
+   "day good": 450.7237059980909,
+   "day bad": 37.02296768160832,
+   "evenness": 0.6944539987193591,
+   "without neurons": {
+    "night good": 86.30969609261939,
+    "night bad": 21.38929088277858,
+    "day good": 116.44764144418315,
+    "day bad": 22.27140683358694,
+    "evenness": 0.7411888727174455
+   },
+   "without brain": {
+    "night good": 79.29046563192905,
+    "night bad": 19.778270509977826,
+    "day good": 76.1819855055792,
+    "day bad": 17.629126883699527,
+    "evenness": 0.9607962937085073
+   }
+  },
+  "3000": {
+   "food": 612.4041666666667,
+   "food without neurons": 43.2486111111111,
+   "neurons": 1.9970501474926254,
+   "wires": 12.572271386430678,
+   "grazers": 339,
+   "changes over": true,
+   "night good": 443.48675399997984,
+   "night bad": 32.20122239787339,
+   "day good": 502.0350921590957,
+   "day bad": 47.09182167109537,
+   "evenness": 0.8833779967306313,
+   "without neurons": {
+    "night good": 73.42849697425949,
+    "night bad": 19.486347974635898,
+    "day good": 116.5389527458493,
+    "day bad": 27.139208173690932,
+    "evenness": 0.6300768562284403
+   },
+   "without brain": {
+    "night good": 83.80534385101272,
+    "night bad": 19.77995907594674,
+    "day good": 75.480907263853,
+    "day bad": 19.32242319839219,
+    "evenness": 0.9006693821105404
+   }
+  },
+  "12000": {
+   "food": 396.8569444444445,
+   "food without neurons": 30.605555555555554,
+   "neurons": 3.0813953488372094,
+   "wires": 16.627906976744185,
+   "grazers": 172,
+   "changes over": true,
+   "night good": 451.95052331113226,
+   "night bad": 47.36047770596148,
+   "day good": 524.7566243311198,
+   "day bad": 55.18664173812133,
+   "evenness": 0.8612573950585383,
+   "without neurons": {
+    "night good": 94.78480188756001,
+    "night bad": 21.885932796355057,
+    "day good": 89.7684592843287,
+    "day bad": 21.585703083082258,
+    "evenness": 0.9470765090675399
+   },
+   "without brain": {
+    "night good": 86.3217903778745,
+    "night bad": 21.147105273294557,
+    "day good": 83.11190997186621,
+    "day bad": 17.153798061894342,
+    "evenness": 0.9628149463541359
+   }
+  },
+  "24000": {
+   "food": 259.88472222222225,
+   "food without neurons": 26.947222222222223,
+   "neurons": 8.829268292682928,
+   "wires": 41.96341463414634,
+   "grazers": 82,
+   "changes over": true,
+   "night good": 445.86651739141496,
+   "night bad": 60.04936261163838,
+   "day good": 506.7138302576156,
+   "day bad": 50.63880291359289,
+   "evenness": 0.8799177973191188,
+   "without neurons": {
+    "night good": 93.68655607823719,
+    "night bad": 23.817776677395393,
+    "day good": 106.24078624078624,
+    "day bad": 24.520884520884522,
+    "evenness": 0.8818322924107895
+   },
+   "without brain": {
+    "night good": 86.32175761871014,
+    "night bad": 22.96243798724309,
+    "day good": 81.90484920707672,
+    "day bad": 17.69181409845082,
+    "evenness": 0.9488320380228674
+   }
+  }
+ },
+ {
+  "seed": 324,
+  "mutation": 0.25,
+  "0": {
+   "food": 542.5722222222222,
+   "food without neurons": 46.406944444444456,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 439,
+   "changes over": true,
+   "night good": 308.1997780244173,
+   "night bad": 14.321864594894562,
+   "day good": 453.2352970963854,
+   "day bad": 43.24532352970964,
+   "evenness": 0.6799995057729921,
+   "without neurons": {
+    "night good": 83.92428228296923,
+    "night bad": 21.846048267185175,
+    "day good": 108.25313005706498,
+    "day bad": 21.548420066433863,
+    "evenness": 0.7752596367304027
+   },
+   "without brain": {
+    "night good": 76.0406811731315,
+    "night bad": 18.891911069063386,
+    "day good": 88.47177396523414,
+    "day bad": 19.421323820848198,
+    "evenness": 0.8594908609271523
+   }
+  },
+  "3000": {
+   "food": 498.7222222222222,
+   "food without neurons": 41.423611111111114,
+   "neurons": 2.34,
+   "wires": 13.934285714285714,
+   "grazers": 350,
+   "changes over": true,
+   "night good": 434.76455537101043,
+   "night bad": 30.266642725681194,
+   "day good": 474.27180613243735,
+   "day bad": 54.313606180057675,
+   "evenness": 0.9166991369704258,
+   "without neurons": {
+    "night good": 84.42593905031892,
+    "night bad": 20.70044885424049,
+    "day good": 107.30784036956243,
+    "day bad": 31.117669703580138,
+    "evenness": 0.7867639378405206
+   },
+   "without brain": {
+    "night good": 84.4372352888168,
+    "night bad": 20.876513171728096,
+    "day good": 91.67485609995788,
+    "day bad": 19.17731292994525,
+    "evenness": 0.9210511898349801
+   }
+  },
+  "12000": {
+   "food": 447.7208333333333,
+   "food without neurons": 39.80138888888889,
+   "neurons": 2.949640287769784,
+   "wires": 15.980815347721823,
+   "grazers": 417,
+   "changes over": true,
+   "night good": 466.0562129785458,
+   "night bad": 44.7636590117011,
+   "day good": 490.8566929601735,
+   "day bad": 63.46093854449842,
+   "evenness": 0.9494751108881386,
+   "without neurons": {
+    "night good": 88.96797153024912,
+    "night bad": 22.822858151230847,
+    "day good": 88.4732052578362,
+    "day bad": 22.62386248736097,
+    "evenness": 0.9944388270980788
+   },
+   "without brain": {
+    "night good": 84.03543550985007,
+    "night bad": 20.412588279023666,
+    "day good": 86.6561734872333,
+    "day bad": 19.470677393027866,
+    "evenness": 0.9697570539764333
+   }
+  },
+  "24000": {
+   "food": 446.0402777777778,
+   "food without neurons": 35.050000000000004,
+   "neurons": 3.986754966887417,
+   "wires": 21.67991169977925,
+   "grazers": 453,
+   "changes over": true,
+   "night good": 482.42460829240184,
+   "night bad": 47.498833795241886,
+   "day good": 499.7095231711132,
+   "day bad": 67.04801060612832,
+   "evenness": 0.9654100750991841,
+   "without neurons": {
+    "night good": 92.42073923922338,
+    "night bad": 24.482944287840876,
+    "day good": 93.3927672729887,
+    "day bad": 42.67021353080739,
+    "evenness": 0.9895920416307606
+   },
+   "without brain": {
+    "night good": 80.39075103065065,
+    "night bad": 19.95578658062974,
+    "day good": 83.30967925063867,
+    "day bad": 19.216576781152426,
+    "evenness": 0.9649629161191898
+   }
+  }
+ },
+ {
+  "seed": 325,
+  "mutation": 0.25,
+  "0": {
+   "food": 558.5666666666666,
+   "food without neurons": 45.23055555555556,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 296,
+   "changes over": true,
+   "night good": 330.4841733759788,
+   "night bad": 17.42582993272306,
+   "day good": 464.7576426476369,
+   "day bad": 40.680152802556115,
+   "evenness": 0.711089271159206,
+   "without neurons": {
+    "night good": 90.27193720213064,
+    "night bad": 22.209762327508333,
+    "day good": 117.2739708991419,
+    "day bad": 24.5927123492103,
+    "evenness": 0.7697525419324841
+   },
+   "without brain": {
+    "night good": 85.48893790522024,
+    "night bad": 21.68972662255197,
+    "day good": 80.0990916597853,
+    "day bad": 19.328990427256322,
+    "evenness": 0.9369527054902642
+   }
+  },
+  "3000": {
+   "food": 480.5125,
+   "food without neurons": 43.23472222222222,
+   "neurons": 2.053763440860215,
+   "wires": 12.222222222222221,
+   "grazers": 279,
+   "changes over": true,
+   "night good": 487.1997250264153,
+   "night bad": 49.20244930174532,
+   "day good": 469.52974075625144,
+   "day bad": 53.1321346068114,
+   "evenness": 0.9637315389100316,
+   "without neurons": {
+    "night good": 90.16011192289756,
+    "night bad": 22.44675889942484,
+    "day good": 112.12507977026165,
+    "day bad": 29.834077855775366,
+    "evenness": 0.8041029902286879
+   },
+   "without brain": {
+    "night good": 88.02708525700216,
+    "night bad": 19.97537703908895,
+    "day good": 86.9147370633991,
+    "day bad": 20.842718563233927,
+    "evenness": 0.9873635689474953
+   }
+  },
+  "12000": {
+   "food": 460.3625000000001,
+   "food without neurons": 33.13472222222222,
+   "neurons": 4.9789029535864975,
+   "wires": 21.843881856540083,
+   "grazers": 237,
+   "changes over": true,
+   "night good": 466.22447198463954,
+   "night bad": 62.76546226799325,
+   "day good": 498.52183240457316,
+   "day bad": 45.28686916254611,
+   "evenness": 0.9352137492872672,
+   "without neurons": {
+    "night good": 91.67482859941234,
+    "night bad": 23.506366307541626,
+    "day good": 110.06684221186956,
+    "day bad": 54.446019850111405,
+    "evenness": 0.8329014147870789
+   },
+   "without brain": {
+    "night good": 86.37602179836512,
+    "night bad": 21.404783530124128,
+    "day good": 89.41274518558204,
+    "day bad": 18.63261600738161,
+    "evenness": 0.9660370187615422
+   }
+  },
+  "24000": {
+   "food": 439.8263888888889,
+   "food without neurons": 21.880555555555556,
+   "neurons": 6.805555555555555,
+   "wires": 29.32777777777778,
+   "grazers": 180,
+   "changes over": true,
+   "night good": 456.9306073626391,
+   "night bad": 59.88636542487055,
+   "day good": 502.74758172891416,
+   "day bad": 48.81780805513791,
+   "evenness": 0.9088668428623492,
+   "without neurons": {
+    "night good": 94.5748547746034,
+    "night bad": 21.741345925196182,
+    "day good": 129.28106425134447,
+    "day bad": 142.7257288423436,
+    "evenness": 0.7315445252735058
+   },
+   "without brain": {
+    "night good": 90.3935855614158,
+    "night bad": 20.944483399896345,
+    "day good": 89.31576809239162,
+    "day bad": 19.964018339040102,
+    "evenness": 0.9880763943334023
+   }
+  }
+ },
+ {
+  "seed": 326,
+  "mutation": 0.25,
+  "0": {
+   "food": 538.6263888888888,
+   "food without neurons": 42.65277777777778,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 497,
+   "changes over": true,
+   "night good": 318.5548127117868,
+   "night bad": 16.292700796776263,
+   "day good": 450.16090268442707,
+   "day bad": 40.50063139028066,
+   "evenness": 0.7076465566248895,
+   "without neurons": {
+    "night good": 79.40128296507484,
+    "night bad": 19.8431931575196,
+    "day good": 103.66854720754604,
+    "day bad": 22.566490552520822,
+    "evenness": 0.765914880683263
+   },
+   "without brain": {
+    "night good": 79.34434018291958,
+    "night bad": 18.915548164865186,
+    "day good": 80.37038073125018,
+    "day bad": 19.47016532855904,
+    "evenness": 0.9872335985098594
+   }
+  },
+  "3000": {
+   "food": 555.1374999999999,
+   "food without neurons": 39.15972222222222,
+   "neurons": 2.6759656652360513,
+   "wires": 14.793991416309012,
+   "grazers": 466,
+   "changes over": true,
+   "night good": 481.21323404400016,
+   "night bad": 41.68791866435445,
+   "day good": 487.54933450274376,
+   "day bad": 49.245611747834026,
+   "evenness": 0.9870041860169785,
+   "without neurons": {
+    "night good": 80.33865269825802,
+    "night bad": 21.28761115848459,
+    "day good": 107.64819547466185,
+    "day bad": 26.491304618836875,
+    "evenness": 0.7463074726335572
+   },
+   "without brain": {
+    "night good": 79.16279348706108,
+    "night bad": 20.90017691684908,
+    "day good": 79.35534240463976,
+    "day bad": 19.37876422038813,
+    "evenness": 0.997573585952199
+   }
+  },
+  "12000": {
+   "food": 467.50972222222225,
+   "food without neurons": 38.68194444444445,
+   "neurons": 2.8152610441767068,
+   "wires": 16.85140562248996,
+   "grazers": 498,
+   "changes over": true,
+   "night good": 478.98972130695614,
+   "night bad": 47.022067028105596,
+   "day good": 499.16979187541153,
+   "day bad": 62.294237210500704,
+   "evenness": 0.9595727327716734,
+   "without neurons": {
+    "night good": 75.59425483663242,
+    "night bad": 17.694655206204327,
+    "day good": 104.86841224134467,
+    "day bad": 34.8556887430523,
+    "evenness": 0.720848663777415
+   },
+   "without brain": {
+    "night good": 83.99221505899526,
+    "night bad": 20.435470137452864,
+    "day good": 77.80486389227465,
+    "day bad": 17.5866271983284,
+    "evenness": 0.9263342303524836
+   }
+  },
+  "24000": {
+   "food": 438.6944444444444,
+   "food without neurons": 33.33472222222222,
+   "neurons": 3.96,
+   "wires": 24.436,
+   "grazers": 500,
+   "changes over": true,
+   "night good": 494.67439665633003,
+   "night bad": 48.564109478225696,
+   "day good": 466.11597604646266,
+   "day bad": 71.12334868044898,
+   "evenness": 0.9422682459352995,
+   "without neurons": {
+    "night good": 87.06755753526355,
+    "night bad": 22.331106161841127,
+    "day good": 94.13164155432197,
+    "day bad": 45.876288659793815,
+    "evenness": 0.9249552658126986
+   },
+   "without brain": {
+    "night good": 69.89678740418938,
+    "night bad": 18.23514762445004,
+    "day good": 75.19710551895453,
+    "day bad": 16.14645210065882,
+    "evenness": 0.9295143333219239
+   }
+  }
+ },
+ {
+  "seed": 327,
+  "mutation": 0.25,
+  "0": {
+   "food": 523.8569444444444,
+   "food without neurons": 47.229166666666664,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 350,
+   "changes over": true,
+   "night good": 307.9949329146446,
+   "night bad": 15.424279189266343,
+   "day good": 427.36419734322277,
+   "day bad": 39.88205611453932,
+   "evenness": 0.7206849212670221,
+   "without neurons": {
+    "night good": 87.2182158877974,
+    "night bad": 22.14525012776106,
+    "day good": 110.78948862023951,
+    "day bad": 23.92303762983143,
+    "evenness": 0.7872426976060976
+   },
+   "without brain": {
+    "night good": 79.51097363381942,
+    "night bad": 19.708351745470615,
+    "day good": 76.61256412412749,
+    "day bad": 18.697614442295293,
+    "evenness": 0.963547050460729
+   }
+  },
+  "3000": {
+   "food": 493.2958333333333,
+   "food without neurons": 40.019444444444446,
+   "neurons": 2.375,
+   "wires": 13.701923076923077,
+   "grazers": 416,
+   "changes over": true,
+   "night good": 471.80741800724724,
+   "night bad": 44.810395365476495,
+   "day good": 432.12325173706637,
+   "day bad": 48.8553916236932,
+   "evenness": 0.9158890582140629,
+   "without neurons": {
+    "night good": 85.02564406628917,
+    "night bad": 20.633838308973942,
+    "day good": 112.95948484035418,
+    "day bad": 38.56989535819694,
+    "evenness": 0.7527092053089305
+   },
+   "without brain": {
+    "night good": 83.56132487339192,
+    "night bad": 20.199080272425636,
+    "day good": 79.62399778822228,
+    "day bad": 18.413049488526404,
+    "evenness": 0.9528809878118222
+   }
+  },
+  "12000": {
+   "food": 531.4180555555555,
+   "food without neurons": 36.711111111111116,
+   "neurons": 2.4314928425357873,
+   "wires": 14.220858895705522,
+   "grazers": 489,
+   "changes over": true,
+   "night good": 481.1848614379713,
+   "night bad": 42.07290716103933,
+   "day good": 495.7808273816201,
+   "day bad": 48.38649366189283,
+   "evenness": 0.9705596401927544,
+   "without neurons": {
+    "night good": 84.878401155791,
+    "night bad": 20.166144955453888,
+    "day good": 114.68703616551424,
+    "day bad": 48.582702820113674,
+    "evenness": 0.7400871449262673
+   },
+   "without brain": {
+    "night good": 82.8116283394285,
+    "night bad": 19.52519680158681,
+    "day good": 75.69978123071745,
+    "day bad": 18.0344421383295,
+    "evenness": 0.914120187571231
+   }
+  },
+  "24000": {
+   "food": 467.71666666666664,
+   "food without neurons": 39.297222222222224,
+   "neurons": 5.472837022132797,
+   "wires": 30.06841046277666,
+   "grazers": 497,
+   "changes over": true,
+   "night good": 425.17354571382447,
+   "night bad": 48.01431415810149,
+   "day good": 504.18602276787993,
+   "day bad": 48.10097503701057,
+   "evenness": 0.8432870538134063,
+   "without neurons": {
+    "night good": 79.66115957476649,
+    "night bad": 18.288407057305545,
+    "day good": 91.81044811885933,
+    "day bad": 26.80924994009106,
+    "evenness": 0.8676698699001646
+   },
+   "without brain": {
+    "night good": 84.3290509987123,
+    "night bad": 20.453388434701882,
+    "day good": 81.29320078208906,
+    "day bad": 17.817310605017486,
+    "evenness": 0.9639999480526633
+   }
+  }
+ },
+ {
+  "seed": 328,
+  "mutation": 0.25,
+  "0": {
+   "food": 553.8986111111111,
+   "food without neurons": 44.32638888888889,
+   "neurons": 2.0,
+   "wires": 13.0,
+   "grazers": 446,
+   "changes over": true,
+   "night good": 306.2290654180697,
+   "night bad": 16.56997148010271,
+   "day good": 460.9146712164892,
+   "day bad": 40.98762526720402,
+   "evenness": 0.6643942676197337,
+   "without neurons": {
+    "night good": 84.55871731908132,
+    "night bad": 19.73133034811498,
+    "day good": 103.20789100691331,
+    "day bad": 21.665557837493854,
+    "evenness": 0.8193047691810427
+   },
+   "without brain": {
+    "night good": 76.5999579945393,
+    "night bad": 19.202496324522187,
+    "day good": 75.35728520184479,
+    "day bad": 19.615099925980754,
+    "evenness": 0.9837771086926301
+   }
+  },
+  "3000": {
+   "food": 478.6333333333334,
+   "food without neurons": 37.63194444444445,
+   "neurons": 2.1861702127659575,
+   "wires": 12.720744680851064,
+   "grazers": 376,
+   "changes over": true,
+   "night good": 403.06332842415316,
+   "night bad": 31.929307805596466,
+   "day good": 494.91406524026655,
+   "day bad": 58.99164685555426,
+   "evenness": 0.814410736596216,
+   "without neurons": {
+    "night good": 75.40359254206457,
+    "night bad": 19.355388813096862,
+    "day good": 93.00690751268415,
+    "day bad": 30.441958554923897,
+    "evenness": 0.8107311011473114
+   },
+   "without brain": {
+    "night good": 76.11600796133068,
+    "night bad": 18.993460335513223,
+    "day good": 79.6694214876033,
+    "day bad": 19.201101928374655,
+    "evenness": 0.955398025240769
+   }
+  },
+  "12000": {
+   "food": 425.36944444444447,
+   "food without neurons": 33.8,
+   "neurons": 2.4930362116991645,
+   "wires": 13.701949860724234,
+   "grazers": 359,
+   "changes over": true,
+   "night good": 401.39603849597137,
+   "night bad": 50.79174127126231,
+   "day good": 483.4446959326674,
+   "day bad": 45.91843649621187,
+   "evenness": 0.8302832606769907,
+   "without neurons": {
+    "night good": 79.38287265111065,
+    "night bad": 19.76459482580607,
+    "day good": 88.09655486515501,
+    "day bad": 27.619636292657535,
+    "evenness": 0.9010894100526182
+   },
+   "without brain": {
+    "night good": 79.0147249239664,
+    "night bad": 20.41615224788461,
+    "day good": 78.28311221047898,
+    "day bad": 18.579941533618168,
+    "evenness": 0.9907408054107455
+   }
+  },
+  "24000": {
+   "food": 435.1916666666666,
+   "food without neurons": 32.980555555555554,
+   "neurons": 3.8970588235294117,
+   "wires": 14.970588235294118,
+   "grazers": 272,
+   "changes over": true,
+   "night good": 442.4174960712415,
+   "night bad": 44.63069669984285,
+   "day good": 448.50272860744064,
+   "day bad": 51.10944901520818,
+   "evenness": 0.9864321170239181,
+   "without neurons": {
+    "night good": 76.90725285059362,
+    "night bad": 20.95333254966498,
+    "day good": 77.61404332765808,
+    "day bad": 18.141255210473787,
+    "evenness": 0.9908935233011809
+   },
+   "without brain": {
+    "night good": 79.28305675308569,
+    "night bad": 19.0456505049312,
+    "day good": 74.76688651353196,
+    "day bad": 19.98521719354105,
+    "evenness": 0.9430373849785003
+   }
+  }
+ }
+]
