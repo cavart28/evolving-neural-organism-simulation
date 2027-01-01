@@ -1721,7 +1721,202 @@ Predictions, written down before the run:
 1. The fading goes on: after 100,000 steps at most 2 of 8 depend on learning.
 2. No lineage that does not depend on learning at 30,000 steps does so at 100,000.
 
-Rounds M1, M2 ... were run on a Mac on the branch `mac-experiments`, next to the numbered rounds of another session.
+Result (`runs/exp39`, `analysis/long_gentle.py`), eight lineages. The first 30,000 steps are the same as in round 43 to the last digit.
+
+| | 30,000 | 60,000 | 100,000 |
+|---|---|---|---|
+| Calm food with / without learning | 61 / 43 | 65 / 49 | 53 / 51 |
+| Mean loss without learning (± standard error) | 27 ± 11 % | 21 ± 8 % | 0 ± 6 % |
+| Lineages that lose at least 15 % | 5 | 5 | **1** |
+| Lineages where most grazers have the wire | 5 | 4 | 2 |
+| Calm food with learning, per lineage | 67 58 28 68 68 58 75 67 | 40 64 66 82 27 84 87 69 | 40 79 63 30 24 59 **88** 43 |
+
+Loss per lineage at 100,000: -2 7 1 -3 -25 -3 **33** -8 %. Both predictions are right. **Gentle rewiring delays the loss of learning, it does
+not prevent it.** (In between, lineage 285 went from -5 to 16 % and back.) The one lineage that still learns, 287, finds more food than
+any other, and finds it with the smallest brain, 33 connections. Losing learning thus costs a lot, and still it gets lost: with an
+effective population of about ten (round 39), chance decides more than usefulness, and a wire is easier to cut than to grow.
+
+## Round 46: learning in the synapses
+So far a cell sensed "smells like something good on the left" and needed one inherited wire from that sense to its turn motor. In real
+brains learning does not feed a sense, it changes the synapses. With `plastic` every connection from a smell to the turn motor has a
+part that changes with experience: the learnt value of that smell. It is there in every cell. What is inherited is how fast it learns
+and how much pain teaches, two numbers that mutate little by little instead of one wire that is there or gone. Hunters have it too.
+
+Checked before the run with hand-made cells without any other wires (`analysis/plastic.py`, 40 worlds each, equal bodies, hunters without
+brains, food per grazer ± standard error): learning by wire 91 ± 6, by synapses 96 ± 7, no learning 40 ± 2.
+
+Condition "..., quick swaps, plastic", usual rewiring, seeds 281-296, 30,000 steps, `runs/exp40`.
+
+If selection did not care about the learning gene, it would wander between 0 and 1, and the mean of 16 lineages would be 0.5 ± 0.07.
+A lineage can then depend on learning simply because it cannot easily lose it. So the gene matters as much as the test.
+
+Predictions, written down before the run:
+
+1. After 30,000 steps at least 10 of 16 lineages depend on learning (usual wire 3, gentle rewiring 11).
+2. The mean learning gene of the grazers over lineages is above 0.64, so selection holds it up.
+3. The hunters profit too: at least 0.3 kills per hunter on average (round 43: 0.18 and 0.17).
+
+Result (`runs/exp40`, `analysis/plastic_kept.py`), 16 lineages (± standard error; "usual wire" is from round 43, same seeds, same length):
+
+| after 30,000 steps | learning in the synapses | usual wire |
+|---|---|---|
+| Calm food with / without learning | **70 / 44** | 53 / 53 |
+| Mean loss without learning | 36 ± 4 % (39 ± 4 % at 12,000) | -8 ± 10 % |
+| Lineages that lose at least 15 % | **13 of 16** (14 at 12,000) | 3 of 16 |
+| Food with learning is higher than without | 16 of 16 | not compared |
+| Kills per hunter with / without brain | 0.19 / 0.09 | 0.18 / 0.10 |
+| Mean learning gene of grazers / hunters | 0.40 ± 0.05 / 0.46 ± 0.06 | not measured |
+
+Prediction 1 is right. Predictions 2 and 3 are **wrong**: the learning gene is not held high, and hunters gained nothing from learning.
+
+So is learning selected, or can it just not be lost? The food of the evolved grazers with their learning gene set to a fixed value
+(`analysis/dose.py`, 16 lineages, 3 worlds each, hunters without brains, `runs/exp40/dose.json`):
+
+| learning gene | 0 | 0.03 | 0.06 | 0.12 | 0.25 | 0.5 | 1 | their own |
+|---|---|---|---|---|---|---|---|---|
+| food | 36 ± 4 | 48 ± 4 | 48 ± 3 | 65 ± 4 | 70 ± 6 | 68 ± 4 | 63 ± 4 | 67 ± 4 |
+
+**A little learning is nearly as good as a lot.** From about 0.12 upwards the curve is flat within the error, so there is nothing that
+would hold the gene high, and it wanders over the flat part. Below that food falls steeply, and no lineage is there: the lowest of 16 is at 0.17. That fits
+selection against losing it, but does not prove it: the hunters, which gain nothing measurable, have their lowest at 0.09, and with 16 lineages
+that is no clear difference. What the run does show is why this design lasts where the wire did not: a broad range of settings works, and a small mutation
+from a good setting gives another good setting. A wire that is cut is gone at once.
+
+## Round 47: do learning synapses last for 100,000 steps?
+The same world for as long as round 45, seeds 281-288, `runs/exp41`. With gentle rewiring learning was down to 1 of 8 there.
+
+Predictions, written down before the run:
+
+1. After 100,000 steps at least 6 of 8 lineages depend on learning.
+2. No lineage has a mean grazer learning gene below 0.06, where food falls off.
+3. Calm food at 100,000 steps is no lower than at 30,000 (within one standard error): learning is a floor to build on, not a peak.
+
+Result (`runs/exp41`, `analysis/plastic_long.py`), eight lineages (± standard error; gentle rewiring from round 45):
+
+| | 30,000 | 60,000 | 100,000 | gentle rewiring, 100,000 |
+|---|---|---|---|---|
+| Calm food with / without learning | 71 / 44 | 71 / 43 | 66 / 40 | 53 / 51 |
+| Mean loss without learning | 36 ± 6 % | 40 ± 7 % | **35 ± 7 %** | 0 ± 6 % |
+| Lineages that lose at least 15 % | 6 | 7 | **6** | 1 |
+| Lowest mean learning gene of grazers | 0.18 | 0.09 | 0.15 | |
+| Kills per hunter with / without brain | 0.21 / 0.09 | 0.29 / 0.10 | 0.41 / 0.11 | 0.28 / - |
+| Lineages with real hunting | 2 | 2 | 4 | |
+
+Predictions 1 and 2 are right: **learning in the synapses lasts for 100,000 steps.** Prediction 3 is **wrong** as written: calm food changed by
+-5.3 ± 5.2. That is within chance, but it means that grazers got no better at feeding in the last 70,000 steps either. Learning lasts, it is
+not built upon.
+
+**The hunters did improve**: they kill more at 100,000 than at 30,000 steps in all 8 lineages (+0.21 ± 0.08). This was not predicted. Is it
+because they learn? `analysis/hunters_learn.py`, 10 worlds per lineage against the grazers of their own world, `runs/exp41/hunters_learn.json`:
+
+| kills per hunter | whole | hunters without learning | hunters without brain | grazers without learning |
+|---|---|---|---|---|
+| | 0.42 ± 0.11 | 0.40 ± 0.11 | 0.10 ± 0.02 | 0.42 ± 0.11 |
+
+Hardly: the brain makes the hunter, learning adds 0.02 ± 0.01. Nor does what grazers learn help them escape. **Learning here is about
+berries only.** Berries are good or bad depending on the world, so there is something to learn; prey always smells of prey.
+
+## Round 48: learning synapses in the large world
+The world of round 41 (four times the space and everything in it) with learning synapses, seeds 281-288, 30,000 steps, `runs/exp42`,
+tested in the usual small world. There hunters were at their best, and grazers lost learning. Do both now get good in the same world?
+
+Predictions, written down before the run:
+
+1. At least 6 of 8 lineages depend on learning (round 41: 1).
+2. At least 0.3 kills per hunter on average (round 41: 0.43, small world with learning synapses: 0.19).
+3. Calm food is above 75, more than in the small world (70) and in the large one with a wire (67).
+
+Result (`runs/exp42`), after 30,000 steps (± standard error):
+
+| | large, learning synapses (8) | large, usual wire (8, round 41) | small, learning synapses (16, round 46) |
+|---|---|---|---|
+| Calm food with / without learning | **85 ± 3 / 57** | 67 ± 4 / 65 | 70 ± 3 / 44 |
+| Mean loss without learning | 33 ± 6 % | 4 ± 3 % | 36 ± 4 % |
+| Lineages that lose at least 15 % | **7** | 1 | 13 of 16 |
+| Kills per hunter with / without brain | 0.23 ± 0.07 / 0.09 | 0.43 ± 0.10 / 0.05 | 0.19 ± 0.04 / 0.09 |
+| Lineages with real hunting | 2 | 4 | 3 of 16 |
+
+Predictions 1 and 3 are right, prediction 2 is **wrong**. Grazers are better than in any earlier world: space and learning each help and add up.
+Hunters are not: fewer kills than in the large world with a wire, though with eight lineages each (0.20 ± 0.12 apart) that can be chance. One possible
+reason, not tested: hunters have the synapses as well, but nothing worth learning, so what they pick up pulls them off course. In
+round 49 below, hand-made hunters that learn about everything kill 10 to 16 % less than hunters that learn nothing.
+
+## Round 49: poisonous prey, something to learn for hunters
+Prey always smelled of prey, so hunters had nothing to learn. Now every grazer has one of two inherited coats with its own scent (a child has the
+other one in 1 of 10 divisions). At any time one of the coats is poisonous for hunters, and which one changes at random, every 300
+steps on average. So no inborn taste is right for long, as with berries. Only hunters smell the coats.
+
+Getting this right took five tries with hand-made hunters that swim at prey and bite (`analysis/poison.py`, 40 worlds each):
+
+1. Steering by learnt smells only: no gain. Good and bad prey swim side by side, so turning away from one is turning away from both.
+2. What helps is **not biting**. So learning works on the strike motor as well.
+3. By the learnt value of smells, a hunter did not learn that the coat was bad. The blame is spread over all 15 smells. Now it
+   remembers how prey of each coat turned out when bitten, as animals blame the last thing they ate. It fades (half in 140
+   steps), so a hunter tries again after a change.
+4. Poison of 1 per unit bitten killed most hunters at their first mistake, before they could use what they learnt.
+5. With half of the prey off the menu hunters starved and were rescued ten times as often as born. Good meat is now worth twice as much
+   (`digest` 1.7), with poison 1.5.
+
+Energy per hunter from prey, less what the poison cost, in the final world (fixed seeds, learning gene 0.8): no learning 11 ± 2, learning
+without the taste memory 9 ± 2, with it **20 ± 2**. In short trials of evolution 16 to 27 % of the bites went into poisonous prey, against 40 % for
+hunters without the taste memory.
+
+Condition "..., quick swaps, plastic, poison", seeds 281-296, 30,000 steps, `runs/exp43`.
+
+Predictions, written down before the run:
+
+1. Hunters come to depend on learning: in at least 10 of 16 lineages they get at least 15 % less from prey without the learning gene.
+2. The mean learning gene of hunters over lineages is above 0.5 and higher than in round 46 (0.46 ± 0.06).
+3. Grazers still depend on learning in at least 10 of 16 lineages (round 46: 13).
+
+Results after 30,000 steps (16 lineages, mean ± standard error; `analysis/poison_kept.py`):
+
+| | with everything | without learning | depend on learning |
+|---|---|---|---|
+| Hunters: energy from prey, less poison | 5.0 ± 0.4 | 0.5 ± 0.1 | 16 of 16 |
+| Grazers: calm food | 82 ± 3 | 54 ± 4 | 14 of 16 |
+
+Mean learning gene of hunters 0.71 ± 0.05 (round 46: 0.46 ± 0.06), above half in 13 of 16. At 12,000 steps it was the same: 0.70 and 16 of 16.
+
+In the living world, started from the evolved populations and run for 800 steps (`analysis/bad_bites.py`), 22 ± 1 % of what hunters bite out is poisonous,
+against 34 ± 2 % when their learning gene is removed. They then have 201 ± 18 births and 111 ± 13 rescues, against 154 ± 18 and 178 ± 21.
+
+All three predictions were right. **This is the first world in which both species need to learn.** Giving hunters a question whose answer
+changes did what 48 rounds of better prey did not.
+
+But they are poor hunters: 0.08 ± 0.01 kills per hunter (round 46: 0.19), no lineage with real hunting, and about three times as many rescues
+as in round 46 (3246 against 1108). A hunter that learns gets little from it in absolute terms (5 energy in 600 steps), because half of the prey
+is useless and it must be poisoned to find out which half. The selection for learning is clear, but the living of hunters depends on rescue.
+
+## Round 50: prey that makes its own poison
+Until now the program decided which coat was poisonous. Now every grazer inherits whether it makes poison (gained or lost in 2 % of
+divisions). Poison costs energy at every step, in return for which hunters that bite the cell get sick. Coats are passed on faithfully
+(the other one in 1 % of divisions). Poison and coat both come from the mother, so a pair can stay together. Two things known from nature can now evolve, or not:
+
+- a **warning scent**: poison is common in one coat and rare in the other, so learning whom not to eat pays;
+- **mimics**: harmless cells with the warning coat, protected by what others pay for.
+
+Short trials (`analysis/mimicry.py`, 4 worlds each, 6,000 steps, mean over the last 4,000), share of grazers with poison:
+
+| cost per step | hunters learn | hunters cannot learn |
+|---|---|---|
+| 0.01 | .74 ± .06 | .53 ± .07 |
+| 0.03 | .57 ± .11 | .35 ± .09 |
+| 0.08 | .25 ± .02 | .26 ± .08 |
+
+Dear poison is rare, and hunters then live without much rescue (161 births and 28 rescues in 500 steps, against 77 and 95 at cost 0.03).
+
+The long run: cost 0.03, seeds 1-12, 20,000 steps, hunters that learn or cannot (their learning gene is set to 0), `runs/exp44`. Measured from step 5,000 on.
+
+Predictions, written down before the run:
+
+1. Poison is more common where hunters learn: by at least 0.1 on average, and more than 2 standard errors.
+2. The coats tell more about poison where hunters learn: the difference in share of poison between the coats is larger than with hunters that cannot learn, by more
+   than 2 standard errors. (In the trials .29 and .25. I am not sure of this one.)
+3. Mimicry pays: where hunters learn, harmless cells in the more poisonous coat lose less to bites than harmless cells in the other coat, in at least 9 of 12 worlds.
+   Where they cannot learn, there is no such difference.
+
+Rounds M1, M2 and so on were run on a Mac, on the branch `mac-experiments`, next to the numbered rounds of another session.
 
 ## Round M1: do more space and gentler rewiring give brains that do more?
 Rounds 41 and 43 asked what keeps learning alive in a world of berries only. This asks about brains as a whole, in the full world with
@@ -1856,3 +2051,15 @@ and the reflex brain at 0.21, no clear difference. What does repeat: cells that 
 steps for natives, 0.98 against 0.83 for reflex cells), a smaller gap than before. Worlds tend to end with nobody or nearly everybody
 descending from the new brain, also for the poor reflex brain. Luck decides much here, so a moderate advantage is hard to see and, for the
 same reason, hard for selection to use.
+
+## Round M3: is it luck that stops memory from spreading?
+Brains either vanish or take over in M2, also poor ones, and round 39 found an effective population of only about ten. With so few
+breeding cells a moderate advantage loses to chance. So the test of step 2c again in a world four times as large with four times everything
+("no side senses, food only, harmless light, large"), seeds 263-270, one world for each lineage and brain
+(`python3 -m ecosystem.implant --out runs/exp_large_nose --worlds 1 ...`).
+
+Predictions, written down before the run:
+
+1. The remembering brain ends above 0.25 on average (0.10 at the start).
+2. It ends higher than the reflex brain in at least six of eight lineages.
+3. The reflex brain, which has no advantage, ends below 0.15 on average (0.25 in the small world).

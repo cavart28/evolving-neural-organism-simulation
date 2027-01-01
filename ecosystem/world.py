@@ -80,6 +80,7 @@ class World:
         self.sensors = np.zeros((n, N_IN), np.float32)
         self.motors = np.zeros((n, N_OUT), np.float32)
         self.before = np.zeros((n, 2), np.float32)      # last food and rival scent levels
+        self.bad_coat = int(self.rng.integers(2)) if cfg.poison else -1     # the poisonous coat
         self.divide_at = np.where(self.is_hunter, cfg.hunter_divide_energy, cfg.divide_energy)
         for s, count in enumerate((cfg.start_grazers, cfg.start_hunters)):
             g = founders[s] if founders else random_genomes(self.rng, count, cfg, bool(s))
@@ -245,6 +246,8 @@ class World:
                           np.where(both, raw[GRAZER_CALL], raw[HUNTER_CALL]),
                           raw[BERRY_A], raw[BERRY_B], raw[SHELL]])
         warmth = raw[-4]
+        if self.cfg.poison:             # hunters smell the coats of their prey instead of berries
+            smell[12:14] = np.where(both, water.sample(water.coats, points), smell[12:14])
         smell = np.log1p(8 * smell)
         level = (smell[:, :n] + smell[:, n:]) / 2
         side = 4 * (smell[:, :n] - smell[:, n:])
@@ -254,8 +257,13 @@ class World:
             self.usual[i[fresh]] = smells[fresh]
             self.smelled[i] = smells
             scent = (self.value[i].T * level).sum(0), (self.value[i].T * side).sum(0)
+            if self.cfg.bite_learns == "taste":         # hunters steer by what they know of their prey
+                scent = [np.where(hunter, learnt[0] * x[12] + learnt[1] * x[13], s)
+                         for x, s in zip((level, side), scent)]
         else:
             scent = [learnt[0] * x[12] + learnt[1] * x[13] for x in (level, side)]
+        self.pull = self.cfg.plastic * np.clip(scent[1], -3, 3) if self.cfg.plastic and self.cfg.side_senses else None
+        self.bite = self._learnt_bite(i, scent[0]) if self.cfg.plastic and self.cfg.bite_learns != "no" else None
         change = 10 * (now - self.before[i]) * (self.age[i] > 0)[:, None]
         self.before[i] = now
         spin = 40 * water.sample(water.spin[None], self.pos[i])[0]
@@ -289,6 +297,19 @@ class World:
             s[np.ix_(rows, SENSE_GROUPS[self.lacking])] = 0
         self.sensors[i] = s
         return s
+
+    def _learnt_bite(self, i, level) -> np.ndarray:
+        """What learning adds to the strike motor of hunters: they hold back from what made them sick."""
+        value = np.zeros(len(self.alive), np.float32)
+        if self.cfg.bite_learns == "smell":
+            value[i] = level
+        else:
+            g, h, _, dist = self._rivals()
+            if len(g) and len(h):
+                near = dist.argmin(0)
+                touch = dist[near, np.arange(len(h))] < 2.8 + self.genes.body[h, SPIKE]
+                value[h] = touch * self.learned[h, self.genes.coat[g[near]]]
+        return self.cfg.plastic * np.clip(value[i], -3, 3) * self.is_hunter[i]
 
     # ---- building -----------------------------------------------------------------
     def _structure_at(self, pos, own: bool, slots=slice(None)):
@@ -360,6 +381,20 @@ class World:
         # Nobody can take more than the victim has
         scale = np.minimum(1, self.energy[victims] / np.maximum(wound[victims], 1e-6))
         gain[hunters] = cfg.digest * bites * scale
+        if cfg.poison:                  # a negative gain: what was torn out made the hunter sick
+            bad = (self.genes.toxic[victims] > 0 if cfg.makes_poison
+                   else self.genes.coat[victims] == self.bad_coat)
+            gain[hunters[bad]] = -cfg.poison * (bites * scale)[bad]
+            self._remember_taste(hunters, self.genes.coat[victims], bites * scale, bad)
+            self.tally["bites"] += float((bites * scale).sum())
+            self.tally["bad_bites"] += float((bites * scale)[bad].sum())
+            if cfg.makes_poison:        # who is bitten: coat a or b, harmless (0) or toxic (1)
+                kind = 2 * self.genes.coat + self.genes.toxic
+                here = np.bincount(kind[g], minlength=4)
+                torn = np.bincount(kind[victims], bites * scale, 4)
+                for k, name in enumerate(("a0", "a1", "b0", "b1")):
+                    self.tally["time_" + name] += int(here[k])
+                    self.tally["torn_" + name] += float(torn[k])
         return wound, gain, killer
 
     def _sensitivity(self, i) -> np.ndarray:
@@ -396,6 +431,14 @@ class World:
         step = rate * error * (np.abs(outcome) > 0.05) / ((noticed**2).sum(1) + 0.1)
         self.value[i] = np.clip(self.value[i] + step[:, None] * noticed, -1, 1)
 
+    def _remember_taste(self, hunters, coat, torn, bad):
+        """A hunter remembers how prey of each coat turned out: +1 for food, minus its sensitivity to pain for
+        poison. What made it sick is clear to it, unlike in _associate: animals blame the last thing they ate."""
+        self.learned[hunters] *= 1 - self.cfg.taste_fades
+        rate = self.genes.body[hunters, LEARNING] * (torn > 0.1) * self.cfg.learning * ~self._lack(hunters, "learning")
+        outcome = np.where(bad, -self._sensitivity(hunters), 1)
+        self.learned[hunters, coat] += rate * (outcome - self.learned[hunters, coat])
+
     # ---- one tick --------------------------------------------------------------------
     def step(self):
         cfg, water = self.cfg, self.water
@@ -403,6 +446,10 @@ class World:
             self._guard_against_extinction()
         g, h = (r[self.alive[r]] for r in self.ranges)
         water.step(self.t, (self.pos[g], self.pos[h]))
+        if cfg.poison:
+            water.spread_coats(self.pos[g], self.genes.coat[g])
+            if self.rng.random() < 1 / cfg.poison_swap:
+                self.bad_coat = 1 - self.bad_coat
         i = np.flatnonzero(self.alive)
         self.t += 1
         if not len(i):
@@ -410,7 +457,7 @@ class World:
         genes, hunter = self.genes[i], self.is_hunter[i]
         forgetful = self._lack(i, "memory")
         self.hidden[i[forgetful]], genes.pace[forgetful] = 0, 1
-        self.hidden[i], self.motors[i] = think(genes, self._sense(i), self.hidden[i])
+        self.hidden[i], self.motors[i] = think(genes, self._sense(i), self.hidden[i], self.pull, self.bite)
         thrust, strike = np.maximum(self.motors[i, 0], 0), np.maximum(self.motors[i, 2], 0)
         speed, spike, armour = genes.body.T[:3]
         spin = water.sample(water.spin[None], self.pos[i])[0]
@@ -446,6 +493,8 @@ class World:
                   + cfg.evolving_senses * cfg.sense_cost * genes.acuity.sum(1)
                   + cfg.evolving_wiring * cfg.wire_cost * genes.wires
                   + cfg.enzyme_cost * genes.enzymes.sum((1, 2)))
+        if cfg.makes_poison:
+            upkeep += cfg.poison_cost * genes.toxic
 
         # Feeding (grazers) and chemistry (everyone)
         eaters = np.flatnonzero(~hunter)
@@ -485,6 +534,9 @@ class World:
         chill = cfg.cold_drain * cold / cfg.cold_from / (1 + cfg.shelter * nest)
 
         wound, meat, killer = self._fight()
+        self.tally["meal"] += float(meat.sum())
+        poison = poison - np.minimum(meat[i], 0)
+        meat = np.maximum(meat, 0)
         self.energy[i] += food + released + meat[i] - upkeep - poison - burn - chill - wound[i]
         if not self.reproduce:
             self.energy[i] = np.minimum(self.energy[i], self.divide_at[i])
@@ -542,6 +594,16 @@ class World:
             row[f"{name}_call"] = t[f"{name}_call"] / max(t[f"{name}_time"], 1)
             row[f"{name}_mixed"] = t[f"{name}_mixed"] / max(t[f"{name}_births"], 1)
             row[f"{name}_births"] = t[f"{name}_births"]
+            if s == 0 and self.cfg.makes_poison:
+                coat, toxic = self.genes.coat[live], self.genes.toxic[live]
+                row["toxic"], row["coat_b"] = (x.mean() if len(live) else 0 for x in (toxic, coat))
+                for c in (0, 1):        # a coat that tells of poison has a share far from the other's
+                    mine = toxic[coat == c]
+                    row[f"toxic_coat_{'ab'[c]}"] = mine.mean() if len(mine) else 0
+                row["bad_bites"] = t["bad_bites"] / max(t["bites"], 1e-6)
+                for k in ("a0", "a1", "b0", "b1"):      # energy lost to bites per cell in 100 steps
+                    row["torn_" + k] = 100 * t["torn_" + k] / max(t["time_" + k], 1)
+                    row["time_" + k] = t["time_" + k]
             row[f"{name}_displaced"] = t[f"{name}_displaced"]
             row[f"{name}_rescued"] = t[f"{name}_rescued"]
         for k in ("food_energy", "sugar_energy", "chem_energy"):

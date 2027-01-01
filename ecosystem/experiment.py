@@ -105,6 +105,16 @@ CONDITIONS[QUICK + ", large"] = CONDITIONS[QUICK] | {
 # Children lose, and gain, one connection in ten divisions instead of one in each. Tests are the same for all
 CONDITIONS[QUICK + ", gentle rewiring"] = CONDITIONS[QUICK] | {"wire_change": 0.1}
 TESTED_IN[QUICK + ", gentle rewiring"] = QUICK
+# Usual rewiring, but learning works on the synapses themselves and hangs on no single wire
+CONDITIONS[QUICK + ", plastic"] = CONDITIONS[QUICK] | {"plastic": 2.5}
+CONDITIONS[QUICK + ", plastic, large"] = CONDITIONS[QUICK + ", large"] | {"plastic": 2.5}
+TESTED_IN[QUICK + ", plastic, large"] = QUICK + ", plastic"
+# Something to learn for hunters as well: whom not to eat
+CONDITIONS[QUICK + ", plastic, poison"] = CONDITIONS[QUICK + ", plastic"] | {
+    "poison": 1.5, "digest": 1.7, "bite_learns": "taste"}
+# The prey makes its own poison, at a cost, and coats are passed on faithfully: warning scents and mimics can evolve
+CONDITIONS[QUICK + ", plastic, own poison"] = CONDITIONS[QUICK + ", plastic, poison"] | {
+    "makes_poison": True, "coat_change": 0.01}
 # Nobody sets the rate: it is inherited, starts as usual and evolves
 CONDITIONS[QUICK + ", evolving rewiring"] = CONDITIONS[QUICK] | {"care_sd": 0.1}
 TESTED_IN[QUICK + ", evolving rewiring"] = QUICK
@@ -124,6 +134,10 @@ FOOD_ONLY = CONDITIONS[NOSE] | {"wire_change": 0.1, "berry_growth": 0.0, "sugar_
 CONDITIONS |= {f"{NOSE}, food only": FOOD_ONLY,
                f"{NOSE}, food only, harmless light": FOOD_ONLY | {"burn_damage": 0.0},
                f"{NOSE}, food only, few blooms": FOOD_ONLY | {"n_blooms": 4}}
+CALM = f"{NOSE}, food only, harmless light"
+CONDITIONS[CALM + ", large"] = CONDITIONS[CALM] | {
+    k: getattr(larger(replace(EcoConfig(), **CONDITIONS[CALM])), k) for k in ("size", "grid", *GROWS)}
+TESTED_IN[CALM + ", large"] = CALM
 TESTED_IN |= {c: "everything" for c in ("large", "gentle rewiring", "large, gentle rewiring")}
 
 
@@ -139,6 +153,7 @@ def without(g: Genomes, what: str) -> Genomes:
         return replace(g, active=np.zeros_like(g.active), w_in=np.zeros_like(g.w_in), w_rec=np.zeros_like(g.w_rec),
                        w_out=g.w_out * (np.arange(g.w_out.shape[2]) == g.w_out.shape[2] - 1))
     if what == "brain":         # only the constant resting level of each motor is left
+        g = without(g, "learning")      # synapses that learn are part of the brain
         return replace(g, active=np.zeros_like(g.active), w_in=np.zeros_like(g.w_in),
                        w_rec=np.zeros_like(g.w_rec), reflex=np.zeros_like(g.reflex),
                        w_out=g.w_out * (np.arange(g.w_out.shape[2]) == g.w_out.shape[2] - 1))
@@ -158,7 +173,7 @@ def _abilities(cfg, g, h, n_worlds) -> dict:
     }
     out = {}
     for name, (a, b, blocked) in tests.items():
-        food, eaten, kills, _ = np.mean([contest((cfg, s, a, b, True, blocked))
+        food, eaten, kills, *_ = np.mean([contest((cfg, s, a, b, True, blocked))
                                       for s in range(n_worlds)], 0)
         out[name] = {"food": float(food), "eaten": float(eaten), "kills": float(kills)}
     return out
@@ -411,6 +426,8 @@ def _worth(job) -> dict:
             "calm food without learning": world_mean(without(g, "learning"), blind)[0],
             "kills in own body": world_mean(g, h, False)[2],
             "kills in own body without brain": world_mean(g, without(h, "brain"), False)[2],
+            "meal": whole[4], "meal without brain": world_mean(g, blind)[4],
+            "meal without learning": world_mean(g, without(h, "learning"))[4],
             "hunter spike": float(h.body[:, SPIKE].mean()), "hunters rescued": rescued}
         rescued, past = 0, []
     half_way.unlink(missing_ok=True)

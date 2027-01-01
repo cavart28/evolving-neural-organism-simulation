@@ -56,6 +56,14 @@ runs/exp*/*
 !runs/exp*/clues.json
 !runs/exp*/drift.json
 !runs/exp*/minds.json
+!runs/exp*/dose.json
+!runs/exp*/hunters_learn.json
+!runs/exp*/*.jsonl
+# Experiments run in parts
+!runs/exp*/*/
+runs/exp*/*/*
+!runs/exp*/*/brains_*.json
+!runs/exp*/*/implant.json
 # Reference run of the newest world
 !runs/mixing1/
 runs/mixing1/*

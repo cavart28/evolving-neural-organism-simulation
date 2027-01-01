@@ -60,6 +60,7 @@ class Water(Environment):
         self.shell_pos = rng.uniform(0, cfg.size, (cfg.n_shells, 2))
         self.shell_alive = rng.random(cfg.n_shells) < 0.5
         self.shell_left = np.full(cfg.n_shells, cfg.shell_strength)     # damage it still resists
+        self.coats = np.zeros((2, g, g), np.float32)            # scents of the two coats of grazers
         self.reef = self._make_reefs(rng, cfg)                  # 0..1, density of the crevices
         super().__init__(cfg, rng)
         self._update_temperature()
@@ -302,6 +303,16 @@ class Water(Environment):
             if cfg.n_shells:
                 self._update_shells()
             self._update_temperature()
+
+    def spread_coats(self, pos: np.ndarray, coat: np.ndarray):
+        """The scents of the two coats drift, spread and fade like the scent of grazers."""
+        index, weight = self.upstream
+        flat = self.coats.reshape(2, -1)
+        c = sum(flat.take(index[k], 1) * weight[k] for k in range(4))
+        c += DIFFUSION[GRAZER] * (around(c) - 4 * c) - DECAY[GRAZER] * c
+        for kind in (0, 1):
+            c[kind] += self._deposit(pos[coat == kind], 0.1)
+        self.coats = c.astype(np.float32)
 
     def take_in(self, pos: np.ndarray):
         """Molecules around each cell. Returns (tile numbers, concentrations [n, 8], share).
