@@ -2298,3 +2298,16 @@ Changing over costs a journey and poison on the way, so it pays when days are lo
 
 **Step 1b**, because this was the best of four: both brains tuned anew in that world, tested in 32 new worlds. Prediction, written down
 before the run: with neurons at least 1.5 times as much food as with reflexes only. If so, step 2 is the implant test and step 3 evolution.
+
+Result of step 1b (`runs/exp_days/brains_days.json`): **right.** Reflexes 267 ± 35, neurons 555 ± 21, 2.1 times as much. The first world here where a
+brain with neurons clearly beats the best reflexes with two noses.
+
+**Step 2, does it live on?** Natives of 6,000 steps, a tenth of them gets one of the two hand-made brains, 3,000 more steps, seeds 321-328, two worlds
+each, one starting by day and one at night (`python3 -m ecosystem.implant --out runs/exp_days --conditions "day and night" --first-seed 321 --seeds 8`).
+Predictions, written down before the run:
+
+1. The brain with neurons ends above 0.5 on average (0.10 at the start).
+2. It ends higher than the reflex brain in at least six of eight lineages.
+3. The reflex brain ends below 0.15.
+
+If the first two hold, evolution is run. If not, the energy and births of the implanted cells are measured first.

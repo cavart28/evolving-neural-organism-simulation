@@ -20,7 +20,7 @@ from . import world as world_module
 from .config import EcoConfig
 from .experiment import CONDITIONS, _evolve
 from .genome import LEARNING, MOTORS, PAIN, SENSORS, Genomes, empty, mutate
-from .handmade import grazer
+from .handmade import day_grazer, grazer
 from .nose_replay import CELLS
 from .world import World
 
@@ -43,6 +43,10 @@ TESTS = {
         ("born blank", "born blank, learns"),
     "learns everything": ("born knowing food", "born blank, learns", "born knowing food, learns"),
 }
+TESTS |= {c: ("day and night, reflexes", "day and night, neurons") for c in CONDITIONS if c.startswith("day and night")}
+# The best of analysis/days.py. Reflexes follow berry A by day and rest at night; two neurons change over to B
+DAY_CELLS = {"reflexes": [-1.0, 1.2, 0.24, 0.0, 0.32, 0.28, 2.93, -0.29, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+             "neurons": [1.5, 0.78, -0.01, 0.1, 1.98, -1.33, 0.0, 0.33, 1.22, -0.64, 1.54, -4.05, -1.07, 1.06, 1.82, 0.0, 2.0, 1.65]}
 
 TESTS |= {c: TESTS["no side senses"] for c in CONDITIONS if c.startswith("no side senses, ")}
 
@@ -86,6 +90,8 @@ def shell_grazer(cfg: EcoConfig, opens: bool) -> Genomes:
 
 
 def brain(kind: str, cfg: EcoConfig) -> Genomes:
+    if "day and night" in kind:
+        return day_grazer(DAY_CELLS[kind.split(", ")[1]], cfg)
     if "nose" in kind:
         return grazer(CELLS["memory" if "memory" in kind else "reflex"], cfg)[[0]]
     if "shells" in kind:
