@@ -393,7 +393,8 @@ class World:
         if cfg.poison:                  # a negative gain: what was torn out made the hunter sick
             bad = (self.genes.toxic[victims] > 0 if cfg.makes_poison
                    else self.genes.coat[victims] == self.bad_coat)
-            safe = self.genes.antidote[hunters] * cfg.antidote_works
+            against = np.maximum(self.genes.toxic[victims] - 1, 0)          # the antidote that this bite needs
+            safe = self.genes.antidote[hunters, against] * cfg.antidote_works
             worth = np.where(bad, safe * cfg.digest - (1 - safe) * cfg.poison, cfg.digest)
             gain[hunters] = worth * bites * scale
             poisonous, bad = bad, worth < 0         # with enough antidote poisonous prey tastes good
@@ -401,7 +402,7 @@ class World:
             self.tally["bites"] += float((bites * scale).sum())
             self.tally["bad_bites"] += float((bites * scale)[poisonous].sum())
             if cfg.makes_poison:        # who is bitten: coat a, b, .., harmless (0) or toxic (1)
-                kind = 2 * self.genes.coat + self.genes.toxic
+                kind = 2 * self.genes.coat + (self.genes.toxic > 0)
                 here = np.bincount(kind[g], minlength=2 * cfg.n_coats)
                 torn = np.bincount(kind[victims], bites * scale, 2 * cfg.n_coats)
                 for k, name in enumerate(coat_kinds(cfg)):
@@ -506,9 +507,9 @@ class World:
                   + cfg.evolving_wiring * cfg.wire_cost * genes.wires
                   + cfg.enzyme_cost * genes.enzymes.sum((1, 2)))
         if cfg.makes_poison:
-            upkeep += cfg.poison_cost * genes.toxic
+            upkeep += cfg.poison_cost * (genes.toxic > 0)
         if cfg.antidote_sd:
-            upkeep += cfg.antidote_cost * genes.antidote * hunter
+            upkeep += cfg.antidote_cost * genes.antidote.sum(1) * hunter
 
         # Feeding (grazers) and chemistry (everyone)
         eaters = np.flatnonzero(~hunter)
@@ -609,9 +610,12 @@ class World:
             row[f"{name}_mixed"] = t[f"{name}_mixed"] / max(t[f"{name}_births"], 1)
             row[f"{name}_births"] = t[f"{name}_births"]
             if s == 1 and self.cfg.antidote_sd:
-                row["antidote"] = self.genes.antidote[live].mean() if len(live) else 0
+                for k in range(self.cfg.n_poisons):
+                    row[f"antidote_{k + 1}"] = self.genes.antidote[live, k].mean() if len(live) else 0
             if s == 0 and self.cfg.makes_poison:
-                coat, toxic = self.genes.coat[live], self.genes.toxic[live]
+                coat, toxic = self.genes.coat[live], self.genes.toxic[live] > 0
+                for k in range(self.cfg.n_poisons):
+                    row[f"poison_{k + 1}"] = (self.genes.toxic[live] == k + 1).mean() if len(live) else 0
                 row["toxic"], row["coat_b"] = (x.mean() if len(live) else 0 for x in (toxic, coat == 1))
                 for c in (0, 1):        # a coat that tells of poison has a share far from the other's
                     mine = toxic[coat == c]
