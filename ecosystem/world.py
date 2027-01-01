@@ -13,6 +13,12 @@ from .genome import (ARMOUR, LEARNING, MIXING, N_IN, N_OUT, PAIN, PHANTOMS, SENS
                      empty, mix, mutate, random_genomes, think)
 from .water import BERRY_A, BERRY_B, FOOD, GRAZER, GRAZER_CALL, HUNTER, HUNTER_CALL, SHELL, SUGAR, Water
 
+
+def coat_kinds(cfg) -> list:
+    """Names of the kinds of prey: coat a, b, .., harmless (0) or toxic (1)."""
+    return [chr(97 + coat) + toxic for coat in range(cfg.n_coats) for toxic in "01"]
+
+
 CAUSES = ["starved", "poisoned", "burned", "eaten", "speared", "frozen"]
 STARVED, POISONED, BURNED, EATEN, SPEARED, FROZEN = range(6)
 SPECIES = ["grazer", "hunter"]
@@ -73,7 +79,7 @@ class World:
         self.stir = np.zeros(n, np.float32)             # how strongly it swam in the last step, 0..1
         self.load = np.zeros(n, np.float32)             # building material carried
         self.hidden = np.zeros((n, cfg.max_neurons), np.float32)
-        self.learned = np.zeros((n, 2), np.float32)     # -1..1: experience with each berry
+        self.learned = np.zeros((n, max(2, cfg.n_coats)), np.float32)   # -1..1: experience with each berry, or coat of prey
         self.value = np.zeros((n, N_SMELLS), np.float32)    # -1..1: what each smell stands for
         self.smelled = np.zeros((n, N_SMELLS), np.float32)  # smells of this step and, slowly
         self.usual = np.zeros((n, N_SMELLS), np.float32)    # following, those the cell is used to
@@ -247,7 +253,8 @@ class World:
                           raw[BERRY_A], raw[BERRY_B], raw[SHELL]])
         warmth = raw[-4]
         if self.cfg.poison:             # hunters smell the coats of their prey instead of berries
-            smell[12:14] = np.where(both, water.sample(water.coats, points), smell[12:14])
+            coats = water.sample(water.coats, points)
+            smell[12:14] = np.where(both, coats[:2], smell[12:14])
         smell = np.log1p(8 * smell)
         level = (smell[:, :n] + smell[:, n:]) / 2
         side = 4 * (smell[:, :n] - smell[:, n:])
@@ -258,8 +265,10 @@ class World:
             self.smelled[i] = smells
             scent = (self.value[i].T * level).sum(0), (self.value[i].T * side).sum(0)
             if self.cfg.bite_learns == "taste":         # hunters steer by what they know of their prey
-                scent = [np.where(hunter, learnt[0] * x[12] + learnt[1] * x[13], s)
-                         for x, s in zip((level, side), scent)]
+                coats = np.log1p(8 * coats)
+                coats = (coats[:, :n] + coats[:, n:]) / 2, 4 * (coats[:, :n] - coats[:, n:])
+                scent = [np.where(hunter, sum(a * b for a, b in zip(learnt, x)), s)
+                         for x, s in zip(coats, scent)]
         else:
             scent = [learnt[0] * x[12] + learnt[1] * x[13] for x in (level, side)]
         self.pull = self.cfg.plastic * np.clip(scent[1], -3, 3) if self.cfg.plastic and self.cfg.side_senses else None
@@ -384,15 +393,19 @@ class World:
         if cfg.poison:                  # a negative gain: what was torn out made the hunter sick
             bad = (self.genes.toxic[victims] > 0 if cfg.makes_poison
                    else self.genes.coat[victims] == self.bad_coat)
-            gain[hunters[bad]] = -cfg.poison * (bites * scale)[bad]
+            against = np.maximum(self.genes.toxic[victims] - 1, 0)          # the antidote that this bite needs
+            safe = self.genes.antidote[hunters, against] * cfg.antidote_works
+            worth = np.where(bad, safe * cfg.digest - (1 - safe) * cfg.poison, cfg.digest)
+            gain[hunters] = worth * bites * scale
+            poisonous, bad = bad, worth < 0         # with enough antidote poisonous prey tastes good
             self._remember_taste(hunters, self.genes.coat[victims], bites * scale, bad)
             self.tally["bites"] += float((bites * scale).sum())
-            self.tally["bad_bites"] += float((bites * scale)[bad].sum())
-            if cfg.makes_poison:        # who is bitten: coat a or b, harmless (0) or toxic (1)
-                kind = 2 * self.genes.coat + self.genes.toxic
-                here = np.bincount(kind[g], minlength=4)
-                torn = np.bincount(kind[victims], bites * scale, 4)
-                for k, name in enumerate(("a0", "a1", "b0", "b1")):
+            self.tally["bad_bites"] += float((bites * scale)[poisonous].sum())
+            if cfg.makes_poison:        # who is bitten: coat a, b, .., harmless (0) or toxic (1)
+                kind = 2 * self.genes.coat + (self.genes.toxic > 0)
+                here = np.bincount(kind[g], minlength=2 * cfg.n_coats)
+                torn = np.bincount(kind[victims], bites * scale, 2 * cfg.n_coats)
+                for k, name in enumerate(coat_kinds(cfg)):
                     self.tally["time_" + name] += int(here[k])
                     self.tally["torn_" + name] += float(torn[k])
         return wound, gain, killer
@@ -494,7 +507,9 @@ class World:
                   + cfg.evolving_wiring * cfg.wire_cost * genes.wires
                   + cfg.enzyme_cost * genes.enzymes.sum((1, 2)))
         if cfg.makes_poison:
-            upkeep += cfg.poison_cost * genes.toxic
+            upkeep += cfg.poison_cost * (genes.toxic > 0)
+        if cfg.antidote_sd:
+            upkeep += cfg.antidote_cost * genes.antidote.sum(1) * hunter
 
         # Feeding (grazers) and chemistry (everyone)
         eaters = np.flatnonzero(~hunter)
@@ -594,14 +609,19 @@ class World:
             row[f"{name}_call"] = t[f"{name}_call"] / max(t[f"{name}_time"], 1)
             row[f"{name}_mixed"] = t[f"{name}_mixed"] / max(t[f"{name}_births"], 1)
             row[f"{name}_births"] = t[f"{name}_births"]
+            if s == 1 and self.cfg.antidote_sd:
+                for k in range(self.cfg.n_poisons):
+                    row[f"antidote_{k + 1}"] = self.genes.antidote[live, k].mean() if len(live) else 0
             if s == 0 and self.cfg.makes_poison:
-                coat, toxic = self.genes.coat[live], self.genes.toxic[live]
-                row["toxic"], row["coat_b"] = (x.mean() if len(live) else 0 for x in (toxic, coat))
+                coat, toxic = self.genes.coat[live], self.genes.toxic[live] > 0
+                for k in range(self.cfg.n_poisons):
+                    row[f"poison_{k + 1}"] = (self.genes.toxic[live] == k + 1).mean() if len(live) else 0
+                row["toxic"], row["coat_b"] = (x.mean() if len(live) else 0 for x in (toxic, coat == 1))
                 for c in (0, 1):        # a coat that tells of poison has a share far from the other's
                     mine = toxic[coat == c]
                     row[f"toxic_coat_{'ab'[c]}"] = mine.mean() if len(mine) else 0
                 row["bad_bites"] = t["bad_bites"] / max(t["bites"], 1e-6)
-                for k in ("a0", "a1", "b0", "b1"):      # energy lost to bites per cell in 100 steps
+                for k in coat_kinds(self.cfg):      # energy lost to bites per cell in 100 steps
                     row["torn_" + k] = 100 * t["torn_" + k] / max(t["time_" + k], 1)
                     row["time_" + k] = t["time_" + k]
             row[f"{name}_displaced"] = t[f"{name}_displaced"]

@@ -33,7 +33,7 @@ def contest(job) -> tuple:
     founders = [pick(grazers, N_GRAZERS, rng, same_body, False),
                 pick(hunters, N_HUNTERS, rng, same_body, True)]
     if cfg.poison:                      # the same choice of prey for all
-        founders[0].coat[:] = np.arange(N_GRAZERS) % 2
+        founders[0].coat[:] = np.arange(N_GRAZERS) % cfg.n_coats
     w = World(cfg, 50_000 + seed, founders, reproduce=False, blocked=blocked)
     for _ in range(N_STEPS):
         w.step()

@@ -31,6 +31,7 @@ PHANTOMS = [k for k, name in enumerate(SENSORS) if name.startswith("phantom")]
 MOTORS = ["thrust", "turn", "strike", "build", "call"]
 N_IN, N_OUT = len(SENSORS), len(MOTORS)
 SPEED, SPIKE, ARMOUR, LEARNING, PAIN, MIXING = range(6)
+MAX_POISONS = 4
 
 
 @dataclass
@@ -48,8 +49,9 @@ class Genomes:
     hue: np.ndarray         # [n]: family colour, also the mark on structures
     handicap: np.ndarray    # [n]: inherited loss of one ability, used only in selection tests
     care: np.ndarray        # [n]: how much of the usual rewiring this cell's children get. Small = careful copies
-    coat: np.ndarray        # [n]: 0 or 1, which of two scents its skin has
-    toxic: np.ndarray       # [n]: 0 or 1, makes poison that harms hunters which bite it
+    coat: np.ndarray        # [n]: 0, 1, ..: which scent its skin has
+    antidote: np.ndarray    # [n, poisons]: 0 = prey with this poison does full harm to this hunter .. 1 = it is food
+    toxic: np.ndarray       # [n]: 0, or the kind of poison (1, 2, ..) that it makes, which harms hunters that bite it
 
     def __getitem__(self, i) -> "Genomes":
         return Genomes(*(getattr(self, f.name)[i] for f in fields(self)))
@@ -83,7 +85,7 @@ def empty(n: int, cfg: EcoConfig) -> Genomes:
                    np.zeros((n, h), bool),
                    np.ones((n, h), np.float32),
                    z(n, 6), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool), np.ones(n, np.float32),
-                   np.zeros(n, np.int8), np.zeros(n, np.int8))
+                   np.zeros(n, np.int8), np.zeros((n, MAX_POISONS), np.float32), np.zeros(n, np.int8))
 
 
 def _silence_missing(g: Genomes):
@@ -117,9 +119,9 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
         g.acuity[:, learnt], g.reflex[:, MOTORS.index("turn"), learnt] = 1, 2.5
     g.hue[:] = rng.random(n)
     if cfg.poison:
-        g.coat[:] = rng.integers(2, size=n)
+        g.coat[:] = rng.integers(cfg.n_coats, size=n)
         if cfg.makes_poison and not hunter:
-            g.toxic[:] = rng.integers(2, size=n)
+            g.toxic[:] = rng.integers(cfg.n_poisons + 1, size=n)
     _silence_missing(g)
     return g
 
@@ -149,7 +151,7 @@ def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
 def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genomes:
     """Children with each trait from one of two parents, at random. A neuron is passed on whole,
     with its connections and pace. The family colour, the mixing gene and the handicap always come
-    from the mother, and so do the coat, the poison and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
+    from the mother, and so do the coat, the poison, the antidote and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
     on them shows whether mixed children do better."""
     g, n = mothers[np.arange(len(mothers))], len(mothers)
     swap = rng.random(g.active.shape) < 0.5
@@ -238,9 +240,20 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
         g.care *= np.exp(rng.normal(0, cfg.care_sd, n))
         np.clip(g.care, *cfg.care_limits, out=g.care)
     if cfg.poison:
-        g.coat ^= rng.random(n) < cfg.coat_change
+        if cfg.n_coats == 2:
+            g.coat ^= rng.random(n) < cfg.coat_change
+        else:                           # any of the other coats
+            new = rng.random(n) < cfg.coat_change
+            g.coat[new] = (g.coat[new] + rng.integers(1, cfg.n_coats, new.sum())) % cfg.n_coats
         if cfg.makes_poison:
-            g.toxic ^= rng.random(n) < cfg.poison_gene_change
+            new = rng.random(n) < cfg.poison_gene_change
+            if cfg.n_poisons == 1:
+                g.toxic ^= new
+            else:                       # no poison, or any of the other kinds
+                g.toxic[new] = (g.toxic[new] + rng.integers(1, cfg.n_poisons + 1, new.sum())) % (cfg.n_poisons + 1)
+        if cfg.antidote_sd:
+            g.antidote[:, :cfg.n_poisons] += rng.normal(0, cfg.antidote_sd, (n, cfg.n_poisons)).astype(np.float32)
+            np.clip(g.antidote, 0, 1, out=g.antidote)
     return g
 
 

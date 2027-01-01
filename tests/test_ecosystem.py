@@ -832,3 +832,65 @@ def test_protected_implants_stay_exact_copies_and_others_mutate(rng):
     new = spare_marked(rng, g[np.arange(40)], EcoConfig())
     assert np.array_equal(new.w_in[:20], g.w_in[:20]) and np.array_equal(new.body[:20], g.body[:20])
     assert not np.array_equal(new.w_in[20:], g.w_in[20:]) and not np.array_equal(new.body[20:], g.body[20:])
+
+
+def test_many_coats_are_tasted_and_smelled_apart():
+    from ecosystem.experiment import CONDITIONS, QUICK
+    cfg = replace(EcoConfig(), **CONDITIONS[QUICK + ", plastic, own poison"], n_coats=6)
+    parents = random_genomes(np.random.default_rng(0), 600, cfg, False)
+    assert (np.bincount(parents.coat, minlength=6) > 60).all() and parents.coat.max() == 5
+    child = mutate(np.random.default_rng(1), parents[np.arange(600)], replace(cfg, coat_change=0.5))
+    assert 240 < (child.coat != parents.coat).sum() < 360 and child.coat.min() == 0 and child.coat.max() == 5
+    w = World(cfg, 2)
+    for _ in range(5):
+        w.step()
+    assert w.water.coats.shape[0] == 6 and (w.water.coats.max((1, 2)) > 0).all()
+    h = np.flatnonzero(w.alive & w.is_hunter)
+    w.learned[:] = 0
+    w._sense(h)
+    still = w.pull[:len(h)].copy()
+    w.learned[h, 5] = 1                                 # knows that prey with the last coat is good
+    w._sense(h)
+    assert (still == 0).all() and np.abs(w.pull[:len(h)]).max() > 0
+
+
+def test_an_antidote_turns_poisonous_prey_into_food():
+    from ecosystem.experiment import CONDITIONS, QUICK
+    cfg = replace(EcoConfig(), **CONDITIONS[QUICK + ", plastic, own poison"], antidote_sd=0.1)
+    child = mutate(np.random.default_rng(0), random_genomes(np.random.default_rng(0), 400, cfg, True), cfg)
+    assert child.antidote.min() == 0 and 0.02 < child.antidote[:, 0].mean() < 0.06 and not child.antidote[:, 1:].any()
+    for works in (True, False):
+        w = World(replace(cfg, antidote_works=works), 1)
+        g, h = (np.flatnonzero(w.alive & (w.is_hunter == s))[:3] for s in (0, 1))
+        w.alive[:] = False
+        w.alive[np.concatenate([g, h])] = True
+        w.pos[g] = w.pos[h] = [[10, 10], [40, 40], [70, 70]]
+        w.pos[h, 0] -= 1
+        w.angle[h], w.motors[h, 2], w.energy[g] = 0, 1, 30
+        w.genes.toxic[g], w.genes.coat[g], w.genes.antidote[h, 0] = (1, 1, 0), 0, (0, 1, 1)
+        w.genes.body[h, LEARNING], w.genes.body[h, PAIN] = 0.5, 1
+        none, full, harmless = w._fight()[1][h]
+        assert none < 0 < harmless and np.isclose(full, harmless if works else none)
+        assert (w.learned[h, 0] > 0).tolist() == [False, works, True]
+
+
+def test_each_poison_needs_its_own_antidote():
+    from ecosystem.experiment import CONDITIONS, QUICK
+    cfg = replace(EcoConfig(), **CONDITIONS[QUICK + ", plastic, own poison"], antidote_sd=0.1, n_poisons=3)
+    parents = random_genomes(np.random.default_rng(0), 400, cfg, False)
+    assert (np.bincount(parents.toxic, minlength=4) > 60).all() and parents.toxic.max() == 3
+    child = mutate(np.random.default_rng(1), parents[np.arange(400)], replace(cfg, poison_gene_change=0.5))
+    assert 150 < (child.toxic != parents.toxic).sum() < 250 and child.toxic.min() == 0 and child.toxic.max() == 3
+    assert child.antidote[:, :3].any(0).all() and not child.antidote[:, 3].any()
+    w = World(cfg, 1)
+    g, h = (np.flatnonzero(w.alive & (w.is_hunter == s))[:3] for s in (0, 1))
+    w.alive[:] = False
+    w.alive[np.concatenate([g, h])] = True
+    w.pos[g] = w.pos[h] = [[10, 10], [40, 40], [70, 70]]
+    w.pos[h, 0] -= 1
+    w.angle[h], w.motors[h, 2], w.energy[g] = 0, 1, 30
+    w.genes.toxic[g] = (1, 2, 3)
+    w.genes.antidote[h] = (0, 1, 0, 0)                  # all of them have the second antidote only
+    assert (w._fight()[1][h] > 0).tolist() == [False, True, False]
+    row = w.summary()
+    assert round(row["poison_1"] + row["poison_2"] + row["poison_3"], 2) == row["toxic"] == 1 and row["antidote_2"] == 1

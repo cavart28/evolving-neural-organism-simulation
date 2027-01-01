@@ -1916,6 +1916,119 @@ Predictions, written down before the run:
 3. Mimicry pays: where hunters learn, harmless cells in the more poisonous coat lose less to bites than harmless cells in the other coat, in at least 9 of 12 worlds.
    Where they cannot learn, there is no such difference.
 
+Results from step 5,000 on (12 worlds each, mean ± standard error; `analysis/mimicry_read.py`):
+
+| | hunters learn | hunters cannot learn | difference |
+|---|---|---|---|
+| Share of grazers with poison | .61 ± .02 | .48 ± .02 | **.13 ± .03** |
+| Share of bites that are bad | .29 ± .01 | .36 ± .02 | -.06 ± .02 |
+| Difference in share of poison between the coats | .22 ± .01 | .23 ± .02 | -.01 ± .02 |
+| How much the coat tells about poison (0 nothing, 1 all) | .06 ± .01 | .07 ± .01 | -.01 ± .01 |
+| Bites into toxic cells, per bites into harmless ones of the same coat | .17 | .45 | |
+| Bites into mimics, per bites into harmless cells of the other coat | .92 | 1.05 | |
+| Worlds where mimics lose less | 9 of 12 | 6 of 12 | |
+
+1. **Right.** Learning enemies make poison worth its cost. A hunter that learns lets go of what made it sick, so the cell that pays for the poison
+   is the one that is saved.
+2. **Wrong.** No warning scent evolved: the coat tells next to nothing, with or without learning. In hindsight this has to be so. With two coats, whatever
+   scent means "poison" is free for harmless cells to take, they pay nothing for it, and toxic cells have nowhere to go.
+3. **Right by the count, but weak.** 9 of 12 is what I asked for; the size of the advantage (8 %) is only 1.3 standard errors from none, and it does not differ
+   clearly from that with hunters that cannot learn. I do not count this as shown.
+
+So poison evolved and is held up by learning, but as a defence and not as a signal. A lasting signal probably needs more than two scents, so that honest cells can move on
+when mimics arrive.
+
+## Round 51: dear poison, and hunters that live by themselves
+In rounds 49 and 50 hunters were rescued more often than born. In the trials with poison at 0.08 per step only a quarter of the prey was poisonous and hunters had
+161 births for 28 rescues. Do both species still need learning there, and do hunters become better at it?
+
+Condition "..., quick swaps, plastic, dear poison" (poison cost 0.08, otherwise as round 50), seeds 281-296, 30,000 steps, `runs/exp45`.
+
+Predictions, written down before the run:
+
+1. Hunters are rescued less than half as often as in round 49 (3246 per lineage).
+2. Hunters depend on learning in at least 10 of 16 lineages. Fewer than in round 49 (16), because less of the prey is bad.
+3. Kills per hunter above 0.15 (round 49: 0.08), but real hunting in at most 4 of 16.
+4. Grazers depend on learning in at least 10 of 16.
+
+Results after 30,000 steps (16 lineages, mean ± standard error):
+
+| | round 49, the program decides | dear poison |
+|---|---|---|
+| Hunters: energy from prey, with / without learning | 5.0 / 0.5 | 4.5 ± 1.1 / 1.3 ± 0.6 |
+| Lineages where hunters depend on learning | 16 of 16 | 16 of 16 |
+| Kills per hunter | .08 ± .01 | .09 ± .01 |
+| Hunters rescued | 3246 ± 146 | 3161 ± 285 |
+| Grazers: calm food, with / without learning | 82 / 54 | 77 ± 4 / 43 ± 3 |
+| Lineages where grazers depend on learning | 14 of 16 | **16 of 16** |
+
+1. **Wrong.** Hunters were rescued as often as before.
+2. **Right**: 16 of 16.
+3. **Wrong** about kills (.09, not above .15), right that real hunting is rare: none.
+4. **Right**: 16 of 16, the first time that every lineage of both species needs to learn.
+
+Why the trial misled me: it lasted 6,000 steps, and poison went on spreading. After 30,000 steps 47 % of the prey makes it, though it is dear, and not 25 %.
+The lineages differ much, from 9 to 84 %, and where the prey is poisonous hunters get little: the correlation of the share of poison with the
+energy hunters get is -0.82 over the 16 lineages, with their kills -0.68. (The share of poison also works in the test itself, so part of this is not
+evolution but the menu.) The prey found a defence and the hunters have no answer to it. Something must let hunters strike back, or the race is over.
+
+## Round 52: eight coats instead of two
+With two coats no warning scent evolved (round 50), perhaps because toxic cells could not move away from their mimics. Now there are eight coats (`n_coats`). A child
+has one of the other seven in 1 % of divisions. Hunters taste and remember each coat, and what they learnt steers them by all eight scents.
+
+Poison cost 0.03, seeds 1-12, 20,000 steps, hunters that learn or cannot, `runs/exp46`, to compare with `runs/exp44`. Measured from step 5,000 on.
+With more coats, small groups differ more by chance, so only the difference from hunters that cannot learn counts.
+
+Predictions, written down before the run:
+
+1. The coat tells more about poison where hunters learn than where they cannot, by more than 2 standard errors.
+2. Mimics are protected where hunters learn: harmless cells in coats where more than half of the cells are toxic lose less to bites than harmless cells in the other coats, in
+   at least 9 of 12 worlds and by at least 20 % on average.
+3. The coats turn over faster where hunters learn: the commonest coat is replaced by another more often.
+
+Results (12 worlds each, mean ± standard error; `analysis/coats_read.py`):
+
+| | hunters learn | hunters cannot learn | difference |
+|---|---|---|---|
+| Share of grazers with poison | .65 ± .02 | .53 ± .03 | .12 ± .04 |
+| How much the coat tells about poison | .13 ± .02 | .16 ± .02 | -.03 ± .02 |
+| Bites into harmless cells in mostly toxic coats, per bites into harmless cells in other coats | .71 (11 of 12 worlds) | .68 (12 of 12) | |
+| Chance that the commonest coat is another one 500 steps later | .15 ± .03 | .15 ± .02 | .00 ± .03 |
+| Coats in use (effective number, of 8) | 1.8 ± .1 | 1.9 ± .1 | |
+
+All three predictions were **wrong**. The coat tells more than with two coats, but no more where hunters learn, so that is chance and descent, not selection for a signal.
+
+The second one is a warning to me. Taken alone, mimics lose 29 % less in 11 of 12 worlds, just as predicted. But the same is true where no hunter
+can learn, so it is not what hunters know about the coat. Likely cells in such coats live among toxic relatives, where hunters are sick or dead.
+Without the control I would have reported mimicry.
+
+What did repeat is that learning hunters make poison commoner (.13 in round 50, .12 now). Poison saves its owner at the first bite, so it needs no advertising. I leave
+warning scents here.
+
+## Round 53: hunters answer with an antidote
+Hunters can inherit an antidote (0 to 1, changes by about 0.08 per division), which costs energy. At 0 poisonous prey does full harm, at 1 it is food like any other.
+
+Trials of 15,000 steps, 3 worlds each, means over the last 2,500 steps:
+
+| | antidote | hunter births per 500 steps | rescued |
+|---|---|---|---|
+| full antidote costs 0.02 | .92, .72, .86 | 567, 278, 349 | 0, 26, 22 |
+| costs 0.06 (nearly the base cost of a hunter, 0.07) | .84, .74, .91 | 510, 486, 458 | 13, 19, 11 |
+| costs 0.02 but does nothing (chance alone) | .29, .31, .33 | 70, 131, 32 | 122, 105, 199 |
+
+The antidote rises in every world within a few thousand steps, far above chance, and for the first time since poison came hunters live without being rescued. Poison does not vanish, and
+nothing goes round in circles in this time.
+
+Condition "..., quick swaps, plastic, antidote" (poison 0.03, antidote 0.06), seeds 281-296, 30,000 steps, `runs/exp47`. Now that hunters live by
+what they catch, selection on their brains should be stronger. But what is inborn need not be learnt.
+
+Predictions, written down before the run:
+
+1. Hunters are rescued less than a quarter as often as in round 51 (3161 per lineage).
+2. Inborn antidote replaces learning: hunters depend on learning in at most 8 of 16 lineages (round 51: 16).
+3. Hunters become better: at least 0.2 kills each on average, and real hunting in at least 4 of 16 (round 51: .09 and none).
+4. Grazers still depend on learning in at least 10 of 16.
+
 Rounds M1, M2 and so on were run on a Mac, on the branch `mac-experiments`, next to the numbered rounds of another session.
 
 ## Round M1: do more space and gentler rewiring give brains that do more?
