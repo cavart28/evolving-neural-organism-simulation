@@ -2494,3 +2494,33 @@ Predictions, written down before this run and before round M11 had any result:
 1. Grazers find more food than the lineage with the same seed in round M9 in at least six of eight.
 2. At least two of eight lineages really change over: both by day and at night at least twice as many good berries as without a brain, and at least twice
    as many good ones as bad ones. In round M9 none did.
+
+Result of round M12 (`runs/exp_stairs_quarter`): food 149 ± 12 against 152 ± 12 in round M9.
+
+1. **Wrong:** more food in four of eight lineages, not six.
+2. **Wrong:** none tells good berries from bad ones.
+
+Fewer errors do not help to find the next step. A rough count says why it is not found with usual mutation either: one particular new wire turns up perhaps a few times in
+30,000 steps in a small population, and the next step needs several that fit each other.
+
+## Round M13: connections that open and shut neurons
+So far "only at night" takes a neuron driven to its limit by light, and other wires that cancel what it then sends all the time. Real brains have a simpler way: synapses that open
+or shut the way for another signal. Now senses can do that (`gates`): what a neuron sends to the motors is multiplied by 1 + (gate weights times senses), kept between 0 and
+1. Gates evolve and cost like other wires. Hand-made brains, each one connection or one small change further (`python3 analysis/stairs.py gates`, net berry
+energy per cell, 16 shared worlds):
+
+| Harm, day length | swims blindly | follows A | follows both | B only at night | A less at night | A only by day | round M7's best |
+|---|---|---|---|---|---|---|---|
+| 5, 600 | 24 ± 6 | 164 ± 52 | 49 ± 11 | 251 ± 64 | 365 ± 47 | 583 ± 65 | 752 ± 61 |
+| 1, 600 | 52 ± 8 | 243 ± 66 | 260 ± 37 | 579 ± 78 | 879 ± 76 | 1107 ± 76 | 1076 ± 74 |
+| 5, 200 | 21 ± 5 | 49 ± 18 | 41 ± 11 | 98 ± 20 | 202 ± 37 | 289 ± 32 | 321 ± 21 |
+| 1, 200 | 57 ± 5 | 100 ± 16 | 218 ± 32 | 502 ± 47 | 681 ± 52 | 847 ± 78 | 619 ± 59 |
+
+With harm 1 and days of 200 each step pays, and the one at which round M9 stopped, from both berries to "B only at night", takes one connection and more than doubles the food.
+
+Evolution from random cells in the world of round M9 with gates, small and large, same seeds 341-348, 30,000 steps (`python3 analysis/complexity.py run gates`, `runs/exp_gates`). "Tells good from
+bad": by day and at night at least twice as many good berries as without a brain and as bad ones (`analysis/night_shift.py`). Predictions, written down before the run:
+
+1. In the small world at least three of eight lineages tell good from bad (round M9: none).
+2. In the large world at least four of eight, since new wires turn up four times as often there.
+3. Food is higher than in round M9 with the same seed in at least six of eight lineages, in both worlds.

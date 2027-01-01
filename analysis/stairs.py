@@ -1,7 +1,8 @@
-"""Round M9: does every step on the way to the two-neuron brain of round M7 pay?   python3 analysis/stairs.py
+"""Rounds M9 and M13: does every step on the way to the two-neuron brain of round M7 pay?   python3 analysis/stairs.py [gates]
 
 Hand-made brains, each one part further than the one before, share worlds with the same number of cells each. Evolution can only
-climb if each does better than the last. Varied: how much the wrong berry harms, and how long a day is."""
+climb if each does better than the last. `gates`: the same with connections that open and shut neurons, where each step
+is one connection or one more neuron. Varied: how much the wrong berry harms, and how long a day is."""
 import json
 import logging
 import os
@@ -17,7 +18,7 @@ from ecosystem.arena import N_GRAZERS, N_HUNTERS, N_STEPS, pick                 
 from ecosystem.config import EcoConfig                                                    # noqa: E402
 from ecosystem.experiment import CONDITIONS                                               # noqa: E402
 from ecosystem.genome import Genomes, random_genomes                                      # noqa: E402
-from ecosystem.handmade import day_grazer                                                 # noqa: E402
+from ecosystem.handmade import LIGHT, SIDE_A, SIDE_B, day_grazer                                                 # noqa: E402
 from ecosystem.implant import DAY_CELLS                                                   # noqa: E402
 from ecosystem.world import World                                                         # noqa: E402
 
@@ -32,11 +33,31 @@ STEPS = {"swims blindly": [1.5, 0, 0, 0, 0, 0, 0, 0] + NONE,
 OUT = Path("runs/exp_stairs/brains_stairs.json")
 
 
+def gated(a, b, gate_a=(0, 0), gate_b=(0, 0)):
+    """Neurons carry the smells to the turn motor. a, b: strength; gates: from the light, and without any sense."""
+    def build(cfg):
+        g = day_grazer(np.array([1.5] + [0.] * 7 + NONE), cfg)
+        g.w_in[:, 0, SIDE_A], g.w_in[:, 1, SIDE_B], g.w_out[:, 1, :2] = 1, 1, (a, b)
+        for k, gate in enumerate((gate_a, gate_b)):
+            g.gate[:, k, LIGHT], g.gate[:, k, -1] = gate
+        return g
+    return build
+
+
+if sys.argv[1:] == ["gates"]:
+    OUT = Path("runs/exp_gates/brains_stairs.json")
+    STEPS = {"swims blindly": gated(0, 0), "follows A": gated(2, 0), "follows both": gated(2, 2),
+             "B only at night": gated(2, 2, gate_b=(-.5, 0)),                       # one connection more
+             "A less at night": gated(2, 2, (0.2, -.4), (-.5, 0)),                  # half shut at night
+             "A only by day": gated(2, 2, (0.5, -1), (-.5, 0)),
+             "round M7's best": BEST}
+
+
 def race(job):
     """Net berry energy per cell for each brain."""
     harm, length, seed = job
     cfg = replace(EcoConfig(), **CONDITIONS["day and night"] | {"day_length": length, "berry_harm": harm})
-    rng, parts = np.random.default_rng(seed), [day_grazer(np.array(p, float), cfg).as_dict() for p in STEPS.values()]
+    rng, parts = np.random.default_rng(seed), [(p(cfg) if callable(p) else day_grazer(np.array(p, float), cfg)).as_dict() for p in STEPS.values()]
     who = np.arange(N_GRAZERS) % len(parts)
     grazers = Genomes(**{k: np.concatenate([x[k] for x in parts])[who] for k in parts[0]})
     hunters = random_genomes(np.random.default_rng(0), 40, cfg, True)
@@ -56,7 +77,7 @@ def race(job):
 
 
 def main(n=16):
-    worlds, found = [(h, d) for d in (600, 200) for h in (5., 2., 1., 0.)], []
+    worlds, found = [(h, d) for d in (600, 200) for h in (5., 1.)] if sys.argv[1:] == ["gates"] else [(h, d) for d in (600, 200) for h in (5., 2., 1., 0.)], []
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", os.cpu_count()))) as pool:
         y = np.array(list(pool.map(race, [(*w, s) for w in worlds for s in range(n)]))).reshape(len(worlds), n, -1)
     for (harm, length), x in zip(worlds, y):

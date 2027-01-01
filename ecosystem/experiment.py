@@ -167,6 +167,9 @@ STAIRS = {"berry_harm": 1.0, "day_length": 200}
 CONDITIONS |= {"day and night, stairs": DAYS | STAIRS, "day and night, stairs, large": DAYS_LARGE | STAIRS,
                "always day, stairs": DAYS | STAIRS | {"day_length": -1}}
 TESTED_IN["day and night, stairs, large"] = "day and night, stairs"
+# Senses can open and shut neurons, so that "only at night" takes one connection
+CONDITIONS |= {c + ", gates": CONDITIONS[c] | {"gates": True} for c in ("day and night, stairs", "day and night, stairs, large", "always day, stairs")}
+TESTED_IN["day and night, stairs, large, gates"] = "day and night, stairs, gates"
 # A quarter of everything that changes a child, apart from the gene for mixing
 CONDITIONS["day and night, stairs, quarter mutation"] = CONDITIONS["day and night, stairs"] | {
     k: getattr(replace(EcoConfig(), **DAYS), k) / 4 for k in (
@@ -185,11 +188,11 @@ def without(g: Genomes, what: str) -> Genomes:
         body[:, LEARNING] = 0
         return replace(g, body=body)
     if what == "neurons":       # reflexes, straight from a sense to a motor, stay
-        return replace(g, active=np.zeros_like(g.active), w_in=np.zeros_like(g.w_in), w_rec=np.zeros_like(g.w_rec),
+        return replace(g, active=np.zeros_like(g.active), w_in=np.zeros_like(g.w_in), gate=np.zeros_like(g.gate), w_rec=np.zeros_like(g.w_rec),
                        w_out=g.w_out * (np.arange(g.w_out.shape[2]) == g.w_out.shape[2] - 1))
     if what == "brain":         # only the constant resting level of each motor is left
         g = without(g, "learning")      # synapses that learn are part of the brain
-        return replace(g, active=np.zeros_like(g.active), w_in=np.zeros_like(g.w_in),
+        return replace(g, active=np.zeros_like(g.active), w_in=np.zeros_like(g.w_in), gate=np.zeros_like(g.gate),
                        w_rec=np.zeros_like(g.w_rec), reflex=np.zeros_like(g.reflex),
                        w_out=g.w_out * (np.arange(g.w_out.shape[2]) == g.w_out.shape[2] - 1))
     raise ValueError(what)

@@ -5,7 +5,7 @@ import pytest
 
 from ecosystem.chemistry import ENERGY, N_MOL, N_SITES, TOXICITY, metabolise
 from ecosystem.config import EcoConfig
-from ecosystem.genome import ARMOUR, LEARNING, MIXING, N_IN, PAIN, SENSORS, SPIKE, mix, mutate, random_genomes, think
+from ecosystem.genome import ARMOUR, LEARNING, MIXING, N_IN, PAIN, SENSORS, SPIKE, empty, mix, mutate, random_genomes, think
 from ecosystem.water import Water
 from ecosystem.world import World
 
@@ -920,3 +920,30 @@ def test_control_without_night_and_large_world_with_days():
         assert w.day and w.water.good_kind == 0
     assert large.size == 2 * small.size and large.berry_patches == 4 * small.berry_patches
     assert large.berry_growth == 4 * small.berry_growth and large.day_length == 600
+
+
+def test_gates_open_and_shut_neurons(rng):
+    from ecosystem.experiment import without
+    g, x = empty(3, CFG), np.zeros((3, N_IN), np.float32)
+    light, k = SENSORS.index("light level"), 0
+    g.active[:, k] = True
+    g.w_in[:, k, -1], g.w_out[:, 1, k] = 5, 1           # always on, turns
+    g.gate[1, k, light] = g.gate[2, k, light] = -1
+    x[2, light] = 2
+    still = np.zeros((3, CFG.max_neurons), np.float32)
+    now, motors = think(g, x, still)
+    assert motors[0, 1] == motors[1, 1] > 0.7 and motors[2, 1] == 0         # shut by light only
+    assert (now[:, k] > 0.9).all()                                          # but it goes on thinking
+    assert (without(g, "neurons").gate == 0).all()
+
+
+def test_gates_evolve_only_where_allowed_and_cost_like_other_wires(rng):
+    for allowed in (False, True):
+        cfg = replace(CFG, gates=allowed)
+        g = random_genomes(rng, 100, cfg, False)
+        child = mutate(rng, g[np.arange(100)], cfg)
+        assert (g.gate != 0).any() == allowed and (child.gate != g.gate).any() == allowed
+        assert not g.gate[~g.active].any() and not child.gate[~child.active].any()
+    g.acuity[:] = 1
+    bare = replace(g, gate=np.zeros_like(g.gate))
+    assert ((g.wires - bare.wires) == (g.gate != 0).sum((1, 2))).all()

@@ -52,6 +52,8 @@ class Genomes:
     coat: np.ndarray        # [n]: 0, 1, ..: which scent its skin has
     antidote: np.ndarray    # [n, poisons]: 0 = prey with this poison does full harm to this hunter .. 1 = it is food
     toxic: np.ndarray       # [n]: 0, or the kind of poison (1, 2, ..) that it makes, which harms hunters that bite it
+    gate: np.ndarray        # [n, neurons, sensors + 1]: connections that open and shut a neuron. Its signal is multiplied by
+                            # 1 + (these times the senses), kept between 0 and 1. The last one needs no sense
 
     def __getitem__(self, i) -> "Genomes":
         return Genomes(*(getattr(self, f.name)[i] for f in fields(self)))
@@ -71,7 +73,8 @@ class Genomes:
         """Working connections per cell. A connection to a missing sense does not count."""
         senses = (self.w_in[:, :, :-1] != 0) & (self.acuity[:, None, :] > 0)
         reflexes = (self.reflex != 0) & (self.acuity[:, None, :] > 0)
-        return (senses.sum((1, 2)) + reflexes.sum((1, 2)) + (self.w_rec != 0).sum((1, 2))
+        gates = (self.gate[:, :, :-1] != 0) & (self.acuity[:, None, :] > 0)
+        return (senses.sum((1, 2)) + gates.sum((1, 2)) + (self.gate[:, :, -1] != 0).sum(1) + reflexes.sum((1, 2)) + (self.w_rec != 0).sum((1, 2))
                 + (self.w_out[:, :, :-1] != 0).sum((1, 2)))
 
     @property
@@ -85,13 +88,15 @@ def empty(n: int, cfg: EcoConfig) -> Genomes:
                    np.zeros((n, h), bool),
                    np.ones((n, h), np.float32),
                    z(n, 6), z(n, N_IN), z(n, N_MOL, N_SITES), z(n), np.zeros(n, bool), np.ones(n, np.float32),
-                   np.zeros(n, np.int8), np.zeros((n, MAX_POISONS), np.float32), np.zeros(n, np.int8))
+                   np.zeros(n, np.int8), np.zeros((n, MAX_POISONS), np.float32), np.zeros(n, np.int8),
+                   z(n, h, N_IN + 1))
 
 
 def _silence_missing(g: Genomes):
     """Weights to and from neurons that do not exist are zero."""
     a = g.active
     g.w_in *= a[:, :, None]
+    g.gate *= a[:, :, None]
     g.w_rec *= a[:, :, None] & a[:, None, :]
     g.w_out[:, :, :-1] *= a[:, None, :]
 
@@ -107,6 +112,8 @@ def random_genomes(rng: np.random.Generator, n: int, cfg: EcoConfig, hunter: boo
     if cfg.reflexes:
         there = rng.random(g.reflex.shape) < cfg.start_reflexes
         g.reflex[:] = there * rng.normal(0, 0.7, g.reflex.shape)
+    if cfg.gates:
+        g.gate[:] = (rng.random(g.gate.shape) < cfg.start_reflexes) * rng.normal(0, 0.7, g.gate.shape)
     if cfg.evolving_pace:
         g.pace[:] = np.exp(rng.uniform(np.log(0.1), 0, g.pace.shape))
     g.active[:, :cfg.start_neurons] = True
@@ -133,6 +140,8 @@ def _rewire(rng: np.random.Generator, g: Genomes, cfg: EcoConfig):
              (g.w_out[:, :, :-1], a[:, None, :])]
     if cfg.reflexes:
         parts.append((g.reflex, np.True_))
+    if cfg.gates:
+        parts.append((g.gate, a[:, :, None]))
     there = [w != 0 for w, _ in parts]
     absent = [(w == 0) & allowed for w, allowed in parts]
     n_there = sum(x.sum((1, 2)) for x in there)
@@ -156,7 +165,7 @@ def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genome
     g, n = mothers[np.arange(len(mothers))], len(mothers)
     swap = rng.random(g.active.shape) < 0.5
     swap[~np.where(swap, partners.active, g.active).any(1)] = False     # a child needs a neuron
-    for name in ("w_in", "w_rec", "active", "pace"):
+    for name in ("w_in", "w_rec", "active", "pace", "gate"):
         mine, other = getattr(g, name), getattr(partners, name)
         mine[swap] = other[swap]
     g.w_out[:, :, :-1] = np.where(swap[:, None], partners.w_out[:, :, :-1], g.w_out[:, :, :-1])
@@ -179,11 +188,11 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
     g, n = parents, len(parents)
     rate = cfg.mutation_rate
     if cfg.weight_changes:
-        there = sum((w != 0).sum((1, 2)) for w in (g.w_in, g.w_rec, g.w_out, g.reflex))
+        there = sum((w != 0).sum((1, 2)) for w in (g.w_in, g.w_rec, g.w_out, g.reflex, g.gate))
         rate = np.minimum(rate, cfg.weight_changes / np.maximum(there, 1))[:, None, None]
-    for w in (g.w_in, g.w_rec, g.w_out, g.reflex):
+    for w in (g.w_in, g.w_rec, g.w_out, g.reflex, *[g.gate] * cfg.gates):
         change = rng.random(w.shape) < rate
-        if cfg.evolving_wiring or w is g.reflex:        # missing connections stay missing
+        if cfg.evolving_wiring or w is g.reflex or w is g.gate:        # missing connections stay missing
             keep = w != 0
             if w is g.w_in or w is g.w_out:
                 keep[:, :, -1] = True                   # the last column is the resting level
@@ -202,6 +211,7 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
             g.w_in[i, k] = g.w_in[i, j]
             g.w_rec[i, k] = g.w_rec[i, j]
             g.pace[i, k] = g.pace[i, j]
+            g.gate[i, k] = g.gate[i, j]
             for w in (g.w_rec[i], g.w_out[i]):
                 w[:, j] /= 2
                 w[:, k] = w[:, j]
@@ -266,7 +276,10 @@ def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray, turn=None, strike
     drive += (g.w_rec[:, :k, :k] @ hidden[:, :k, None])[:, :, 0]
     now = np.zeros_like(hidden)
     now[:, :k] = hidden[:, :k] + g.pace[:, :k] * (np.tanh(drive) - hidden[:, :k])
-    push = ((g.w_out[:, :, :k] @ now[:, :k, None])[:, :, 0] + g.w_out[:, :, -1]
+    signal = now[:, :k]
+    if g.gate.any():            # what a neuron sends to the motors passes its gate. It goes on thinking behind it
+        signal = signal * np.clip(1 + (g.gate[:, :k, :-1] @ sensors[:, :, None])[:, :, 0] + g.gate[:, :k, -1], 0, 1)
+    push = ((g.w_out[:, :, :k] @ signal[:, :, None])[:, :, 0] + g.w_out[:, :, -1]
             + (g.reflex @ sensors[:, :, None])[:, :, 0])
     if turn is not None:
         push[:, MOTORS.index("turn")] += turn

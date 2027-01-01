@@ -27,7 +27,7 @@ from .world import World
 log = logging.getLogger(__name__)
 JUST = 40               # steps that count as just after a swap
 SHARE = 0.1             # of the grazers get the hand-made brain
-MIND = ("w_in", "w_rec", "w_out", "reflex", "active", "pace", "acuity")
+MIND = ("w_in", "w_rec", "w_out", "reflex", "active", "pace", "acuity", "gate")
 FROZEN = dict(mutation_rate=0.0, neuron_change=0.0, wire_change=0.0, pace_sd=0.0, sense_gain=0.0, sense_sd=0.0,
               body_sd=0.0, enzyme_gain=0.0, enzyme_sd=0.0)
 # What mutates while the implanted cells are followed. With "protected" their descendants stay exact copies

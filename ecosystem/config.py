@@ -86,6 +86,8 @@ class EcoConfig(Config):
     # Reflexes: connections straight from a sense to a motor. They evolve like the others.
     reflexes: bool = True           # False: every signal has to pass through a neuron
     start_reflexes: float = 0.05    # share of all possible reflexes that the first cells have
+    gates: bool = False             # True: senses can also open and shut neurons, as some real synapses do. One such
+                                    # connection is enough to do something only by day, say. Evolves like the others
     evolving_pace: bool = True      # False: every neuron forgets its past activity at once
     pace_sd: float = 0.15           # mutation size of the pace, relative
     slowest_pace: float = 0.02      # share of its activity that the slowest neuron renews per step
