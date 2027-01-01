@@ -49,7 +49,7 @@ class Watched(World):
         wound, gain, killer = super()._fight()
         if len(g) and len(h):
             self.seen[h, 0] += 1
-            self.seen[h, 1] += dist.min(0) < 2.8 + self.genes.body[h, 1]
+            self.seen[h, 1] += dist.min(0) < self._reach(h)
             self.seen[h, 4] += gain[h]
         return wound, gain, killer
 
@@ -59,20 +59,22 @@ class Watched(World):
         self.seen[hunters, 3] += torn * (coat > 0)      # the coat is the kind of poison here
 
 
-def hunt(job) -> list:
+def watch(cfg: EcoConfig, grazers: Genomes, hunters: Genomes, seed: int, number: int) -> list:
     """One world. Returns the counts [group, COUNTS]."""
-    seed, number = job
     rng = np.random.default_rng(1000 * seed + number)
-    grazers, hunters = _evolve((CONDITION, seed, MOMENT))
     chosen = [lacking(hunters[rng.choice(len(hunters), N_EACH)], what) for what in GROUPS]
-    world = Watched(replace(EcoConfig(), **CONDITIONS[CONDITION]), 90_000 + number,
-                    [grazers[rng.choice(len(grazers), N_GRAZERS)], join(chosen)], reproduce=False)
+    world = Watched(cfg, 90_000 + number, [grazers[rng.choice(len(grazers), N_GRAZERS)], join(chosen)], reproduce=False)
     world.seen = np.zeros((len(world.alive), len(COUNTS)))
     slots = world.ranges[1][:N_EACH * len(GROUPS)]
     for _ in range(N_STEPS):
         world.step()
     world.seen[:, 5] = world.kills
     return world.seen[slots].reshape(len(GROUPS), N_EACH, -1).sum(1).tolist()
+
+
+def hunt(job) -> list:
+    seed, number = job
+    return watch(replace(EcoConfig(), **CONDITIONS[CONDITION]), *_evolve((CONDITION, seed, MOMENT)), seed, number)
 
 
 def make(folder: Path, n_worlds: int = 12) -> None:
@@ -85,7 +87,11 @@ def make(folder: Path, n_worlds: int = 12) -> None:
 
 
 def read(folder: Path) -> None:
-    table = np.array(json.loads((folder / "own_ground.json").read_text())["table"])     # [lineage, group, count]
+    report(np.array(json.loads((folder / "own_ground.json").read_text())["table"]))
+
+
+def report(table: np.ndarray) -> None:
+    """table: [lineage, group, count]"""
     steps = table[:, :, 0]
     rates = {"energy per 100 steps": 100 * table[:, :, 4] / steps, "kills per 1000 steps": 1000 * table[:, :, 5] / steps,
              "share of time with prey in reach": table[:, :, 1] / steps, "torn per step in reach": table[:, :, 2] / table[:, :, 1],

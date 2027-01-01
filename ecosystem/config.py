@@ -162,6 +162,8 @@ class EcoConfig(Config):
     hunter_speed: float = 1.15      # hunters are bigger and swim faster for the same effort
     strike_aim: float = 4.0         # a bite has full force straight ahead, and cos(angle) to this
                                     # power beside it. 0 = equally strong up to 73 degrees
+    reach: float = 2.8              # a bite reaches this far from the centre of a cell (two cells touch at 2), and
+    spike_reach: float = 1.0        # this much further per unit of spike length. Long bites need no chase
     bite_power: float = 6.0         # energy torn out per step at spike length 1
     digest: float = 0.85            # share of torn-out energy a hunter keeps
     corpse_energy: float = 20.0     # extra energy in the body of a killed grazer

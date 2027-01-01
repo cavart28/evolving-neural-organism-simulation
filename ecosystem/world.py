@@ -322,7 +322,7 @@ class World:
             g, h, _, dist = self._rivals()
             if len(g) and len(h):
                 near = dist.argmin(0)
-                touch = dist[near, np.arange(len(h))] < 2.8 + self.genes.body[h, SPIKE]
+                touch = dist[near, np.arange(len(h))] < self._reach(h)
                 value[h] = touch * self.learned[h, self.genes.coat[g[near]]]
         return self.cfg.plastic * np.clip(value[i], -3, 3) * self.is_hunter[i]
 
@@ -366,6 +366,10 @@ class World:
         return cfg.work_cost * (got + put)
 
     # ---- fighting -----------------------------------------------------------------
+    def _reach(self, slots) -> np.ndarray:
+        """How far away a bite still hits."""
+        return self.cfg.reach + self.cfg.spike_reach * self.genes.body[slots, SPIKE]
+
     def _fight(self):
         """Both species can strike the nearest rival in front of them, within spike reach.
         Hunters feed on what they tear out. For grazers a spike is only a weapon."""
@@ -386,7 +390,7 @@ class World:
             facing = (v * np.stack([np.cos(self.angle[me]), np.sin(self.angle[me])], 1)).sum(1)
             spike = self.genes.body[me, SPIKE]
             aim = np.clip(facing / np.maximum(d, 1e-6), 0, 1)
-            hit = (d < 2.8 + spike) & (aim > 0.3)
+            hit = (d < self._reach(me)) & (aim > 0.3)
             force = (cfg.bite_power * aim**cfg.strike_aim * np.maximum(self.motors[me, 2], 0) * spike
                      * (1 - 0.8 * self.genes.body[target, ARMOUR]) / (1 + cover[target])) * hit
             wound += np.bincount(target, force, len(wound)).astype(np.float32)

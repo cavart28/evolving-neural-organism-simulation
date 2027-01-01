@@ -2252,3 +2252,34 @@ Predictions, written down before the run (only one trial world, of lineage 313, 
 2. Whole hunters get more energy than those without learning in at least 12 of 16.
 3. They bite into poison less often than those without learning in at least 12 of 16.
 4. The smell of prey is worth more energy than the sense of vibration.
+
+Results (`runs/exp56`, 16 lineages, mean ± standard error; "best" is the number of lineages where whole hunters do better):
+
+| Hunters without ... | energy per 100 steps | kills per 1000 steps | share of time with prey in reach | share of bites into poison |
+|---|---|---|---|---|
+| nothing (whole) | 31.0 ± 3.2 | 10.3 ± 1.5 | .192 ± .009 | .156 ± .026 |
+| brain | 25.0 ± 3.6 (best 13) | 7.2 ± 1.1 (best 14) | **.209** ± .014 (best 4) | .166 ± .036 (best 9) |
+| memory | 33.4 ± 3.6 (best 3) | 10.1 ± 1.6 (best 8) | .197 ± .009 (best 5) | .147 ± .024 (best 6) |
+| learning | 29.4 ± 3.5 (best 11) | 8.7 ± 1.4 (best 14) | .209 ± .011 (best 2) | .184 ± .034 (best 10) |
+| smell of prey | 33.1 ± 3.3 (best 6) | 9.7 ± 1.3 (best 12) | .193 ± .009 (best 5) | .137 ± .021 (best 6) |
+| vibration | 30.6 ± 3.2 (best 9) | 9.3 ± 1.1 (best 11) | .185 ± .010 (best 11) | .133 ± .021 (best 6) |
+
+1. **Wrong**, narrowly: 1.43 times the kills of the brainless, and twice as many in 3 lineages, not 5.
+2. **Wrong**, narrowly: 11 of 16.
+3. **Wrong**: 10 of 16.
+4. **Wrong**: without the smell of prey hunters get no less energy at all.
+
+The old arena did hide something: at home hunters kill about once in 100 steps and live well from it. But the verdict stays: they do not chase. Hunters without a brain have prey in reach *more* often than whole ones.
+With a spike of length 2 a bite hits from 4.8 away, though two cells touch at 2, and prey is so dense that a hunter drifting about has some in reach a fifth of the time. Whoever need not search has no use for a nose.
+What the brain adds is a somewhat better bite once the prey is there.
+
+## Round 59: short bites
+How far a bite reaches is now a setting (`reach`, and `spike_reach` per unit of spike length; the usual values change nothing). The large world of round 57, 20,000 steps, 4 worlds each (`runs/exp57`, `analysis/reach.py`):
+usual bites (a spike of length 2 hits from 4.8 away), shorter (3.0) and short (1.8, so cells must touch). At the end the hunters are watched at home as in round 58, in 24 worlds per lineage.
+
+Predictions, written down before the run (a try of 500 steps showed only that newborn species with short bites starve at first):
+
+1. The shorter the bites, the more the brain is worth: kills of whole against brainless hunters rise from about 1.4 times to at least 2 (shorter) and at least 3 (short).
+2. With shorter bites whole hunters have prey in reach more often than brainless ones in at least 3 of 4 worlds, which they do not with usual ones.
+3. With shorter bites the senses for prey (smell or vibration) are worth at least a fifth of the kills.
+4. With short bites hunters live mostly on rescue (more rescued than born) in at least 2 of 4 worlds: it may be too hard.
