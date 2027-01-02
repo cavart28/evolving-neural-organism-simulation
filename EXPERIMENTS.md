@@ -2840,3 +2840,27 @@ The food of the two worlds with harm cannot be compared with the others.
 - All three predictions were wrong: one parent keeps the knowledge in two lineages, not four; harm alone in four, not at most three; and with both nobody is right about a third berry.
 - All three keep a little more than round M20, but with eight lineages each that may be chance (four against one: p = 0.28). So mixing genes is not the main reason for forgetting.
 - Nobody has learnt anything about C or D in any world so far.
+
+## Round M22: scarcity
+In round M20 "rarer" berries were also richer, so the total food never changed. What if there is simply less of it? Rivals that breed (`python3 analysis/scarcity.py`, `runs/exp_scarcity`), eight small worlds each, 2,000 steps, a wrong berry costs 1:
+
+| Berries grow | Grazers | A and B against blind | and C against A and B | and D against A, B and C |
+|---|---|---|---|---|
+| as before | 351 | +0.09 ± 0.05 | +0.16 ± 0.19 | +0.30 ± 0.14 |
+| half as fast | 191 | +0.26 ± 0.10 | +0.64 ± 0.17 | +0.28 ± 0.13 |
+| a quarter | 104 | **+1.84 ± 0.35** | **+0.89 ± 0.41** | **+0.54 ± 0.16** |
+| an eighth | 54 | +2.35 ± 0.07 | +1.26 ± 0.27 | -0.07 ± 0.41 |
+
+(Grazers: mean in the race against blind cells.) With a wrong berry costing 5 it looks much the same: +1.65 ± 0.43, +1.37 ± 0.50 and +0.59 ± 0.28 at a quarter.
+
+- **At a quarter every step of the ladder pays, for the first time with four berries.** Blind cells find 66 good berries per 1,000 steps in the rich world and 43 in the poor one, cells that know A and B 62 and 55.
+- At an eighth a small world holds so few cells that the guard against extinction steps in.
+- I had suspected that in the rich world most food is left over and the world is full. That is not so in the race against blind cells: almost nobody is pushed out. Cells that know all four do fill it.
+
+Evolution: large world, where a quarter should feed about 400 grazers, otherwise as in round M20 with the same seeds, 90,000 steps. Schooled with little harm, schooled with harm 5, and from random cells with little harm
+(`analysis/complexity.py run scarce`, `analysis/four_berries.py scarce`, `runs/exp_scarce`). What cells know is measured in round M20's world. Predictions, written down before the run:
+
+1. At least five of eight schooled lineages with little harm are still right about both A and B after 90,000 steps (round M20: none).
+2. At least two of the sixteen schooled lineages are right about three or four berries after 90,000 steps.
+3. From random cells at least two of eight are right about at least one berry after 90,000 steps (round M20: none).
+What could go wrong: there are four times fewer cells than in round M20, so fewer useful mutations turn up and luck counts for more.

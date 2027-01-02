@@ -197,6 +197,11 @@ for x in ("", ", large"):
                    "four berries" + x + ", one parent": CONDITIONS["four berries" + x] | {"mixing": False},
                    "four berries" + x + ", harm, one parent": CONDITIONS["four berries" + x] | {"berry_harm": 5.0, "mixing": False}}
 TESTED_IN |= {"four berries, large" + y: "four berries" + y for y in (", harm", ", one parent", ", harm, one parent")}
+# A quarter as many berries grow, and they are no richer, so that blind cells can no longer live on what others leave
+for x in ("", ", large"):
+    for y in ("", ", harm"):
+        CONDITIONS["scarce four berries" + x + y] = CONDITIONS["four berries" + x + y] | {"berry_growth": replace(EcoConfig(), **CONDITIONS["four berries" + x]).berry_growth / 4}
+TESTED_IN |= {"scarce four berries, large" + y: "scarce four berries" + y for y in ("", ", harm")}
 # The second question as a side dish
 CONDITIONS |= {"side dish" + x: CONDITIONS["four berries" + x] | {"more_share": 1 / 3} for x in ("", ", large")}
 TESTED_IN["side dish, large"] = "side dish"

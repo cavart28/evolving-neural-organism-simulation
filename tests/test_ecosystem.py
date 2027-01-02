@@ -1058,3 +1058,12 @@ def test_vitamins_feed_nobody_but_make_food_richer():
     assert abs(got["C"] - got["nothing"]) < 0.01                                  # no energy by itself
     assert np.allclose(w.vitamin[w.alive], 0.5 * (1 - 1 / cfg.vitamin_life))
     assert abs(got["A"] - got["nothing"] - cfg.berry_energy * 1.5) < 0.01          # half a store: half as much on top
+
+
+def test_scarce_four_berries_only_grow_more_slowly():
+    from ecosystem.experiment import CONDITIONS, TESTED_IN, usual_size
+    for y in ("", ", harm"):
+        plenty, scarce = (replace(CFG, **CONDITIONS[x + "four berries, large" + y]) for x in ("", "scarce "))
+        assert scarce == replace(plenty, berry_growth=plenty.berry_growth / 4)
+        small = replace(CFG, **CONDITIONS[TESTED_IN["scarce four berries, large" + y]])
+        assert small.berry_growth == usual_size(replace(EcoConfig(), **CONDITIONS["scarce four berries, large" + y])).berry_growth
