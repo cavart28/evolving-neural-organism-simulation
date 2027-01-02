@@ -2622,7 +2622,7 @@ Predictions, written down before the run:
 3. Grazers use learning more: their learning gene ends higher in "big" than in the control in at least 3 of 4 pairs.
 4. The prey answers: hunters of the start kill at most .8 times as much of the prey of the end as of the prey of the start, in "big"; in the control there is less of a change.
 
-Results so far (`runs/exp67`; worlds 13, 14, 15, 16):
+Results (`runs/exp67`; worlds 13, 14, 15, 16):
 
 | | "big" | control |
 |---|---|---|
@@ -2635,7 +2635,17 @@ Results so far (`runs/exp67`; worlds 13, 14, 15, 16):
 1. **Right**, but barely: .303 and .376 are above .3, in the control none.
 2. **Right**.
 3. **Right**: in 4 of 4 pairs. That does not show yet that learning helps.
-4. The test (`analysis/answer.py`) is still running.
+4. **Wrong** as written: in "big" the hunters of the start kill .89 times as much of the new prey (1.08, .74, .85 and .61 in the four worlds), in the control 1.0 times. But the prey did answer, in another way than by flight:
+
+| Hunters of the start against | "big": old prey | "big": new prey | control: old prey | control: new prey |
+|---|---|---|---|---|
+| Kills per 1000 steps | 10.3 | 9.2 | 13.5 | 13.4 |
+| Energy per 100 steps | 53.4 ± 7.3 | 32.4 ± 3.1 | 37.2 ± 4.3 | 38.2 ± 6.2 |
+| Share of bites into poisonous prey | .20 | .38 | .21 | .23 |
+| Steps lived by all hunters together, in thousands | 276 | 203 | 193 | 191 |
+
+(`analysis/answer.py`, 24 test worlds for each pair.) The new prey of "big" is **poisonous** twice as often. Hunters gain 39 % less energy from it and live a quarter less long, in all four worlds; in the control nothing changes.
+The hunters of the end are no better off: they gain 65 from the old prey, more than their ancestors (in 3 of 4 worlds), but 36 from the new, and 40 % of their bites go into poison too. Both sides have improved, and the prey is ahead.
 
 A weak spot: in two of the four "big" worlds hunters have to be rescued far more often than in the control.
 
