@@ -3179,3 +3179,26 @@ Predictions, written down before the run:
 1. In "diet" the grazers split: at the end at least a quarter have a gut for A (above .75) and at least a quarter one for B (below .25), in at least 3 of 4 worlds.
 2. In "easy diet" they stay together: less than a fifth in both groups taken together.
 3. In "diet" the reflexes follow the gut: those with a gut for A turn more to A than those with a gut for B do. But only a little, because mixing of the other genes between the two kinds keeps tearing that apart.
+
+Results (`runs/exp83`; who eats what: `analysis/guts.py`, 600 steps of each saved world):
+
+| At the end | world 13 | 14 | 15 | 16 |
+|---|---|---|---|---|
+| "diet": gut for A, for B | 0, .98 | 0, .94 | .90, .07 | .89, 0 |
+| "easy diet": gut for A, for B | .67, 0 | .01, .37 | .09, .22 | .26, .09 |
+
+1. **Wrong**: nearly all grazers of a world become specialists, but for the same berry. World 13 stayed with B from step 7000 on, the other three turned over from one berry to the other at least once. 2. **Wrong** in all four worlds at the end (.67, .38, .31, .35):
+without an advantage for specialists, the diet just wanders. 3. See the count under round 89.
+
+Why no split? All berries share one growth: new ones come up in any empty place. Where nobody eats A, its places stay full and almost all that grows is B. So the many get more of their berry because the few are few, the opposite of what keeps two kinds alive.
+
+## Round 89: a growth for each berry
+`berries_apart`: each kind of berry has half of the growth to itself. Then a berry that nobody eats is no help to those who eat the other.
+
+Two types that differ in gut (diet 1 or 0, fixed) and in the reflexes for the sides of berries (3 to their own, 0 to the other) share a world, with shared growth or with growth apart. The first type starts as .1 or .9 of them. No mixing, 3000 steps, 12 races each
+(`analysis/niches.py guts`, `runs/exp84`).
+
+Predictions, written down before the run:
+
+1. With growth apart the rare type gains: from .1 it grows and from .9 the other one grows, each in at least 9 of 12 races.
+2. With shared growth at least one of these two fails.

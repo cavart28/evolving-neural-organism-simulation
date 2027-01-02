@@ -35,21 +35,20 @@ def watch(job) -> dict:
     reflex = grazers.reflex[:, TURN][:, SIDES] * grazers.acuity[:, SIDES]
 
     def noted(pos, reach):
-        out = swallow(pos, reach)
-        seen.append(out)
+        """At this moment the living are those that eat. Before the step they are not: founders may be added to a dying world."""
+        out, span = swallow(pos, reach), world.ranges[0]
+        kinds = group(world.genes.diet[span[world.alive[span]]])
+        np.add.at(eaten, kinds, out)
+        cells[:] += np.bincount(kinds, minlength=3)
         return out
 
     water.eat_berries = noted
     for _ in range(N_STEPS):
-        seen, span = [], world.ranges[0]
-        i = span[world.alive[span]]
-        kinds = group(world.genes.diet[i])
         world.step()
-        np.add.at(eaten, kinds[:len(seen[0])], seen[0])
-        cells += np.bincount(kinds, minlength=3)
         ripe += [(water.berry_alive & (water.berry_kind == k)).sum() for k in (0, 1)]
         good += water.good_kind == 0
-    return {"share": (cells / cells.sum()).round(3).tolist(), "eaten per 100 steps": (100 * eaten / np.maximum(cells, 1)[:, None]).round(2).tolist(),
+    return {"share": (cells / cells.sum()).round(3).tolist(),
+            "eaten per 100 steps": (100 * eaten / np.maximum(cells, 1)[:, None]).round(2).tolist(),
             "berries eaten per step": (eaten.sum(0) / N_STEPS).round(1).tolist(), "berries there": (ripe / N_STEPS).round().tolist(),
             "A good": good / N_STEPS,
             "reflex to A and B": [reflex[whose == g].mean(0).round(2).tolist() if (whose == g).sum() > 20 else None for g in range(3)]}
