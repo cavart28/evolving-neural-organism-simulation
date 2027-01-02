@@ -3009,6 +3009,36 @@ with five 128 and 107. The best of twelve cells of each lineage, before and afte
 and 1 of 8 in 342; with more rewiring 1 of 8 in 345. So a second lineage seems to have learnt a third berry, C, and the average of its population had hidden it. Above, one cell of it needed only two neurons, but that was the cell that finds most food, not one of these.
 One cell of 343 and one of 346 seem to know all four. They are tested again in other worlds (`analysis/best_cells.py every`), with what they know for each number of neurons left (`analysis/needed_four.py 346`).
 
+In 30 other worlds (`every_lineage_again.json`) three of the eleven cells with kept senses that seemed to know three or more still do by the rule: 121 (A, B, C) and 26 (A, B, C) of lineage 346, 219 (A, B, D) of 343. **Nobody knows four**, but cell 121 comes close: A 70:16, B 71:23, C 62:28, D 67:36.
+Most others fail narrowly, with C or D at 1.4 to 2.6 good for each bad one. So the counts of cells above are too high, as picking the best of noisy tests always makes them; the 12 and 10 of 16 cells of lineage 343 further up were not all tested again either. To compare rounds they still serve, since all are counted alike.
+
+**What each neuron is for.** Three cells of 346, good and bad berries per 1,000 steps with only the most important neurons left (`needed_346.json`):
+
+| Cell | Neurons | Food | A | B | C | D |
+|---|---|---|---|---|---|---|
+| 121 | 14 (all) | 202 | 72:18 | 72:31 | 63:33 | 75:32 |
+| | 5 | 215 | 81:18 | 98:30 | 59:29 | 63:36 |
+| | 4 | 192 | 75:28 | 112:32 | 73:30 | 20:18 |
+| | 1 | 178 | 156:55 | 82:19 | 19:18 | 16:13 |
+| 226 | 15 (all) | 205 | 65:14 | 130:43 | 65:25 | 51:31 |
+| | 4 | 211 | 77:14 | 116:35 | 71:30 | 56:36 |
+| | 3 | 198 | 92:40 | 111:30 | 86:37 | 20:24 |
+| | 1 | 186 | 123:45 | 141:30 | 22:22 | 15:12 |
+| 26 | 15 (all) | 213 | 78:15 | 114:34 | 96:40 | 37:22 |
+| | 3 | 211 | 80:20 | 103:28 | 78:43 | 52:31 |
+| | 2 | 190 | 86:45 | 83:20 | 112:49 | 20:20 |
+| | 1 | 177 | 105:50 | 138:27 | 23:19 | 16:13 |
+
+- **Each further berry takes further neurons**: in all three cells one neuron is enough for A and B, C needs two to four, and the lean towards D three to five. The three are relatives, so this is one case and not three.
+- It also shows that counting needed neurons by food is too blunt: one neuron finds over 80 % of the food, so by the 85 % rule cell 226 "needs one neuron", though it loses C and D with the others.
+
+So complexity is now measured by knowledge (`analysis/knowing.py`): a cell *tells a berry apart* if it eats 1.5 good for each bad one and a quarter more good ones than without a brain; what it needs is the smallest brain left that keeps at least half of each of these preferences (as a logarithm).
+The rule was made after seeing the three cells above, for which it gives 5, 4 and 3. Three random cells of each of the eight lineages, before round M24 and after it with kept senses. Predictions, written down before the run:
+
+1. On average cells need at least one neuron more after the round than before it.
+2. They need more in at least five of the eight lineages.
+3. Cells that tell three or four berries apart need at least 1.5 neurons more on average than those that tell two apart.
+
 ## Round M25: more cells
 Every step towards C and D pays, and yet one lineage in eight took the steps. About 220 grazers live in the large world, so few useful mutations turn up, and most of those are lost by bad luck. So round M24's lineages with kept senses go on for 90,000 steps
 in a world four times larger again (`huge`, for about 800 grazers) and, to compare, in the large one (`analysis/complexity.py run huge`, `runs/exp_huge`). As population averages can hide specialists, the measure is now how many berries single cells know:
