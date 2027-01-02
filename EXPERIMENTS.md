@@ -2913,3 +2913,27 @@ Predictions, written down before the run:
 3. The gain is smaller than that of the echo gene (.80), because a slow neuron also needs time to take in a new puff.
 
 If 1 holds, the brain could do it and the search is at fault. Then mutation should be able to put a neuron into a reflex that is already there.
+
+Results (`runs/exp74/relays.jsonl`, 12 races each, share of the descendants after 750, 1500, 2250 and 3000 steps):
+
+| Neuron renews per step | share against copies without it | ahead | worlds 13 to 16 |
+|---|---|---|---|
+| all (forgets at once) | .61 .62 .69 **.68 ± .05** | 11 of 12 | .64 .61 .76 .71 |
+| 30 % | .59 .63 .63 .62 ± .06 | 10 of 12 | .69 .55 .67 .57 |
+| 10 % | .56 .55 .56 .52 ± .04 | 5 of 12 | .48 .50 .65 .43 |
+| 3 % | .54 .50 .57 .56 ± .05 | 7 of 12 | .38 .57 .63 .66 |
+
+1. **Wrong**: .52. 2. **Wrong**: the one without memory wins most. 3. **Right**, but there is no gain from memory at all.
+
+So what these grazers lack is a stronger turn towards berries, and slowness spoils it. A slow neuron is a poor memory for this: it takes as long to take in a puff as to forget it, and puffs are short, about four steps. The echo is different. It
+takes in a puff at once and lets go slowly. A single slow neuron cannot do that, however evolution sets its pace.
+
+## Round 79: a neuron that holds on to itself
+A neuron can be quick to take in and slow to let go if it drives itself: with pace 1 and a connection of about 1 to itself, its activity hardly fades without input, while a clear new puff overrules it. In real brains, working memory is thought
+to rest on such self-sustained activity. This time all grazers get the quick neuron of round 78, and half of them also the connection from it to itself (.8, 1 or 1.3; 0 shows luck), so that only memory differs (`analysis/trust.py latches`, `runs/exp74`).
+
+Predictions, written down before the run:
+
+1. A connection of 1 wins: at least .6 of the descendants after 3000 steps.
+2. .8, which fades within a few steps, wins less than 1.
+3. 1.3, which never lets go by itself, wins less than 1.

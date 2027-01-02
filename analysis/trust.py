@@ -1,9 +1,10 @@
-"""Rounds 74 to 78: what is it worth to trust what one has learnt, or to remember a smell?
+"""Rounds 74 to 79: what is it worth to trust what one has learnt, or to remember a smell?
 hunters: those of the end of round 74 without learning, without learning and inborn taste, or with everybody's trust set to 1.
 grazers: races between two halves of the same grazers (those of round 69), which trust what they learn more, or less, and as before.
 echoes: the same where scent comes in puffs, between grazers that keep some of the last puff and those that keep nothing.
 relays: the same between grazers with and without a hand-made neuron, slow or fast, from the scents of berries to the turn motor.
-PYTHONPATH=. python3 analysis/trust.py hunters | hunters_echo out.json [worlds] | grazers out.jsonl [repeats] | echoes | relays out.jsonl [repeats] |
+latches: between grazers that all have that neuron, of pace 1, with and without a connection from it to itself, which holds on to the last puff.
+PYTHONPATH=. python3 analysis/trust.py hunters | hunters_echo out.json [worlds] | grazers out.jsonl [repeats] | echoes | relays | latches out.jsonl [repeats] |
                                           read_hunters out.json | read_grazers out.jsonl"""
 import json
 import logging
@@ -23,10 +24,12 @@ from reach import load, settings
 log = logging.getLogger(__name__)
 SEEDS, GROUPS = (13, 14, 15, 16), ("whole", "unlearning", "ignorant", "trust 1")
 ECHOES = ("echo 0", "echo 0.5", "echo 0.9")
-# world, its grazers, usual value, others. relay: the pace of a new neuron, none as a rule
+# world, its grazers, usual value, others. relay: the pace of a new neuron, none as a rule.
+# latch: how strongly a new neuron of pace 1 drives itself
 GENES = {"trust": ("larger trust", "runs/exp67/big/{}_20000.npz", 1, (1 / 3, 1.0, 3.0)),
          "echo": ("larger echo", "runs/exp67/big/{}_20000.npz", 0, (0.0, 0.5, 0.9, 1.0)),
-         "relay": ("larger deaf echo", "runs/exp73/deaf/{}_20000.npz", 0, (1.0, 0.3, 0.1, 0.03))}
+         "relay": ("larger deaf echo", "runs/exp73/deaf/{}_20000.npz", 0, (1.0, 0.3, 0.1, 0.03)),
+         "latch": ("larger deaf echo", "runs/exp73/deaf/{}_20000.npz", 0, (0.0, 0.8, 1.0, 1.3))}
 RELAY_IN, RELAY_OUT = 1.5, 4.0
 N_GRAZERS, N_HUNTERS, N_STEPS, MOMENTS = 4000, 400, 3000, 4
 
@@ -42,7 +45,7 @@ def changed(hunters: Genomes, what: str) -> Genomes:
     return replace(hunters, taste=np.zeros_like(hunters.taste)) if what == "ignorant" else hunters
 
 
-def add_relay(g: Genomes, rows: np.ndarray, pace: float) -> None:
+def add_relay(g: Genomes, rows: np.ndarray, pace: float = 1, itself=0) -> None:
     """Gives these cells one more neuron, from the left-right scents of both berries to the turn motor."""
     slot = g.active[rows].argmin(1)
     if g.active[rows, slot].any():
@@ -52,6 +55,7 @@ def add_relay(g: Genomes, rows: np.ndarray, pace: float) -> None:
     for berry in "AB":
         g.w_in[rows, slot, SENSORS.index(f"berry {berry} left-right")] = RELAY_IN
     g.w_out[rows, MOTORS.index("turn"), slot] = RELAY_OUT
+    g.w_rec[rows, slot, slot] = itself
     g.active[rows, slot], g.pace[rows, slot] = True, pace
 
 
@@ -96,6 +100,8 @@ def race(job) -> dict:
     still = {}
     if gene == "relay":
         add_relay(both, np.flatnonzero(both.handicap), value)
+    elif gene == "latch":
+        add_relay(both, np.arange(N_GRAZERS), itself=np.where(both.handicap, value, 0))
     else:
         getattr(both, gene)[:] = np.where(both.handicap, value, usual)
         still = {f"{gene}_sd": 1e-12 if gene == "trust" else 0}
@@ -130,6 +136,10 @@ def relays(out: Path, repeats: int = 3) -> None:
     races("relay", out, repeats)
 
 
+def latches(out: Path, repeats: int = 3) -> None:
+    races("latch", out, repeats)
+
+
 def read_grazers(out: Path) -> None:
     found = [json.loads(line) for line in out.open()]
     gene = next(g for g in GENES if g in found[0])
@@ -143,4 +153,4 @@ def read_grazers(out: Path) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    {f.__name__: f for f in (hunters, hunters_echo, grazers, echoes, relays, read_hunters, read_grazers)}[sys.argv[1]](Path(sys.argv[2]), *map(int, sys.argv[3:]))
+    {f.__name__: f for f in (hunters, hunters_echo, grazers, echoes, relays, latches, read_hunters, read_grazers)}[sys.argv[1]](Path(sys.argv[2]), *map(int, sys.argv[3:]))
