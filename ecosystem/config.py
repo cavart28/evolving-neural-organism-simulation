@@ -126,6 +126,8 @@ class EcoConfig(Config):
     lull_steps: float = 10.0        # mean length of a lull
     echo_sd: float = 0.0            # > 0: the echo changes by this much per division, between 0 (the start) and 1
     echo_works: bool = True         # False: the gene does nothing
+    echo_of: str = "all"            # what it holds on to. "berries", "others": only those scents. "levels": how strong each was,
+                                    # not on which side. "sides": only how much stronger it was on one side
     # Poisonous prey: every grazer has one of two inherited coats, each with its own scent. At any time one
     # coat is poisonous for hunters, and which one changes at random moments, so no inborn taste is right for
     # long. Only hunters smell the coats, in place of the two berries, which are no use to them.

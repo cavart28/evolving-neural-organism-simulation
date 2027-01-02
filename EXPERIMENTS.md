@@ -2937,3 +2937,27 @@ Predictions, written down before the run:
 1. A connection of 1 wins: at least .6 of the descendants after 3000 steps.
 2. .8, which fades within a few steps, wins less than 1.
 3. 1.3, which never lets go by itself, wins less than 1.
+
+Results (`runs/exp74/latches.jsonl`, 12 races each, share of the descendants after 750, 1500, 2250 and 3000 steps):
+
+| Connection to itself | share against copies without it | ahead | worlds 13 to 16 |
+|---|---|---|---|
+| 0 (luck) | .51 .55 .54 .52 ± .05 | 8 of 12 | .41 .50 .53 .63 |
+| .8 | .52 .48 .42 .40 ± .04 | 4 of 12 | .37 .39 .36 .50 |
+| 1 | .41 .38 .39 .39 ± .06 | 3 of 12 | .53 .48 .34 .22 |
+| 1.3 | .24 .21 .18 **.14 ± .03** | 0 of 12 | .18 .13 .12 .14 |
+
+1. **Wrong**: .39. 2. **Wrong**: the two are equal. 3. **Right**, but all of them lose: the longer this neuron holds on, the worse.
+
+So it was not the search that failed in round 77. The memory that I thought brains should build harms its owner. Then why does the echo pay? Two differences are left. The echo holds on to every smell, how strong it is as well as on which side, and
+this neuron only to the side of the berries. And the echo keeps a weak smell weak, while the neuron turns any difference into nearly full activity and then a hard turn that goes on and on.
+
+## Round 80: which part of the echo pays?
+Round 76 again with an echo of .9, in worlds where it holds on to some scents only (`echo_of`): berries or all others; how strong each scent was, without its side, or only the side (`analysis/trust.py parts`, `runs/exp75`). The whole echo brought .80.
+
+Predictions, written down before the run:
+
+1. Berries alone bring most of it, at least .65, and the other scents at most .55.
+2. The sides alone bring at least .65, and the levels at most .55.
+
+If 2 holds, a faithful memory of the side pays and the neuron failed because it exaggerates. If instead the levels pay, I have been looking for the wrong memory.

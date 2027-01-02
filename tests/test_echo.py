@@ -49,3 +49,12 @@ def test_echo_starts_at_nothing_and_mutates_only_when_asked():
     assert np.all(mutate(rng, parents[every], CFG).echo == 0)
     parents.echo[:] = 0.5
     assert 0.04 < mutate(rng, parents[every], replace(CFG, echo_sd=0.05)).echo.std() < 0.06
+
+
+def test_parts_of_an_echo_add_up_to_the_whole():
+    past = np.random.default_rng(0).random((5, 2 * 13))
+    for one, other in (("berries", "others"), ("levels", "sides")):
+        assert np.allclose(World._part(past, one) + World._part(past, other), past)
+    left, right = np.split(World._part(past, "sides"), 2, 1)
+    assert np.allclose(left + right, 0)
+    assert (World._part(past, "berries") != 0).sum() == 5 * 4

@@ -127,3 +127,5 @@ runs/long2/*
 !runs/exp73/*.json
 !runs/exp74/*.jsonl
 !runs/exp74/*.json
+!runs/exp75/*.jsonl
+!runs/exp75/*.json

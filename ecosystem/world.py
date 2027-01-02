@@ -372,10 +372,26 @@ class World:
         there = smell if coats is None else np.concatenate([smell, coats])
         now = np.concatenate([there[:, :n], there[:, n:]]).T            # [cells, both sides of each scent]
         echo = self.genes.echo[i, None] if cfg.echo_works else 0
-        now = np.where(self.lull[i, None], echo * self.last_puff[i, :now.shape[1]], now)
-        self.last_puff[i, :now.shape[1]] = now
+        past = echo * self.last_puff[i, :now.shape[1]]
+        self.last_puff[i, :now.shape[1]] = np.where(self.lull[i, None], past, now)
+        if cfg.echo_of != "all":
+            past = self._part(past, cfg.echo_of)
+        now = np.where(self.lull[i, None], past, now)
         now = np.concatenate(np.split(now.T, 2), 1)
         return now[:len(smell)], now[len(smell):]
+
+    @staticmethod
+    def _part(past, what: str) -> np.ndarray:
+        """Some of what is left of a puff [cells, both sides of each scent]."""
+        left, right = np.split(past, 2, 1)
+        if what in ("levels", "sides"):
+            level = (left + right) / 2
+            parts = (level, level) if what == "levels" else (left - level, right - level)
+        else:
+            berry = np.isin(np.arange(left.shape[1]), [SCENTS.index(12), SCENTS.index(13)])     # the coats come after the scents
+            kept = {"berries": berry, "others": ~berry}[what]
+            parts = left * kept, right * kept
+        return np.concatenate(parts, 1)
 
     def _loud(self, i):
         """What a learnt value of 1 adds to a motor."""
