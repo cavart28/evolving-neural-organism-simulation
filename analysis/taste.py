@@ -1,11 +1,13 @@
 """Round 72: would it pay hunters to avoid poisonous prey, and what keeps them from it? Needs the populations of round 69.
 Hunters as they evolved, and the same with hand-made genes for learning, pain and the taste they are born with.
-PYTHONPATH=. python3 analysis/taste.py make out.json | read out.json"""
+Round 73: the same with learning that speaks louder: plastic is what a learnt value of 1 adds to the strike and turn motors (2.5 before).
+PYTHONPATH=. python3 analysis/taste.py make out.json [plastic] | read out.json"""
 import json
 import logging
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -35,14 +37,14 @@ def changed(hunters: Genomes, what: str) -> Genomes:
     return replace(hunters, body=body, taste=taste)
 
 
-def one(job) -> list:
+def one(plastic: float, job) -> list:
     seed, number = job
-    return watch(settings("big"), *load(Path(f"runs/exp67/big/{seed}_20000.npz")), seed, number, GROUPS, changed)
+    return watch(replace(settings("big"), plastic=plastic), *load(Path(f"runs/exp67/big/{seed}_20000.npz")), seed, number, GROUPS, changed)
 
 
-def make(out: Path) -> None:
+def make(out: Path, plastic: float = 2.5) -> None:
     with ProcessPoolExecutor(4) as pool:
-        table = np.array(list(pool.map(one, [(s, n) for s in SEEDS for n in range(N_WORLDS)])))
+        table = np.array(list(pool.map(partial(one, plastic), [(s, n) for s in SEEDS for n in range(N_WORLDS)])))
     table = table.reshape(len(SEEDS), N_WORLDS, *table.shape[1:]).sum(1)
     out.write_text(json.dumps({"groups": GROUPS, "table": table.round(2).tolist()}))
     read(out)
@@ -60,4 +62,4 @@ def read(out: Path) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    {"make": make, "read": read}[sys.argv[1]](Path(sys.argv[2]))
+    {"make": make, "read": read}[sys.argv[1]](Path(sys.argv[2]), *map(float, sys.argv[3:]))

@@ -2714,3 +2714,32 @@ Predictions, written down before the run:
 1. Knowing pays: the "strong" gain at least 1.2 times as much energy as the whole ones and bite into poison at most half as often.
 2. Learning can do it too: the "learner" gains at least 1.1 times as much.
 3. Pain is what is missing: "pain" alone lowers the share of bites into poison by at least .05.
+
+Results (`runs/exp70/taste.json`, mean ± standard error between the four populations; the last column is energy in worlds 13 to 16):
+
+| Hunters | energy per 100 steps | bites into poison | kills per 1000 steps | steps lived | energy, each world |
+|---|---|---|---|---|---|
+| whole | 34.8 ± 4.5 | .39 ± .11 | 9.4 | 1 | 24 46 33 36 |
+| ignorant | 22.1 ± 8.0 | .49 ± .06 | 8.9 | .86 | 32 39 15 3 |
+| pain | 36.2 ± 4.7 | .37 ± .10 | 9.5 | 1.02 | 37 44 23 42 |
+| learner | 33.1 ± 4.1 | .42 ± .07 | 7.8 | .99 | 34 42 34 22 |
+| knower | 37.0 ± 1.7 | .25 ± .08 | 7.9 | 1.04 | 36 40 33 39 |
+| strong | 41.8 ± 3.2 | .11 ± .04 | 5.9 | 1.19 | 49 44 34 40 |
+
+1. **Right**, but only just, and the gain comes from one world: 1.20 times the energy. The share of poison falls from .39 to .11.
+2. **Wrong**: the learner gains no more than the whole.
+3. **Wrong**: pain is not what is missing.
+
+The energy of whole hunters in world 13 was 38 in round 71 and is 24 here, with other random numbers, so single worlds are uncertain by about ten.
+
+Two surprises. The hunters do know something, but from birth: without their inborn taste they gain far less in worlds 15 and 16. That is why losing learning costs them nothing. And knowing is not enough: the "knower", who has the right opinion, still
+puts a quarter of its bites into poison, and only three times as firm an opinion stops them. What a hunter has learnt adds at most 2.5 to its strike motor, while in world 13 the constant urge to strike is 4.4 on average. It knows better and bites anyway.
+
+## Round 73: learning that speaks louder
+How strongly a learnt value acts on the motors (`plastic`, 2.5) is a fixed number of mine, which evolution cannot change. The test of round 72 again with 7.5 (`runs/exp70/taste_loud.json`).
+
+Predictions, written down before the run:
+
+1. The "learner" now bites into poison at most .25 of the time (.42 before).
+2. It gains at least 1.15 times as much energy as the whole hunters of round 72 (34.8), so at least 40.
+3. For the whole hunters, whose learning is as it evolved, it changes little: within .1 of .39 for poison.
