@@ -1,4 +1,4 @@
-"""Rounds 74 to 84: what is it worth to trust what one has learnt, or to remember a smell?
+"""Rounds 74 to 85: what is it worth to trust what one has learnt, or to remember a smell?
 hunters: those of the end of round 74 without learning, without learning and inborn taste, or with everybody's trust set to 1.
 grazers: races between two halves of the same grazers (those of round 69), which trust what they learn more, or less, and as before.
 echoes: the same where scent comes in puffs, between grazers that keep some of the last puff and those that keep nothing.
@@ -9,7 +9,8 @@ lingers: between grazers that all have that neuron, with weaker input, and in ha
 gates: between grazers with different memories for berries by hand and the same grazers without memory.
 sharp: the same, when all of them smell both berries without noise.
 uses: between grazers with an echo of .9 for berries and without, where only the senses hear it, or only the steering by learnt values.
-PYTHONPATH=. python3 analysis/trust.py hunters | hunters_echo out.json [worlds] | grazers out.jsonl [repeats] | echoes | relays | latches | parts | lingers | gates | sharp | uses out.jsonl [repeats] |
+owns: between grazers whose turning to berries goes through two gated neurons instead of reflexes, with and without memory in these.
+PYTHONPATH=. python3 analysis/trust.py hunters | hunters_echo out.json [worlds] | grazers out.jsonl [repeats] | echoes | relays | latches | parts | lingers | gates | sharp | uses | owns out.jsonl [repeats] |
                                           read_hunters out.json | read_grazers out.jsonl"""
 import json
 import logging
@@ -39,6 +40,7 @@ GENES = {"trust": ("larger trust", "runs/exp67/big/{}_20000.npz", 1, (1 / 3, 1.0
          "linger": ("larger deaf echo", "runs/exp73/deaf/{}_20000.npz", 0, (0.0, 0.7, 0.9, 1.0)),
          "memory": ("larger echo", "runs/exp73/deaf/{}_20000.npz", "none", ("echo", "strong linger", "gated", "strong gated")),
          "sharp memory": ("larger echo", "runs/exp73/deaf/{}_20000.npz", "none", ("echo", "strong linger", "gated", "strong gated")),
+         "own memory": ("larger echo", "runs/exp73/deaf/{}_20000.npz", "none", ("own", "even", "own, noisy")),
          "echo for": ("larger echo", "runs/exp67/big/{}_20000.npz", "nothing", ("senses", "learning")),
          "echo of the deaf for": ("larger echo", "runs/exp73/deaf/{}_20000.npz", "nothing", ("senses", "learning"))}
 STRONG_OUT = 10.0
@@ -81,10 +83,16 @@ def give_memory(g: Genomes, kind: str) -> None:
     if kind == "echo":
         return
     out = STRONG_OUT if "strong" in kind else RELAY_OUT
-    for berries in ("A", "B") if "gated" in kind else ("AB",):
+    moved = kind.startswith(("own", "even"))
+    gated = moved or "gated" in kind
+    for berries in ("A", "B") if gated else ("AB",):
+        if moved:       # the neuron takes over from the reflex: as strong as that was, or for all as strong as it was on average
+            reflex = g.reflex[:, MOTORS.index("turn"), SENSORS.index(f"berry {berries} left-right")]
+            out = (reflex if kind.startswith("own") else np.full_like(reflex, reflex.mean())) / FAITHFUL_IN
+            reflex[:] = 0
         slot = add_relay(g, every, strength=FAITHFUL_IN, berries=berries, out=out)
         g.linger[every, slot] = 0.9 * g.handicap
-        if "gated" in kind:         # for both halves: a gate without lingering is no memory
+        if gated:                   # for both halves: a gate without lingering is no memory
             g.gate[every, slot] = SENSORS.index(f"berry {berries} level")
 
 
@@ -134,8 +142,8 @@ def race(job) -> dict:
     elif gene == "linger":
         slot = add_relay(both, np.arange(N_GRAZERS), strength=FAITHFUL_IN)
         both.linger[np.arange(N_GRAZERS), slot] = np.where(both.handicap, value, 0)
-    elif gene in ("memory", "sharp memory"):
-        if "sharp" in gene:
+    elif gene in ("memory", "sharp memory", "own memory"):
+        if gene != "memory" and "noisy" not in value:
             both.acuity[:, [SENSORS.index(f"berry {b} {what}") for b in "AB" for what in ("level", "left-right")]] = 1
         still = {"echo_sd": 0, "echo_of": "berries"}
         give_memory(both, value)
@@ -199,6 +207,10 @@ def sharp(out: Path, repeats: int = 3) -> None:
     races("sharp memory", out, repeats)
 
 
+def owns(out: Path, repeats: int = 3) -> None:
+    races("own memory", out, repeats)
+
+
 def uses(out: Path, repeats: int = 3) -> None:
     races("echo for", out, repeats)
     races("echo of the deaf for", out.with_stem(out.stem + "_deaf"), repeats)
@@ -217,4 +229,4 @@ def read_grazers(out: Path) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    {f.__name__: f for f in (hunters, hunters_echo, grazers, echoes, relays, latches, parts, lingers, gates, sharp, uses, read_hunters, read_grazers)}[sys.argv[1]](Path(sys.argv[2]), *map(int, sys.argv[3:]))
+    {f.__name__: f for f in (hunters, hunters_echo, grazers, echoes, relays, latches, parts, lingers, gates, sharp, uses, owns, read_hunters, read_grazers)}[sys.argv[1]](Path(sys.argv[2]), *map(int, sys.argv[3:]))

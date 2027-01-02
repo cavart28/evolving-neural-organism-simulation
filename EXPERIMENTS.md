@@ -3069,3 +3069,31 @@ Predictions, written down before the run:
 2. For the senses only it brings at most .6 in both.
 
 If both hold, a short memory is worth having because it carries what was learnt across the gaps, and a useful memory neuron must hear the learnt value and not the berry. If the senses alone get the gain, the neurons fail for a reason I do not know yet.
+
+Results (`runs/exp79/uses.jsonl` and `uses_deaf.jsonl`, 12 races each, share of the descendants after 750, 1500, 2250 and 3000 steps):
+
+| Grazers of | echo heard by | share against none | ahead | worlds 13 to 16 |
+|---|---|---|---|---|
+| round 80 | learning only | .58 .66 .73 **.78 ± .05** | 11 of 12 | .64 .77 .87 .82 |
+| round 80 | senses only | .64 .72 .74 **.80 ± .04** | 12 of 12 | .80 .72 .87 .80 |
+| round 82 | learning only | .58 .61 .65 .63 ± .06 | 8 of 12 | .68 .64 .72 .46 |
+| round 82 | senses only | .59 .64 .70 **.73 ± .05** | 11 of 12 | .68 .72 .84 .70 |
+
+1. **Half right**: .78 in the first grazers, but .63 in the others, just below the .65 I asked for and not clearly above chance. 2. **Wrong**: reflexes alone gain as much from the echo.
+
+Both uses pay, and the reflexes do not know which berry is good. So my explanation of why the neurons fail is wrong as well. This time I measured before the next race what the memories do (world 13, clean nose). The neuron holds on to the right
+side: it agrees with the scent in 96% of the steps with scent. But one step into a lull its push agrees with what the cell's own reflexes would do in only 62 to 67%, and that of the echo in 90%. The reason is in the reflexes. They differ between
+grazers: 23 to 53% of them, depending on the world, turn clearly to one of the two berries only. My neurons turned everybody to both alike. In a lull, they lead such a specialist to the berry that it does not go for.
+
+## Round 85: each its own memory
+The turning of each grazer to each berry now goes through a gated neuron instead of the reflex, in both halves and with the strength that the reflex had. With scent nothing changes. In a lull one half keeps .9 per step (`analysis/trust.py owns`, `runs/exp80`).
+
+- "own": each grazer with its own strengths, clean nose.
+- "even": the same, but all get the average strengths of the population, so there are no specialists.
+- "own, noisy": as "own", with the noses as they evolved.
+
+Predictions, written down before the run:
+
+1. "Own" wins: at least .65, the first memory in a neuron to do so.
+2. "Even" wins as well, at least .6, since there, too, the memory agrees with what the cell does while it smells. Then the harm in the earlier rounds came from the conflict and not from a lack of specialists.
+3. "Own, noisy" stays below .6, because the gate hardly hears anything.
