@@ -159,3 +159,4 @@ runs/long2/*
 !runs/exp86/*.json
 !runs/exp86/*/*.npz
 !runs/exp86/*/*.jsonl
+!runs/exp84/*.txt
