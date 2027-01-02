@@ -2991,7 +2991,23 @@ with five 128 and 107. The best of twelve cells of each lineage, before and afte
 | after | 3 of 6 | 4 of 10 | **5 of 16** | 3 of 24 | 2 of 9 | 2 of 15 | 2 of 6 | 1 of 11 | 2.8 of 12.1 |
 
 - **So needed neurons did not grow in this round**, neither on average nor in lineage 343, which needed seven before it began. It is the lineage that knows most and the one that needs most, but one lineage proves no rule.
-- When lineage 343 came to need so many is traced below (`analysis/needed_four.py 343`).
+
+**When did lineage 343 come to need so many?** (`analysis/needed_four.py 343`, `needed_343.json`) At four moments of round M23, three times the best of twelve cells. Needed neurons, and good D eaten for each bad one (a cell without a brain: about 2.1 for one):
+
+| Steps of round M23 | Needed | D, good : bad |
+|---|---|---|
+| 0 | 14, 2, 6 | 14:15, 13:13, 16:12 |
+| 30,000 | 3, 3, 2 | 18:17, 14:15, 12:12 |
+| 60,000 | 5, 8, 4 | 19:15, 17:15, 18:13 |
+| 90,000 | 7, 6, 4 | 28:11, 34:14, 32:13 |
+
+- **There is no clear moment.** Cells of one moment differ as much as the moments do (14 and 2 at the start), and the count is an upper bound: one wrong place in the order of removal makes it larger. So "343 needed seven before round M24" was one cell; three such cells need 7, 6 and 4. The tables above,
+  with one cell per lineage, are too coarse to compare single lineages.
+- All twelve cells know A and B only. But the first lean towards D is from before round M24: after 90,000 steps all three eat more good D than a cell without a brain (28 to 34 against 23), earlier none did. So the third berry was begun while senses could still be lost, and finished with kept senses.
+
+**Every lineage, cell by cell** (`analysis/single_cells.py graduates`, `every_lineage.json`): eight random cells of each lineage, how many seem to know three or more berries after 90,000 steps: none at the start and none as they are; with kept senses 5 of 8 in lineage 343, **5 of 8 in lineage 346**
+and 1 of 8 in 342; with more rewiring 1 of 8 in 345. So a second lineage seems to have learnt a third berry, C, and the average of its population had hidden it. Above, one cell of it needed only two neurons, but that was the cell that finds most food, not one of these.
+One cell of 343 and one of 346 seem to know all four. They are tested again in other worlds (`analysis/best_cells.py every`), with what they know for each number of neurons left (`analysis/needed_four.py 346`).
 
 ## Round M25: more cells
 Every step towards C and D pays, and yet one lineage in eight took the steps. About 220 grazers live in the large world, so few useful mutations turn up, and most of those are lost by bad luck. So round M24's lineages with kept senses go on for 90,000 steps
