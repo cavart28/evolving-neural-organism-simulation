@@ -2772,3 +2772,28 @@ Predictions, written down before the run:
 2. It rises in grazers as well, who learn about berries: above 1.2 in at least 3 of 4.
 3. Hunters of the end depend on learning at last: without learning and inborn taste they gain at most .7 times as much (round 72: .64, with the inborn taste alone to lose), and without learning but with that taste at most .85 times.
 4. Hunters are rescued less often than in the control in at least 3 of 4 worlds.
+
+Results of the worlds (trust is a geometric mean; "rescued" is the number of hunters put back per 1000 living over the second half):
+
+| World | hunters' trust, gene works | control | grazers' trust, gene works | control | hunters rescued, gene works | control |
+|---|---|---|---|---|---|---|
+| 13 | .38 | 1.00 | .87 | 1.88 | 369 | 279 |
+| 14 | 5.43 | .59 | .60 | 1.22 | 656 | 62 |
+| 15 | 2.16 | .45 | .58 | .58 | 219 | 744 |
+| 16 | 5.21 | 1.02 | .50 | 2.75 | 137 | 7 |
+
+1. **Right**: above 1.5 in three of four worlds, and 2.2 on average where the gene works against .7 in the control. With chance alone it wandered between .45 and 2.75, so 2.2 by itself proves little; 5.2 and 5.4 are outside that range.
+2. **Wrong, and the other way round**: grazers' trust fell below 1 in all four worlds.
+4. **Wrong**: hunters were rescued more often in three of four.
+
+Prediction 3 is tested by `analysis/trust.py hunters`, which also sets every hunter's trust back to 1.
+
+## Round 75: why do grazers trust their experience less?
+Round 70 said that learning pays grazers (.69 of the descendants in this world). Yet they turn it down. A direct race tells whether that is chance: half of 4000 grazers of round 69 have trust 3 or 1/3, the other half 1, with everything else equal and
+no change of the gene by mutation (`analysis/trust.py grazers`, `runs/exp72`). Trust 1 against 1 shows the size of luck.
+
+Predictions, written down before the run:
+
+1. Trust 3 loses: a share of at most .45 after 3000 steps.
+2. Trust 1/3 wins, but by less: between .5 and .6.
+3. Round 70 still holds: some learning is better than none, so 1/3 gains more against 1 than no learning did (.31).
