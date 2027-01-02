@@ -55,6 +55,16 @@ class Genomes:
     antidote: np.ndarray    # [n, poisons]: 0 = prey with this poison does full harm to this hunter .. 1 = it is food
     toxic: np.ndarray       # [n]: 0, or the kind of poison (1, 2, ..) that it makes, which harms hunters that bite it
     taste: np.ndarray       # [n, coats]: what a hunter expects of prey with this coat before it has tried any, -1..1
+    trust: np.ndarray = None    # [n]: how loudly what it learnt speaks to its motors, as a factor
+
+    def __post_init__(self):
+        if self.trust is None:          # as in files from before this gene existed
+            self.trust = np.ones(len(self.hue), np.float32)
+
+    @classmethod
+    def of(cls, file, species: str) -> "Genomes":
+        """The genomes of one species from an open .npz file."""
+        return cls(**{f.name: file[f"{species}/{f.name}"] for f in fields(cls) if f"{species}/{f.name}" in file})
 
     def __getitem__(self, i) -> "Genomes":
         return Genomes(*(getattr(self, f.name)[i] for f in fields(self)))
@@ -163,7 +173,7 @@ def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genome
     """Children with each trait from one of two parents, at random. A neuron is passed on whole,
     with its connections and pace. The family colour, the mixing gene and the handicap always come
     from the mother, and so do the coat, the poison, the
-    antidote, the inborn taste and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
+    antidote, the inborn taste, the trust in learning and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
     on them shows whether mixed children do better."""
     g, n = mothers[np.arange(len(mothers))], len(mothers)
     swap = rng.random(g.active.shape) < 0.5
@@ -247,6 +257,9 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
     if cfg.care_sd:             # the mutation rate mutates too
         g.care *= np.exp(rng.normal(0, cfg.care_sd, n))
         np.clip(g.care, *cfg.care_limits, out=g.care)
+    if cfg.trust_sd:
+        g.trust *= np.exp(rng.normal(0, cfg.trust_sd, n))
+        np.clip(g.trust, *cfg.trust_limits, out=g.trust)
     if cfg.poison:
         if cfg.n_coats == 2:
             g.coat ^= rng.random(n) < cfg.coat_change

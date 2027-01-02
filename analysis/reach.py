@@ -6,7 +6,7 @@ import json
 import logging
 import sys
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import fields, replace
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -30,11 +30,15 @@ SETS["careful"] = {"careful": SHORTER | {"wire_change": 0.25, "body_plan": 0.8}}
 # berries do half the harm. Then a fifth of the grazers that die are eaten, and no longer one in fourteen
 SETS["big"] = {"big": SETS["plan"]["plan"] | {"divide_energy": 160.0, "hunter_divide_energy": 180.0, "hunter_base_cost": 0.035,
                                                "berry_harm": 2.5}}
+# How loudly learning speaks is inherited. In "deaf trust" that gene does nothing, so what happens to it there is chance
+SETS["trust"] = {"trust": SETS["big"]["big"] | {"trust_sd": 0.15},
+                 "deaf trust": SETS["big"]["big"] | {"trust_sd": 0.15, "trust_works": False}}
 ALL = {name: world for worlds in SETS.values() for name, world in worlds.items()}
 SEEDS, N_STEPS = (1, 2, 3, 4), 20_000
 NOTED = ("grazers", "hunters", "toxic", "hunter_births", "hunter_rescued", "grazer_eaten", "grazer_lifespan",
          "hunter_spike", "hunter_speed", "grazer_speed", "hunter_neurons", "grazer_neurons", "hunter_learning",
-         "grazer_learning", "grazer_poisoned", "grazer_starved", "hunter_poisoned")
+         "grazer_learning", "grazer_poisoned", "grazer_starved", "hunter_poisoned", "hunter_trust", "grazer_trust", "bad_bites",
+         "hunter_pain", "hunter_torn")
 
 
 def settings(name: str) -> EcoConfig:
@@ -59,7 +63,7 @@ def evolve(job) -> None:
 
 def load(file: Path) -> list:
     with np.load(file) as f:
-        return [Genomes(**{x.name: f[f"{s}/{x.name}"] for x in fields(Genomes)}) for s in SPECIES]
+        return [Genomes.of(f, s) for s in SPECIES]
 
 
 def observe(job) -> list:

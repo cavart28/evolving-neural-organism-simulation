@@ -243,7 +243,7 @@ def _evolve(job):
     path = Path("runs/lineages") / f"{_key(cfg, seed, steps)}.npz"
     if path.exists():
         with np.load(path) as f:
-            return [Genomes(**{x.name: f[f"{s}/{x.name}"] for x in fields(Genomes)}) for s in SPECIES]
+            return [Genomes.of(f, s) for s in SPECIES]
     world = World(cfg, seed)
     while world.t < steps:
         world.step()

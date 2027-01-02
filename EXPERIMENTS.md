@@ -2743,3 +2743,32 @@ Predictions, written down before the run:
 1. The "learner" now bites into poison at most .25 of the time (.42 before).
 2. It gains at least 1.15 times as much energy as the whole hunters of round 72 (34.8), so at least 40.
 3. For the whole hunters, whose learning is as it evolved, it changes little: within .1 of .39 for poison.
+
+Results (`runs/exp70/taste_loud.json`):
+
+| Hunters | energy, learning as before (2.5) | energy, louder (7.5) | bites into poison, before | louder |
+|---|---|---|---|---|
+| whole | 34.8 ± 4.5 | **45.2 ± 3.9** | .39 | .35 |
+| ignorant | 22.1 ± 8.0 | 21.3 ± 6.9 | .49 | .49 |
+| pain | 36.2 ± 4.7 | 46.9 ± 4.8 | .37 | .32 |
+| learner | 33.1 ± 4.1 | 42.6 ± 5.5 | .42 | .36 |
+| knower | 37.0 ± 1.7 | 43.5 ± 2.3 | .25 | .12 |
+| strong | 41.8 ± 3.2 | 42.1 ± 4.4 | .11 | .08 |
+
+1. **Wrong**: .36.
+2. **Right** by the letter, 42.6, but not for my reason: the whole hunters gain even more.
+3. **Right** about poison, yet their energy rises by 30 %, in all four worlds.
+
+So louder learning is worth having just as these hunters are. The ignorant, who have nothing to say louder, gain nothing, as they should. Part of my measure was wrong: many hunters carry an antidote, and prey with the matching poison
+is food to them, so "bites into poison" counts good meals too. That also explains why the "strong", who shun everything poisonous, gain less than the whole with louder learning.
+
+## Round 74: each cell decides how much it trusts what it learnt
+How loudly learning speaks becomes a gene (`trust`): a factor on 2.5, 1 at first, which changes by 15 % per division and lies between .1 and 10. The four populations of "big" from round 69 live 20,000 steps more in four times
+the space: once with this gene ("larger trust"), and once with the same gene doing nothing ("larger deaf trust"), which shows what chance does to it. `analysis/keeping.py trust`, `runs/exp71`.
+
+Predictions, written down before the run:
+
+1. Trust rises in hunters: to at least 1.5 in at least 3 of 4 worlds, and on average (of logarithms) higher than in the control.
+2. It rises in grazers as well, who learn about berries: above 1.2 in at least 3 of 4.
+3. Hunters of the end depend on learning at last: without learning and inborn taste they gain at most .7 times as much (round 72: .64, with the inborn taste alone to lose), and without learning but with that taste at most .85 times.
+4. Hunters are rescued less often than in the control in at least 3 of 4 worlds.

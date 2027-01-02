@@ -114,6 +114,11 @@ class EcoConfig(Config):
     plastic: float = 0.0            # > 0: connections from smells to the turn motor change with experience, as
                                     # synapses do: each works by this times the learnt value of its smell. A
                                     # learner then needs no special wire that mutation could cut
+    trust_sd: float = 0.0           # > 0: how loudly learning speaks is inherited: each cell has a factor, 1 at first, by which
+                                    # its learnt values count more or less than plastic. This is how much it changes per
+                                    # division, as a share
+    trust_limits: tuple = (0.1, 10.0)
+    trust_works: bool = True        # False: the gene does nothing, to see what chance alone does to it
     # Poisonous prey: every grazer has one of two inherited coats, each with its own scent. At any time one
     # coat is poisonous for hunters, and which one changes at random moments, so no inborn taste is right for
     # long. Only hunters smell the coats, in place of the two berries, which are no use to them.

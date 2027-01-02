@@ -5,7 +5,6 @@ import json
 import logging
 import sys
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import fields
 from pathlib import Path
 
 import numpy as np
@@ -39,7 +38,7 @@ def handmade(hunters: Genomes, what: str) -> Genomes:
 def observe(job) -> list:
     name, seed, folder, number = job
     with np.load(folder / f"{name}_{seed}.npz") as f:
-        found = [Genomes(**{x.name: f[f"{s}/{x.name}"] for x in fields(Genomes)}) for s in SPECIES]
+        found = [Genomes.of(f, s) for s in SPECIES]
     return watch(settings(name), *found, seed, number, GROUPS, handmade)
 
 

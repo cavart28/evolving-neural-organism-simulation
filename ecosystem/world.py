@@ -320,7 +320,7 @@ class World:
                          for x, s in zip(coats, scent)]
         else:
             scent = [learnt[0] * x[12] + learnt[1] * x[13] for x in (level, side)]
-        self.pull = self.cfg.plastic * np.clip(scent[1], -3, 3) if self.cfg.plastic and self.cfg.side_senses else None
+        self.pull = self._loud(i) * np.clip(scent[1], -3, 3) if self.cfg.plastic and self.cfg.side_senses else None
         self.bite = self._learnt_bite(i, scent[0]) if self.cfg.plastic and self.cfg.bite_learns != "no" else None
         change = 10 * (now - self.before[i]) * (self.age[i] > 0)[:, None]
         self.before[i] = now
@@ -356,6 +356,10 @@ class World:
         self.sensors[i] = s
         return s
 
+    def _loud(self, i):
+        """What a learnt value of 1 adds to a motor."""
+        return self.cfg.plastic * self.genes.trust[i] if self.cfg.trust_sd and self.cfg.trust_works else self.cfg.plastic
+
     def _learnt_bite(self, i, level) -> np.ndarray:
         """What learning adds to the strike motor of hunters: they hold back from what made them sick."""
         value = np.zeros(len(self.alive), np.float32)
@@ -364,7 +368,7 @@ class World:
         else:
             for h, prey, _, dist in self._closest()[2][1:]:
                 value[h] = (dist < self._reach(h)) * self.learned[h, self.genes.coat[prey]]
-        return self.cfg.plastic * np.clip(value[i], -3, 3) * self.is_hunter[i]
+        return self._loud(i) * np.clip(value[i], -3, 3) * self.is_hunter[i]
 
     # ---- building -----------------------------------------------------------------
     def _structure_at(self, pos, own: bool, slots=slice(None)):
@@ -644,6 +648,7 @@ class World:
             row[f"{name}_pace"] = g.pace[g.active].mean() if len(live) else 0
             row[f"{name}_rewiring"] = self.cfg.wire_change * np.exp(np.log(g.care).mean()) if len(live) else 0
             row[f"{name}_senses"] = (g.acuity > 0).sum(1).mean() if len(live) else 0
+            row[f"{name}_trust"] = np.exp(np.log(g.trust).mean()) if len(live) else 0
             for k, trait in enumerate(("speed", "spike", "armour", "learning", "pain", "mixing")):
                 row[f"{name}_{trait}"] = g.body[:, k].mean() if len(live) else 0
             pure = np.zeros((len(live), N_MOL), np.float32)
