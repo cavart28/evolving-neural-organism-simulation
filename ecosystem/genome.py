@@ -34,6 +34,7 @@ N_IN, N_OUT = len(SENSORS), len(MOTORS)
 SPEED, SPIKE, ARMOUR, LEARNING, PAIN, MIXING = range(6)
 MAX_POISONS = 4
 MAX_COATS = 8
+GATE_OPENS = 5      # a gate is fully open when its sense is at 1 / this
 
 
 @dataclass
@@ -58,6 +59,8 @@ class Genomes:
     trust: np.ndarray = None    # [n]: how loudly what it learnt speaks to its motors, as a factor
     echo: np.ndarray = None     # [n]: share of the last puff of scent that it still smells one step later, 0..1
     linger: np.ndarray = None   # [n, neurons]: 0 = lets go as fast as it takes in .. 1 = never lets go by itself
+    gate: np.ndarray = None     # [n, neurons]: the sense that opens it. As long as that is silent, the neuron hears nothing new and
+                                # keeps linger of its activity per step. -1 = always open
 
     def __post_init__(self):
         if self.trust is None:          # as in files from before this gene existed
@@ -66,6 +69,8 @@ class Genomes:
             self.echo = np.zeros(len(self.hue), np.float32)
         if self.linger is None:
             self.linger = np.zeros(self.pace.shape, np.float32)
+        if self.gate is None:
+            self.gate = np.full(self.pace.shape, -1, np.int16)
 
     @classmethod
     def of(cls, file, species: str) -> "Genomes":
@@ -184,7 +189,7 @@ def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genome
     g, n = mothers[np.arange(len(mothers))], len(mothers)
     swap = rng.random(g.active.shape) < 0.5
     swap[~np.where(swap, partners.active, g.active).any(1)] = False     # a child needs a neuron
-    for name in ("w_in", "w_rec", "active", "pace", "linger"):
+    for name in ("w_in", "w_rec", "active", "pace", "linger", "gate"):
         mine, other = getattr(g, name), getattr(partners, name)
         mine[swap] = other[swap]
     g.w_out[:, :, :-1] = np.where(swap[:, None], partners.w_out[:, :, :-1], g.w_out[:, :, :-1])
@@ -226,7 +231,7 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
             g.w_in[i, k] = g.w_in[i, j]
             g.w_rec[i, k] = g.w_rec[i, j]
             g.pace[i, k] = g.pace[i, j]
-            g.linger[i, k] = g.linger[i, j]
+            g.linger[i, k], g.gate[i, k] = g.linger[i, j], g.gate[i, j]
             for w in (g.w_rec[i], g.w_out[i]):
                 w[:, j] /= 2
                 w[:, k] = w[:, j]
@@ -307,9 +312,14 @@ def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray, turn=None, strike
     now = np.zeros_like(hidden)
     old, wanted, pace = hidden[:, :k], np.tanh(drive), g.pace[:, :k]
     if g.linger[:, :k].any():       # slow only to let go: not to get stronger, nor to change sides
-        fades = (wanted * old >= 0) & (np.abs(wanted) < np.abs(old))
+        fades = (g.gate[:, :k] < 0) & (wanted * old >= 0) & (np.abs(wanted) < np.abs(old))
         pace = np.where(fades, pace * (1 - g.linger[:, :k]), pace)
     now[:, :k] = old + pace * (wanted - old)
+    gated = g.gate[:, :k] >= 0
+    if gated.any():
+        felt = np.abs(np.take_along_axis(sensors, np.maximum(g.gate[:, :k], 0), 1))
+        opened = np.where(gated, np.minimum(GATE_OPENS * felt, 1), 1)
+        now[:, :k] = opened * now[:, :k] + (1 - opened) * g.linger[:, :k] * old
     push = ((g.w_out[:, :, :k] @ now[:, :k, None])[:, :, 0] + g.w_out[:, :, -1]
             + (g.reflex @ sensors[:, :, None])[:, :, 0])
     if turn is not None:

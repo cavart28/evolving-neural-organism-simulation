@@ -9,16 +9,19 @@ from ecosystem.genome import N_IN, mutate, random_genomes, think
 CFG = replace(EcoConfig(), linger_sd=0.05)
 
 
-def follow(linger: float, inputs: list) -> list:
-    """The activity of one quick neuron that hears one sense."""
+def follow(linger: float, inputs: list, gate=()) -> list:
+    """The activity of one quick neuron that hears one sense. gate: what the sense feels that opens it."""
     g = random_genomes(np.random.default_rng(0), 1, CFG, hunter=False)
     g.active[:] = np.arange(g.active.shape[1]) == 0
     g.w_in[:] = g.w_rec[:] = 0
     g.w_in[0, 0, 0], g.pace[:], g.linger[:] = 1, 1, linger
+    if gate:
+        g.gate[0, 0] = 1
     hidden, found = np.zeros_like(g.pace), []
-    for x in inputs:
+    for t, x in enumerate(inputs):
         sensors = np.zeros((1, N_IN), np.float32)
         sensors[0, 0] = x
+        sensors[0, 1] = gate[t] if gate else 0
         hidden, _ = think(g, sensors, hidden)
         found.append(float(hidden[0, 0]))
     return found
@@ -35,3 +38,9 @@ def test_it_evolves_only_when_asked():
     parents = random_genomes(rng, 200, CFG, hunter=False)
     assert not mutate(rng, parents[every], replace(CFG, linger_sd=0.0)).linger.any()
     assert mutate(rng, parents[every], CFG).linger.any()
+
+
+def test_a_gate_tells_nothing_to_hear_from_straight_ahead():
+    a = np.tanh(1)
+    assert np.allclose(follow(0.9, [1, 0, 0, 0], gate=[1, 0, 0, 1]), [a, 0.9 * a, 0.81 * a, 0], atol=1e-5)
+    assert np.allclose(follow(0, [1, 1, 0], gate=[1, 0, 1]), [a, 0, 0], atol=1e-5)

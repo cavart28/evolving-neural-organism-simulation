@@ -2989,3 +2989,34 @@ Predictions, written down before the run:
 1. .9 wins: at least .7 of the descendants after 3000 steps, and ahead in at least 10 of 12 races.
 2. .7 wins less than .9.
 3. 1, which turns for ever after the last berry it smelled, wins less than .9, and may lose.
+
+Results (`runs/exp76/lingers.jsonl`, 12 races each, share of the descendants after 750, 1500, 2250 and 3000 steps):
+
+| Linger | share against copies without it | ahead | worlds 13 to 16 |
+|---|---|---|---|
+| 0 (luck) | .48 .47 .49 .53 ± .04 | 6 of 12 | .52 .45 .55 .61 |
+| .7 | .53 .54 .50 .50 ± .05 | 6 of 12 | .46 .53 .49 .53 |
+| .9 | .54 .57 .60 .58 ± .07 | 7 of 12 | .36 .62 .75 .58 |
+| 1 | .50 .48 .46 .40 ± .04 | 4 of 12 | .55 .22 .41 .43 |
+
+1. **Wrong**: .58, within chance. 2. and 3. have the right order, but all differences are small.
+
+The first memory in a neuron that at least does no harm, and far from the .93 of an echo for berries. Three possible reasons:
+
+- These are other grazers. They have lived with puffs for 20,000 steps and turn to berries by a reflex of 5 to 7, where those of round 80 had 2 to 5. Perhaps an echo would bring them less, too.
+- The neuron is too quiet: it turns by 1.6 per unit of scent, next to that reflex.
+- It cannot tell "nothing to smell" from "straight ahead". In both cases the difference between left and right is 0, and it goes on turning past the berry.
+
+## Round 82: a gate
+The last reason calls for a gate: each neuron can have a sense that opens it (`gate`). While that is silent the neuron hears nothing new and keeps `linger` of its activity per step; as soon as it speaks, the neuron follows its input, also when that is 0. Real
+brains gate what enters working memory, and artificial networks got a useful memory only with gates. By hand again, in the grazers of the control of round 77, always .9 per step against the same neurons without memory (`analysis/trust.py gates`, `runs/exp77`):
+
+- "echo": an echo of .9 for berries, as in round 80, but in these grazers. This is the most to be hoped for.
+- "strong linger": the neuron of round 81, 2.5 times as loud.
+- "gated": one neuron for each berry, opened by the strength of its scent. "strong gated": the same, 2.5 times as loud.
+
+Predictions, written down before the run:
+
+1. The echo wins here as well, by at least .8.
+2. "Strong gated" wins: at least .7, and more than "strong linger".
+3. "Strong linger" stays below .6.

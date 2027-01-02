@@ -1,4 +1,4 @@
-"""Rounds 74 to 81: what is it worth to trust what one has learnt, or to remember a smell?
+"""Rounds 74 to 82: what is it worth to trust what one has learnt, or to remember a smell?
 hunters: those of the end of round 74 without learning, without learning and inborn taste, or with everybody's trust set to 1.
 grazers: races between two halves of the same grazers (those of round 69), which trust what they learn more, or less, and as before.
 echoes: the same where scent comes in puffs, between grazers that keep some of the last puff and those that keep nothing.
@@ -6,7 +6,8 @@ relays: the same between grazers with and without a hand-made neuron, slow or fa
 latches: between grazers that all have that neuron, of pace 1, with and without a connection from it to itself, which holds on to the last puff.
 parts: between grazers with an echo of .9 and without, where the echo holds on to some of the scents only.
 lingers: between grazers that all have that neuron, with weaker input, and in half of them it lets go more slowly than it takes in.
-PYTHONPATH=. python3 analysis/trust.py hunters | hunters_echo out.json [worlds] | grazers out.jsonl [repeats] | echoes | relays | latches | parts | lingers out.jsonl [repeats] |
+gates: between grazers with different memories for berries by hand and the same grazers without memory.
+PYTHONPATH=. python3 analysis/trust.py hunters | hunters_echo out.json [worlds] | grazers out.jsonl [repeats] | echoes | relays | latches | parts | lingers | gates out.jsonl [repeats] |
                                           read_hunters out.json | read_grazers out.jsonl"""
 import json
 import logging
@@ -33,7 +34,9 @@ GENES = {"trust": ("larger trust", "runs/exp67/big/{}_20000.npz", 1, (1 / 3, 1.0
          "relay": ("larger deaf echo", "runs/exp73/deaf/{}_20000.npz", 0, (1.0, 0.3, 0.1, 0.03)),
          "latch": ("larger deaf echo", "runs/exp73/deaf/{}_20000.npz", 0, (0.0, 0.8, 1.0, 1.3)),
          "echo of": ("larger echo", "runs/exp67/big/{}_20000.npz", "nothing", ("berries", "others", "levels", "sides")),
-         "linger": ("larger deaf echo", "runs/exp73/deaf/{}_20000.npz", 0, (0.0, 0.7, 0.9, 1.0))}
+         "linger": ("larger deaf echo", "runs/exp73/deaf/{}_20000.npz", 0, (0.0, 0.7, 0.9, 1.0)),
+         "memory": ("larger echo", "runs/exp73/deaf/{}_20000.npz", "none", ("echo", "strong linger", "gated", "strong gated"))}
+STRONG_OUT = 10.0
 RELAY_IN, RELAY_OUT = 1.5, 4.0
 FAITHFUL_IN = 0.4       # a neuron with this input stays in proportion to what comes in
 N_GRAZERS, N_HUNTERS, N_STEPS, MOMENTS = 4000, 400, 3000, 4
@@ -50,18 +53,34 @@ def changed(hunters: Genomes, what: str) -> Genomes:
     return replace(hunters, taste=np.zeros_like(hunters.taste)) if what == "ignorant" else hunters
 
 
-def add_relay(g: Genomes, rows: np.ndarray, pace: float = 1, itself=0, strength: float = RELAY_IN) -> None:
-    """Gives these cells one more neuron, from the left-right scents of both berries to the turn motor."""
+def add_relay(g: Genomes, rows: np.ndarray, pace: float = 1, itself=0, strength: float = RELAY_IN,
+              berries: str = "AB", out: float = RELAY_OUT) -> np.ndarray:
+    """Gives these cells one more neuron, from the left-right scents of both berries to the turn motor. Returns its number in each."""
     slot = g.active[rows].argmin(1)
     if g.active[rows, slot].any():
         raise ValueError("no room for another neuron")
     g.w_in[rows, slot] = g.w_rec[rows, slot] = 0
     g.w_rec[rows, :, slot] = g.w_out[rows, :, slot] = 0
-    for berry in "AB":
+    for berry in berries:
         g.w_in[rows, slot, SENSORS.index(f"berry {berry} left-right")] = strength
-    g.w_out[rows, MOTORS.index("turn"), slot] = RELAY_OUT
+    g.w_out[rows, MOTORS.index("turn"), slot] = out
     g.w_rec[rows, slot, slot] = itself
     g.active[rows, slot], g.pace[rows, slot] = True, pace
+    return slot
+
+
+def give_memory(g: Genomes, kind: str) -> None:
+    """Gives all cells the same neurons, and those with the handicap label also the memory."""
+    every = np.arange(len(g))
+    g.echo[:] = 0.9 * g.handicap * (kind == "echo")
+    if kind == "echo":
+        return
+    out = STRONG_OUT if "strong" in kind else RELAY_OUT
+    for berries in ("A", "B") if "gated" in kind else ("AB",):
+        slot = add_relay(g, every, strength=FAITHFUL_IN, berries=berries, out=out)
+        g.linger[every, slot] = 0.9 * g.handicap
+        if "gated" in kind:         # for both halves: a gate without lingering is no memory
+            g.gate[every, slot] = SENSORS.index(f"berry {berries} level")
 
 
 def one_hunt(job) -> list:
@@ -108,9 +127,11 @@ def race(job) -> dict:
     elif gene == "latch":
         add_relay(both, np.arange(N_GRAZERS), itself=np.where(both.handicap, value, 0))
     elif gene == "linger":
-        slot = both.active.argmin(1)
-        add_relay(both, np.arange(N_GRAZERS), strength=FAITHFUL_IN)
+        slot = add_relay(both, np.arange(N_GRAZERS), strength=FAITHFUL_IN)
         both.linger[np.arange(N_GRAZERS), slot] = np.where(both.handicap, value, 0)
+    elif gene == "memory":
+        still = {"echo_sd": 0, "echo_of": "berries"}
+        give_memory(both, value)
     elif gene == "echo of":
         both.echo[:] = 0.9 * both.handicap
         still = {"echo_sd": 0, "echo_of": value}
@@ -160,6 +181,10 @@ def lingers(out: Path, repeats: int = 3) -> None:
     races("linger", out, repeats)
 
 
+def gates(out: Path, repeats: int = 3) -> None:
+    races("memory", out, repeats)
+
+
 def read_grazers(out: Path) -> None:
     found = [json.loads(line) for line in out.open()]
     gene = next(g for g in GENES if g in found[0])
@@ -173,4 +198,4 @@ def read_grazers(out: Path) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    {f.__name__: f for f in (hunters, hunters_echo, grazers, echoes, relays, latches, parts, lingers, read_hunters, read_grazers)}[sys.argv[1]](Path(sys.argv[2]), *map(int, sys.argv[3:]))
+    {f.__name__: f for f in (hunters, hunters_echo, grazers, echoes, relays, latches, parts, lingers, gates, read_hunters, read_grazers)}[sys.argv[1]](Path(sys.argv[2]), *map(int, sys.argv[3:]))
