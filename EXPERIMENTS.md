@@ -2908,3 +2908,44 @@ and from random cells (`analysis/complexity.py run calm`, `analysis/four_berries
 2. At least three of the sixteen schooled lineages are right about three or four berries after 90,000 steps.
 3. With a quarter of the mutations at least as many keep A and B, but fewer learn a third berry.
 4. From random cells at least three of eight are right about at least one berry.
+
+Results (`runs/exp_calm`), eight lineages each:
+
+| First cells | Steps | Food (calm world) | Neurons | Right about A and B | About only one berry | About three or four |
+|---|---|---|---|---|---|---|
+| schooled | 30,000 | 187 ± 4 | 12.6 | 8 | 0 | 0 |
+| schooled | 60,000 | 186 ± 5 | 12.5 | 8 | 0 | 0 |
+| schooled | 90,000 | 183 ± 5 | 13.0 | **7** | 1 | 0 |
+| schooled, a quarter of the mutations | 30,000 | 193 ± 3 | 13.6 | 7 | 1 | 0 |
+| schooled, a quarter of the mutations | 60,000 | 188 ± 8 | 12.8 | 7 | 1 | 0 |
+| schooled, a quarter of the mutations | 90,000 | 197 ± 6 | 11.5 | **8** | 0 | 0 |
+| random | 30,000 | 124 ± 7 | 3.9 | 0 | 0 | 0 |
+| random | 60,000 | 126 ± 7 | 5.9 | 0 | 0 | 0 |
+| random | 90,000 | 124 ± 8 | 6.3 | 0 | 0 | 0 |
+
+- **Prediction 1 was right, clearly: nearly nobody forgets any more.** 15 of 16 schooled lineages still know A and B after 90,000 steps. In round M20 it was none of eight, in round M22 two of eight.
+- Prediction 2 was wrong: nobody is right about a third berry. The first half of 3 was right (eight of eight keep A and B), the second cannot be told. 4 was wrong: no lineage from random cells is right about any berry, though five of the eight eat at least twice as many as blind cells of some, good and bad alike. Three of them simply follow all four.
+- One lineage is on its way: 343 with all mutations eats 40 good and 18 bad D per 1,000 steps, just short of our rule (twice what blind cells eat, 22).
+- The large world feeds only about 220 grazers, not the 570 that the small races suggested.
+
+**Is there a gap on the way to C?** No. Races in the calm world (`python3 analysis/steps.py`, `runs/exp_steps`, 16 worlds):
+
+| Step | against | Gain |
+|---|---|---|
+| a weak wire from the smell of C to the day neuron | A and B | +0.85 ± 0.20 |
+| a full wire there | A and B | +0.38 ± 0.11 |
+| a new neuron that always follows C | A and B | +0.23 ± 0.10 |
+| a gate that shuts it in the cold | always follows C | +0.85 ± 0.17 |
+
+Each is a small change and each pays. So what is missing is not a reward but the chance to take the step. A look into the evolved brains shows one reason: in seven of the eight lineages with all mutations at least a third of the cells have lost the sense of warmth
+(in two nearly all). It costs energy and is no use until the rest is there, and without it nobody can know when C is good.
+
+## Round M24: the senses stay
+Round M23's eight schooled lineages with all mutations go on for another 90,000 steps in the calm world, in three ways (`analysis/complexity.py run graduates`, `analysis/four_berries.py graduates`, `runs/exp_graduates`): as they are;
+with kept senses, which cost nothing and never change, so that only the brain evolves; and with kept senses and four times as many new and lost wires (0.4 per division). Lost senses are given back at the start. Wires to them had lain dormant and scrambled:
+woken up, they made lineage 345 find 26 good A instead of 108, so they are cleared first, which keeps all eight as good as they were. Predictions, written down before the run:
+
+1. In each of the three ways at least six of eight lineages are still right about A and B after 90,000 more steps.
+2. As they are, at most two of eight learn a third berry.
+3. With kept senses at least three of eight do.
+4. With more rewiring more do than with kept senses alone.

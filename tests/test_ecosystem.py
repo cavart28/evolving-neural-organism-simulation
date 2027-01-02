@@ -1080,3 +1080,15 @@ def test_in_the_calm_world_only_hunger_and_hunters_are_left():
     for _ in range(300):
         w.step()
     assert w.tally["grazer_burned"] == 0 and w.tally["grazer_starved"] > 0
+
+
+def test_kept_senses_are_never_lost_and_cost_nothing():
+    from ecosystem.experiment import CONDITIONS
+    for y in ("", ", more rewiring"):
+        cfg = replace(CFG, **CONDITIONS["calm four berries, kept senses" + y])
+        g = random_genomes(np.random.default_rng(0), 50, cfg, False)
+        before = g.acuity.copy()
+        for _ in range(30):
+            g = mutate(np.random.default_rng(1), g, cfg)
+        assert (g.acuity == before).all() and before.sum(1).tolist() == [len(cfg.only_senses)] * 50
+        assert cfg.sense_cost == 0 and cfg.wire_change == (0.4 if y else 0.1)

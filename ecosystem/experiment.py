@@ -211,6 +211,11 @@ for x, k in (("", 1), (", large", 4)):
         k: getattr(replace(EcoConfig(), **CONDITIONS["calm four berries" + x]), k) / 4 for k in (
             "mutation_rate", "neuron_change", "wire_change", "pace_sd", "sense_gain", "sense_sd", "body_sd", "enzyme_gain", "enzyme_sd")}
 TESTED_IN |= {"calm four berries, large" + y: "calm four berries" + y for y in ("", ", quarter mutation")}
+# Senses cost nothing and never change, so that no lineage loses the one it needs before it has a use for it
+for x in ("", ", large"):
+    CONDITIONS["calm four berries" + x + ", kept senses"] = CONDITIONS["calm four berries" + x] | {"sense_cost": 0.0, "sense_sd": 0.0, "sense_gain": 0.0}
+    CONDITIONS["calm four berries" + x + ", kept senses, more rewiring"] = CONDITIONS["calm four berries" + x + ", kept senses"] | {"wire_change": 0.4}
+TESTED_IN |= {"calm four berries, large" + y: "calm four berries" + y for y in (", kept senses", ", kept senses, more rewiring")}
 # The second question as a side dish
 CONDITIONS |= {"side dish" + x: CONDITIONS["four berries" + x] | {"more_share": 1 / 3} for x in ("", ", large")}
 TESTED_IN["side dish, large"] = "side dish"
