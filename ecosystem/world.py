@@ -33,6 +33,8 @@ def _senses(*starts) -> list:
     return [k for k, name in enumerate(SENSORS) if name.startswith(starts)]
 
 
+# The smells that come in puffs, in the order of _sense: not light, touch of structures, or calls
+SCENTS = [0, 1, 2, 3, 4, 5, 12, 13, 14]
 # Senses that fall silent in cells with the handicap gene
 SENSE_GROUPS = {
     "hearing calls": CALLS,
@@ -105,6 +107,8 @@ class World:
         self.usual = np.zeros((n, N_SMELLS), np.float32)    # following, those the cell is used to
         self.sensors = np.zeros((n, N_IN), np.float32)
         self.motors = np.zeros((n, N_OUT), np.float32)
+        self.lull = np.zeros(n, bool)                   # smells nothing at the moment
+        self.last_puff = np.zeros((n, 2 * (len(SCENTS) + cfg.n_coats)), np.float32)    # what is left of the last scent
         self.before = np.zeros((n, 2), np.float32)      # last food and rival scent levels
         self.bad_coat = int(self.rng.integers(2)) if cfg.poison else -1     # the poisonous coat
         self.divide_at = np.where(self.is_hunter, cfg.hunter_divide_energy, cfg.divide_energy)
@@ -124,7 +128,7 @@ class World:
         self.generation[slots] = generation
         self.angle[slots] = self.rng.uniform(-np.pi, np.pi, n)
         for a in (self.age, self.kills, self.hidden, self.motors, self.pain, self.before,
-                  self.learned, self.stir, self.value, self.smelled, self.usual, self.gut):
+                  self.learned, self.stir, self.value, self.smelled, self.usual, self.gut, self.last_puff):
             a[slots] = 0
         if self.cfg.inborn_taste_sd:
             self.learned[slots] = self._inborn(slots)
@@ -304,17 +308,20 @@ class World:
         if self.cfg.poison:             # hunters smell the coats of their prey instead of berries
             coats = water.sample(water.coats, points)
             smell[12:14] = np.where(both, coats[:2], smell[12:14])
+            coats = np.log1p(8 * coats)
         smell = np.log1p(8 * smell)
+        real = (smell[:, :n] + smell[:, n:]) / 2
+        if self.cfg.lulls:
+            smell[SCENTS], coats = self._puffs(i, smell[SCENTS], coats if self.cfg.poison else None)
         level = (smell[:, :n] + smell[:, n:]) / 2
         side = 4 * (smell[:, :n] - smell[:, n:])
         now, learnt = level[[0, 4]].T, self.learned[i].T
         if self.cfg.learn_everything:
-            smells, fresh = level.T, (self.age[i] == 0) & ~self.usual[i].any(1)
+            smells, fresh = real.T, (self.age[i] == 0) & ~self.usual[i].any(1)
             self.usual[i[fresh]] = smells[fresh]
             self.smelled[i] = smells
             scent = (self.value[i].T * level).sum(0), (self.value[i].T * side).sum(0)
             if self.cfg.bite_learns == "taste":         # hunters steer by what they know of their prey
-                coats = np.log1p(8 * coats)
                 coats = (coats[:, :n] + coats[:, n:]) / 2, 4 * (coats[:, :n] - coats[:, n:])
                 scent = [np.where(hunter, sum(a * b for a, b in zip(learnt, x)), s)
                          for x, s in zip(coats, scent)]
@@ -355,6 +362,20 @@ class World:
             s[np.ix_(rows, SENSE_GROUPS[self.lacking])] = 0
         self.sensors[i] = s
         return s
+
+    def _puffs(self, i, smell, coats) -> tuple:
+        """What cells smell [scents, 2 i], given what is there: in a lull only what they keep of the last puff."""
+        cfg, n = self.cfg, len(i)
+        ends = 1 / cfg.lull_steps
+        begins = ends * cfg.lulls / (1 - cfg.lulls)         # so that lulls take up their share of the time
+        self.lull[i] ^= self.rng.random(n) < np.where(self.lull[i], ends, begins)
+        there = smell if coats is None else np.concatenate([smell, coats])
+        now = np.concatenate([there[:, :n], there[:, n:]]).T            # [cells, both sides of each scent]
+        echo = self.genes.echo[i, None] if cfg.echo_works else 0
+        now = np.where(self.lull[i, None], echo * self.last_puff[i, :now.shape[1]], now)
+        self.last_puff[i, :now.shape[1]] = now
+        now = np.concatenate(np.split(now.T, 2), 1)
+        return now[:len(smell)], now[len(smell):]
 
     def _loud(self, i):
         """What a learnt value of 1 adds to a motor."""
@@ -648,6 +669,7 @@ class World:
             row[f"{name}_pace"] = g.pace[g.active].mean() if len(live) else 0
             row[f"{name}_rewiring"] = self.cfg.wire_change * np.exp(np.log(g.care).mean()) if len(live) else 0
             row[f"{name}_senses"] = (g.acuity > 0).sum(1).mean() if len(live) else 0
+            row[f"{name}_echo"] = g.echo.mean() if len(live) else 0
             row[f"{name}_trust"] = np.exp(np.log(g.trust).mean()) if len(live) else 0
             for k, trait in enumerate(("speed", "spike", "armour", "learning", "pain", "mixing")):
                 row[f"{name}_{trait}"] = g.body[:, k].mean() if len(live) else 0

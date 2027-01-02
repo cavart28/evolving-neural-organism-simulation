@@ -119,6 +119,13 @@ class EcoConfig(Config):
                                     # division, as a share
     trust_limits: tuple = (0.1, 10.0)
     trust_works: bool = True        # False: the gene does nothing, to see what chance alone does to it
+    # Scent comes in puffs, as it does in moving water: for a while a cell smells nothing at all, then again what is there.
+    # A cell that still acts on the last puff bridges the gap. This simplest memory is a gene, echo: the share of the last
+    # smell that is left after each step without any. What a cell has in its mouth it tastes even then, so learning goes on
+    lulls: float = 0.0              # share of the time without scent
+    lull_steps: float = 10.0        # mean length of a lull
+    echo_sd: float = 0.0            # > 0: the echo changes by this much per division, between 0 (the start) and 1
+    echo_works: bool = True         # False: the gene does nothing
     # Poisonous prey: every grazer has one of two inherited coats, each with its own scent. At any time one
     # coat is poisonous for hunters, and which one changes at random moments, so no inborn taste is right for
     # long. Only hunters smell the coats, in place of the two berries, which are no use to them.

@@ -2797,3 +2797,42 @@ Predictions, written down before the run:
 1. Trust 3 loses: a share of at most .45 after 3000 steps.
 2. Trust 1/3 wins, but by less: between .5 and .6.
 3. Round 70 still holds: some learning is better than none, so 1/3 gains more against 1 than no learning did (.31).
+
+Results of round 74, prediction 3 (`runs/exp71/hunters.json`, hunters of the end, energy per 100 steps):
+
+| Hunters | energy | worlds 13 to 16 |
+|---|---|---|
+| whole | 21.0 ± 8.8 | 4 28 42 9 |
+| without learning | 16.0 ± 8.8 | 6 11 42 5 |
+| without learning and inborn taste | 7.0 ± 5.4 | 5 0 23 0 |
+| trust set back to 1 | 20.0 ± 7.7 | 11 16 43 11 |
+
+3. **Right by the numbers, but weak**: without learning they gain .76 times as much, without the inborn taste as well .33 times. The loss without learning comes from worlds 14 and 16, the two where trust rose above 5, and single worlds are uncertain
+by about ten. Setting trust back to 1 costs something only in world 14. All these hunters do worse than those of round 72 (34.8): their prey has become more poisonous, .61 of what they bite against .39.
+
+Results of round 75 (`runs/exp72/grazers.jsonl`, 16 races each, share of the descendants after 750, 1500, 2250 and 3000 steps):
+
+| Trust against 1 | share | ahead at the end | worlds 13 to 16 |
+|---|---|---|---|
+| 1/3 | .45 .43 .42 .41 ± .06 | 7 of 16 | .19 .53 .31 .61 |
+| 1 | .49 .53 .51 .50 ± .04 | 8 of 16 | .37 .45 .62 .56 |
+| 3 | .27 .16 .13 **.09 ± .03** | 0 of 16 | .15 .04 .13 .04 |
+
+1. **Right**, and far more clearly than I thought: louder learning is ruinous for grazers, in every race.
+2. **Wrong**: quieter learning is no better than the usual.
+3. **Right**: .41 is more than .31.
+
+So nothing is wrong with learning in grazers. Steering by it has a best loudness near or a little below the 2.5 I had chosen, with a cliff above. The gene could only wander downwards, which is what it did in all four worlds.
+
+## Round 76: scent in puffs, and an echo to bridge the gaps
+Memory has never paid in these worlds, perhaps because every smell is there at every moment: whoever can look again need not remember. Real smells come in puffs, and insects that follow them fly on for a while after losing them. New in the world: each cell
+smells nothing for 70 % of the time, in lulls of 10 steps on average (`lulls`, `lull_steps`). And a new gene, `echo`, is the simplest possible memory: the share of the last puff that is left after each step without any. It starts at 0.
+Learning goes on in a lull, since a cell tastes what it has in its mouth.
+
+First, does remembering pay at all? Grazers of round 69 with an echo of .5, .9 or 1 race against the same without, in the world with puffs (`analysis/trust.py echoes`, `runs/exp73`).
+
+Predictions, written down before the run:
+
+1. Echo .9 wins: at least .65 of the descendants after 3000 steps, and ahead in at least 10 of 12 races.
+2. Echo .5, gone after two or three steps, wins less than .9.
+3. Echo 1, which never fades, wins as well, but no more than .9: after a turn the old smell points the wrong way.

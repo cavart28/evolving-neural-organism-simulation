@@ -121,3 +121,6 @@ runs/long2/*
 !runs/exp71/*/*.jsonl
 !runs/exp71/*.json
 !runs/exp72/*.jsonl
+!runs/exp73/*.jsonl
+!runs/exp73/*/*.npz
+!runs/exp73/*/*.jsonl
