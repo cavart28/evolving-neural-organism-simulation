@@ -182,7 +182,11 @@ class Water(Environment):
         if cfg.berry_swap and rng.random() < 1 / cfg.berry_swap:
             self.good_kind = 1 - self.good_kind
         empty = np.flatnonzero(~self.berry_alive)
-        new = rng.permutation(empty)[:rng.poisson(cfg.berry_growth)]
+        if cfg.berries_apart:
+            new = np.concatenate([rng.permutation(empty[self.berry_kind[empty] == kind])[:rng.poisson(cfg.berry_growth / 2)]
+                                  for kind in (0, 1)])
+        else:
+            new = rng.permutation(empty)[:rng.poisson(cfg.berry_growth)]
         self.berry_pos[new] = self._near_patch(rng, cfg, self.berry_kind[new])
         self.berry_alive[new] = ~self._barren(self.berry_pos[new])
         self.patch = (self.patch + rng.normal(0, 0.2, self.patch.shape)) % cfg.size

@@ -1,7 +1,9 @@
-"""Round 87: do grazers that go for one kind of berry live side by side with those that go for both?
+"""Rounds 87 and 89: do grazers that go for one kind of berry live side by side with those that go for both?
 Two types of the same grazers, which differ only in the reflexes that turn them to berries, share a world. If each type
 gains when it is rare, they keep each other alive.
+In round 89 the types also have the gut for their own berry, and the berries share their growth or each have their own.
 PYTHONPATH=. python3 analysis/niches.py run out.jsonl [repeats]
+PYTHONPATH=. python3 analysis/niches.py guts out.jsonl [repeats]
 PYTHONPATH=. python3 analysis/niches.py read out.jsonl"""
 import json
 import logging
@@ -23,6 +25,7 @@ TURN, SIDES = MOTORS.index("turn"), [SENSORS.index(f"berry {b} left-right") for 
 TYPES = {"A": (3, 0), "B": (0, 3), "both": (3, 3)}      # how strongly they turn to each berry
 PAIRS = [("A", "both", s) for s in (0.1, 0.5, 0.9)] + [("A", "B", s) for s in (0.1, 0.5, 0.9)]
 N_STEPS, EVERY = 3000, 750
+GUTS = {"A": 1.0, "B": 0.0, "both": 0.5}
 
 
 def types(grazers: Genomes, first: str, second: str, share: float, rng) -> Genomes:
@@ -34,12 +37,17 @@ def types(grazers: Genomes, first: str, second: str, share: float, rng) -> Genom
 
 
 def race(job) -> dict:
-    (first, second, share), seed, repeat = job
+    """job: types and share, world, repeat, guts. If types differ in their guts too, that is "shared" or "apart" (the growth of
+    the berries), otherwise ""."""
+    (first, second, share), seed, repeat, guts = job
     rng = np.random.default_rng(repeat)
     grazers, hunters = load(Path(FILE.format(seed)))
-    world = World(replace(settings(WORLD), mixing=False), 90_000 + repeat,
-                  [types(grazers[rng.choice(len(grazers), N_GRAZERS)], first, second, share, rng),
-                   hunters[rng.choice(len(hunters), N_HUNTERS)]])
+    cfg = replace(settings(WORLD), mixing=False)
+    grazers = types(grazers[rng.choice(len(grazers), N_GRAZERS)], first, second, share, rng)
+    if guts:
+        cfg = replace(cfg, diet_sd=1e-9, diet_power=1.5, berries_apart=guts == "apart")     # guts work but do not change
+        grazers.diet[:] = np.where(grazers.handicap, GUTS[first], GUTS[second])
+    world = World(cfg, 90_000 + repeat, [grazers, hunters[rng.choice(len(hunters), N_HUNTERS)]])
     shares, alive = [], []
     while world.t < N_STEPS:
         world.step()
@@ -47,11 +55,20 @@ def race(job) -> dict:
             live = world.ranges[0][world.alive[world.ranges[0]]]
             shares.append(round(float(world.genes.handicap[live].mean()), 4))
             alive.append(len(live))
-    return {"first": first, "second": second, "start": share, "seed": seed, "repeat": repeat, "shares": shares, "grazers": alive}
+    return {"first": first, "second": second, "start": share, "seed": seed, "repeat": repeat, "guts": guts,
+            "shares": shares, "grazers": alive}
 
 
 def run(out: Path, repeats: int = 3) -> None:
-    jobs = [(p, s, r) for r in range(repeats) for s in SEEDS for p in PAIRS]
+    compete(out, [(p, s, r, "") for r in range(repeats) for s in SEEDS for p in PAIRS])
+
+
+def guts(out: Path, repeats: int = 3) -> None:
+    compete(out, [(("A", "B", share), s, r, growth) for r in range(repeats) for s in SEEDS
+                  for growth in ("apart", "shared") for share in (0.1, 0.9)])
+
+
+def compete(out: Path, jobs: list) -> None:
     with ProcessPoolExecutor(4) as pool, out.open("w") as file:
         for found in pool.map(race, jobs):
             print(json.dumps(found), file=file, flush=True)
@@ -66,15 +83,17 @@ def odds(share) -> np.ndarray:
 
 def read(out: Path) -> None:
     found = [json.loads(line) for line in out.open()]
-    for first, second, start in PAIRS:
-        races = [f for f in found if (f["first"], f["second"], f["start"]) == (first, second, start)]
+    setup = lambda f: (f.get("guts", ""), f["first"], f["second"], f["start"])
+    for growth, first, second, start in dict.fromkeys(map(setup, found)):
+        races = [f for f in found if setup(f) == (growth, first, second, start)]
         shares = np.array([f["shares"] for f in races])
         gain = odds(shares[:, -1]) - odds(start)
         each = [round(float(np.mean([g for g, f in zip(gain, races) if f["seed"] == s])), 1) for s in SEEDS]
-        log.info("%s against %s from %.1f: share %s, doublings %.2f +- %.2f, gained in %d of %d; worlds %s", first, second, start,
+        log.info("%s %s against %s from %.1f: share %s, doublings %.2f +- %.2f, gained in %d of %d; worlds %s",
+                 growth, first, second, start,
                  shares.mean(0).round(2).tolist(), gain.mean(), gain.std(ddof=1) / len(gain) ** .5, (gain > 0).sum(), len(gain), each)
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    {"run": run, "read": read}[sys.argv[1]](Path(sys.argv[2]), *map(int, sys.argv[3:]))
+    {"run": run, "guts": guts, "read": read}[sys.argv[1]](Path(sys.argv[2]), *map(int, sys.argv[3:]))

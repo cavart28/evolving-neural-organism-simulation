@@ -50,6 +50,9 @@ class EcoConfig(Config):
     # poisons, and they swap roles at random moments, so no inborn preference is right for long
     n_berries: int = 800            # places for berries, half for each kind
     berry_growth: float = 8.0       # new berries per step
+    # False: both kinds draw on the same growth, so when one is left uneaten and its places are full, the other grows faster.
+    # True: each kind has half of the growth to itself
+    berries_apart: bool = False
     berry_patches: int = 12         # wandering patches where they grow, half for each kind
     patch_radius: float = 7.0
     berry_energy: float = 5.0

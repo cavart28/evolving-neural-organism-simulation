@@ -37,3 +37,14 @@ def test_what_a_grazer_gains_from_a_berry_depends_on_its_gut():
         gained.append(world.energy[world.alive].sum())
     good_is_a = world.water.good_kind == 0
     assert gained[1] > gained[0] if good_is_a else gained[1] < gained[0]
+
+
+def test_an_uneaten_berry_gives_its_growth_to_the_other_only_when_they_share_it():
+    grown = {}
+    for apart in (False, True):
+        water = World(replace(CFG, berries_apart=apart, n_berries=2000), 1).water
+        water.berry_alive[:] = water.berry_kind == 0       # A is full, nobody eats it
+        for _ in range(50):
+            water._update_berries()
+        grown[apart] = water.berry_alive[water.berry_kind == 1].sum()
+    assert grown[False] > 1.6 * grown[True] > 0
