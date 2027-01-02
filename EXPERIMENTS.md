@@ -2686,3 +2686,31 @@ Predictions, written down before the results were seen:
 1. Without learning, hunters gain at most .8 times as much energy (round 67, "larger plan": .86).
 2. A larger share of their bites goes into poison, by at least .05.
 3. They kill as often as before (at least .9 times): learning is about what to bite, not how to catch it.
+
+Results (`runs/exp69/skills.json`, mean ± standard error between the four populations):
+
+| Hunters without | energy per 100 steps | share of bites into poison | kills per 1000 steps |
+|---|---|---|---|
+| nothing (whole) | 36.0 ± 2.1 | .39 ± .09 | 9.4 ± 2.0 |
+| learning | 37.1 ± 5.0 | .39 ± .08 | 9.5 ± 2.2 |
+| the smell of prey | 35.6 ± 4.9 | .39 ± .09 | 9.9 ± 2.3 |
+| memory | 37.3 ± 1.6 | .38 ± .10 | 9.6 ± 2.2 |
+| vibration | 20.5 ± 4.6 | .37 ± .09 | 5.3 ± 1.2 |
+| brain | 18.2 ± 3.2 | .39 ± .08 | 5.9 ± 1.4 |
+
+1. **Wrong**: 1.03 times as much.
+2. **Wrong**: no difference. Hunters bite into poison as if they knew nothing about it, with or without learning.
+3. **Right**, which says little now.
+
+These hunters are good at catching and do not care what they catch. What they learn from a bad bite is as strong as their sensitivity to pain, and in the three worlds with much poison that gene has fallen, from .60, .71 and .29 to .24, .14
+and .18. So perhaps they do not feel what makes them sick.
+
+## Round 72: would it pay hunters to avoid poison?
+Poisonous prey costs a hunter about half a unit of energy per unit torn out, harmless prey brings 1.7. Before asking evolution, hand-made hunters in the same test (`analysis/taste.py`, `runs/exp70`): the evolved ones with full
+sensitivity to pain ("pain"), with that and fast learning without prejudice ("learner"), born with the right taste ("knower"), with a taste three times as firm ("strong"), and without taste or learning ("ignorant").
+
+Predictions, written down before the run:
+
+1. Knowing pays: the "strong" gain at least 1.2 times as much energy as the whole ones and bite into poison at most half as often.
+2. Learning can do it too: the "learner" gains at least 1.1 times as much.
+3. Pain is what is missing: "pain" alone lowers the share of bites into poison by at least .05.
