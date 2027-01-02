@@ -1,4 +1,4 @@
-"""Rounds 74 to 83: what is it worth to trust what one has learnt, or to remember a smell?
+"""Rounds 74 to 84: what is it worth to trust what one has learnt, or to remember a smell?
 hunters: those of the end of round 74 without learning, without learning and inborn taste, or with everybody's trust set to 1.
 grazers: races between two halves of the same grazers (those of round 69), which trust what they learn more, or less, and as before.
 echoes: the same where scent comes in puffs, between grazers that keep some of the last puff and those that keep nothing.
@@ -8,7 +8,8 @@ parts: between grazers with an echo of .9 and without, where the echo holds on t
 lingers: between grazers that all have that neuron, with weaker input, and in half of them it lets go more slowly than it takes in.
 gates: between grazers with different memories for berries by hand and the same grazers without memory.
 sharp: the same, when all of them smell both berries without noise.
-PYTHONPATH=. python3 analysis/trust.py hunters | hunters_echo out.json [worlds] | grazers out.jsonl [repeats] | echoes | relays | latches | parts | lingers | gates | sharp out.jsonl [repeats] |
+uses: between grazers with an echo of .9 for berries and without, where only the senses hear it, or only the steering by learnt values.
+PYTHONPATH=. python3 analysis/trust.py hunters | hunters_echo out.json [worlds] | grazers out.jsonl [repeats] | echoes | relays | latches | parts | lingers | gates | sharp | uses out.jsonl [repeats] |
                                           read_hunters out.json | read_grazers out.jsonl"""
 import json
 import logging
@@ -37,7 +38,9 @@ GENES = {"trust": ("larger trust", "runs/exp67/big/{}_20000.npz", 1, (1 / 3, 1.0
          "echo of": ("larger echo", "runs/exp67/big/{}_20000.npz", "nothing", ("berries", "others", "levels", "sides")),
          "linger": ("larger deaf echo", "runs/exp73/deaf/{}_20000.npz", 0, (0.0, 0.7, 0.9, 1.0)),
          "memory": ("larger echo", "runs/exp73/deaf/{}_20000.npz", "none", ("echo", "strong linger", "gated", "strong gated")),
-         "sharp memory": ("larger echo", "runs/exp73/deaf/{}_20000.npz", "none", ("echo", "strong linger", "gated", "strong gated"))}
+         "sharp memory": ("larger echo", "runs/exp73/deaf/{}_20000.npz", "none", ("echo", "strong linger", "gated", "strong gated")),
+         "echo for": ("larger echo", "runs/exp67/big/{}_20000.npz", "nothing", ("senses", "learning")),
+         "echo of the deaf for": ("larger echo", "runs/exp73/deaf/{}_20000.npz", "nothing", ("senses", "learning"))}
 STRONG_OUT = 10.0
 RELAY_IN, RELAY_OUT = 1.5, 4.0
 FAITHFUL_IN = 0.4       # a neuron with this input stays in proportion to what comes in
@@ -139,6 +142,9 @@ def race(job) -> dict:
     elif gene == "echo of":
         both.echo[:] = 0.9 * both.handicap
         still = {"echo_sd": 0, "echo_of": value}
+    elif gene in ("echo for", "echo of the deaf for"):
+        both.echo[:] = 0.9 * both.handicap
+        still = {"echo_sd": 0, "echo_of": "berries", "echo_for": value}
     else:
         getattr(both, gene)[:] = np.where(both.handicap, value, usual)
         still = {f"{gene}_sd": 1e-12 if gene == "trust" else 0}
@@ -193,6 +199,11 @@ def sharp(out: Path, repeats: int = 3) -> None:
     races("sharp memory", out, repeats)
 
 
+def uses(out: Path, repeats: int = 3) -> None:
+    races("echo for", out, repeats)
+    races("echo of the deaf for", out.with_stem(out.stem + "_deaf"), repeats)
+
+
 def read_grazers(out: Path) -> None:
     found = [json.loads(line) for line in out.open()]
     gene = next(g for g in GENES if g in found[0])
@@ -206,4 +217,4 @@ def read_grazers(out: Path) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    {f.__name__: f for f in (hunters, hunters_echo, grazers, echoes, relays, latches, parts, lingers, gates, sharp, read_hunters, read_grazers)}[sys.argv[1]](Path(sys.argv[2]), *map(int, sys.argv[3:]))
+    {f.__name__: f for f in (hunters, hunters_echo, grazers, echoes, relays, latches, parts, lingers, gates, sharp, uses, read_hunters, read_grazers)}[sys.argv[1]](Path(sys.argv[2]), *map(int, sys.argv[3:]))

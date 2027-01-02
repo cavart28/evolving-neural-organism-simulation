@@ -131,6 +131,8 @@ class EcoConfig(Config):
     echo_works: bool = True         # False: the gene does nothing
     echo_of: str = "all"            # what it holds on to. "berries", "others": only those scents. "levels": how strong each was,
                                     # not on which side. "sides": only how much stronger it was on one side
+    echo_for: str = "all"           # who hears it. "senses": only the senses, and with them reflexes and brain. "learning": only
+                                    # the steering by learnt values, and the sense of them
     # Poisonous prey: every grazer has one of two inherited coats, each with its own scent. At any time one
     # coat is poisonous for hunters, and which one changes at random moments, so no inborn taste is right for
     # long. Only hunters smell the coats, in place of the two berries, which are no use to them.

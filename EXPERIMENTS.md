@@ -3044,3 +3044,28 @@ Predictions, written down before the run:
 1. "Strong gated" now wins: at least .65.
 2. It wins by more than "strong linger".
 3. The echo stays ahead of both, since it also serves the steering by learnt values.
+
+Results (`runs/exp78/sharp.jsonl`, 12 races each, share of the descendants after 750, 1500, 2250 and 3000 steps):
+
+| Memory | share against copies without it | ahead | worlds 13 to 16 |
+|---|---|---|---|
+| echo for berries | .61 .66 .67 **.72 ± .06** | 10 of 12 | .82 .60 .74 .71 |
+| strong linger | .54 .56 .54 .49 ± .06 | 5 of 12 | .50 .59 .36 .50 |
+| gated | .58 .57 .56 .52 ± .05 | 6 of 12 | .59 .37 .52 .62 |
+| strong gated | .52 .56 .54 .49 ± .03 | 6 of 12 | .49 .56 .47 .43 |
+
+1. **Wrong**: .49. 2. **Wrong**: no difference. 3. **Right**.
+
+So noise was not the reason, and the neurons fail with a clean nose as well. What is left is what the two kinds of memory are for. The echo is heard by the reflexes and also by the steering by learnt values, which knows which of the two berries is good at the
+moment. The neurons hold on to "a berry, on that side" and turn to good and bad ones alike.
+
+## Round 84: who needs the echo?
+An echo of .9 for berries that is heard either by the senses only (reflexes and brain) or only by the steering by learnt values and the sense of them (`echo_for`, `analysis/trust.py uses`, `runs/exp79`). In the grazers of round 80, where the whole echo for
+berries got .93, and in those of round 82, where it got .76.
+
+Predictions, written down before the run:
+
+1. For learning only, the echo brings most of the gain: at least .75 in the grazers of round 80 and .65 in those of round 82.
+2. For the senses only it brings at most .6 in both.
+
+If both hold, a short memory is worth having because it carries what was learnt across the gaps, and a useful memory neuron must hear the learnt value and not the berry. If the senses alone get the gain, the neurons fail for a reason I do not know yet.

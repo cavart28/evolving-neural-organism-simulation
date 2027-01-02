@@ -1,0 +1,48 @@
+{"seed": 13, "sharp memory": "echo", "repeat": 0, "shares": [0.507, 0.682, 0.757, 0.81]}
+{"seed": 13, "sharp memory": "strong linger", "repeat": 0, "shares": [0.529, 0.512, 0.58, 0.448]}
+{"seed": 13, "sharp memory": "gated", "repeat": 0, "shares": [0.663, 0.666, 0.511, 0.499]}
+{"seed": 13, "sharp memory": "strong gated", "repeat": 0, "shares": [0.486, 0.522, 0.593, 0.492]}
+{"seed": 14, "sharp memory": "echo", "repeat": 0, "shares": [0.514, 0.463, 0.644, 0.756]}
+{"seed": 14, "sharp memory": "strong linger", "repeat": 0, "shares": [0.555, 0.779, 0.851, 0.782]}
+{"seed": 14, "sharp memory": "gated", "repeat": 0, "shares": [0.516, 0.517, 0.457, 0.344]}
+{"seed": 14, "sharp memory": "strong gated", "repeat": 0, "shares": [0.458, 0.555, 0.476, 0.421]}
+{"seed": 15, "sharp memory": "echo", "repeat": 0, "shares": [0.471, 0.58, 0.64, 0.724]}
+{"seed": 15, "sharp memory": "strong linger", "repeat": 0, "shares": [0.569, 0.373, 0.338, 0.234]}
+{"seed": 15, "sharp memory": "gated", "repeat": 0, "shares": [0.457, 0.447, 0.566, 0.563]}
+{"seed": 15, "sharp memory": "strong gated", "repeat": 0, "shares": [0.538, 0.541, 0.47, 0.357]}
+{"seed": 16, "sharp memory": "echo", "repeat": 0, "shares": [0.654, 0.69, 0.643, 0.83]}
+{"seed": 16, "sharp memory": "strong linger", "repeat": 0, "shares": [0.318, 0.431, 0.388, 0.416]}
+{"seed": 16, "sharp memory": "gated", "repeat": 0, "shares": [0.599, 0.562, 0.543, 0.515]}
+{"seed": 16, "sharp memory": "strong gated", "repeat": 0, "shares": [0.433, 0.379, 0.387, 0.284]}
+{"seed": 13, "sharp memory": "echo", "repeat": 1, "shares": [0.651, 0.732, 0.699, 0.707]}
+{"seed": 13, "sharp memory": "strong linger", "repeat": 1, "shares": [0.678, 0.759, 0.815, 0.792]}
+{"seed": 13, "sharp memory": "gated", "repeat": 1, "shares": [0.622, 0.707, 0.753, 0.577]}
+{"seed": 13, "sharp memory": "strong gated", "repeat": 1, "shares": [0.629, 0.607, 0.513, 0.432]}
+{"seed": 14, "sharp memory": "echo", "repeat": 1, "shares": [0.731, 0.675, 0.653, 0.77]}
+{"seed": 14, "sharp memory": "strong linger", "repeat": 1, "shares": [0.689, 0.7, 0.601, 0.456]}
+{"seed": 14, "sharp memory": "gated", "repeat": 1, "shares": [0.517, 0.622, 0.702, 0.433]}
+{"seed": 14, "sharp memory": "strong gated", "repeat": 1, "shares": [0.459, 0.38, 0.603, 0.53]}
+{"seed": 15, "sharp memory": "echo", "repeat": 1, "shares": [0.543, 0.493, 0.514, 0.584]}
+{"seed": 15, "sharp memory": "strong linger", "repeat": 1, "shares": [0.628, 0.623, 0.609, 0.558]}
+{"seed": 15, "sharp memory": "gated", "repeat": 1, "shares": [0.622, 0.579, 0.628, 0.633]}
+{"seed": 15, "sharp memory": "strong gated", "repeat": 1, "shares": [0.6, 0.585, 0.48, 0.484]}
+{"seed": 16, "sharp memory": "echo", "repeat": 1, "shares": [0.624, 0.668, 0.667, 0.454]}
+{"seed": 16, "sharp memory": "strong linger", "repeat": 1, "shares": [0.563, 0.622, 0.643, 0.732]}
+{"seed": 16, "sharp memory": "gated", "repeat": 1, "shares": [0.61, 0.651, 0.726, 0.921]}
+{"seed": 16, "sharp memory": "strong gated", "repeat": 1, "shares": [0.426, 0.526, 0.427, 0.503]}
+{"seed": 13, "sharp memory": "echo", "repeat": 2, "shares": [0.737, 0.826, 0.902, 0.949]}
+{"seed": 13, "sharp memory": "strong linger", "repeat": 2, "shares": [0.484, 0.551, 0.449, 0.249]}
+{"seed": 13, "sharp memory": "gated", "repeat": 2, "shares": [0.587, 0.665, 0.677, 0.686]}
+{"seed": 13, "sharp memory": "strong gated", "repeat": 2, "shares": [0.538, 0.623, 0.548, 0.556]}
+{"seed": 14, "sharp memory": "echo", "repeat": 2, "shares": [0.439, 0.527, 0.333, 0.286]}
+{"seed": 14, "sharp memory": "strong linger", "repeat": 2, "shares": [0.637, 0.63, 0.594, 0.527]}
+{"seed": 14, "sharp memory": "gated", "repeat": 2, "shares": [0.647, 0.404, 0.316, 0.321]}
+{"seed": 14, "sharp memory": "strong gated", "repeat": 2, "shares": [0.594, 0.768, 0.769, 0.732]}
+{"seed": 15, "sharp memory": "echo", "repeat": 2, "shares": [0.676, 0.764, 0.772, 0.908]}
+{"seed": 15, "sharp memory": "strong linger", "repeat": 2, "shares": [0.432, 0.377, 0.303, 0.283]}
+{"seed": 15, "sharp memory": "gated", "repeat": 2, "shares": [0.64, 0.564, 0.415, 0.359]}
+{"seed": 15, "sharp memory": "strong gated", "repeat": 2, "shares": [0.522, 0.597, 0.564, 0.578]}
+{"seed": 16, "sharp memory": "echo", "repeat": 2, "shares": [0.793, 0.862, 0.873, 0.858]}
+{"seed": 16, "sharp memory": "strong linger", "repeat": 2, "shares": [0.372, 0.395, 0.34, 0.361]}
+{"seed": 16, "sharp memory": "gated", "repeat": 2, "shares": [0.479, 0.495, 0.43, 0.43]}
+{"seed": 16, "sharp memory": "strong gated", "repeat": 2, "shares": [0.555, 0.609, 0.609, 0.509]}

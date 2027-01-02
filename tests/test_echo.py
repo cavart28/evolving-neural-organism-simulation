@@ -5,7 +5,7 @@ import numpy as np
 
 from ecosystem.config import EcoConfig
 from ecosystem.experiment import CONDITIONS, QUICK
-from ecosystem.genome import mutate, random_genomes
+from ecosystem.genome import SENSORS, mutate, random_genomes
 from ecosystem.world import World
 
 CFG = replace(EcoConfig(), **CONDITIONS[QUICK + ", plastic, smelling poisons"])
@@ -58,3 +58,31 @@ def test_parts_of_an_echo_add_up_to_the_whole():
     left, right = np.split(World._part(past, "sides"), 2, 1)
     assert np.allclose(left + right, 0)
     assert (World._part(past, "berries") != 0).sum() == 5 * 4
+
+
+def test_an_echo_can_be_for_the_senses_or_for_learning_alone():
+    world = World(replace(CFG, lulls=0.7, lull_steps=10.0, learn_everything=True), 1)
+    for _ in range(30):
+        world.step()
+    i = np.flatnonzero(world.alive)
+    smell = np.ones((15, len(i)))
+    silent = world._silenced(smell, i)
+    lull = world.lull[i]
+    assert lull.any() and (~lull).any()
+    assert np.all(silent[4][lull] == 0) and np.all(silent[4][~lull] == 1) and np.all(silent[6] == 1) and np.all(smell == 1)
+
+    def heard(echo_for: str) -> tuple:
+        """The berry sense and the learnt steering during a lull, of the same cells at the same moment."""
+        world = World(replace(CFG, lulls=0.7, lull_steps=10.0, learn_everything=True, side_senses=True,
+                              evolving_senses=False, echo_for=echo_for), 1)
+        world.genes.echo[:] = 1
+        world.value[:], world.value[:, 12] = 0, 1
+        rows = np.flatnonzero(world.alive & ~world.is_hunter)
+        for _ in range(30):
+            sensed = world._sense(rows)
+        lull = world.lull[rows]
+        return np.abs(sensed[lull][:, SENSORS.index("berry A level")]).sum(), np.abs(world.pull[lull]).sum()
+
+    both, senses, learning = (heard(x) for x in ("all", "senses", "learning"))
+    assert senses[0] == both[0] > 0 and senses[1] == 0
+    assert learning[0] == 0 and learning[1] == both[1] > 0

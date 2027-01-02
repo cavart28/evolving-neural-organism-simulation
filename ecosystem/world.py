@@ -315,18 +315,25 @@ class World:
             smell[SCENTS], coats = self._puffs(i, smell[SCENTS], coats if self.cfg.poison else None)
         level = (smell[:, :n] + smell[:, n:]) / 2
         side = 4 * (smell[:, :n] - smell[:, n:])
+        known = level, side             # what the learnt values are applied to
+        if self.cfg.lulls and self.cfg.echo_for != "all":
+            silent = self._silenced(level, i), self._silenced(side, i)
+            if self.cfg.echo_for == "senses":
+                known = silent
+            else:
+                level, side = silent
         now, learnt = level[[0, 4]].T, self.learned[i].T
         if self.cfg.learn_everything:
             smells, fresh = real.T, (self.age[i] == 0) & ~self.usual[i].any(1)
             self.usual[i[fresh]] = smells[fresh]
             self.smelled[i] = smells
-            scent = (self.value[i].T * level).sum(0), (self.value[i].T * side).sum(0)
+            scent = (self.value[i].T * known[0]).sum(0), (self.value[i].T * known[1]).sum(0)
             if self.cfg.bite_learns == "taste":         # hunters steer by what they know of their prey
                 coats = (coats[:, :n] + coats[:, n:]) / 2, 4 * (coats[:, :n] - coats[:, n:])
                 scent = [np.where(hunter, sum(a * b for a, b in zip(learnt, x)), s)
                          for x, s in zip(coats, scent)]
         else:
-            scent = [learnt[0] * x[12] + learnt[1] * x[13] for x in (level, side)]
+            scent = [learnt[0] * x[12] + learnt[1] * x[13] for x in known]
         self.pull = self._loud(i) * np.clip(scent[1], -3, 3) if self.cfg.plastic and self.cfg.side_senses else None
         self.bite = self._learnt_bite(i, scent[0]) if self.cfg.plastic and self.cfg.bite_learns != "no" else None
         change = 10 * (now - self.before[i]) * (self.age[i] > 0)[:, None]
@@ -379,6 +386,12 @@ class World:
         now = np.where(self.lull[i, None], past, now)
         now = np.concatenate(np.split(now.T, 2), 1)
         return now[:len(smell)], now[len(smell):]
+
+    def _silenced(self, smell, i) -> np.ndarray:
+        """What cells smell [all, i], without what they keep of the last puff."""
+        smell = smell.copy()
+        smell[SCENTS] *= ~self.lull[i]
+        return smell
 
     @staticmethod
     def _part(past, what: str) -> np.ndarray:
