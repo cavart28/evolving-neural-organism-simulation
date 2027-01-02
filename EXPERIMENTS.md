@@ -3020,3 +3020,27 @@ Predictions, written down before the run:
 1. The echo wins here as well, by at least .8.
 2. "Strong gated" wins: at least .7, and more than "strong linger".
 3. "Strong linger" stays below .6.
+
+Results (`runs/exp77/gates.jsonl`, 12 races each, share of the descendants after 750, 1500, 2250 and 3000 steps):
+
+| Memory | share against copies without it | ahead | worlds 13 to 16 |
+|---|---|---|---|
+| echo for berries | .58 .63 .70 **.76 ± .04** | 11 of 12 | .71 .86 .80 .68 |
+| strong linger | .47 .51 .50 .50 ± .04 | 5 of 12 | .55 .49 .56 .39 |
+| gated | .53 .56 .53 .55 ± .06 | 6 of 12 | .58 .72 .55 .35 |
+| strong gated | .52 .56 .55 .54 ± .05 | 8 of 12 | .60 .43 .54 .59 |
+
+1. **Wrong by the number**: the echo wins clearly, but by .76, not .8. 2. **Wrong**: .54. 3. **Right**.
+
+Then I looked at what these neurons hear, which I should have done first. Grazers hardly have the sense that was to open the gate: the mean acuity for the strength of a berry's scent is .13 to .22, and the gate stood open by about a third even in the middle of a
+puff. They smell the side better, .41 to .71, but what an imperfect sense lacks is filled with noise, and noise goes on in a lull. It overwrites what a neuron holds on to. The echo sits before the noise and does not suffer from it. So rounds 78, 79, 81 and
+82 tested memories of a noisy nose. What they say about slow, self-driven, lingering and gated neurons holds only for such noses.
+
+## Round 83: the same with a clean nose
+Round 82 again, when all grazers, with and without memory, smell strength and side of both berries without noise (`analysis/trust.py sharp`, `runs/exp78`).
+
+Predictions, written down before the run:
+
+1. "Strong gated" now wins: at least .65.
+2. It wins by more than "strong linger".
+3. The echo stays ahead of both, since it also serves the steering by learnt values.
