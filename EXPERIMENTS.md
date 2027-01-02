@@ -3122,3 +3122,31 @@ Predictions, written down before the run:
 1. Gated neurons linger more than in the control at the end (`grazer_held`), in at least 3 of 4 worlds and by at least .15 on average.
 2. More gates are left than in the control.
 3. The noses get worse in both, and then the memory is worth less. If 1 fails, I expect this to be the reason.
+
+Results after 20,000 steps (`runs/exp81`, `analysis/memory.py`), mean of four worlds:
+
+| | lingering works | control | worlds 13 to 16, works | control |
+|---|---|---|---|---|
+| how well gated neurons hold on (`grazer_held`, last 5000 steps) | .41 | .39 | .32 .46 .46 .41 | .39 .31 .38 .49 |
+| gates per grazer (last 5000 steps) | 3.7 | 4.4 | 3.8 3.0 4.3 3.7 | 2.6 4.7 6.5 3.9 |
+| share of the turning to berries that goes through gated neurons (1 at the start) | .25 ± .18 | .33 ± .14 | .15 .00 .06 .77 | .00 .26 .41 .66 |
+| how well these neurons hold on | .28 ± .10 | .48 ± .15 | .41 .00 .46 .26 | .16 .81 .30 .64 |
+| share that goes by reflex (0 at the start) | .72 | .55 | .80 1.0 .94 .17 | .93 .71 .41 .17 |
+| acuity for the strength of a berry (1 at the start) | .38 | .42 | .53 .17 .33 .49 | .49 .39 .32 .47 |
+
+1. **Wrong**: no difference. Lingering rose to .4 in both, by mutation alone, since it cannot fall below 0. 2. **Wrong**: if anything, fewer gates. 3. **Right** that the noses get worse, in both alike; whether that is the reason I did not test.
+
+Evolution did not keep the memory and did not improve it. It took the turning away from the neurons and gave it back to reflexes, which cost nothing and need no gate. The memory in round 85 was worth .68 after 3000 steps with a perfect nose, and both the nose and
+the neurons are lost faster than that can hold them. The echo, one gene that works with any nose, did evolve (round 77). This ends the search for memory in neurons for now: it can pay, but in this world something simpler always gets there first.
+
+## Round 87: specialists
+Round 84 showed something that I had not looked for. In every world, 23 to 53% of the grazers turn clearly to one of the two berries only, and some to neither. Is this the beginning of two ways of life that keep each other going, or just what happens to be left of older grazers? If a
+type gains when it is rare and loses when it is common, neither can push out the other.
+
+Two types that differ only in the reflexes for the sides of berries (3 or 0) and smell these without noise share the world without puffs, in the grazers of round 69. The first type starts as .1, .5 or .9 of them: A only against both berries, and A only against
+B only. 12 races each, 3000 steps (`analysis/niches.py`, `runs/exp82`). Gains are counted in doublings of the first type relative to the second.
+
+Predictions, written down before the run:
+
+1. A against B: the rare type gains. From .1 A grows, by at least half a doubling, and from .9 it shrinks by as much, because nobody else eats its berry.
+2. A against both: A gains from .1 and loses from .9, so they can live side by side. I am less sure of this one, since those who go for both take from both.
