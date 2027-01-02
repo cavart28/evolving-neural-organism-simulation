@@ -2859,3 +2859,24 @@ Predictions, written down before the run:
 1. Grazers' echo ends above .5 in at least 3 of 4 worlds, and higher than the control's in all four.
 2. Hunters' echo also ends higher than the control's in at least 3 of 4. They steer more by vibration, which has no lulls, so the difference is smaller than in grazers.
 3. Where the gene does nothing, the brain can still do the work: memory in neurons now pays grazers there, which it did not in round 70 (to be tested with races between grazers with and without it: at least .6 of the descendants).
+
+Results of the worlds (mean echo after 20,000 steps):
+
+| World | grazers, gene works | control | hunters, gene works | control |
+|---|---|---|---|---|
+| 13 | .82 | .52 | .09 | .40 |
+| 14 | .74 | .17 | .29 | .55 |
+| 15 | .52 | .50 | .32 | .39 |
+| 16 | .66 | .58 | .13 | .24 |
+| mean | **.69 ± .06** | .44 ± .09 | **.21 ± .06** | .40 ± .06 |
+
+1. **Right** by the letter: above .5 in all four worlds and above the control in all four, though in world 15 by a hair. Chance alone carries the gene to .5, because it cannot go below 0. Grazers got there sooner: about .5 after 7,000 to 10,000 steps.
+2. **Wrong, and the other way round**: in all four worlds hunters kept less echo than chance gave the control. Memory of a smell seems to harm a hunter.
+
+A side result nobody predicted: grazers' learning gene is higher where the echo works in three of four worlds (.53 against .38 on average over the second half).
+
+Two tests follow. `analysis/gift.py puffs`: grazers of the end of both sets of worlds race against copies without memory in their neurons, or without learning (prediction 3). `analysis/trust.py hunters_echo`: hunters of the control, in the
+same test as in round 74, with a working echo of 0, .5 or .9. Predictions, written down before the run:
+
+4. Hunters with an echo of .9 gain at most .9 times the energy of those with none.
+5. Learning is worth more to grazers that have an echo than to those without one (a larger share of the descendants).
