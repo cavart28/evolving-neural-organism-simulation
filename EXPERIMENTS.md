@@ -2836,3 +2836,26 @@ Predictions, written down before the run:
 1. Echo .9 wins: at least .65 of the descendants after 3000 steps, and ahead in at least 10 of 12 races.
 2. Echo .5, gone after two or three steps, wins less than .9.
 3. Echo 1, which never fades, wins as well, but no more than .9: after a turn the old smell points the wrong way.
+
+Results (12 races each, share of the descendants after 750, 1500, 2250 and 3000 steps):
+
+| Echo, against none | share | ahead at the end | worlds 13 to 16 |
+|---|---|---|---|
+| 0 | .48 .47 .50 .49 ± .04 | 6 of 12 | .51 .51 .38 .55 |
+| .5 | .59 .64 .68 .71 ± .03 | 11 of 12 | .68 .67 .69 .81 |
+| .9 | .64 .72 .78 **.80 ± .04** | 11 of 12 | .82 .70 .87 .81 |
+| 1 | .59 .67 .71 .75 ± .03 | 12 of 12 | .84 .66 .69 .81 |
+
+1. **Right**. 2. **Right**, although .5 already brings most of the gain. 3. **Right**, but the difference between 1 and .9 is within chance.
+
+This is the first world here in which remembering clearly pays, and even a little of it helps, so there is a slope to climb.
+
+## Round 77: does evolution find the echo?
+The populations of round 69 live 20,000 steps in four times the space with scent in puffs, starting without any echo, which changes by .05 per division: once with the gene at work ("larger echo"), once with the gene doing nothing ("larger deaf echo").
+Because the gene cannot fall below 0, chance alone raises it, and only the control tells by how much. `analysis/keeping.py trust`, `runs/exp73`.
+
+Predictions, written down before the run:
+
+1. Grazers' echo ends above .5 in at least 3 of 4 worlds, and higher than the control's in all four.
+2. Hunters' echo also ends higher than the control's in at least 3 of 4. They steer more by vibration, which has no lulls, so the difference is smaller than in grazers.
+3. Where the gene does nothing, the brain can still do the work: memory in neurons now pays grazers there, which it did not in round 70 (to be tested with races between grazers with and without it: at least .6 of the descendants).
