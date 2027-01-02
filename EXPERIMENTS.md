@@ -2864,3 +2864,47 @@ Evolution: large world, where a quarter should feed about 400 grazers, otherwise
 2. At least two of the sixteen schooled lineages are right about three or four berries after 90,000 steps.
 3. From random cells at least two of eight are right about at least one berry after 90,000 steps (round M20: none).
 What could go wrong: there are four times fewer cells than in round M20, so fewer useful mutations turn up and luck counts for more.
+
+Results (`runs/exp_scarce`), eight lineages each:
+
+| First cells | Wrong berry costs | Steps | Right about A and B | About only one berry | About none | About three or four |
+|---|---|---|---|---|---|---|
+| schooled | 1 | 30,000 | 4 | 2 | 2 | 0 |
+| schooled | 1 | 60,000 | 2 | 2 | 4 | 0 |
+| schooled | 1 | 90,000 | 2 | 1 | 5 | 0 |
+| schooled | 5 | 30,000 | 3 | 2 | 3 | 0 |
+| schooled | 5 | 60,000 | 3 | 0 | 5 | 0 |
+| schooled | 5 | 90,000 | 2 | 1 | 5 | 0 |
+| random | 1 | 30,000 | 0 | 0 | 8 | 0 |
+| random | 1 | 60,000 | 0 | 0 | 8 | 0 |
+| random | 1 | 90,000 | 0 | 1 | 7 | 0 |
+
+- All three predictions were wrong: two of eight still know A and B (five needed), none of sixteen knows three or four, and one of eight from random cells knows a berry (two needed).
+- Forgetting is slower than in round M20 (one of eight after 30,000 steps, none after 90,000), but it goes on. The difference may be chance.
+- The one lineage from random cells (345) knows D, and eats many C too, though not clearly at the right time (90 good and 55 bad per 1,000 steps). It is the first lineage to learn anything about C or D.
+
+**Why does knowledge fade that pays so well in the races?** Three suspects (`analysis/wear.py`, `runs/exp_wear_out`):
+
+1. Mutations. Hand-made brains that know A and B went through divisions with mutations but without selection. After 10 divisions they are hardly worse, after 30 they find about half as many good berries. With a quarter of the mutations, 30 divisions do little harm.
+   So the wear is slow, but so is selection: a gain of 1.84 per 1,000 steps is about 0.24 in a life of 128 steps, 0.89 for C about 0.12.
+2. Hunters. In round M22 they could not live on so few grazers: the guard added about 1,000 in 1,000 steps. But races with a guard of 10 or 2 instead of 40 come out about the same. (Hunters in these races are random and eat few grazers, so this does not clear evolved ones.)
+3. Accidents. In the races 43 to 48 % of grazers die mainly of poison and 22 to 25 % of sunburn, and only about 30 % of hunger. Since round M14 cells have no senses for toxin or for the direction of light, so most of those deaths are luck.
+
+Races without toxin and sunburn and with a guard of 10 hunters, eight worlds each:
+
+| Berries grow | Wrong berry costs | A and B against blind | and C against A and B | and D against A, B and C | Life, steps | Grazers |
+|---|---|---|---|---|---|---|
+| a quarter | 1 | +0.88 ± 0.31 | +0.41 ± 0.07 | +0.42 ± 0.10 | 250 to 261 | 204 to 240 |
+| an eighth | 1 | **+2.27 ± 0.21** | **+1.03 ± 0.24** | **+0.38 ± 0.08** | 243 to 254 | 127 to 147 |
+| an eighth | 5 | +2.47 ± 0.02 | +0.90 ± 0.26 | +0.55 ± 0.13 | 194 to 224 | 115 to 140 |
+
+Now about 90 % die of hunger (with little harm), lives are twice as long, and at an eighth every step wins in all eight worlds. Per life the gains are about 0.55, 0.26 and 0.10, twice as much as in round M22's world for A, B and C.
+
+## Round M23: a calm world where hunger decides
+An eighth of the berries, no toxin, no sunburn, a guard of 40 instead of 160 hunters in the large world, a wrong berry costs 1. Otherwise as in round M22: same seeds, 90,000 steps, berries tested in round M20's world. Schooled, schooled with a quarter of the mutations,
+and from random cells (`analysis/complexity.py run calm`, `analysis/four_berries.py calm`, `runs/exp_calm`). Predictions, written down before the run:
+
+1. At least five of eight schooled lineages with all mutations are still right about A and B after 90,000 steps.
+2. At least three of the sixteen schooled lineages are right about three or four berries after 90,000 steps.
+3. With a quarter of the mutations at least as many keep A and B, but fewer learn a third berry.
+4. From random cells at least three of eight are right about at least one berry.

@@ -1,0 +1,218 @@
+[
+ {
+  "world": "at least 40 hunters",
+  "brain": "A by day, B at night",
+  "against": "swims blindly",
+  "gain": [
+   0.3427125672330175,
+   2.389561746555765,
+   2.317364494114818,
+   2.6711671259824055,
+   2.4672369665653457,
+   0.2846764816066405,
+   2.55297273695029,
+   1.6786973795018811
+  ],
+  "lifespan": 128.31840835456927,
+  "deaths": {
+   "starved": 3904,
+   "poisoned": 6658,
+   "burned": 3197,
+   "eaten": 962,
+   "speared": 0,
+   "frozen": 0
+  }
+ },
+ {
+  "world": "at least 40 hunters",
+  "brain": "and C in the warmth",
+  "against": "A by day, B at night",
+  "gain": [
+   0.11755987118046271,
+   -0.08157582034311721,
+   0.9396093872783206,
+   2.626136714023315,
+   2.7035858857300594,
+   -0.07793518535339247,
+   0.7455366561765338,
+   0.13837650095979537
+  ],
+  "lifespan": 130.88110857604138,
+  "deaths": {
+   "starved": 4194,
+   "poisoned": 6920,
+   "burned": 3505,
+   "eaten": 771,
+   "speared": 0,
+   "frozen": 0
+  }
+ },
+ {
+  "world": "at least 40 hunters",
+  "brain": "all four at the right time",
+  "against": "and C in the warmth",
+  "gain": [
+   0.442845145712719,
+   1.2261652396766938,
+   0.9083492087876536,
+   0.7535379498862653,
+   0.6967059144443772,
+   0.46448794570073537,
+   -0.10414852159860764,
+   -0.08614999916646783
+  ],
+  "lifespan": 136.094681775591,
+  "deaths": {
+   "starved": 4830,
+   "poisoned": 7049,
+   "burned": 3655,
+   "eaten": 750,
+   "speared": 0,
+   "frozen": 0
+  }
+ },
+ {
+  "world": "at least 10 hunters",
+  "brain": "A by day, B at night",
+  "against": "swims blindly",
+  "gain": [
+   2.8297411078798107,
+   2.599248515632913,
+   1.2386510252013905,
+   2.6853190140638312,
+   0.08912411570315938,
+   0.5493061443340549,
+   -0.3963383879534892,
+   2.651652454029538
+  ],
+  "lifespan": 131.2156001231615,
+  "deaths": {
+   "starved": 4108,
+   "poisoned": 6822,
+   "burned": 3165,
+   "eaten": 186,
+   "speared": 0,
+   "frozen": 0
+  }
+ },
+ {
+  "world": "at least 10 hunters",
+  "brain": "and C in the warmth",
+  "against": "A by day, B at night",
+  "gain": [
+   0.24518227594732533,
+   0.46494819196496684,
+   1.1193406455072827,
+   1.0617292135483052,
+   0.41295333520294303,
+   0.5001869245423483,
+   0.5981253791160128,
+   0.38813104363522594
+  ],
+  "lifespan": 143.44781696506993,
+  "deaths": {
+   "starved": 5091,
+   "poisoned": 6513,
+   "burned": 3371,
+   "eaten": 151,
+   "speared": 0,
+   "frozen": 0
+  }
+ },
+ {
+  "world": "at least 10 hunters",
+  "brain": "all four at the right time",
+  "against": "and C in the warmth",
+  "gain": [
+   0.5569986037537946,
+   0.38718631024126554,
+   1.1090838755907313,
+   -0.13170872522607488,
+   1.3981714041239441,
+   0.610450933213192,
+   0.13234627711354108,
+   2.5019731529727296
+  ],
+  "lifespan": 142.70536791473984,
+  "deaths": {
+   "starved": 4645,
+   "poisoned": 6714,
+   "burned": 3731,
+   "eaten": 178,
+   "speared": 0,
+   "frozen": 0
+  }
+ },
+ {
+  "world": "at least 2 hunters",
+  "brain": "A by day, B at night",
+  "against": "swims blindly",
+  "gain": [
+   2.6155543084272934,
+   2.626136714023315,
+   2.6663593966326844,
+   1.603690722721233,
+   0.48558367104999467,
+   0.6985526386120532,
+   2.5152189606962176,
+   0.7001730572877705
+  ],
+  "lifespan": 133.48789743496405,
+  "deaths": {
+   "starved": 4044,
+   "poisoned": 6583,
+   "burned": 3366,
+   "eaten": 47,
+   "speared": 0,
+   "frozen": 0
+  }
+ },
+ {
+  "world": "at least 2 hunters",
+  "brain": "and C in the warmth",
+  "against": "A by day, B at night",
+  "gain": [
+   0.23617967146909732,
+   1.3897545825421775,
+   0.6315808378581333,
+   0.07873371622662614,
+   2.495216293389368,
+   1.6328797053835256,
+   1.4722194895832201,
+   2.082038950118388
+  ],
+  "lifespan": 140.51457230159284,
+  "deaths": {
+   "starved": 4703,
+   "poisoned": 6418,
+   "burned": 3626,
+   "eaten": 46,
+   "speared": 0,
+   "frozen": 0
+  }
+ },
+ {
+  "world": "at least 2 hunters",
+  "brain": "all four at the right time",
+  "against": "and C in the warmth",
+  "gain": [
+   0.4565555394783877,
+   2.770631772579213,
+   0.13881586829913978,
+   -0.1969521428535442,
+   0.35674343239853407,
+   0.2533466932405401,
+   -0.12181104132887521,
+   0.5096814585069845
+  ],
+  "lifespan": 138.57728898169728,
+  "deaths": {
+   "starved": 4527,
+   "poisoned": 7214,
+   "burned": 3630,
+   "eaten": 18,
+   "speared": 0,
+   "frozen": 0
+  }
+ }
+]

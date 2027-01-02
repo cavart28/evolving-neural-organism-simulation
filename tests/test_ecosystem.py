@@ -1067,3 +1067,16 @@ def test_scarce_four_berries_only_grow_more_slowly():
         assert scarce == replace(plenty, berry_growth=plenty.berry_growth / 4)
         small = replace(CFG, **CONDITIONS[TESTED_IN["scarce four berries, large" + y]])
         assert small.berry_growth == usual_size(replace(EcoConfig(), **CONDITIONS["scarce four berries, large" + y])).berry_growth
+
+
+def test_in_the_calm_world_only_hunger_and_hunters_are_left():
+    from ecosystem.experiment import CONDITIONS, TESTED_IN, usual_size
+    for y in ("", ", quarter mutation"):
+        name = "calm four berries, large" + y
+        large, small = (replace(CFG, **CONDITIONS[n]) for n in (name, TESTED_IN[name]))
+        assert replace(usual_size(large), start_hunters=small.start_hunters) == small
+        assert large.toxin_damage == large.burn_damage == 0 and large.mutation_rate == CFG.mutation_rate / (4 if y else 1)
+    w = World(replace(CFG, **CONDITIONS["calm four berries"]), 0)
+    for _ in range(300):
+        w.step()
+    assert w.tally["grazer_burned"] == 0 and w.tally["grazer_starved"] > 0

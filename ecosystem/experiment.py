@@ -202,6 +202,15 @@ for x in ("", ", large"):
     for y in ("", ", harm"):
         CONDITIONS["scarce four berries" + x + y] = CONDITIONS["four berries" + x + y] | {"berry_growth": replace(EcoConfig(), **CONDITIONS["four berries" + x]).berry_growth / 4}
 TESTED_IN |= {"scarce four berries, large" + y: "scarce four berries" + y for y in ("", ", harm")}
+# An eighth of the berries, no toxin or sunburn, for which there are no senses here, and few hunters: now hunger decides who lives
+for x, k in (("", 1), (", large", 4)):
+    CONDITIONS["calm four berries" + x] = CONDITIONS["four berries" + x] | {
+        "berry_growth": replace(EcoConfig(), **CONDITIONS["four berries" + x]).berry_growth / 8, "toxin_damage": 0.0, "burn_damage": 0.0,
+        "min_hunters": 10 * k, "start_hunters": 20 * k}
+    CONDITIONS["calm four berries" + x + ", quarter mutation"] = CONDITIONS["calm four berries" + x] | {
+        k: getattr(replace(EcoConfig(), **CONDITIONS["calm four berries" + x]), k) / 4 for k in (
+            "mutation_rate", "neuron_change", "wire_change", "pace_sd", "sense_gain", "sense_sd", "body_sd", "enzyme_gain", "enzyme_sd")}
+TESTED_IN |= {"calm four berries, large" + y: "calm four berries" + y for y in ("", ", quarter mutation")}
 # The second question as a side dish
 CONDITIONS |= {"side dish" + x: CONDITIONS["four berries" + x] | {"more_share": 1 / 3} for x in ("", ", large")}
 TESTED_IN["side dish, large"] = "side dish"
