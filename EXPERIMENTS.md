@@ -2824,3 +2824,19 @@ comparison. All are tested in round M20's world. Predictions, written down befor
 1. With one parent at least four of eight lineages are still right about A and B after 30,000 steps (round M20: one).
 2. With harm alone at most three are.
 3. With both, at least two of eight are right about three or four berries.
+
+
+Results (`runs/exp_one_parent`), eight schooled lineages each after 30,000 steps:
+
+| World | Food | Neurons | Right about A and B | About only one of them | About neither | Right about three or four |
+|---|---|---|---|---|---|---|
+| round M20 (comparison) | 170 ± 20 | 13.2 | 1 of 8 | 3 of 8 | 4 of 8 | 0 of 8 |
+| one parent | 182 ± 24 | 11.5 | 2 of 8 | 3 of 8 | 3 of 8 | 0 of 8 |
+| harm | 73 ± 13 | 12.4 | 4 of 8 | 0 of 8 | 4 of 8 | 0 of 8 |
+| harm, one parent | 75 ± 9 | 11.2 | 2 of 8 | 4 of 8 | 2 of 8 | 0 of 8 |
+
+The food of the two worlds with harm cannot be compared with the others.
+
+- All three predictions were wrong: one parent keeps the knowledge in two lineages, not four; harm alone in four, not at most three; and with both nobody is right about a third berry.
+- All three keep a little more than round M20, but with eight lineages each that may be chance (four against one: p = 0.28). So mixing genes is not the main reason for forgetting.
+- Nobody has learnt anything about C or D in any world so far.
