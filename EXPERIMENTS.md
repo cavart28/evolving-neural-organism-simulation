@@ -2660,3 +2660,29 @@ Predictions, written down before the run:
 2. It pays more than in the usual settings, by at least .1.
 3. Memory pays less than learning in both (at most .6).
 4. With four times the space, luck is small: "nothing" ends between .4 and .6 in at least 9 of 12 races of each kind.
+
+Results (share of the whole grazers, 12 races each, mean ± standard error):
+
+| Against copies that lack | usual, after 250, 500, 750, 1000 steps | "big", after 750, 1500, 2250, 3000 steps |
+|---|---|---|
+| nothing | .46 .48 .50 .49 ± .04 | .50 .51 .48 .48 ± .05 |
+| learning | .53 .56 .61 .63 ± .04, ahead in 10 of 12 | .58 .61 .65 .69 ± .05, ahead in 10 of 12 |
+| memory | .49 .47 .47 .47 ± .04 | .50 .54 .52 .54 ± .03 |
+
+1. **Wrong**, by a hair: .69.
+2. **Wrong**: .06 more than in the usual settings, less than the error of the difference (.07).
+3. **Right**: memory is worth nothing in either.
+4. **Wrong**: only 6 and 5 of the 12 races between equals end between .4 and .6. Even in the large space they scatter by .14.
+
+So learning pays grazers in both worlds: the learners' share grows steadily and ends well above that of the races between equals. Whether long lives make it pay more cannot be told from 12 races. That their own memory
+(neurons that feed back on themselves) is useless says something about the world: nothing in it has to be remembered that the senses, or the learnt value of a smell, do not tell already.
+
+## Round 71: do hunters learn which prey is poisonous?
+The prey of "big" is poisonous twice as often as before, each poison has its own scent, and hunters can remember how each tasted. If anything is worth learning in this world, it is this. The hunters of the end of round 69 hunt the prey
+of their own world in the test of round 67 (`analysis/skills.py big`, 32 worlds for each population, `runs/exp69`), whole or without one ability.
+
+Predictions, written down before the results were seen:
+
+1. Without learning, hunters gain at most .8 times as much energy (round 67, "larger plan": .86).
+2. A larger share of their bites goes into poison, by at least .05.
+3. They kill as often as before (at least .9 times): learning is about what to bite, not how to catch it.
