@@ -1040,3 +1040,21 @@ def test_four_berries_ask_two_separate_questions():
     assert np.allclose(s[:, SENSORS.index("food level")], np.log1p(8), atol=1e-4) and not s[:, SENSORS.index("sugar level")].any()
     with pytest.raises(ValueError):
         World(replace(cfg, learning=True), 0)
+
+
+def test_vitamins_feed_nobody_but_make_food_richer():
+    from ecosystem.experiment import CONDITIONS
+    cfg = replace(CFG, **CONDITIONS["vitamins"], move_cost=0.0, burn_damage=0.0)
+    w = World(cfg, 0, reproduce=False)
+    assert (w.water.berry_kind < 2).sum() == 3 * (w.water.berry_kind > 1).sum()
+    w.alive[w.ranges[1]] = False
+    got = {}
+    for name, eaten in (("nothing", [0, 0, 0, 0]), ("C", [0, 0, 1, 0]), ("A", [1, 0, 0, 0])):
+        w.water.eat_berries = lambda pos, reach, e=np.array(eaten, float): np.tile(e, (len(pos), 1))
+        w.energy[:], live = 20, w.alive.copy()
+        w.step()
+        assert w.day and w.warm
+        got[name] = np.median(w.energy[live])
+    assert abs(got["C"] - got["nothing"]) < 0.01                                  # no energy by itself
+    assert np.allclose(w.vitamin[w.alive], 0.5 * (1 - 1 / cfg.vitamin_life))
+    assert abs(got["A"] - got["nothing"] - cfg.berry_energy * 1.5) < 0.01          # half a store: half as much on top

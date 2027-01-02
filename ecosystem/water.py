@@ -54,6 +54,9 @@ class Water(Environment):
         self.patch = rng.uniform(0, cfg.size, (cfg.berry_patches, 2))     # even: A, odd: B
         self.berry_kinds = 4 if cfg.more_berries else 2
         self.berry_kind = np.arange(cfg.n_berries) % self.berry_kinds
+        if cfg.more_berries and cfg.more_share != 0.5:
+            k = np.arange(cfg.n_berries)
+            self.berry_kind = k % 2 + 2 * (k // 2 % 12 < round(12 * cfg.more_share))
         self.more_scents = np.zeros((2, g, g), np.float32)      # of berries C and D
         self.berry_pos = self._near_patch(rng, cfg, self.berry_kind)
         self.berry_alive = rng.random(cfg.n_berries) < 0.5
@@ -186,6 +189,10 @@ class Water(Environment):
             self.good_kind = 1 - self.good_kind
         empty = np.flatnonzero(~self.berry_alive)
         new = rng.permutation(empty)[:rng.poisson(cfg.berry_growth)]
+        if cfg.vitamins:                # A and B grow as if C and D were not there
+            extra = self.berry_kind[empty] > 1
+            new = np.concatenate([rng.permutation(empty[~extra])[:rng.poisson(cfg.berry_growth)],
+                                  rng.permutation(empty[extra])[:rng.poisson(cfg.vitamin_growth)]])
         self.berry_pos[new] = self._near_patch(rng, cfg, self.berry_kind[new])
         self.berry_alive[new] = ~self._barren(self.berry_pos[new])
         self.patch = (self.patch + rng.normal(0, 0.2, self.patch.shape)) % cfg.size
@@ -293,13 +300,13 @@ class Water(Environment):
         c[SUGAR] += self._scent(self.food_pos[self.food_alive & self.is_sugar], 0.3)
         for kind in (0, 1):
             ripe = self.berry_alive & (self.berry_kind == kind)
-            c[BERRY_A + kind] += self._deposit(self.berry_pos[ripe], 0.1)
+            c[BERRY_A + kind] += self._deposit(self.berry_pos[ripe], cfg.berry_scent)
         if cfg.more_berries:
             old = self.more_scents.reshape(2, -1)
             new = sum(old.take(index[k], 1) * weight[k] for k in range(4)).reshape(self.more_scents.shape)
             new += DIFFUSION[BERRY_A] * (around(new) - 4 * new) - DECAY[BERRY_A] * new
             for kind in (2, 3):
-                new[kind - 2] += self._deposit(self.berry_pos[self.berry_alive & (self.berry_kind == kind)], 0.1)
+                new[kind - 2] += self._deposit(self.berry_pos[self.berry_alive & (self.berry_kind == kind)], cfg.berry_scent)
             self.more_scents = new.astype(np.float32)
         if self.cfg.n_shells:
             c[SHELL] += self._deposit(self.shell_pos[self.shell_alive], 0.6)

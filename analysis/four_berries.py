@@ -1,7 +1,7 @@
-"""Round M20: which of the four berries do grazers eat at the right time?   python3 analysis/four_berries.py
+"""Rounds M20 and M21: which of the four berries do grazers eat at the right time?   python3 analysis/four_berries.py [one-parent]
 
 Berries of each kind eaten per 1,000 steps lived, while they feed and while they poison, for the first cells and the brains kept by
-`analysis/complexity.py run four-berries`, and for cells without a brain."""
+`analysis/complexity.py run four-berries | one-parent`, and for cells without a brain."""
 import json
 import logging
 import os
@@ -20,8 +20,10 @@ from ecosystem.experiment import CONDITIONS, FEW_SENSES, SPECIES, _key, without 
 from ecosystem.genome import Genomes                                                      # noqa: E402
 from ecosystem.world import World                                                         # noqa: E402
 
-OUT, N_WORLDS = Path("runs/exp_four_berries/by_berry.json"), 16
+AGAIN = sys.argv[1:] == ["one-parent"]
+OUT, N_WORLDS = Path("runs/exp_one_parent" if AGAIN else "runs/exp_four_berries") / "by_berry.json", 16
 LARGE, CFG = (replace(EcoConfig(), **CONDITIONS[c]) for c in ("four berries, large", "four berries"))
+WAYS = (", harm", ", one parent", ", harm, one parent")
 NEW = set(CFG.only_senses) - set(FEW_SENSES["only_senses"])
 
 
@@ -38,29 +40,31 @@ def rates(g, h, cfg=CFG, n_worlds=N_WORLDS) -> dict:
     return {k: (1000 * x / max(steps, 1)).round(1).tolist() for k, x in zip("ABCD", got)}
 
 
-def brains(schooled, seed, step):
+def brains(schooled, seed, step, way=""):
     if not step:
         return school(seed, NEW)
-    with np.load(Path("runs/lineages") / f"{_key(LARGE, seed, step, *['schooled'] * schooled)}.npz") as f:
+    with np.load(Path("runs/lineages") / f"{_key(replace(EcoConfig(), **CONDITIONS['four berries, large' + way]), seed, step, *['schooled'] * schooled)}.npz") as f:
         return [Genomes(**{k: f[f"{s}/{k}"] for k in Genomes.__dataclass_fields__}) for s in SPECIES]
 
 
 def measure(job) -> dict:
-    schooled, seed, step = job
+    schooled, seed, step, *way = job
     g, h = brains(*job)
     found, blind = rates(g, h), rates(without(g, "brain"), h)
-    return {"schooled": schooled, "seed": seed, "step": step, **found, "without brain": blind,
+    return {"world": "four berries" + "".join(way), "schooled": schooled, "seed": seed, "step": step, **found, "without brain": blind,
             # as with day and night: twice as many as its bad ones, and as what cells without a brain bump into
             "right about": [k for k in "ABCD" if found[k][0] >= 2 * max(found[k][1], blind[k][0])]}
 
 
 def main():
     rows, jobs = [], [(True, s, 0) for s in range(341, 349)] + [(c, s, m) for c in (True, False) for m in (30_000, 60_000, 90_000) for s in range(341, 349)]
+    if AGAIN:               # all tested in the same world, with little harm
+        jobs = [(True, s, 30_000, way) for way in WAYS for s in range(341, 349)]
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", os.cpu_count()))) as pool:
         for r in pool.map(measure, jobs):
             rows.append(r)
             OUT.write_text(json.dumps(rows, indent=1))
-            logging.info("%-11s %d %5d  %s   right about: %s", "schooled" if r["schooled"] else "from random", r["seed"], r["step"],
+            logging.info("%s, %-11s %d %5d  %s   right about: %s", r["world"], "schooled" if r["schooled"] else "from random", r["seed"], r["step"],
                          "   ".join(f"{k} {r[k][0]:.0f}:{r[k][1]:.0f} ({r['without brain'][k][0]:.0f})" for k in "ABCD"), "".join(r["right about"]) or "none")
 
 

@@ -1,4 +1,4 @@
-"""Rounds M1, M4, M6 to M9 and M12 to M15, M17 to M20: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter | gates | few-senses | longer | all-senses | seasons | short-winters | cold-places | four-berries]
+"""Rounds M1, M4, M6 to M9 and M12 to M15, M17 to M21: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter | gates | few-senses | longer | all-senses | seasons | short-winters | cold-places | four-berries | one-parent]
 
 All lineages of all four worlds share one pool. A stopped run goes on where it was when started again."""
 import json
@@ -46,9 +46,12 @@ ROUNDS = {"full": (["large, gentle rewiring", "large", "gentle rewiring", "every
           "seasons": (["seasons, large, schooled", "seasons, large"], range(341, 349), Path("runs/exp_seasons/brains_complexity.json")),
           "short-winters": (["short winters, large, schooled", "short winters, large"], range(341, 349), Path("runs/exp_short_winters/brains_complexity.json")),
           "cold-places": (["cold places, large, schooled", "small cold places, large, schooled"], range(341, 349), Path("runs/exp_cold_places/brains_complexity.json")),
-          "four-berries": (["four berries, large, schooled", "four berries, large"], range(341, 349), Path("runs/exp_four_berries/brains_complexity.json"))}
+          "four-berries": (["four berries, large, schooled", "four berries, large"], range(341, 349), Path("runs/exp_four_berries/brains_complexity.json")),
+          # the same seeds again
+          "one-parent": ([f"four berries, large{x}, schooled" for x in (", harm, one parent", ", harm", ", one parent")], range(341, 349),
+                         Path("runs/exp_one_parent/brains_complexity.json"))}
 WORLDS, SEEDS, OUT = ROUNDS[sys.argv[2] if len(sys.argv) > 2 else "full"]
-MOMENTS, N_WORLDS = [30_000, 60_000, 90_000] if sys.argv[2:] in (["longer"], ["four-berries"]) else [30_000, 60_000] if sys.argv[2:] in (["seasons"], ["short-winters"], ["cold-places"]) else [12_000, 30_000], 12
+MOMENTS, N_WORLDS = [30_000] if sys.argv[2:] == ["one-parent"] else [30_000, 60_000, 90_000] if sys.argv[2:] in (["longer"], ["four-berries"]) else [30_000, 60_000] if sys.argv[2:] in (["seasons"], ["short-winters"], ["cold-places"]) else [12_000, 30_000], 12
 
 
 def school(seed: int, new=("warmth",)) -> list:

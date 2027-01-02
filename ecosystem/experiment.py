@@ -191,6 +191,28 @@ TESTED_IN["short winters, large"] = "short winters"
 MORE_BERRIES = {"more_berries": 280, "only_senses": SEASONS["only_senses"] + ("food level", "food left-right", "sugar level", "sugar left-right")}
 CONDITIONS |= {"four berries" + x: CONDITIONS["day and night, stairs" + x + ", gates, few senses, no reflexes"] | MORE_BERRIES for x in ("", ", large")}
 TESTED_IN["four berries, large"] = "four berries"
+# A wrong berry costs as much as a right one gives, and children with one parent only, whose brains no stranger can break
+for x in ("", ", large"):
+    CONDITIONS |= {"four berries" + x + ", harm": CONDITIONS["four berries" + x] | {"berry_harm": 5.0},
+                   "four berries" + x + ", one parent": CONDITIONS["four berries" + x] | {"mixing": False},
+                   "four berries" + x + ", harm, one parent": CONDITIONS["four berries" + x] | {"berry_harm": 5.0, "mixing": False}}
+TESTED_IN |= {"four berries, large" + y: "four berries" + y for y in (", harm", ", one parent", ", harm, one parent")}
+# The second question as a side dish
+CONDITIONS |= {"side dish" + x: CONDITIONS["four berries" + x] | {"more_share": 1 / 3} for x in ("", ", large")}
+TESTED_IN["side dish, large"] = "side dish"
+# C and D as vitamins: nothing by themselves, but they make A and B worth more
+CONDITIONS |= {"vitamins" + x: CONDITIONS["four berries" + x] | {"vitamins": 1.0, "more_share": 0.25} for x in ("", ", large")}
+for x in ("", ", large"):       # as many A and B as with two berries, and a third as many C and D on top
+    c = replace(EcoConfig(), **CONDITIONS["vitamins" + x])
+    CONDITIONS["vitamins" + x] |= {"n_berries": c.n_berries * 4 // 3, "vitamin_growth": c.berry_growth / 3}
+TESTED_IN["vitamins, large"] = "vitamins"
+# The same food in fewer, richer berries, so that cells which only bump into them go hungry
+def rarer(name: str, times: int) -> dict:
+    c = replace(EcoConfig(), **CONDITIONS[name])
+    return CONDITIONS[name] | {"berry_growth": c.berry_growth / times, "n_berries": c.n_berries // times, "berry_energy": c.berry_energy * times,
+                               "berry_harm": c.berry_harm * times, "berry_scent": c.berry_scent * times}
+
+
 # Cold places instead: who cannot deal with the cold still has a home
 CONDITIONS |= {"cold places" + x: CONDITIONS["seasons" + x] | {"berry_season": 0, "cold_places": True, "cold_share": 0.25} for x in ("", ", large")}
 CONDITIONS |= {"small cold places" + x: CONDITIONS["cold places" + x] | {"cold_share": 0.125} for x in ("", ", large")}

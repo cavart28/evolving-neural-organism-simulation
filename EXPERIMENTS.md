@@ -2775,3 +2775,52 @@ Each right step pays or costs nothing, and the whole pays most, though less than
 2. Fewer of those from random cells are.
 3. At least five of eight schooled lineages are still right about both A and B after 90,000 steps.
 4. In lineages right about three or four berries, cells need more neurons than the 3.3 of round M16 (to be measured the same way).
+
+Results (`runs/exp_four_berries`), eight lineages each:
+
+| First cells | Steps | Food | Neurons | Right about A and B | Right about three or four |
+|---|---|---|---|---|---|
+| schooled | 0 | | | 7 of 8 | 0 of 8 |
+| schooled | 30,000 | 170 ± 20 | 13.2 | 1 of 8 | 0 of 8 |
+| schooled | 60,000 | 152 ± 18 | 10.1 | 1 of 8 | 0 of 8 |
+| schooled | 90,000 | 130 ± 20 | 8.4 | 0 of 8 | 0 of 8 |
+| random | 30,000 | 115 ± 11 | 5.2 | 0 of 8 | 0 of 8 |
+| random | 60,000 | 100 ± 15 | 4.5 | 1 of 8 | 0 of 8 |
+| random | 90,000 | 82 ± 3 | 6.7 | 0 of 8 | 0 of 8 |
+
+Predictions 1, 2 and 3 were wrong, 4 could not be tested. It is the worst result yet: most lineages end up eating like cells without a brain.
+
+**Did selection do that, or mutations?** `analysis/descendants.py` lets the schooled first cells breed against their own descendants after 90,000 steps, without mutations. The descendants win in seven of eight lineages (log odds per 1,000 steps
++0.55 ± 0.43 on average, lineage 347 the exception). So mostly selection: here it pays to forget.
+
+**Why forgetting pays.** In shared worlds of about 380 cells, descendants that have forgotten find about as many good berries as their ancestors in the crowded ones (lineage 341: 55 and 58 per 1,000 steps), and they swim slower with fewer
+senses, which costs less. The contest, with 60 cells, had hidden that as well. More races between hand-made brains that breed (`analysis/rivals.py rare-berries`, `analysis/leftovers.py`, eight worlds each):
+
+| Winner? | against | World | Gain |
+|---|---|---|---|
+| A by day, B at night | swims blindly | two berries (rounds M14 to M16) | **+3.26 ± 0.07** |
+| A by day, B at night | swims blindly | four berries | -0.05 ± 0.05 |
+| all four at the right time | swims blindly | four berries | +1.01 ± 0.37 |
+
+**So cells that know A and B leave half of the food lying, and blind cells live on it.** Attempts to close that gap, all with hand-made brains, none good enough:
+
+| Change | A and B against blind | and C against A and B | Verdict |
+|---|---|---|---|
+| half as many berries, twice as rich | +0.01 ± 0.11 | +0.48 ± 0.06 | blind cells stay |
+| a quarter as many, four times as rich | +0.11 ± 0.13 | +0.14 ± 0.12 | blind cells stay |
+| C and D a sixth of all | +1.14 ± 0.50 | +0.02 ± 0.08 | C does not pay |
+| C and D a third of all | +0.32 ± 0.08 | -0.06 ± 0.12 | C does not pay |
+| a wrong berry costs 3 | +0.01 ± 0.10 | +0.11 ± 0.11 | blind cells stay |
+| a wrong berry costs 5 | -0.05 ± 0.14 | +0.59 ± 0.27 | blind cells stay, but C pays well |
+| C and D are vitamins: no food, but A and B feed up to twice as much (`vitamins`) | +0.65 ± 0.47 | -0.20 ± 0.06 | C does not pay |
+| the same, up to three times | +1.81 ± 0.62 | -0.51 ± 0.43 | C does not pay |
+
+## Round M21: one parent, and wrong berries that hurt
+Blind cells only draw level with cells that know A and B, so both should live side by side. Yet the knowledge vanished. Perhaps because children mix the genes of two parents (the gene for it is near 0.5): a brain with half of its
+neurons from a blind neighbour is broken. A first look, eight lineages without mutations for 2,000 steps, was unclear: with mixing two lineages ended much worse and two a little better. So evolution itself has to tell. Round M20's schooled lineages
+again, same seeds, 30,000 steps, with three changes: a wrong berry costs 5 instead of 1, children have one parent only, or both (`analysis/complexity.py run one-parent`, `analysis/four_berries.py one-parent`, `runs/exp_one_parent`). Round M20 is the
+comparison. All are tested in round M20's world. Predictions, written down before the run:
+
+1. With one parent at least four of eight lineages are still right about A and B after 30,000 steps (round M20: one).
+2. With harm alone at most three are.
+3. With both, at least two of eight are right about three or four berries.

@@ -38,7 +38,7 @@ def contest(job) -> tuple:
     for _ in range(N_STEPS):
         w.step()
     t, cfg = w.tally, w.cfg
-    berries = t["good_berries"] * cfg.berry_energy - t["bad_berries"] * cfg.berry_harm
+    berries = t["good_berries"] * cfg.berry_energy - t["bad_berries"] * cfg.berry_harm + t["vitamin_energy"]
     food = (t["food_energy"] + t["sugar_energy"] + t["shell_energy"] + berries) / N_GRAZERS
     return (food, t["grazer_eaten"] / N_GRAZERS, t["grazer_eaten"] / N_HUNTERS,
             t["shell_energy"] / N_GRAZERS, t["meal"] / N_HUNTERS)

@@ -90,6 +90,7 @@ class World:
         self.kills = np.zeros(n, np.int64)
         self.stir = np.zeros(n, np.float32)             # how strongly it swam in the last step, 0..1
         self.load = np.zeros(n, np.float32)             # building material carried
+        self.vitamin = np.zeros(n, np.float32)          # 0..1: store of vitamins
         self.hidden = np.zeros((n, cfg.max_neurons), np.float32)
         self.learned = np.zeros((n, max(2, cfg.n_coats)), np.float32)   # -1..1: experience with each berry, or coat of prey
         self.value = np.zeros((n, N_SMELLS), np.float32)    # -1..1: what each smell stands for
@@ -116,7 +117,7 @@ class World:
         self.generation[slots] = generation
         self.angle[slots] = self.rng.uniform(-np.pi, np.pi, n)
         for a in (self.age, self.kills, self.hidden, self.motors, self.pain, self.before,
-                  self.learned, self.stir, self.value, self.smelled, self.usual):
+                  self.learned, self.stir, self.value, self.smelled, self.usual, self.vitamin):
             a[slots] = 0
 
     def _drop_load(self, slots):
@@ -190,6 +191,7 @@ class World:
                 self._place(slots, mutate(self.rng, self._conceive(parents, r), self.cfg),
                             self.pos[parents] + self.rng.normal(0, 1, (len(parents), 2)),
                             self.energy[parents], self.generation[parents] + 1)
+                self.vitamin[slots] = self.vitamin[parents]
                 if self.cfg.keep_experience:
                     for a in (self.learned, self.hidden, self.before, self.value, self.usual):
                         a[slots] = a[parents]
@@ -563,6 +565,13 @@ class World:
                 self.tally["good_berries_cold"] += int(good[cold].sum())
                 self.tally["bad_berries_cold"] += int(bad[cold].sum())
                 self.tally["grazer_steps_cold"] += int((cold & ~hunter).sum())
+            if cfg.vitamins:
+                tonic = picked[:, 2:] @ self.good_now[2:]
+                good = good - tonic
+                extra = good * cfg.berry_energy * cfg.vitamins * self.vitamin[i]
+                food += extra
+                self.tally["vitamin_energy"] += float(extra.sum())
+                self.vitamin[i] = np.minimum(self.vitamin[i] * (1 - 1 / cfg.vitamin_life) + tonic / 2, 1)
             food += good * cfg.berry_energy
             sick += bad * cfg.berry_harm
             if cfg.n_shells:

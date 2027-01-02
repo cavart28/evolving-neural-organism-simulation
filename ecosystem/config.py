@@ -54,6 +54,7 @@ class EcoConfig(Config):
     patch_radius: float = 7.0
     berry_energy: float = 5.0
     berry_harm: float = 5.0
+    berry_scent: float = 0.1        # how strongly each ripe berry smells
     berry_swap: float = 1000.0      # mean steps between swaps; 0 = never, a control
     day_length: int = 0             # > 0: day and night take turns, each half of this many steps. Berry A feeds by day and
                                     # poisons at night, B the other way round, and the light level sense tells day (1)
@@ -66,6 +67,11 @@ class EcoConfig(Config):
     more_berries: int = 0           # > 0: a second pair of berries, C and D, in the same total number. Warm and cold take turns, each half
                                     # of this many steps. C feeds in the warmth and poisons in the cold, D the other way round; A and B go
                                     # by day and night alone. The food senses smell C and the sugar senses D
+    more_share: float = 0.5         # share of C and D among all berries, in twelfths. Less: what cells know about A and B still feeds them
+    vitamins: float = 0.0           # > 0: C and D do not feed by themselves. A good one fills half of a store, and with a full store A and B
+                                    # give so many times more energy on top. Nobody can live on what others leave, as C and D alone are nothing
+    vitamin_growth: float = 12.0    # new C and D berries per step then, apart from berry_growth, which is for A and B
+    vitamin_life: float = 150.0     # steps in which the store shrinks to about a third. Children get a store as full as their parent's
     cold_places: bool = False       # no seasons: this share of the world (a strip) is always cold and the rest always warm
 
     # Shells: rich food that must be hammered open with the strike motor. A shell heals, so a cell has
