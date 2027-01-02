@@ -53,6 +53,9 @@ class EcoConfig(Config):
     # False: both kinds draw on the same growth, so when one is left uneaten and its places are full, the other grows faster.
     # True: each kind has half of the growth to itself
     berries_apart: bool = False
+    # Which kind is good is decided everywhere at once, or (> 1) in each of berry_regions x berry_regions parts of the world
+    # on its own. A cell in one place notices little of the difference, but a kind no longer fails in the whole world at once
+    berry_regions: int = 1
     berry_patches: int = 12         # wandering patches where they grow, half for each kind
     patch_radius: float = 7.0
     berry_energy: float = 5.0

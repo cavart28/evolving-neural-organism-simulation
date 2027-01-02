@@ -56,6 +56,7 @@ class Water(Environment):
         self.berry_pos = self._near_patch(rng, cfg, self.berry_kind)
         self.berry_alive = rng.random(cfg.n_berries) < 0.5
         self.good_kind = int(rng.integers(2))
+        self.good_in = rng.integers(0, 2, cfg.berry_regions**2) if cfg.berry_regions > 1 else None    # the good kind of each region
         self.warm_pos = rng.uniform(0, cfg.size, (cfg.n_warm, 2))
         self.shell_pos = rng.uniform(0, cfg.size, (cfg.n_shells, 2))
         self.shell_alive = rng.random(cfg.n_shells) < 0.5
@@ -181,6 +182,8 @@ class Water(Environment):
         cfg, rng = self.cfg, self.rng
         if cfg.berry_swap and rng.random() < 1 / cfg.berry_swap:
             self.good_kind = 1 - self.good_kind
+        if cfg.berry_swap and self.good_in is not None:
+            self.good_in = np.where(rng.random(len(self.good_in)) < 1 / cfg.berry_swap, 1 - self.good_in, self.good_in)
         empty = np.flatnonzero(~self.berry_alive)
         if cfg.berries_apart:
             new = np.concatenate([rng.permutation(empty[self.berry_kind[empty] == kind])[:rng.poisson(cfg.berry_growth / 2)]
@@ -191,10 +194,18 @@ class Water(Environment):
         self.berry_alive[new] = ~self._barren(self.berry_pos[new])
         self.patch = (self.patch + rng.normal(0, 0.2, self.patch.shape)) % cfg.size
 
+    def good_at(self, pos: np.ndarray) -> np.ndarray:
+        """Which kind of berry is good at these places."""
+        if self.good_in is None:
+            return np.full(len(pos), self.good_kind)
+        part = (pos / self.cfg.size * self.cfg.berry_regions).astype(int) % self.cfg.berry_regions
+        return self.good_in[part[:, 1] * self.cfg.berry_regions + part[:, 0]]
+
     def eat_berries(self, pos: np.ndarray, reach: float) -> np.ndarray:
         """Cells swallow the berries they touch; the nearest cell gets it. Returns [n, 2]
-        berries of each kind per cell."""
+        berries of each kind per cell, and keeps in self.wholesome how many of them were good."""
         out, live = np.zeros((len(pos), 2)), np.flatnonzero(self.berry_alive)
+        self.wholesome = np.zeros((len(pos), 2))
         if not len(live) or not len(pos):
             return out
         # Most berries are far from every cell. Only those in a tile near a cell need a closer look
@@ -214,6 +225,7 @@ class Water(Environment):
         berry, first = np.unique(berry[touch], return_index=True)       # the nearest cell comes first
         hit, who = live[berry], cell[touch[first]]
         np.add.at(out, (who, self.berry_kind[hit]), 1)
+        np.add.at(self.wholesome, (who, self.berry_kind[hit]), self.good_at(self.berry_pos[hit]) == self.berry_kind[hit])
         self.berry_alive[hit] = False
         return out
 

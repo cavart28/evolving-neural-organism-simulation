@@ -527,12 +527,16 @@ class World:
         felt = self._sensitivity(i) * harm / (harm + self.cfg.pain_half)
         self.pain[i] = np.maximum(self.cfg.pain_decay * self.pain[i], felt)
 
-    def _learn(self, i, berries):
+    def _learn(self, i, berries, wholesome=None):
         """Remember how each kind of berry turned out: +1 for good, and for bad minus the
         sensitivity to pain. A cell that feels no pain cannot learn what is bad for it."""
         rate = self.genes.body[i, LEARNING] * self.cfg.learning * ~self._lack(i, "learning")
         for kind in (0, 1):
-            outcome = 1 if kind == self.water.good_kind else -self._sensitivity(i)
+            if wholesome is None:
+                good = np.full(len(i), kind == self.water.good_kind, np.float32)
+            else:
+                good = (wholesome[:, kind] / np.maximum(berries[:, kind], 1)).astype(np.float32)
+            outcome = good - (1 - good) * self._sensitivity(i)
             step = rate * (berries[:, kind] > 0)
             self.learned[i, kind] += step * (outcome - self.learned[i, kind])
             if self.lacking == "perfect knowledge":     # test: half the cells are born knowing
@@ -630,11 +634,12 @@ class World:
         if len(eaters):
             particles, sugars = water.eat(self.pos[i[eaters]], cfg.cell_radius + 0.4)
             food[eaters] = particles * cfg.food_energy + sugars * cfg.sugar_energy
-            picked = np.zeros((len(i), 2))
+            picked, wholesome = np.zeros((2, len(i), 2))
             picked[eaters] = water.eat_berries(self.pos[i[eaters]], cfg.cell_radius + 0.4)
-            self._learn(i, picked)
-            good, bad = picked[:, water.good_kind], picked[:, 1 - water.good_kind]
-            food += good * cfg.berry_energy * self._suits(genes.diet, water.good_kind)
+            wholesome[eaters] = water.wholesome
+            self._learn(i, picked, wholesome)
+            good, bad = wholesome.sum(1), (picked - wholesome).sum(1)
+            food += sum(wholesome[:, kind] * cfg.berry_energy * self._suits(genes.diet, kind) for kind in (0, 1))
             sick += bad * cfg.berry_harm
             if cfg.n_shells:
                 effort = strike[eaters]

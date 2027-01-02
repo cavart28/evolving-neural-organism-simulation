@@ -48,3 +48,30 @@ def test_an_uneaten_berry_gives_its_growth_to_the_other_only_when_they_share_it(
             water._update_berries()
         grown[apart] = water.berry_alive[water.berry_kind == 1].sum()
     assert grown[False] > 1.6 * grown[True] > 0
+
+
+def test_each_region_has_its_own_good_berry():
+    cfg = replace(CFG, berry_regions=4, berry_swap=20)
+    water = World(cfg, 1).water
+    water.good_in[:] = 0
+    water.good_in[5] = 1                                    # second column, second row
+    centre = (np.array([[1.5, 1.5], [0.5, 1.5]]) * cfg.size / 4).astype(np.float32)
+    assert water.good_at(centre).tolist() == [1, 0]
+    water.berry_alive[:] = False
+    water.berry_alive[:2], water.berry_kind[:2], water.berry_pos[:2] = True, 1, centre
+    assert water.eat_berries(centre, 1.0).tolist() == [[0, 1], [0, 1]]
+    assert water.wholesome.tolist() == [[0, 1], [0, 0]]
+    good = []
+    for _ in range(4000):
+        water._update_berries()
+        good.append(water.good_in)
+    turns = (np.diff(good, axis=0) != 0).mean(0)
+    assert np.all((turns > 0.03) & (turns < 0.07)) and 0 < np.mean(good) < 1
+
+
+def test_cells_learn_from_the_berry_of_their_own_region():
+    world = World(replace(CFG, berry_regions=4), 1)
+    i = np.flatnonzero(world.alive)[:2]
+    world.genes.body[i, 5:] = 1
+    world._learn(i, np.array([[1, 0], [1, 0]]), np.array([[1, 0], [0, 0]]))
+    assert world.learned[i[0], 0] > world.learned[i[1], 0]

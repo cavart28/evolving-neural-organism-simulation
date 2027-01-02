@@ -3202,3 +3202,31 @@ Predictions, written down before the run:
 
 1. With growth apart the rare type gains: from .1 it grows and from .9 the other one grows, each in at least 9 of 12 races.
 2. With shared growth at least one of these two fails.
+
+Results (`runs/exp84/guts.jsonl`, 46 races; the run was stopped at its time limit before the last two with shared growth):
+
+| Growth | A starts at | share of A after 750, 1500, 2250, 3000 steps | the rare type gained in | one type gone at the end |
+|---|---|---|---|---|
+| apart | .1 | .34 .44 .51 .45 | 8 of 12 | 4 |
+| apart | .9 | .44 .52 .56 .58 | 8 of 12 | 4 |
+| shared | .1 | .43 .49 .55 .49 | 8 of 11 | 5 |
+| shared | .9 | .66 .73 .82 .67 | 6 of 11 | 5 |
+
+1. **Wrong**, if only just: 8 of 12 and not 9, and the average gain is within chance (2.6 ± 1.9 and 1.6 ± 1.7 doublings). 2. Right, but it proves little: shared growth looks no worse than growth apart. My explanation in round 88 was not the main reason.
+
+What the averages hide: in single races the share of A goes from .98 to .49 to .96 to .41 within 3000 steps. Something throws both types up and down, and sooner or later one of them falls to nothing and cannot come back. I suspect the swaps. The good berry changes everywhere
+at the same moment, after 60 steps on average, and a specialist whose berry is bad has nothing to eat from berries, in the whole world at once. Most grazers live only about 100 steps.
+
+The count for prediction 3 of round 88 (`runs/exp84/count.txt`): **right**, and more than "only a little". Where both kinds live, each turns to its own berry: world 16 at step 10,000 1.2 to A and -.1 to B with a gut for A, 0 and 1.3 with a gut for B. Body and behaviour go together
+in spite of mixing. In the worlds with one kind left, its reflex for the other berry is gone too.
+
+## Round 90: regions
+`berry_regions`: the world is cut into 4 x 4 regions, and each has its own good berry, which changes on its own, after 60 steps on average as before. For a cell that stays where it is, nothing is different, and it has to learn as much as before. But a kind of berry no longer
+fails everywhere at once: somewhere there is always food for both types.
+
+The same races as in round 89, with growth apart and regions, 24 in all (`analysis/niches.py regions`, `runs/exp85`).
+
+Predictions, written down before the run:
+
+1. The rare type gains, from .1 and from .9, each in at least 9 of 12 races.
+2. At the end one type is gone in at most 2 of the 24 races (in round 89 in 8 of 24 with growth apart).
