@@ -2880,3 +2880,36 @@ same test as in round 74, with a working echo of 0, .5 or .9. Predictions, writt
 
 4. Hunters with an echo of .9 gain at most .9 times the energy of those with none.
 5. Learning is worth more to grazers that have an echo than to those without one (a larger share of the descendants).
+
+Results of both tests (`runs/exp73/hunters_echo.json`, `runs/exp73/gift.jsonl`):
+
+| Hunters of the control with an echo of | energy per 100 steps | worlds 13 to 16 |
+|---|---|---|
+| 0 | 37.2 ± 5.8 | 30 48 46 25 |
+| .5 | 34.3 ± 5.4 | 23 37 48 30 |
+| .9 | 32.5 ± 7.0 | 19 34 51 25 |
+
+| Grazers that | against copies without | share after 3000 steps | ahead | worlds 13 to 16 |
+|---|---|---|---|---|
+| evolved with an echo | learning | .54 ± .06 | 7 of 12 | .85 .38 .45 .49 |
+| | memory in neurons | .55 ± .05 | 7 of 12 | .52 .53 .51 .65 |
+| evolved without | learning | .49 ± .04 | 8 of 12 | .42 .60 .55 .41 |
+| | memory in neurons | .47 ± .05 | 7 of 12 | .49 .38 .44 .56 |
+
+3. **Wrong**: where the echo does nothing, the brain did not do the work instead. Memory in its neurons is worth nothing.
+4. **Right** on average, .87 times, but it rests on worlds 13 and 14 and is within chance. The evidence against an echo in hunters remains that all four worlds kept less of it than the control.
+5. **Not shown**: .54 against .49 is chance. Learning, worth .69 in round 70 in the world without lulls, is worth little where smells are missing for most of the time.
+
+So remembering is worth 80 % of the descendants, evolution finds it when it is one gene, and does not find it when it has to be wired.
+
+## Round 78: would one slow neuron do?
+All a brain needs is one neuron that reads on which side berries smell, renews itself slowly, and turns the cell. Grazers of the control of round 77, which steer by reflexes of about 3 from both berries, get such a neuron by hand and race against
+copies without it (`analysis/trust.py relays`, `runs/exp74`). A neuron of pace 1 forgets at once: it shows what the additional steering is worth without memory. Three slower ones renew 30, 10 and 3 % of their activity per step.
+
+Predictions, written down before the run:
+
+1. The neuron of pace .1 wins: at least .6 of the descendants after 3000 steps.
+2. The one that forgets at once does not win: at most .5.
+3. The gain is smaller than that of the echo gene (.80), because a slow neuron also needs time to take in a new puff.
+
+If 1 holds, the brain could do it and the search is at fault. Then mutation should be able to put a neuron into a reflex that is already there.

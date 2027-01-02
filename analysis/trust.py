@@ -1,8 +1,9 @@
-"""Rounds 74 to 76: what is it worth to trust what one has learnt, or to remember a smell?
+"""Rounds 74 to 78: what is it worth to trust what one has learnt, or to remember a smell?
 hunters: those of the end of round 74 without learning, without learning and inborn taste, or with everybody's trust set to 1.
 grazers: races between two halves of the same grazers (those of round 69), which trust what they learn more, or less, and as before.
 echoes: the same where scent comes in puffs, between grazers that keep some of the last puff and those that keep nothing.
-PYTHONPATH=. python3 analysis/trust.py hunters | hunters_echo out.json [worlds] | grazers out.jsonl [repeats] | echoes out.jsonl [repeats] |
+relays: the same between grazers with and without a hand-made neuron, slow or fast, from the scents of berries to the turn motor.
+PYTHONPATH=. python3 analysis/trust.py hunters | hunters_echo out.json [worlds] | grazers out.jsonl [repeats] | echoes | relays out.jsonl [repeats] |
                                           read_hunters out.json | read_grazers out.jsonl"""
 import json
 import logging
@@ -14,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from ecosystem.experiment import without
-from ecosystem.genome import Genomes
+from ecosystem.genome import MOTORS, SENSORS, Genomes
 from ecosystem.world import World
 from own_ground import join, watch
 from reach import load, settings
@@ -22,7 +23,11 @@ from reach import load, settings
 log = logging.getLogger(__name__)
 SEEDS, GROUPS = (13, 14, 15, 16), ("whole", "unlearning", "ignorant", "trust 1")
 ECHOES = ("echo 0", "echo 0.5", "echo 0.9")
-GENES = {"trust": ("larger trust", 1, (1 / 3, 1.0, 3.0)), "echo": ("larger echo", 0, (0.0, 0.5, 0.9, 1.0))}    # world, usual value, others
+# world, its grazers, usual value, others. relay: the pace of a new neuron, none as a rule
+GENES = {"trust": ("larger trust", "runs/exp67/big/{}_20000.npz", 1, (1 / 3, 1.0, 3.0)),
+         "echo": ("larger echo", "runs/exp67/big/{}_20000.npz", 0, (0.0, 0.5, 0.9, 1.0)),
+         "relay": ("larger deaf echo", "runs/exp73/deaf/{}_20000.npz", 0, (1.0, 0.3, 0.1, 0.03))}
+RELAY_IN, RELAY_OUT = 1.5, 4.0
 N_GRAZERS, N_HUNTERS, N_STEPS, MOMENTS = 4000, 400, 3000, 4
 
 
@@ -35,6 +40,19 @@ def changed(hunters: Genomes, what: str) -> Genomes:
         return replace(hunters, trust=np.ones_like(hunters.trust))
     hunters = without(hunters, "learning")
     return replace(hunters, taste=np.zeros_like(hunters.taste)) if what == "ignorant" else hunters
+
+
+def add_relay(g: Genomes, rows: np.ndarray, pace: float) -> None:
+    """Gives these cells one more neuron, from the left-right scents of both berries to the turn motor."""
+    slot = g.active[rows].argmin(1)
+    if g.active[rows, slot].any():
+        raise ValueError("no room for another neuron")
+    g.w_in[rows, slot] = g.w_rec[rows, slot] = 0
+    g.w_rec[rows, :, slot] = g.w_out[rows, :, slot] = 0
+    for berry in "AB":
+        g.w_in[rows, slot, SENSORS.index(f"berry {berry} left-right")] = RELAY_IN
+    g.w_out[rows, MOTORS.index("turn"), slot] = RELAY_OUT
+    g.active[rows, slot], g.pace[rows, slot] = True, pace
 
 
 def one_hunt(job) -> list:
@@ -67,16 +85,21 @@ def read_hunters(out: Path) -> None:
 
 
 def race(job) -> dict:
-    """The share of descendants of the grazers with the changed gene, at MOMENTS moments. The gene itself does not mutate."""
+    """The share of descendants of the grazers with the changed gene, at MOMENTS moments. Trust and echo do not mutate here, neurons do."""
     gene, seed, value, repeat = job
-    name, usual, _ = GENES[gene]
+    name, file, usual, _ = GENES[gene]
     rng = np.random.default_rng(repeat)
-    grazers, hunting = load(Path(f"runs/exp67/big/{seed}_20000.npz"))
+    grazers, hunting = load(Path(file.format(seed)))
     chosen = grazers[rng.choice(len(grazers), N_GRAZERS // 2)]
     both = join([chosen, chosen])
     both.handicap[:] = np.arange(N_GRAZERS) >= N_GRAZERS // 2       # only a label here
-    getattr(both, gene)[:] = np.where(both.handicap, value, usual)
-    world = World(replace(settings(name), mixing=False, **{f"{gene}_sd": 1e-12 if gene == "trust" else 0}), 80_000 + repeat,
+    still = {}
+    if gene == "relay":
+        add_relay(both, np.flatnonzero(both.handicap), value)
+    else:
+        getattr(both, gene)[:] = np.where(both.handicap, value, usual)
+        still = {f"{gene}_sd": 1e-12 if gene == "trust" else 0}
+    world = World(replace(settings(name), mixing=False, **still), 80_000 + repeat,
                   [both, hunting[rng.choice(len(hunting), N_HUNTERS)]])
     shares = []
     while world.t < N_STEPS:
@@ -88,7 +111,7 @@ def race(job) -> dict:
 
 
 def races(gene: str, out: Path, repeats: int) -> None:
-    jobs = [(gene, s, k, r) for r in range(repeats) for s in SEEDS for k in GENES[gene][2]]
+    jobs = [(gene, s, k, r) for r in range(repeats) for s in SEEDS for k in GENES[gene][-1]]
     with ProcessPoolExecutor(4) as pool, out.open("w") as file:
         for found in pool.map(race, jobs):
             print(json.dumps(found), file=file, flush=True)
@@ -103,6 +126,10 @@ def echoes(out: Path, repeats: int = 3) -> None:
     races("echo", out, repeats)
 
 
+def relays(out: Path, repeats: int = 3) -> None:
+    races("relay", out, repeats)
+
+
 def read_grazers(out: Path) -> None:
     found = [json.loads(line) for line in out.open()]
     gene = next(g for g in GENES if g in found[0])
@@ -110,10 +137,10 @@ def read_grazers(out: Path) -> None:
         races = [f for f in found if f[gene] == value]
         x = np.array([f["shares"] for f in races])
         each = [round(float(np.mean([f["shares"][-1] for f in races if f["seed"] == s])), 2) for s in SEEDS]
-        log.info("%s %.2f against %d: share of its descendants over time %s +- %.2f, ahead in %d of %d; worlds %s", gene, value, GENES[gene][1],
+        log.info("%s %.2f against %d: share of its descendants over time %s +- %.2f, ahead in %d of %d; worlds %s", gene, value, GENES[gene][2],
                  x.mean(0).round(2).tolist(), x[:, -1].std(ddof=1) / len(x) ** .5, (x[:, -1] > .5).sum(), len(x), each)
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    {f.__name__: f for f in (hunters, hunters_echo, grazers, echoes, read_hunters, read_grazers)}[sys.argv[1]](Path(sys.argv[2]), *map(int, sys.argv[3:]))
+    {f.__name__: f for f in (hunters, hunters_echo, grazers, echoes, relays, read_hunters, read_grazers)}[sys.argv[1]](Path(sys.argv[2]), *map(int, sys.argv[3:]))
