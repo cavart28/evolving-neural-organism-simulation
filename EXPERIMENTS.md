@@ -3150,3 +3150,32 @@ Predictions, written down before the run:
 
 1. A against B: the rare type gains. From .1 A grows, by at least half a doubling, and from .9 it shrinks by as much, because nobody else eats its berry.
 2. A against both: A gains from .1 and loses from .9, so they can live side by side. I am less sure of this one, since those who go for both take from both.
+
+Results (`runs/exp82/niches.jsonl`, 12 races each; shares below .001 count as .001):
+
+| First type against second | starts at | share after 750, 1500, 2250, 3000 steps | doublings | gained in | worlds 13 to 16 |
+|---|---|---|---|---|---|
+| A against both | .1 | .05 .02 .01 .01 | -5.7 ± 0.7 | 0 of 12 | -6.8 -4.7 -4.6 -6.8 |
+| A against both | .5 | .24 .20 .13 .08 | -5.6 ± 1.0 | 0 of 12 | -5.3 -5.0 -5.7 -6.3 |
+| A against both | .9 | .62 .50 .38 .37 | -4.7 ± 1.0 | 2 of 12 | -5.8 -4.3 -2.3 -6.5 |
+| A against B | .1 | .41 .47 .38 .38 | +1.3 ± 1.3 | 9 of 12 | 2.7 1.1 -0.7 2.0 |
+| A against B | .5 | .46 .47 .41 .43 | -0.7 ± 1.5 | 4 of 12 | -1.1 -1.5 -0.1 -0.1 |
+| A against B | .9 | .81 .83 .79 .84 | +2.9 ± 1.4 | 8 of 12 | 6.8 -2.4 6.1 1.1 |
+
+1. **Wrong**: the rare type gains from .1 within chance, and the common one does not shrink. In single races either type can take over. 2. **Wrong**, and clearly: those who go for both win from every start.
+
+So there is one way of life with these berries and not two. Why then are so many grazers specialists? Perhaps because they are broken generalists: children lose about one connection per division, a reflex now and then among them, and selection removes these
+only after some generations. I did not test that.
+
+For two ways of life, being good at one thing must cost something at another. Here turning to a second berry costs next to nothing.
+
+## Round 88: a gut that suits one berry
+A new gene for grazers, `diet`, from 0 to 1. A gut for berry A digests it better and B worse: a good A feeds (2 diet)^p times as much, a good B (2 (1 - diet))^p times. At .5, where all start, nothing changes. In the world "diet" p = 1.5, so a pure
+specialist gets 2.8 times as much from its berry and nothing from the other, more in sum than a cell that eats both. In "easy diet" p = .5, it gets 1.4 times as much, less in sum. Mutations are the same in both (.05 per division). Bad berries harm all
+alike, and which berry is bad changes as before, so a specialist still has to learn when its berry is good. Grazers and hunters of round 69, 20,000 steps, four worlds each (`analysis/keeping.py trust`, `runs/exp83`). A child has the diet of its mother, also when other genes are mixed.
+
+Predictions, written down before the run:
+
+1. In "diet" the grazers split: at the end at least a quarter have a gut for A (above .75) and at least a quarter one for B (below .25), in at least 3 of 4 worlds.
+2. In "easy diet" they stay together: less than a fifth in both groups taken together.
+3. In "diet" the reflexes follow the gut: those with a gut for A turn more to A than those with a gut for B do. But only a little, because mixing of the other genes between the two kinds keeps tearing that apart.

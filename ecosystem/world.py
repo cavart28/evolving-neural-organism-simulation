@@ -388,6 +388,12 @@ class World:
         now = np.concatenate(np.split(now.T, 2), 1)
         return now[:len(smell)], now[len(smell):]
 
+    def _suits(self, diet, kind: int):
+        """How many times as much a good berry of this kind feeds cells with such a gut."""
+        if not self.cfg.diet_sd:
+            return 1
+        return (2 * (1 - diet if kind else diet)) ** self.cfg.diet_power
+
     def _silenced(self, smell, i) -> np.ndarray:
         """What cells smell [all, i], without what they keep of the last puff."""
         smell = smell.copy()
@@ -628,7 +634,7 @@ class World:
             picked[eaters] = water.eat_berries(self.pos[i[eaters]], cfg.cell_radius + 0.4)
             self._learn(i, picked)
             good, bad = picked[:, water.good_kind], picked[:, 1 - water.good_kind]
-            food += good * cfg.berry_energy
+            food += good * cfg.berry_energy * self._suits(genes.diet, water.good_kind)
             sick += bad * cfg.berry_harm
             if cfg.n_shells:
                 effort = strike[eaters]
@@ -703,6 +709,8 @@ class World:
             row[f"{name}_senses"] = (g.acuity > 0).sum(1).mean() if len(live) else 0
             row[f"{name}_echo"] = g.echo.mean() if len(live) else 0
             row[f"{name}_linger"] = g.linger[g.active].mean() if len(live) else 0
+            for part, such in {"A": g.diet > 0.75, "B": g.diet < 0.25}.items():
+                row[f"{name}_eats_{part}"] = such.mean() if len(live) else 0
             gated = g.active & (g.gate >= 0)
             row[f"{name}_gates"] = gated.sum(1).mean() if len(live) else 0
             row[f"{name}_held"] = g.linger[gated].mean() if gated.any() else 0      # how well gated neurons remember

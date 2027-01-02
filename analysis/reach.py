@@ -41,13 +41,16 @@ SETS["linger"] = {"linger": PUFFS | {"echo_sd": 0.0, "linger_sd": 0.05}, "puffs"
 # And with gates that come and go. In "deaf gates" gated neurons forget all the same
 SETS["gates"] = {"gates": SETS["linger"]["linger"] | {"gate_change": 0.003}}
 SETS["gates"]["deaf gates"] = SETS["gates"]["gates"] | {"linger_works": False}
+# Guts that suit one berry better suit the other less. In "diet" specialists gain more than they lose, in "easy diet" less
+SETS["diet"] = {"diet": SETS["big"]["big"] | {"diet_sd": 0.05, "diet_power": 1.5},
+                "easy diet": SETS["big"]["big"] | {"diet_sd": 0.05, "diet_power": 0.5}}
 ALL = {name: world for worlds in SETS.values() for name, world in worlds.items()}
 SEEDS, N_STEPS = (1, 2, 3, 4), 20_000
 NOTED = ("grazers", "hunters", "toxic", "hunter_births", "hunter_rescued", "grazer_eaten", "grazer_lifespan",
          "hunter_spike", "hunter_speed", "grazer_speed", "hunter_neurons", "grazer_neurons", "hunter_learning",
          "grazer_learning", "grazer_poisoned", "grazer_starved", "hunter_poisoned", "hunter_trust", "grazer_trust", "bad_bites",
          "hunter_pain", "hunter_torn", "hunter_echo", "grazer_echo", "hunter_linger", "grazer_linger",
-         "hunter_gates", "grazer_gates", "hunter_held", "grazer_held")
+         "hunter_gates", "grazer_gates", "hunter_held", "grazer_held", "grazer_eats_A", "grazer_eats_B")
 
 
 def settings(name: str) -> EcoConfig:

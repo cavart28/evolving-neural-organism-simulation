@@ -55,6 +55,11 @@ class EcoConfig(Config):
     berry_energy: float = 5.0
     berry_harm: float = 5.0
     berry_swap: float = 1000.0      # mean steps between swaps; 0 = never, a control
+    # The gut of a grazer can evolve to suit one kind of berry better, and then it suits the other less. diet is 1 for a gut
+    # made for kind A, 0 for B, 0.5 (the start) for both alike. A good berry feeds (2 * diet) ** diet_power times as much,
+    # or the same with 1 - diet for B. Above 1 specialists get more out of their berry than they lose on the other, below 1 less
+    diet_sd: float = 0.0            # > 0: diet changes by this much per division
+    diet_power: float = 1.0
 
     # Shells: rich food that must be hammered open with the strike motor. A shell heals, so a cell has
     # to stay and keep at it. The content is shared by all grazers that touch it, workers or not.

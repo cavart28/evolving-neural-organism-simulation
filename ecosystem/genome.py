@@ -58,6 +58,7 @@ class Genomes:
     taste: np.ndarray       # [n, coats]: what a hunter expects of prey with this coat before it has tried any, -1..1
     trust: np.ndarray = None    # [n]: how loudly what it learnt speaks to its motors, as a factor
     echo: np.ndarray = None     # [n]: share of the last puff of scent that it still smells one step later, 0..1
+    diet: np.ndarray = None     # [n]: which berry the gut suits, 1 = only kind A, 0 = only kind B, 0.5 = both alike
     linger: np.ndarray = None   # [n, neurons]: 0 = lets go as fast as it takes in .. 1 = never lets go by itself
     gate: np.ndarray = None     # [n, neurons]: the sense that opens it. As long as that is silent, the neuron hears nothing new and
                                 # keeps linger of its activity per step. -1 = always open
@@ -67,6 +68,8 @@ class Genomes:
             self.trust = np.ones(len(self.hue), np.float32)
         if self.echo is None:
             self.echo = np.zeros(len(self.hue), np.float32)
+        if self.diet is None:
+            self.diet = np.full(len(self.hue), 0.5, np.float32)
         if self.linger is None:
             self.linger = np.zeros(self.pace.shape, np.float32)
         if self.gate is None:
@@ -184,7 +187,7 @@ def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genome
     """Children with each trait from one of two parents, at random. A neuron is passed on whole,
     with its connections and pace. The family colour, the mixing gene and the handicap always come
     from the mother, and so do the coat, the poison, the
-    antidote, the inborn taste, the trust in learning, the echo and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
+    antidote, the inborn taste, the trust in learning, the echo, the diet and the care with which genes are copied: genes that decide about mixing are then not diluted by it, so selection
     on them shows whether mixed children do better."""
     g, n = mothers[np.arange(len(mothers))], len(mothers)
     swap = rng.random(g.active.shape) < 0.5
@@ -279,6 +282,8 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
         np.clip(g.trust, *cfg.trust_limits, out=g.trust)
     if cfg.echo_sd:
         g.echo = np.clip(g.echo + rng.normal(0, cfg.echo_sd, n), 0, 1).astype(np.float32)
+    if cfg.diet_sd:
+        g.diet = np.clip(g.diet + rng.normal(0, cfg.diet_sd, n), 0, 1).astype(np.float32)
     if cfg.poison:
         if cfg.n_coats == 2:
             g.coat ^= rng.random(n) < cfg.coat_change
