@@ -2983,7 +2983,15 @@ Results (`runs/exp_graduates`), eight lineages each, by the average of a whole p
 Only D breaks. So this cell holds two separate judgements, one by light and one by warmth.
 
 **How many neurons do such cells need?** (`analysis/needed_four.py`, as in round M16, by food in the calm world.) Two cells of lineage 343 that know A, B and D need 6 of their 22 and 6 of their 20 neurons, and there the edge is sharp: with six they find 213 and 216,
-with five 128 and 107. The rest of the count, the best of twelve cells of each lineage before and after this round, is in `runs/exp_graduates/needed.json` and is written up in the next round.
+with five 128 and 107. The best of twelve cells of each lineage, before and after this round with kept senses (needed of all):
+
+| Seed | 341 | 342 | 343 | 344 | 345 | 346 | 347 | 348 | mean |
+|---|---|---|---|---|---|---|---|---|---|
+| before | 1 of 9 | 1 of 5 | **7 of 24** | 4 of 20 | 2 of 13 | 1 of 5 | 2 of 11 | 3 of 15 | 2.6 of 12.8 |
+| after | 3 of 6 | 4 of 10 | **5 of 16** | 3 of 24 | 2 of 9 | 2 of 15 | 2 of 6 | 1 of 11 | 2.8 of 12.1 |
+
+- **So needed neurons did not grow in this round**, neither on average nor in lineage 343, which needed seven before it began. It is the lineage that knows most and the one that needs most, but one lineage proves no rule.
+- When lineage 343 came to need so many is traced below (`analysis/needed_four.py 343`).
 
 ## Round M25: more cells
 Every step towards C and D pays, and yet one lineage in eight took the steps. About 220 grazers live in the large world, so few useful mutations turn up, and most of those are lost by bad luck. So round M24's lineages with kept senses go on for 90,000 steps
