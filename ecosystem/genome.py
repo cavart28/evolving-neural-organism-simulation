@@ -57,12 +57,15 @@ class Genomes:
     taste: np.ndarray       # [n, coats]: what a hunter expects of prey with this coat before it has tried any, -1..1
     trust: np.ndarray = None    # [n]: how loudly what it learnt speaks to its motors, as a factor
     echo: np.ndarray = None     # [n]: share of the last puff of scent that it still smells one step later, 0..1
+    linger: np.ndarray = None   # [n, neurons]: 0 = lets go as fast as it takes in .. 1 = never lets go by itself
 
     def __post_init__(self):
         if self.trust is None:          # as in files from before this gene existed
             self.trust = np.ones(len(self.hue), np.float32)
         if self.echo is None:
             self.echo = np.zeros(len(self.hue), np.float32)
+        if self.linger is None:
+            self.linger = np.zeros(self.pace.shape, np.float32)
 
     @classmethod
     def of(cls, file, species: str) -> "Genomes":
@@ -181,7 +184,7 @@ def mix(rng: np.random.Generator, mothers: Genomes, partners: Genomes) -> Genome
     g, n = mothers[np.arange(len(mothers))], len(mothers)
     swap = rng.random(g.active.shape) < 0.5
     swap[~np.where(swap, partners.active, g.active).any(1)] = False     # a child needs a neuron
-    for name in ("w_in", "w_rec", "active", "pace"):
+    for name in ("w_in", "w_rec", "active", "pace", "linger"):
         mine, other = getattr(g, name), getattr(partners, name)
         mine[swap] = other[swap]
     g.w_out[:, :, :-1] = np.where(swap[:, None], partners.w_out[:, :, :-1], g.w_out[:, :, :-1])
@@ -223,6 +226,7 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
             g.w_in[i, k] = g.w_in[i, j]
             g.w_rec[i, k] = g.w_rec[i, j]
             g.pace[i, k] = g.pace[i, j]
+            g.linger[i, k] = g.linger[i, j]
             for w in (g.w_rec[i], g.w_out[i]):
                 w[:, j] /= 2
                 w[:, k] = w[:, j]
@@ -237,6 +241,8 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
     if cfg.evolving_pace:
         g.pace *= np.exp(rng.normal(0, cfg.pace_sd, g.pace.shape))
         np.clip(g.pace, cfg.slowest_pace, 1, out=g.pace)
+    if cfg.linger_sd:
+        g.linger = np.clip(g.linger + rng.normal(0, cfg.linger_sd, g.linger.shape), 0, 1).astype(np.float32)
 
     g.body += rng.normal(0, cfg.body_sd, g.body.shape)
     np.clip(g.body, (0.4, 0, 0, 0, 0, 0), (1.8, cfg.max_spike, 1, 1, 1, 1), out=g.body)
@@ -299,7 +305,11 @@ def think(g: Genomes, sensors: np.ndarray, hidden: np.ndarray, turn=None, strike
     drive = (g.w_in[:, :k, :-1] @ sensors[:, :, None])[:, :, 0] + g.w_in[:, :k, -1]
     drive += (g.w_rec[:, :k, :k] @ hidden[:, :k, None])[:, :, 0]
     now = np.zeros_like(hidden)
-    now[:, :k] = hidden[:, :k] + g.pace[:, :k] * (np.tanh(drive) - hidden[:, :k])
+    old, wanted, pace = hidden[:, :k], np.tanh(drive), g.pace[:, :k]
+    if g.linger[:, :k].any():       # slow only to let go: not to get stronger, nor to change sides
+        fades = (wanted * old >= 0) & (np.abs(wanted) < np.abs(old))
+        pace = np.where(fades, pace * (1 - g.linger[:, :k]), pace)
+    now[:, :k] = old + pace * (wanted - old)
     push = ((g.w_out[:, :, :k] @ now[:, :k, None])[:, :, 0] + g.w_out[:, :, -1]
             + (g.reflex @ sensors[:, :, None])[:, :, 0])
     if turn is not None:

@@ -127,7 +127,7 @@ TESTED_IN[QUICK + ", evolving rewiring"] = QUICK
 def without(g: Genomes, what: str) -> Genomes:
     """The same genomes with one ability removed."""
     if what == "memory":
-        return replace(g, w_rec=np.zeros_like(g.w_rec), pace=np.ones_like(g.pace))
+        return replace(g, w_rec=np.zeros_like(g.w_rec), pace=np.ones_like(g.pace), linger=np.zeros_like(g.linger))
     if what == "learning":
         body = g.body.copy()
         body[:, LEARNING] = 0

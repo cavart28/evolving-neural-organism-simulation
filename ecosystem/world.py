@@ -686,6 +686,7 @@ class World:
             row[f"{name}_rewiring"] = self.cfg.wire_change * np.exp(np.log(g.care).mean()) if len(live) else 0
             row[f"{name}_senses"] = (g.acuity > 0).sum(1).mean() if len(live) else 0
             row[f"{name}_echo"] = g.echo.mean() if len(live) else 0
+            row[f"{name}_linger"] = g.linger[g.active].mean() if len(live) else 0
             row[f"{name}_trust"] = np.exp(np.log(g.trust).mean()) if len(live) else 0
             for k, trait in enumerate(("speed", "spike", "armour", "learning", "pain", "mixing")):
                 row[f"{name}_{trait}"] = g.body[:, k].mean() if len(live) else 0

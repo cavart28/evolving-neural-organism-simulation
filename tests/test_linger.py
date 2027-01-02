@@ -1,0 +1,37 @@
+"""Neurons that let go more slowly than they take in."""
+from dataclasses import replace
+
+import numpy as np
+
+from ecosystem.config import EcoConfig
+from ecosystem.genome import N_IN, mutate, random_genomes, think
+
+CFG = replace(EcoConfig(), linger_sd=0.05)
+
+
+def follow(linger: float, inputs: list) -> list:
+    """The activity of one quick neuron that hears one sense."""
+    g = random_genomes(np.random.default_rng(0), 1, CFG, hunter=False)
+    g.active[:] = np.arange(g.active.shape[1]) == 0
+    g.w_in[:] = g.w_rec[:] = 0
+    g.w_in[0, 0, 0], g.pace[:], g.linger[:] = 1, 1, linger
+    hidden, found = np.zeros_like(g.pace), []
+    for x in inputs:
+        sensors = np.zeros((1, N_IN), np.float32)
+        sensors[0, 0] = x
+        hidden, _ = think(g, sensors, hidden)
+        found.append(float(hidden[0, 0]))
+    return found
+
+
+def test_it_takes_in_at_once_lets_go_slowly_and_changes_sides_at_once():
+    a = np.tanh(1)
+    assert np.allclose(follow(0.9, [1, 0, 0, -0.2, 2]), [a, 0.9 * a, 0.81 * a, np.tanh(-0.2), np.tanh(2)], atol=1e-5)
+    assert np.allclose(follow(0, [1, 0, 0]), [a, 0, 0], atol=1e-6)
+
+
+def test_it_evolves_only_when_asked():
+    rng, every = np.random.default_rng(0), np.arange(200)
+    parents = random_genomes(rng, 200, CFG, hunter=False)
+    assert not mutate(rng, parents[every], replace(CFG, linger_sd=0.0)).linger.any()
+    assert mutate(rng, parents[every], CFG).linger.any()

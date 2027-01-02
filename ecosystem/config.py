@@ -84,6 +84,9 @@ class EcoConfig(Config):
     evolving_pace: bool = True      # False: every neuron forgets its past activity at once
     pace_sd: float = 0.15           # mutation size of the pace, relative
     slowest_pace: float = 0.02      # share of its activity that the slowest neuron renews per step
+    linger_sd: float = 0.0          # > 0: neurons can evolve to let go more slowly than they take in, as real ones do. Such a
+                                    # neuron lingers on what it felt last until something new comes. This is how much that
+                                    # changes per division, between 0 (the start) and 1 (never lets go)
 
     # Gene exchange: a dividing cell can give its child genes of a neighbour of its species. How
     # often it does so is heritable (0..1).

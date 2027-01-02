@@ -26,7 +26,7 @@ from .world import World
 log = logging.getLogger(__name__)
 JUST = 40               # steps that count as just after a swap
 SHARE = 0.1             # of the grazers get the hand-made brain
-MIND = ("w_in", "w_rec", "w_out", "reflex", "active", "pace", "acuity")
+MIND = ("w_in", "w_rec", "w_out", "reflex", "active", "pace", "linger", "acuity")
 # condition -> (the simple brain, the clever brain, sometimes a third)
 TESTS = {
     "no side senses": ("one nose, reflex", "one nose, memory"),

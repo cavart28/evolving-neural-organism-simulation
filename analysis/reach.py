@@ -36,12 +36,14 @@ SETS["trust"] = {"trust": SETS["big"]["big"] | {"trust_sd": 0.15},
 # Scent comes in puffs, and an inherited echo can bridge the gaps. In "deaf echo" that gene does nothing
 PUFFS = SETS["big"]["big"] | {"lulls": 0.7, "lull_steps": 10.0, "echo_sd": 0.05}
 SETS["echo"] = {"echo": PUFFS, "deaf echo": PUFFS | {"echo_works": False}}
+# The same puffs, but what can evolve to bridge them is a property of single neurons
+SETS["linger"] = {"linger": PUFFS | {"echo_sd": 0.0, "linger_sd": 0.05}, "puffs": PUFFS | {"echo_sd": 0.0}}
 ALL = {name: world for worlds in SETS.values() for name, world in worlds.items()}
 SEEDS, N_STEPS = (1, 2, 3, 4), 20_000
 NOTED = ("grazers", "hunters", "toxic", "hunter_births", "hunter_rescued", "grazer_eaten", "grazer_lifespan",
          "hunter_spike", "hunter_speed", "grazer_speed", "hunter_neurons", "grazer_neurons", "hunter_learning",
          "grazer_learning", "grazer_poisoned", "grazer_starved", "hunter_poisoned", "hunter_trust", "grazer_trust", "bad_bites",
-         "hunter_pain", "hunter_torn", "hunter_echo", "grazer_echo")
+         "hunter_pain", "hunter_torn", "hunter_echo", "grazer_echo", "hunter_linger", "grazer_linger")
 
 
 def settings(name: str) -> EcoConfig:

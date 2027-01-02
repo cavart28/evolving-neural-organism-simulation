@@ -2961,3 +2961,31 @@ Predictions, written down before the run:
 2. The sides alone bring at least .65, and the levels at most .55.
 
 If 2 holds, a faithful memory of the side pays and the neuron failed because it exaggerates. If instead the levels pay, I have been looking for the wrong memory.
+
+Results (`runs/exp75/parts.jsonl`, 12 races each, share of the descendants after 750, 1500, 2250 and 3000 steps):
+
+| The echo holds on to | share against none | ahead | worlds 13 to 16 |
+|---|---|---|---|
+| berries only | .69 .85 .90 **.93 ± .02** | 12 of 12 | .91 .95 .94 .92 |
+| all but berries | .50 .48 .44 .44 ± .04 | 3 of 12 | .41 .42 .45 .47 |
+| sides only | .67 .78 .85 **.89 ± .02** | 12 of 12 | .89 .90 .85 .93 |
+| levels only | .47 .47 .43 .42 ± .05 | 4 of 12 | .28 .53 .42 .44 |
+| everything (round 76) | .64 .72 .78 .80 ± .04 | 11 of 12 | .82 .70 .87 .81 |
+
+1. **Right**, and by far. 2. **Right**.
+
+On which side the berries were is what is worth remembering, and a memory of that alone beats a memory of everything. The rest of the echo is more of a burden. So a memory that can choose, which a brain could be and one gene for all smells cannot, would
+be worth more than the echo. And the neurons of rounds 78 and 79 did hold on to the right thing, but wrongly: slow to take it in, or exaggerating it.
+
+Could any neuron here have done better? To stay faithful it must be far from saturation, and there a connection to itself is the same thing as a slow pace: it takes in as slowly as it lets go. Artificial networks solve this with gates, which these
+brains do not have. Evolution was asked for something its parts cannot do.
+
+## Round 81: a neuron that lingers
+A new part: every neuron has a gene, `linger`, for how much more slowly it lets go than it takes in. A lingering neuron follows a stronger signal or one from the other side at once, and otherwise fades slowly. Activity that outlasts its cause is common
+in real neurons. First by hand: all grazers get the quick neuron from the berries to the turn motor, with input weak enough (.4) to stay in proportion, and in half of them it lingers by .7, .9 or 1 (0 shows luck). `analysis/trust.py lingers`, `runs/exp76`.
+
+Predictions, written down before the run:
+
+1. .9 wins: at least .7 of the descendants after 3000 steps, and ahead in at least 10 of 12 races.
+2. .7 wins less than .9.
+3. 1, which turns for ever after the last berry it smelled, wins less than .9, and may lose.
