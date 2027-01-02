@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A cell that knows three berries</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#0d3038;--deep:#092329;--ink:#eef6ee;--dim:#a9c6c1;--rule:#2a555c;--A:#ffd166;--B:#b79cff;--C:#ff9ec4;--D:#74cfff;--pos:#c5e86c;--neg:#ff8d6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,2.6vw,36px) max(4vw,16px)}.band>*{max-width:1240px;margin-inline:auto}.deep{background:var(--deep)}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:600;margin:0 0 8px}h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 8px}h3{font-size:20px;font-weight:600;margin:0}
+p{margin:0 0 14px;max-width:72ch;color:var(--dim)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,36px);align-items:start}
+.mind{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,36px);align-items:start}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:8px;color:var(--dim);font-size:14px}.head h3{color:var(--ink)}
+canvas{display:block;width:100%;border-radius:18px}.dish{aspect-ratio:1;cursor:pointer}#near{aspect-ratio:1}#net{height:620px;border-radius:0}
+.now{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px}.now b{font-weight:500;border:1px solid var(--rule);border-radius:14px;padding:2px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer}button:hover,select:hover{border-color:var(--dim)}
+#play{background:var(--A);color:var(--deep);border-color:var(--A);font-weight:500;min-width:88px}button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}input[type=range]{flex:1 1 180px;accent-color:var(--A);height:44px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--dim);margin-top:10px}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}.key u{display:inline-block;width:22px;height:0;border-top:3px solid;margin-right:6px;vertical-align:4px}
+.eat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}.eat div{border-top:3px solid;padding-top:4px}.eat b{color:var(--ink);font-size:22px;font-weight:600}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 20px 8px 0;text-align:right;border-bottom:1px solid var(--rule)}th{font-weight:500;color:var(--dim)}th:first-child,td:first-child{text-align:left}td.hit{color:var(--neg);font-weight:600}
+@media(max-width:800px){.two,.mind{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band" style="padding-bottom:0"><h1>A cell that knows three berries</h1>
+<p>Yellow berries are good by day, violet ones at night, blue ones in the cold and pink ones in the warmth. At any other time they harm. This cell evolved to know yellow, violet and blue; pink it still eats almost blindly. Both dishes hold 60 copies of it. On the right, its sense of warmth is cut, and only its judgement of blue berries breaks. Nobody divides here, so numbers only fall.</p></header>
+<main><section class="band">
+<div class="now"><b id="sky"></b><b id="air"></b><span id="rule"></span></div>
+<div class="two">
+<div><div class="head"><h3>As it evolved</h3><span id="left0"></span></div><canvas class="dish" id="dish0" role="img" aria-label="Replay of the evolved cell, 60 copies. Click one to follow it."></canvas><div class="eat" id="eat0"></div></div>
+<div><div class="head"><h3>Cannot feel warmth</h3><span id="left1"></span></div><canvas class="dish" id="dish1" role="img" aria-label="Replay of the same cell without its sense of warmth."></canvas><div class="eat" id="eat1"></div></div>
+</div>
+<div class="row"><button id="play">Pause</button><input type="range" id="scrub" min="0" value="0" aria-label="Position in replay"><select id="rate" aria-label="Playback speed"><option value="0.4">Slow</option><option value="1" selected>Normal</option><option value="2.5">Fast</option></select></div>
+<div class="key"><span><i style="background:#57c98a"></i>Grazer, with its recent path</span><span><i style="background:#ff7a5c"></i>Hunter</span><span>Bright berries are good right now, faint ones harm</span></div>
+</section>
+<section class="band deep"><h2>Its brain at work</h2><p id="about"></p>
+<div class="mind"><div><canvas id="net" role="img" aria-label="Wiring of the followed cell, with live activity"></canvas></div>
+<div><canvas id="near" role="img" aria-label="Close-up of the followed cell"></canvas><p style="margin-top:10px">Click any cell above to follow it.</p>
+<div class="row" style="margin:0 0 12px"><button id="all" aria-pressed="false">Show every neuron</button></div>
+<div class="key" style="display:grid"><span><u style="color:var(--pos)"></u>Excites</span><span><u style="color:var(--neg)"></u>Inhibits</span><span><u style="color:#fff;border-top-style:dashed"></u>Opens or shuts a neuron (gate)</span><span><u style="color:var(--D)"></u>Memory: from neuron to neuron</span><span><i style="border:2px solid #fff"></i>White ring: how far its gate is open</span><span><i style="background:#47656a"></i>Grey: cannot reach any muscle</span></div></div></div></section>
+<section class="band"><h2 id="sum"></h2><p>Berries eaten per 1,000 steps lived, good and bad. This is one of the best cells of one population out of eight, not a typical one.</p>
+<div style="overflow-x:auto"><table><thead><tr><th></th><th>Yellow (day)</th><th>Violet (night)</th><th>Pink (warm)</th><th>Blue (cold)</th></tr></thead><tbody id="rates"></tbody></table></div></section>
+</main>
+<script id="data" type="application/json">/*DATA*/null</script>
+<script type="module">
+const $ = id => document.getElementById(id), TAU = Math.PI*2, D = JSON.parse($('data').textContent), S = D.size, N = D.grazers+D.hunters, U = S/65535, A = TAU/65535;
+const COLORS = ['#ffd166','#b79cff','#ff9ec4','#74cfff'], NAMES = ['yellow','violet','pink','blue'], POS = '#c5e86c', NEG = '#ff8d6b', INK = '#eef6ee', DIM = '#a9c6c1';
+async function unpack(s, T) { const raw = Uint8Array.from(atob(s), c => c.charCodeAt(0)); return new T(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
+const runs = await Promise.all(['whole','numb'].map(async k => { const r = D[k];
+  return {...r, pose:await unpack(r.pose,Uint16Array), alive:await unpack(r.alive,Uint8Array), turn:await unpack(r.turn,Int8Array), food:await unpack(r.food,Uint16Array), kind:await unpack(r.kind,Uint8Array), mind:await unpack(r.mind,Int8Array)}; }));
+const B = D.brain, nS = B.senses.length, nH = B.neurons.length, nM = B.motors.length, nAll = nS+2*nH+nM;
+const frames = runs[0].day.length, dots = D.berries, trail = 30, wrap = d => d-S*Math.round(d/S), goodNow = f => [runs[0].day[f],1-runs[0].day[f],runs[0].warm[f],1-runs[0].warm[f]];
+// which neurons can reach a muscle, straight or through others?
+const reach = B.neurons.map((_,j) => B.out.some(m => m[j])); for (let again=true; again;) { again = false; for (let j=0; j<nH; j++) if (!reach[j] && B.memory.some((row,i) => reach[i] && row[j])) reach[j] = again = true; }
+const need = D.needed && new Set(D.needed.map(n => B.neurons.indexOf(n)));
+$('about').textContent = `${nH} neurons, of which ${reach.filter(x => x).length} can reach a muscle.` + (need ? ` ${need.size} are enough to find at least 85 % of its food; the picture starts with those.` : '') + ' Smells come in on the left, muscles are on the right. Lines brighten when a signal passes.';
+$('sum').textContent = `In ${D.tests} new worlds`;
+$('rates').innerHTML = runs.map((r,k) => `<tr><td>${k?'Cannot feel warmth':'As it evolved'}</td>${r.rates.map(([g,b],i) => `<td${k&&i===3?' class="hit"':''}>${Math.round(g)} good, ${Math.round(b)} bad</td>`).join('')}</tr>`).join('');
+let time = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0, wave = 0, light = 1, heat = 1, sel = {run:0,id:0}, said = 0, all = !need;
+if (!need) $('all').hidden = true;
+const alive = (r,f,i) => r.alive[f*N+i];
+{ let best = -1; for (let i=0; i<D.grazers; i++) { let n = 0; for (let f=0; f<frames; f++) n += alive(runs[0],f,i); if (n>best) { best = n; sel.id = i; } } }
+function pose(r, i, t) {
+  const f = Math.min(frames-1,Math.floor(t)), h = Math.min(frames-1,f+1), q = t-f, p = (f*N+i)*3, n = (h*N+i)*3, P = r.pose;
+  if (!alive(r,h,i)) return [P[p]*U,P[p+1]*U,P[p+2]*A];
+  const da = (P[n+2]-P[p+2])*A;
+  return [P[p]*U+wrap((P[n]-P[p])*U)*q, P[p+1]*U+wrap((P[n+1]-P[p+1])*U)*q, P[p+2]*A+(da-TAU*Math.round(da/TAU))*q];
+}
+function cell(g, x, y, a, hunter, turn, scale) {
+  const h = hunter ? 12 : 150; g.save(); g.translate(x,y); g.rotate(a); g.scale(scale,scale);
+  g.beginPath(); g.moveTo(-1.5,0); for (let s=1; s<=8; s++) g.lineTo(-1.5-s*.42,Math.sin(wave*9-s*.9)*.08*s-turn*s*s*.018);
+  g.strokeStyle = `hsl(${h} 70% 82%)`; g.lineWidth = .22; g.stroke();
+  if (hunter) { g.beginPath(); g.moveTo(1.3,.42); g.lineTo(2.7,0); g.lineTo(1.3,-.42); g.fillStyle = '#d9e4dc'; g.fill(); }
+  g.beginPath(); g.ellipse(0,0,1.75,1.12,0,0,TAU); g.fillStyle = `hsl(${h} ${hunter?85:52}% 56%)`; g.fill(); g.strokeStyle = `hsl(${h} 70% 88%)`; g.lineWidth = .2; g.stroke(); g.restore();
+}
+function draw(canvas, r, run, cam) {
+  const g = canvas.getContext('2d'), W = canvas.width, k = W/cam.view, f = Math.floor(time), R = cam.view/2+5, big = cam.view<S, ok = goodNow(f);
+  const at = (x,y) => [cam.x+wrap(x-cam.x),cam.y+wrap(y-cam.y)], seen = (x,y) => Math.abs(x-cam.x)<R && Math.abs(y-cam.y)<R;
+  const mix = (c) => { const night = [[5,16,44],[30,15,32]], dayC = [[22,84,128],[74,92,84]]; return Math.round((night[0][c]*(1-heat)+night[1][c]*heat)*(1-light)+(dayC[0][c]*(1-heat)+dayC[1][c]*heat)*light); };
+  g.setTransform(1,0,0,1,0,0); g.fillStyle = `rgb(${mix(0)},${mix(1)},${mix(2)})`; g.fillRect(0,0,W,W);
+  g.setTransform(k,0,0,-k,W/2-cam.x*k,W/2+cam.y*k);
+  const q = Math.min(r.kind.length/dots-1,Math.max(0,Math.floor((f+1)*D.every/D.foodEvery)-1))*dots, F = r.food;
+  for (const kind of [0,1,2,3].sort((a,b) => ok[a]-ok[b])) {
+    const size = ok[kind] ? .9 : .65; g.beginPath();
+    for (let i=0; i<dots; i++) { if (r.kind[q+i]!==kind) continue; const p = (q+i)*2; if (F[p]===65535 && F[p+1]===65535) continue; const [x,y] = at(F[p]*U,F[p+1]*U); if (seen(x,y)) { g.moveTo(x+size,y); g.arc(x,y,size,0,TAU); } }
+    g.globalAlpha = ok[kind] ? 1 : .32; g.fillStyle = COLORS[kind]; g.fill(); g.globalAlpha = 1;
+  }
+  g.lineCap = 'round';
+  for (let i=0; i<D.grazers; i++) if (alive(r,f,i)) {
+    const mine = run===sel.run && i===sel.id; let [x,y] = at(...pose(r,i,time)); if (!seen(x,y) && !mine) continue;
+    g.beginPath(); g.moveTo(x,y); for (let j=f; j>Math.max(0,f-trail); j--) { const p = (j*N+i)*3; x += wrap(r.pose[p]*U-x); y += wrap(r.pose[p+1]*U-y); g.lineTo(x,y); }
+    g.strokeStyle = mine ? 'rgba(255,255,255,.95)' : 'rgba(160,235,195,.4)'; g.lineWidth = mine ? (big?.3:.7) : (big?.2:.4); g.stroke();
+  }
+  for (let i=0; i<N; i++) if (alive(r,f,i)) {
+    const [x0,y0,a] = pose(r,i,time), [x,y] = at(x0,y0); if (!seen(x,y)) continue;
+    cell(g,x,y,a,i>=D.grazers,r.turn[f*N+i]/127,big?1:1.5);
+    if (run===sel.run && i===sel.id && !big) { g.beginPath(); g.arc(x,y,5,0,TAU); g.strokeStyle = '#fff'; g.lineWidth = .7; g.stroke(); }
+  }
+}
+function drawNet() {
+  const c = $('net'), b = c.getContext('2d'), W = c.clientWidth, H = c.clientHeight, k = c.width/W, r = runs[sel.run], at = (Math.floor(time)*D.grazers+sel.id)*nAll, m = j => r.mind[at+j]/127;
+  const felt = j => m(j), fire = j => m(nS+j), door = j => m(nS+nH+j), act = j => m(nS+2*nH+j), cut = j => sel.run===1 && B.senses[j]==='warmth';
+  b.setTransform(k,0,0,k,0,0); b.clearRect(0,0,W,H); b.font = '14px Outfit,system-ui,sans-serif'; b.textBaseline = 'middle';
+  const live = [...Array(nH).keys()].filter(j => all || need.has(j)), col = (n,x) => Array.from({length:n},(_,i) => [x,(i+.5)*H/n]), small = W<560, left = small?118:150, right = W-(small?62:88);
+  const I = col(nS,left), O = col(nM,right), P = {}; live.forEach((j,i) => P[j] = [left+(right-left)*(live.length>8 ? (i%2?.64:.4) : .52), 20+(i+.5)*(H-40)/live.length]);
+  const line = (p,q,weight,signal,color,dash,bend=0) => {
+    if (!weight) return; b.beginPath(); b.moveTo(...p); const mx = (p[0]+q[0])/2+bend, my = (p[1]+q[1])/2; bend ? b.quadraticCurveTo(mx,my,...q) : b.lineTo(...q);
+    b.setLineDash(dash?[5,5]:[]); b.strokeStyle = color; b.globalAlpha = Math.min(1,.2+.9*Math.abs(weight*signal)); b.lineWidth = .8+1.6*Math.min(2,Math.abs(weight)); b.stroke(); b.setLineDash([]); b.globalAlpha = 1; };
+  for (const j of live) {
+    const grey = !reach[j];
+    for (let s=0; s<nS; s++) if (!cut(s)) { line(I[s],P[j],B.in[j][s],felt(s),grey?'#47656a':B.in[j][s]>0?POS:NEG); line([I[s][0],I[s][1]+4],[P[j][0],P[j][1]+13],B.gate[j][s],felt(s),grey?'#47656a':'#ffffff',true); }
+    for (const i of live) if (i!==j) line(P[i],P[j],B.memory[j][i],fire(i),grey?'#47656a':'#74cfff',false,34*(P[i][1]<P[j][1]?1:-1)); 
+    for (let o=0; o<nM; o++) line(P[j],O[o],B.out[o][j],fire(j)*door(j),B.out[o][j]>0?POS:NEG);
+  }
+  for (let o=0; o<nM; o++) for (let s=0; s<nS; s++) line(I[s],O[o],B.reflex[o][s],felt(s),B.reflex[o][s]>0?POS:NEG);
+  const node = ([x,y],a,grey) => { b.beginPath(); b.arc(x,y,5+6*Math.min(1,Math.abs(a)),0,TAU); b.fillStyle = grey?'#47656a':a>=0?POS:NEG; b.fill(); b.strokeStyle = '#092329'; b.lineWidth = 2; b.stroke(); };
+  const tint = s => s.startsWith('berry ') ? COLORS['ABCD'.indexOf(s[6])] : INK, nice = s => s.startsWith('berry ') ? NAMES['ABCD'.indexOf(s[6])]+s.slice(7) : s;
+  I.forEach((p,s) => { b.textAlign = 'right'; b.fillStyle = tint(B.senses[s]); b.globalAlpha = cut(s)?.35:1; b.fillText(cut(s)?'warmth (cut)':nice(B.senses[s]),p[0]-15,p[1]); if (!cut(s)) node(p,felt(s)); b.globalAlpha = 1; });
+  for (const j of live) { node(P[j],fire(j),!reach[j]); if (B.gate[j].some(x => x) || B.always[j]) { b.beginPath(); b.arc(...P[j],15,0,TAU); b.strokeStyle = 'rgba(255,255,255,.18)'; b.lineWidth = 3; b.stroke(); b.beginPath(); b.arc(...P[j],15,-TAU/4,-TAU/4+TAU*Math.max(0,door(j))); b.strokeStyle = '#fff'; b.stroke(); } }
+  O.forEach((p,o) => { const a = act(o); node(p,a); b.textAlign = 'left'; b.fillStyle = INK; b.fillText(B.motors[o],p[0]+15,p[1]); if (o<2) { b.fillStyle = DIM; b.fillText(o ? (Math.abs(a)<.1?'straight':a>0?'left':'right') : Math.round(100*Math.max(0,a))+' %',p[0]+15,p[1]+18); } });
+}
+function pickOther() { const f = Math.floor(time); for (const run of [sel.run,1-sel.run]) for (const ahead of [60,0]) for (let i=0; i<D.grazers; i++) if (alive(runs[run],f,i) && alive(runs[run],Math.min(frames-1,f+ahead),i)) { sel = {run,id:i}; return; } }
+function panel(now) {
+  if (now-said<150) return; said = now; const f = Math.floor(time), ok = goodNow(f), names = NAMES.filter((_,i) => ok[i]);
+  runs.forEach((r,k) => { let n = 0; for (let i=0; i<D.grazers; i++) n += alive(r,f,i); $('left'+k).textContent = `${n} of ${D.grazers} alive`;
+    $('eat'+k).innerHTML = NAMES.map((name,i) => `<div style="border-color:${COLORS[i]}"><b>${r.eaten[f][2*i]}</b> good<br>${r.eaten[f][2*i+1]} bad</div>`).join(''); });
+  $('sky').textContent = ok[0] ? 'Day' : 'Night'; $('air').textContent = ok[2] ? 'Warm' : 'Cold'; $('rule').textContent = `Good now: ${names.join(' and ')}`;
+}
+const CANVAS = ['dish0','dish1','near','net'];
+function resize() { const r = Math.min(devicePixelRatio||1,2); for (const id of CANVAS) { const c = $(id); c.width = Math.round(c.clientWidth*r); c.height = Math.round(c.clientHeight*r); } }
+const ro = new ResizeObserver(resize); for (const id of CANVAS) ro.observe($(id)); resize();
+function frame(now) {
+  const dt = Math.min(.1,Math.max(0,now-last)/1000); last = now;
+  if (playing) { time += dt*8*+$('rate').value; wave += dt; if (time>=frames-1) time = 0; $('scrub').value = Math.floor(time); }
+  const f = Math.floor(time); light += (runs[0].day[f]-light)*Math.min(1,dt*3); heat += (runs[0].warm[f]-heat)*Math.min(1,dt*3);
+  if (!alive(runs[sel.run],f,sel.id)) pickOther();
+  runs.forEach((r,k) => draw($('dish'+k),r,k,{x:S/2,y:S/2,view:S}));
+  const [x,y] = pose(runs[sel.run],sel.id,time); draw($('near'),runs[sel.run],sel.run,{x,y,view:46});
+  drawNet(); panel(now); requestAnimationFrame(frame);
+}
+$('scrub').max = frames-2;
+$('scrub').oninput = e => { time = +e.target.value; playing = false; $('play').textContent = 'Play'; said = 0; };
+$('play').onclick = () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; };
+$('all').onclick = () => { all = !all; $('all').setAttribute('aria-pressed',all); };
+runs.forEach((r,k) => $('dish'+k).onclick = e => {
+  const b = e.currentTarget.getBoundingClientRect(), x = (e.clientX-b.left)/b.width*S, y = (1-(e.clientY-b.top)/b.height)*S, f = Math.floor(time); let best = 12;
+  for (let i=0; i<D.grazers; i++) if (alive(r,f,i)) { const [u,v] = pose(r,i,time), d = Math.hypot(wrap(u-x),wrap(v-y)); if (d<best) { best = d; sel = {run:k,id:i}; } }
+});
+if (!playing) $('play').textContent = 'Play';
+requestAnimationFrame(frame);
+</script></body></html>

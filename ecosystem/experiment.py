@@ -216,6 +216,11 @@ for x in ("", ", large"):
     CONDITIONS["calm four berries" + x + ", kept senses"] = CONDITIONS["calm four berries" + x] | {"sense_cost": 0.0, "sense_sd": 0.0, "sense_gain": 0.0}
     CONDITIONS["calm four berries" + x + ", kept senses, more rewiring"] = CONDITIONS["calm four berries" + x + ", kept senses"] | {"wire_change": 0.4}
 TESTED_IN |= {"calm four berries, large" + y: "calm four berries" + y for y in (", kept senses", ", kept senses, more rewiring")}
+# Four times larger again, for about 800 grazers: more mutations to choose from, and less luck
+_LARGE = replace(EcoConfig(), **CONDITIONS["calm four berries, large, kept senses"])
+CONDITIONS["calm four berries, huge, kept senses"] = CONDITIONS["calm four berries, large, kept senses"] | {
+    k: getattr(larger(_LARGE), k) for k in ("size", "grid", *GROWS)} | {"start_hunters": 4 * _LARGE.start_hunters}
+TESTED_IN["calm four berries, huge, kept senses"] = "calm four berries, kept senses"
 # The second question as a side dish
 CONDITIONS |= {"side dish" + x: CONDITIONS["four berries" + x] | {"more_share": 1 / 3} for x in ("", ", large")}
 TESTED_IN["side dish, large"] = "side dish"

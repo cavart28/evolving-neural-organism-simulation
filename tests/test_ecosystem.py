@@ -1092,3 +1092,24 @@ def test_kept_senses_are_never_lost_and_cost_nothing():
             g = mutate(np.random.default_rng(1), g, cfg)
         assert (g.acuity == before).all() and before.sum(1).tolist() == [len(cfg.only_senses)] * 50
         assert cfg.sense_cost == 0 and cfg.wire_change == (0.4 if y else 0.1)
+
+
+def test_the_huge_world_is_the_small_one_sixteen_times():
+    from ecosystem.experiment import CONDITIONS, TESTED_IN, usual_size
+    name = "calm four berries, huge, kept senses"
+    huge, small = (replace(CFG, **CONDITIONS[n]) for n in (name, TESTED_IN[name]))
+    assert huge.size == 4 * small.size and huge.berry_growth == 16 * small.berry_growth
+    assert replace(usual_size(huge), start_hunters=small.start_hunters) == small
+
+
+def test_a_numb_cell_has_lost_only_its_sense_of_warmth():
+    from ecosystem.berries_replay import CFG as CALM, brain, numb
+    from ecosystem.world import WARMTH
+    g = random_genomes(np.random.default_rng(3), 1, CALM, False)
+    g.gate[0, 0, WARMTH] = 1
+    cut = numb(g)
+    assert g.gate[0, 0, WARMTH] == 1 and not cut.gate[:, :, WARMTH].any() and not cut.w_in[:, :, WARMTH].any()
+    others = np.arange(N_IN) != WARMTH
+    assert (cut.w_in[:, :, :-1][:, :, others] == g.w_in[:, :, :-1][:, :, others]).all()
+    b = brain(g)
+    assert "berry D left-right" in b["senses"] and len(b["in"]) == len(b["neurons"]) == g.size[0]

@@ -2949,3 +2949,47 @@ woken up, they made lineage 345 find 26 good A instead of 108, so they are clear
 2. As they are, at most two of eight learn a third berry.
 3. With kept senses at least three of eight do.
 4. With more rewiring more do than with kept senses alone.
+
+Results (`runs/exp_graduates`), eight lineages each, by the average of a whole population:
+
+| Way | Steps | Food (own world) | Neurons | Right about A and B | About three or more |
+|---|---|---|---|---|---|
+| as they are | 30,000 | 190 ± 5 | 12.6 | 8 | 1 (lineage 343: A, B, D) |
+| as they are | 60,000 | 192 ± 4 | 13.6 | 8 | 1 (343: A, B, D) |
+| as they are | 90,000 | 192 ± 4 | 14.2 | 8 | 0 |
+| kept senses | 30,000 | 192 ± 9 | 12.1 | 6 | 1 (343: A, B, D) |
+| kept senses | 60,000 | 209 ± 4 | 11.8 | 8 | 1 (343: A, B, D) |
+| kept senses | 90,000 | 205 ± 5 | 12.1 | 6 | 0 (343: A, D, and nearly B and C) |
+| kept senses, more rewiring | 30,000 | 196 ± 7 | 12.5 | 8 | 0 |
+| kept senses, more rewiring | 60,000 | 198 ± 4 | 15.6 | 7 | 0 (341: C, D, and nearly A and B) |
+| kept senses, more rewiring | 90,000 | 203 ± 3 | 15.0 | 7 | 0 (341: C, D) |
+
+- Predictions 1 and 2 were right. 3 and 4 were wrong: after 90,000 steps no lineage is right about a third berry by this rule.
+- **But on the way a third berry was learnt, for the first time.** In 48 other worlds lineage 343 with kept senses is right about A, B and D again after 30,000 and 60,000 steps. Without kept senses its D did not hold up there (43 good, 33 bad).
+
+**One cell or two camps?** (`analysis/single_cells.py`) An average can hide specialists, so clones of 16 random cells were tested alone:
+
+- Lineage 343 (kept senses, 60,000 steps): single cells know three berries. 12 of 16 are right about three or more, mostly A, B and D. After 90,000 steps it is 10 of 16, mostly A, C and D.
+- Lineage 341 (more rewiring, 60,000 steps): **two camps in one world.** Six cells know A and B only, seven C and D only, two only C and one none. After another 30,000 steps the first camp is gone from the sample.
+- Five cells of 343 seemed to know all four. Tested again in 30 other worlds (`analysis/best_cells.py`) they know A, B and D, or A and D, and lean the right way about C (about 1.5 good for each bad one). So nobody knows four yet.
+
+**Does it really use its sense of warmth?** One cell of 343 (number 139), with only its wires from warmth cut, in 24 calm worlds, good and bad berries per 1,000 steps (`ecosystem/berries_replay.py`, also an animation):
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| as it evolved | 38, 7 | 30, 11 | 17, 15 | **22, 6** |
+| warmth cut | 40, 7 | 28, 12 | 16, 17 | **20, 19** |
+
+Only D breaks. So this cell holds two separate judgements, one by light and one by warmth.
+
+**How many neurons do such cells need?** (`analysis/needed_four.py`, as in round M16, by food in the calm world.) Two cells of lineage 343 that know A, B and D need 6 of their 22 and 6 of their 20 neurons, and there the edge is sharp: with six they find 213 and 216,
+with five 128 and 107. The rest of the count, the best of twelve cells of each lineage before and after this round, is in `runs/exp_graduates/needed.json` and is written up in the next round.
+
+## Round M25: more cells
+Every step towards C and D pays, and yet one lineage in eight took the steps. About 220 grazers live in the large world, so few useful mutations turn up, and most of those are lost by bad luck. So round M24's lineages with kept senses go on for 90,000 steps
+in a world four times larger again (`huge`, for about 800 grazers) and, to compare, in the large one (`analysis/complexity.py run huge`, `runs/exp_huge`). As population averages can hide specialists, the measure is now how many berries single cells know:
+eight random cells of each lineage, each tested as clones (`analysis/single_cells.py huge`; `graduates` for the start). Predictions, written down before the run:
+
+1. After 90,000 steps in the huge world at least three of eight lineages have four or more of eight cells that know three or more berries. In the large world at most two.
+2. Cells know more berries on average in the huge world than in the large one in at least five of the eight pairs.
+3. In the huge world at least one cell that seems to know all four still does when tested again in other worlds.

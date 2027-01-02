@@ -1,4 +1,4 @@
-"""Rounds M1, M4, M6 to M9 and M12 to M15, M17 to M24: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter | gates | few-senses | longer | all-senses | seasons | short-winters | cold-places | four-berries | one-parent | scarce | calm | graduates]
+"""Rounds M1, M4, M6 to M9 and M12 to M15, M17 to M25: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter | gates | few-senses | longer | all-senses | seasons | short-winters | cold-places | four-berries | one-parent | scarce | calm | graduates | huge]
 
 All lineages of all four worlds share one pool. A stopped run goes on where it was when started again."""
 import json
@@ -58,9 +58,11 @@ ROUNDS = {"full": (["large, gentle rewiring", "large", "gentle rewiring", "every
                    Path("runs/exp_calm/brains_complexity.json")),
           # "graduates": the first cells come from round M23's schooled lineages after 90,000 steps of the calm world
           "graduates": ([f"calm four berries, large{x}, graduates" for x in (", kept senses, more rewiring", ", kept senses", "")], range(341, 349),
-                        Path("runs/exp_graduates/brains_complexity.json"))}
+                        Path("runs/exp_graduates/brains_complexity.json")),
+          # "veterans": the first cells come from round M24's lineages with kept senses after another 90,000 steps
+          "huge": ([f"calm four berries, {x}, kept senses, veterans" for x in ("huge", "large")], range(341, 349), Path("runs/exp_huge/brains_complexity.json"))}
 WORLDS, SEEDS, OUT = ROUNDS[sys.argv[2] if len(sys.argv) > 2 else "full"]
-MOMENTS, N_WORLDS = [30_000] if sys.argv[2:] == ["one-parent"] else [30_000, 60_000, 90_000] if sys.argv[2:] in (["longer"], ["four-berries"], ["scarce"], ["calm"], ["graduates"]) else [30_000, 60_000] if sys.argv[2:] in (["seasons"], ["short-winters"], ["cold-places"]) else [12_000, 30_000], 12
+MOMENTS, N_WORLDS = [30_000] if sys.argv[2:] == ["one-parent"] else [30_000, 60_000, 90_000] if sys.argv[2:] in (["longer"], ["four-berries"], ["scarce"], ["calm"], ["graduates"], ["huge"]) else [30_000, 60_000] if sys.argv[2:] in (["seasons"], ["short-winters"], ["cold-places"]) else [12_000, 30_000], 12
 
 
 def school(seed: int, new=("warmth",)) -> list:
@@ -87,10 +89,17 @@ def graduates(seed: int, all_senses: bool) -> list:
     return found
 
 
+def veterans(seed: int) -> list:
+    """Cells of round M24, with kept senses."""
+    cfg = replace(EcoConfig(), **CONDITIONS["calm four berries, large, kept senses"])
+    with np.load(Path("runs/lineages") / f"{_key(cfg, seed, 90_000, 'graduates')}.npz") as f:
+        return [Genomes(**{k: f[f"{s}/{k}"] for k in Genomes.__dataclass_fields__}) for s in ("grazer", "hunter")]
+
+
 def lineage(job) -> dict:
     """One lineage at several moments: how much is lost without the neurons, memory, learning or whole brain?"""
     condition, seed, moments, n_worlds = job
-    start = [x for x in ("schooled", "graduates") if condition.endswith(", " + x)]
+    start = [x for x in ("schooled", "graduates", "veterans") if condition.endswith(", " + x)]
     name = condition.removesuffix(", " + "".join(start))
     cfg = replace(EcoConfig(), **CONDITIONS[name])
     small = replace(EcoConfig(), **CONDITIONS[TESTED_IN.get(name, name)])
@@ -100,7 +109,7 @@ def lineage(job) -> dict:
         world, row, past = pickle.loads(half_way.read_bytes())          # only ever written below
     else:
         first = {"schooled": lambda: school(seed, set(cfg.only_senses) - set(FEW_SENSES["only_senses"])),
-                 "graduates": lambda: graduates(seed, not cfg.sense_sd), "": lambda: None}["".join(start)]()
+                 "graduates": lambda: graduates(seed, not cfg.sense_sd), "veterans": lambda: veterans(seed), "": lambda: None}["".join(start)]()
         world, row, past = World(cfg, seed, first), {"condition": condition, "seed": seed}, []
 
     def keep():
