@@ -2744,3 +2744,34 @@ Predictions, written down before the run:
 1. With an eighth cold at least five of eight lineages are still right in the warmth, by day and at night, after 60,000 steps. With a quarter at least three of eight.
 2. At least two of the sixteen lineages are right at three or four of the four after 60,000 steps.
 3. Cells of more lineages are right at three or four with a quarter cold than with an eighth.
+
+Results (`runs/exp_cold_places`), "right" as in round M17, eight lineages each:
+
+| Cold | Steps | Food | Neurons | Right in the warmth, by day and at night | Right at three or four of the four |
+|---|---|---|---|---|---|
+| a quarter | 30,000 | 235 ± 32 | 13.4 | 2 of 8 | 0 of 8 |
+| a quarter | 60,000 | 213 ± 31 | 13.4 | 2 of 8 | 0 of 8 |
+| an eighth | 30,000 | 302 ± 14 | 13.7 | 5 of 8 | 0 of 8 |
+| an eighth | 60,000 | 289 ± 29 | 13.5 | 4 of 8 | 0 of 8 |
+
+- Prediction 1 was wrong, though not by much: four of eight with an eighth cold (five needed), two of eight with a quarter (three needed). The first cells were right there in six of eight in both worlds.
+- 2 and 3 were wrong: nobody is right at more than two of the four. In the cold most still pick the wrong berry more often than not.
+- So a home keeps the old answer alive, which winters did not. But nobody builds on it.
+- A likely reason, not tested: light and warmth are tangled here. Any single change to a day neuron or a night neuron that helps in the cold hurts in the warmth. Help needs a new neuron with three gate connections of the right size at once.
+
+## Round M20: a second question instead of a tangled one
+A ladder should add questions of which each pays alone. Now there are four kinds of berries, in the same total number (`more_berries` 280). A and B go by day and night as before. C feeds in the warmth and poisons in the cold, D the other way round.
+Warm and cold take turns everywhere, 140 steps each, out of step with the days. What a cell knows about A and B stays right, and each new berry needs one neuron with a gate.
+Rivals that breed (`python3 analysis/rivals.py four-berries`, `runs/exp_four_berries`), against cells that know A by day and B at night and ignore C and D, 16 worlds:
+
+| follows A and B always | follows all four always | and C always | and C in the warmth | and C and D always | and C in the warmth, D always | all four at the right time |
+|---|---|---|---|---|---|---|
+| -0.54 ± 0.13 | +0.20 ± 0.07 | +0.03 ± 0.10 | +0.30 ± 0.10 | +0.03 ± 0.10 | +0.20 ± 0.07 | +0.42 ± 0.10 |
+
+Each right step pays or costs nothing, and the whole pays most, though less than hoped. Evolution: large world, no reflexes, gates, twelve senses, 90,000 steps, seeds 341-348, schooled and from random cells
+(`analysis/complexity.py run four-berries`, `analysis/four_berries.py`). A cell is right about a berry if it eats at least twice as many while it feeds as while it poisons, and as cells without a brain do. Predictions, written down before the run:
+
+1. After 90,000 steps at least three of eight schooled lineages are right about three or four berries.
+2. Fewer of those from random cells are.
+3. At least five of eight schooled lineages are still right about both A and B after 90,000 steps.
+4. In lineages right about three or four berries, cells need more neurons than the 3.3 of round M16 (to be measured the same way).

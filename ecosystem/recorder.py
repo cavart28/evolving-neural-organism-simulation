@@ -54,6 +54,8 @@ class EcoClip:
         # 0 food, 1 sugar, 2 and 3 the berry kinds, 4 and 5 the same while poisonous
         kind = w.water.berry_kind
         bad = kind != w.water.good_kind
+        if w.cfg.more_berries:      # C looks like A here, and D like B
+            bad, kind = ~w.good_now[kind], kind % 2
         if w.cfg.cold_places:
             bad ^= ~w._warm_at(w.water.berry_pos)
         berry = 2 + kind + 2 * bad

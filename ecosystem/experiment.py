@@ -187,6 +187,10 @@ TESTED_IN["seasons, large"] = "seasons"
 # Mostly warm: one day and night in four is cold
 CONDITIONS |= {"short winters" + x: CONDITIONS["seasons" + x] | {"berry_season": 800, "cold_share": 0.25} for x in ("", ", large")}
 TESTED_IN["short winters, large"] = "short winters"
+# Two questions that have nothing to do with each other: A or B, by light, and C or D, by warmth
+MORE_BERRIES = {"more_berries": 280, "only_senses": SEASONS["only_senses"] + ("food level", "food left-right", "sugar level", "sugar left-right")}
+CONDITIONS |= {"four berries" + x: CONDITIONS["day and night, stairs" + x + ", gates, few senses, no reflexes"] | MORE_BERRIES for x in ("", ", large")}
+TESTED_IN["four berries, large"] = "four berries"
 # Cold places instead: who cannot deal with the cold still has a home
 CONDITIONS |= {"cold places" + x: CONDITIONS["seasons" + x] | {"berry_season": 0, "cold_places": True, "cold_share": 0.25} for x in ("", ", large")}
 CONDITIONS |= {"small cold places" + x: CONDITIONS["cold places" + x] | {"cold_share": 0.125} for x in ("", ", large")}

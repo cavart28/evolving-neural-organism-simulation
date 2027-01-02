@@ -1,0 +1,1106 @@
+[
+ {
+  "world": "cold places",
+  "seed": 341,
+  "step": 0,
+  "cold night": [
+   187.4,
+   239.1
+  ],
+  "warm night": [
+   250.8,
+   156.3
+  ],
+  "cold day": [
+   206.8,
+   276.9
+  ],
+  "warm day": [
+   313.2,
+   149.5
+  ],
+  "steps in the cold": 0.19166889977250828,
+  "right at": 1
+ },
+ {
+  "world": "cold places",
+  "seed": 342,
+  "step": 0,
+  "cold night": [
+   193.8,
+   379.0
+  ],
+  "warm night": [
+   360.3,
+   129.5
+  ],
+  "cold day": [
+   190.8,
+   319.6
+  ],
+  "warm day": [
+   337.9,
+   137.1
+  ],
+  "steps in the cold": 0.17001441303326872,
+  "right at": 2
+ },
+ {
+  "world": "cold places",
+  "seed": 343,
+  "step": 0,
+  "cold night": [
+   181.6,
+   334.0
+  ],
+  "warm night": [
+   371.1,
+   138.8
+  ],
+  "cold day": [
+   166.0,
+   324.1
+  ],
+  "warm day": [
+   343.2,
+   140.5
+  ],
+  "steps in the cold": 0.17076452834541225,
+  "right at": 2
+ },
+ {
+  "world": "cold places",
+  "seed": 344,
+  "step": 0,
+  "cold night": [
+   159.8,
+   438.6
+  ],
+  "warm night": [
+   398.3,
+   122.9
+  ],
+  "cold day": [
+   151.1,
+   366.0
+  ],
+  "warm day": [
+   374.2,
+   103.4
+  ],
+  "steps in the cold": 0.14293746758741163,
+  "right at": 2
+ },
+ {
+  "world": "cold places",
+  "seed": 345,
+  "step": 0,
+  "cold night": [
+   212.0,
+   359.4
+  ],
+  "warm night": [
+   339.3,
+   139.1
+  ],
+  "cold day": [
+   123.5,
+   440.2
+  ],
+  "warm day": [
+   410.1,
+   94.8
+  ],
+  "steps in the cold": 0.15441091017498118,
+  "right at": 2
+ },
+ {
+  "world": "cold places",
+  "seed": 346,
+  "step": 0,
+  "cold night": [
+   169.9,
+   384.0
+  ],
+  "warm night": [
+   384.2,
+   149.9
+  ],
+  "cold day": [
+   218.7,
+   323.5
+  ],
+  "warm day": [
+   329.8,
+   167.1
+  ],
+  "steps in the cold": 0.18116080264208984,
+  "right at": 1
+ },
+ {
+  "world": "cold places",
+  "seed": 347,
+  "step": 0,
+  "cold night": [
+   179.3,
+   461.3
+  ],
+  "warm night": [
+   394.5,
+   109.7
+  ],
+  "cold day": [
+   160.9,
+   469.7
+  ],
+  "warm day": [
+   396.1,
+   95.1
+  ],
+  "steps in the cold": 0.12083790579116253,
+  "right at": 2
+ },
+ {
+  "world": "cold places",
+  "seed": 348,
+  "step": 0,
+  "cold night": [
+   151.5,
+   433.4
+  ],
+  "warm night": [
+   398.1,
+   103.2
+  ],
+  "cold day": [
+   172.3,
+   302.5
+  ],
+  "warm day": [
+   320.2,
+   121.2
+  ],
+  "steps in the cold": 0.1444544784809525,
+  "right at": 2
+ },
+ {
+  "world": "cold places",
+  "seed": 341,
+  "step": 30000,
+  "cold night": [
+   227.5,
+   216.1
+  ],
+  "warm night": [
+   281.4,
+   212.8
+  ],
+  "cold day": [
+   189.1,
+   214.3
+  ],
+  "warm day": [
+   256.8,
+   136.3
+  ],
+  "steps in the cold": 0.2270411110112821,
+  "right at": 0
+ },
+ {
+  "world": "cold places",
+  "seed": 342,
+  "step": 30000,
+  "cold night": [
+   195.7,
+   236.4
+  ],
+  "warm night": [
+   305.2,
+   184.3
+  ],
+  "cold day": [
+   239.7,
+   223.0
+  ],
+  "warm day": [
+   289.4,
+   170.9
+  ],
+  "steps in the cold": 0.21618899779340073,
+  "right at": 0
+ },
+ {
+  "world": "cold places",
+  "seed": 343,
+  "step": 30000,
+  "cold night": [
+   245.8,
+   256.8
+  ],
+  "warm night": [
+   268.7,
+   226.9
+  ],
+  "cold day": [
+   218.7,
+   305.3
+  ],
+  "warm day": [
+   359.1,
+   157.3
+  ],
+  "steps in the cold": 0.21459010362376602,
+  "right at": 1
+ },
+ {
+  "world": "cold places",
+  "seed": 344,
+  "step": 30000,
+  "cold night": [
+   182.9,
+   311.7
+  ],
+  "warm night": [
+   321.5,
+   189.0
+  ],
+  "cold day": [
+   224.6,
+   299.0
+  ],
+  "warm day": [
+   335.7,
+   170.9
+  ],
+  "steps in the cold": 0.18101590710193635,
+  "right at": 0
+ },
+ {
+  "world": "cold places",
+  "seed": 345,
+  "step": 30000,
+  "cold night": [
+   133.4,
+   353.2
+  ],
+  "warm night": [
+   359.1,
+   110.1
+  ],
+  "cold day": [
+   186.2,
+   265.4
+  ],
+  "warm day": [
+   290.7,
+   148.8
+  ],
+  "steps in the cold": 0.16162078054047188,
+  "right at": 1
+ },
+ {
+  "world": "cold places",
+  "seed": 346,
+  "step": 30000,
+  "cold night": [
+   198.1,
+   396.7
+  ],
+  "warm night": [
+   377.6,
+   157.4
+  ],
+  "cold day": [
+   255.2,
+   340.5
+  ],
+  "warm day": [
+   360.3,
+   153.3
+  ],
+  "steps in the cold": 0.16346941933708942,
+  "right at": 2
+ },
+ {
+  "world": "cold places",
+  "seed": 347,
+  "step": 30000,
+  "cold night": [
+   175.3,
+   432.1
+  ],
+  "warm night": [
+   394.5,
+   117.6
+  ],
+  "cold day": [
+   183.3,
+   431.8
+  ],
+  "warm day": [
+   392.7,
+   100.2
+  ],
+  "steps in the cold": 0.13550321671589102,
+  "right at": 2
+ },
+ {
+  "world": "cold places",
+  "seed": 348,
+  "step": 30000,
+  "cold night": [
+   91.3,
+   106.6
+  ],
+  "warm night": [
+   120.1,
+   102.4
+  ],
+  "cold day": [
+   116.6,
+   95.4
+  ],
+  "warm day": [
+   113.3,
+   94.1
+  ],
+  "steps in the cold": 0.24689929353354548,
+  "right at": 0
+ },
+ {
+  "world": "cold places",
+  "seed": 341,
+  "step": 60000,
+  "cold night": [
+   243.2,
+   206.3
+  ],
+  "warm night": [
+   244.2,
+   244.2
+  ],
+  "cold day": [
+   214.3,
+   224.1
+  ],
+  "warm day": [
+   264.6,
+   186.1
+  ],
+  "steps in the cold": 0.24084746732259818,
+  "right at": 0
+ },
+ {
+  "world": "cold places",
+  "seed": 342,
+  "step": 60000,
+  "cold night": [
+   279.8,
+   247.6
+  ],
+  "warm night": [
+   349.4,
+   185.4
+  ],
+  "cold day": [
+   212.4,
+   331.0
+  ],
+  "warm day": [
+   399.0,
+   153.5
+  ],
+  "steps in the cold": 0.2032436737071066,
+  "right at": 1
+ },
+ {
+  "world": "cold places",
+  "seed": 343,
+  "step": 60000,
+  "cold night": [
+   240.0,
+   237.8
+  ],
+  "warm night": [
+   246.5,
+   222.7
+  ],
+  "cold day": [
+   239.3,
+   248.0
+  ],
+  "warm day": [
+   277.3,
+   194.5
+  ],
+  "steps in the cold": 0.22493371725062006,
+  "right at": 0
+ },
+ {
+  "world": "cold places",
+  "seed": 344,
+  "step": 60000,
+  "cold night": [
+   194.5,
+   308.0
+  ],
+  "warm night": [
+   343.1,
+   144.7
+  ],
+  "cold day": [
+   221.5,
+   285.4
+  ],
+  "warm day": [
+   318.3,
+   175.9
+  ],
+  "steps in the cold": 0.1855758205915238,
+  "right at": 1
+ },
+ {
+  "world": "cold places",
+  "seed": 345,
+  "step": 60000,
+  "cold night": [
+   114.7,
+   222.4
+  ],
+  "warm night": [
+   299.1,
+   109.8
+  ],
+  "cold day": [
+   126.2,
+   198.8
+  ],
+  "warm day": [
+   267.4,
+   113.9
+  ],
+  "steps in the cold": 0.19470769803477533,
+  "right at": 2
+ },
+ {
+  "world": "cold places",
+  "seed": 346,
+  "step": 60000,
+  "cold night": [
+   210.0,
+   332.4
+  ],
+  "warm night": [
+   362.3,
+   178.9
+  ],
+  "cold day": [
+   298.0,
+   271.9
+  ],
+  "warm day": [
+   341.9,
+   202.8
+  ],
+  "steps in the cold": 0.19455796420772695,
+  "right at": 1
+ },
+ {
+  "world": "cold places",
+  "seed": 347,
+  "step": 60000,
+  "cold night": [
+   236.1,
+   342.3
+  ],
+  "warm night": [
+   379.8,
+   158.8
+  ],
+  "cold day": [
+   162.0,
+   367.2
+  ],
+  "warm day": [
+   380.4,
+   116.9
+  ],
+  "steps in the cold": 0.1659380797773655,
+  "right at": 2
+ },
+ {
+  "world": "cold places",
+  "seed": 348,
+  "step": 60000,
+  "cold night": [
+   96.4,
+   93.0
+  ],
+  "warm night": [
+   108.9,
+   99.4
+  ],
+  "cold day": [
+   104.6,
+   107.0
+  ],
+  "warm day": [
+   132.8,
+   94.2
+  ],
+  "steps in the cold": 0.24975857191630493,
+  "right at": 0
+ },
+ {
+  "world": "small cold places",
+  "seed": 341,
+  "step": 0,
+  "cold night": [
+   167.1,
+   257.7
+  ],
+  "warm night": [
+   260.9,
+   150.3
+  ],
+  "cold day": [
+   183.7,
+   291.0
+  ],
+  "warm day": [
+   310.6,
+   141.6
+  ],
+  "steps in the cold": 0.10206231809978825,
+  "right at": 1
+ },
+ {
+  "world": "small cold places",
+  "seed": 342,
+  "step": 0,
+  "cold night": [
+   192.1,
+   378.5
+  ],
+  "warm night": [
+   373.4,
+   141.6
+  ],
+  "cold day": [
+   205.5,
+   336.1
+  ],
+  "warm day": [
+   344.6,
+   147.5
+  ],
+  "steps in the cold": 0.09525053930384968,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 343,
+  "step": 0,
+  "cold night": [
+   150.9,
+   359.9
+  ],
+  "warm night": [
+   409.7,
+   140.8
+  ],
+  "cold day": [
+   171.7,
+   298.6
+  ],
+  "warm day": [
+   368.2,
+   153.3
+  ],
+  "steps in the cold": 0.10163213128400274,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 344,
+  "step": 0,
+  "cold night": [
+   150.7,
+   465.9
+  ],
+  "warm night": [
+   403.6,
+   128.3
+  ],
+  "cold day": [
+   176.3,
+   362.7
+  ],
+  "warm day": [
+   377.2,
+   112.0
+  ],
+  "steps in the cold": 0.09037595559744475,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 345,
+  "step": 0,
+  "cold night": [
+   181.4,
+   393.7
+  ],
+  "warm night": [
+   371.5,
+   136.9
+  ],
+  "cold day": [
+   120.9,
+   453.7
+  ],
+  "warm day": [
+   419.6,
+   99.2
+  ],
+  "steps in the cold": 0.08783924588870119,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 346,
+  "step": 0,
+  "cold night": [
+   172.6,
+   367.1
+  ],
+  "warm night": [
+   385.2,
+   152.6
+  ],
+  "cold day": [
+   209.6,
+   328.3
+  ],
+  "warm day": [
+   349.0,
+   177.6
+  ],
+  "steps in the cold": 0.1031767565428749,
+  "right at": 1
+ },
+ {
+  "world": "small cold places",
+  "seed": 347,
+  "step": 0,
+  "cold night": [
+   154.5,
+   489.1
+  ],
+  "warm night": [
+   416.8,
+   120.8
+  ],
+  "cold day": [
+   160.9,
+   483.3
+  ],
+  "warm day": [
+   414.1,
+   99.6
+  ],
+  "steps in the cold": 0.07555641215455577,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 348,
+  "step": 0,
+  "cold night": [
+   143.6,
+   503.2
+  ],
+  "warm night": [
+   425.7,
+   103.1
+  ],
+  "cold day": [
+   199.7,
+   326.2
+  ],
+  "warm day": [
+   341.3,
+   133.8
+  ],
+  "steps in the cold": 0.07702068407932265,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 341,
+  "step": 30000,
+  "cold night": [
+   205.7,
+   263.3
+  ],
+  "warm night": [
+   298.2,
+   180.3
+  ],
+  "cold day": [
+   227.5,
+   256.3
+  ],
+  "warm day": [
+   337.7,
+   178.0
+  ],
+  "steps in the cold": 0.12227485800739106,
+  "right at": 0
+ },
+ {
+  "world": "small cold places",
+  "seed": 342,
+  "step": 30000,
+  "cold night": [
+   154.0,
+   365.1
+  ],
+  "warm night": [
+   371.8,
+   149.5
+  ],
+  "cold day": [
+   260.8,
+   323.5
+  ],
+  "warm day": [
+   368.4,
+   141.8
+  ],
+  "steps in the cold": 0.09284975887478293,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 343,
+  "step": 30000,
+  "cold night": [
+   142.0,
+   405.4
+  ],
+  "warm night": [
+   394.9,
+   120.4
+  ],
+  "cold day": [
+   216.1,
+   344.5
+  ],
+  "warm day": [
+   365.6,
+   158.0
+  ],
+  "steps in the cold": 0.09476465271501078,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 344,
+  "step": 30000,
+  "cold night": [
+   122.9,
+   370.1
+  ],
+  "warm night": [
+   387.6,
+   118.9
+  ],
+  "cold day": [
+   215.9,
+   303.4
+  ],
+  "warm day": [
+   341.3,
+   187.7
+  ],
+  "steps in the cold": 0.10481746330447873,
+  "right at": 1
+ },
+ {
+  "world": "small cold places",
+  "seed": 345,
+  "step": 30000,
+  "cold night": [
+   172.2,
+   402.5
+  ],
+  "warm night": [
+   387.2,
+   136.9
+  ],
+  "cold day": [
+   152.6,
+   297.7
+  ],
+  "warm day": [
+   355.1,
+   117.5
+  ],
+  "steps in the cold": 0.09092335627339775,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 346,
+  "step": 30000,
+  "cold night": [
+   219.7,
+   349.2
+  ],
+  "warm night": [
+   329.5,
+   168.7
+  ],
+  "cold day": [
+   254.9,
+   313.5
+  ],
+  "warm day": [
+   344.0,
+   195.5
+  ],
+  "steps in the cold": 0.10001794303376184,
+  "right at": 0
+ },
+ {
+  "world": "small cold places",
+  "seed": 347,
+  "step": 30000,
+  "cold night": [
+   217.1,
+   334.0
+  ],
+  "warm night": [
+   349.6,
+   174.0
+  ],
+  "cold day": [
+   141.9,
+   412.2
+  ],
+  "warm day": [
+   389.9,
+   96.9
+  ],
+  "steps in the cold": 0.09613848930700651,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 348,
+  "step": 30000,
+  "cold night": [
+   165.6,
+   344.7
+  ],
+  "warm night": [
+   397.2,
+   140.0
+  ],
+  "cold day": [
+   172.2,
+   240.5
+  ],
+  "warm day": [
+   300.8,
+   144.2
+  ],
+  "steps in the cold": 0.10085403521740278,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 341,
+  "step": 60000,
+  "cold night": [
+   236.6,
+   280.6
+  ],
+  "warm night": [
+   308.7,
+   210.4
+  ],
+  "cold day": [
+   198.1,
+   273.8
+  ],
+  "warm day": [
+   355.0,
+   166.5
+  ],
+  "steps in the cold": 0.10471187560343513,
+  "right at": 1
+ },
+ {
+  "world": "small cold places",
+  "seed": 342,
+  "step": 60000,
+  "cold night": [
+   184.0,
+   395.6
+  ],
+  "warm night": [
+   375.8,
+   147.3
+  ],
+  "cold day": [
+   219.6,
+   400.8
+  ],
+  "warm day": [
+   367.0,
+   124.7
+  ],
+  "steps in the cold": 0.09127483660459823,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 343,
+  "step": 60000,
+  "cold night": [
+   235.6,
+   207.0
+  ],
+  "warm night": [
+   260.1,
+   179.5
+  ],
+  "cold day": [
+   219.4,
+   229.5
+  ],
+  "warm day": [
+   241.2,
+   180.2
+  ],
+  "steps in the cold": 0.11822568341877916,
+  "right at": 0
+ },
+ {
+  "world": "small cold places",
+  "seed": 344,
+  "step": 60000,
+  "cold night": [
+   154.3,
+   341.7
+  ],
+  "warm night": [
+   337.4,
+   144.4
+  ],
+  "cold day": [
+   206.3,
+   285.7
+  ],
+  "warm day": [
+   326.4,
+   180.7
+  ],
+  "steps in the cold": 0.10401889485997025,
+  "right at": 1
+ },
+ {
+  "world": "small cold places",
+  "seed": 345,
+  "step": 60000,
+  "cold night": [
+   199.2,
+   347.5
+  ],
+  "warm night": [
+   368.8,
+   178.6
+  ],
+  "cold day": [
+   189.9,
+   326.6
+  ],
+  "warm day": [
+   367.4,
+   146.9
+  ],
+  "steps in the cold": 0.10613368538702152,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 346,
+  "step": 60000,
+  "cold night": [
+   211.5,
+   352.2
+  ],
+  "warm night": [
+   331.8,
+   155.1
+  ],
+  "cold day": [
+   244.2,
+   326.2
+  ],
+  "warm day": [
+   371.9,
+   155.9
+  ],
+  "steps in the cold": 0.09294583094876707,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 347,
+  "step": 60000,
+  "cold night": [
+   178.2,
+   403.7
+  ],
+  "warm night": [
+   383.2,
+   128.7
+  ],
+  "cold day": [
+   136.1,
+   374.3
+  ],
+  "warm day": [
+   411.7,
+   104.5
+  ],
+  "steps in the cold": 0.09523590826980191,
+  "right at": 2
+ },
+ {
+  "world": "small cold places",
+  "seed": 348,
+  "step": 60000,
+  "cold night": [
+   226.4,
+   373.8
+  ],
+  "warm night": [
+   348.1,
+   178.5
+  ],
+  "cold day": [
+   135.4,
+   405.0
+  ],
+  "warm day": [
+   393.8,
+   103.8
+  ],
+  "steps in the cold": 0.08653900984227274,
+  "right at": 1
+ }
+]

@@ -61,6 +61,8 @@ class World:
             raise ValueError(handicap)
         if cfg.cold_places and (cfg.learning or cfg.berry_season or not cfg.day_length):
             raise ValueError("cold places need day and night, and no learning or seasons")
+        if cfg.more_berries and (cfg.learning or cfg.berry_season or cfg.cold_places or not cfg.day_length):
+            raise ValueError("more berries need day and night, and no learning, seasons or cold places")
         self.lacking = handicap
         self.cfg, self.rng = cfg, np.random.default_rng(seed)
         self.water = Water(cfg, self.rng)
@@ -70,6 +72,8 @@ class World:
         self.spring = seed // 2 % 2 * cfg.berry_season // 2    # and every other pair of worlds in the cold
         if cfg.cold_share != 0.5:       # four beginnings, so that short tests see the cold as often as evolution does
             self.spring = seed // 2 % 4 * cfg.berry_season // 4
+        if cfg.more_berries:
+            self.spring = seed // 2 % 2 * cfg.more_berries // 2
         self.tally = Counter()          # events since the last reset, for the log
         n = cfg.max_grazers + cfg.max_hunters
         self.is_hunter = np.arange(n) >= cfg.max_grazers
@@ -263,6 +267,8 @@ class World:
         if self.cfg.poison:             # hunters smell the coats of their prey instead of berries
             coats = water.sample(water.coats, points)
             smell[12:14] = np.where(both, coats[:2], smell[12:14])
+        if self.cfg.more_berries:
+            smell[:2] = water.sample(water.more_scents, points)
         if self.cfg.day_length:
             smell[6] = self.day         # the same everywhere
         smell = np.log1p(8 * smell)
@@ -300,7 +306,7 @@ class World:
                       level[14], side[14], water.shell_feel(self.pos[i]),
                       *np.zeros((len(PHANTOMS), n))], 1)
         s = np.clip(s, -3, 3).astype(np.float32)
-        if self.cfg.berry_season or self.cfg.cold_places:       # as strong as the light
+        if self.cfg.berry_season or self.cfg.cold_places or self.cfg.more_berries:       # as strong as the light
             s[:, WARMTH], s[:, WARMTH + 1] = self._warm_at(self.pos[i]) * np.log1p(8), 0
         s[:, PHANTOMS] = self.rng.normal(0, 1, (n, len(PHANTOMS)))
         if self.cfg.evolving_senses:
@@ -469,6 +475,9 @@ class World:
         self.day = cfg.day_length < 0 or (self.t + self.dawn) % cfg.day_length < cfg.day_length / 2
         self.warm = not cfg.berry_season or (self.t + self.spring) % cfg.berry_season < cfg.berry_season * (1 - cfg.cold_share)
         self.water.good_kind = 0 if self.day == self.warm else 1        # with cold places: in the warm ones
+        if cfg.more_berries:
+            self.warm = (self.t + self.spring) % cfg.more_berries < cfg.more_berries / 2
+            self.good_now = np.array([self.day, not self.day, self.warm, not self.warm])
 
     def _warm_at(self, pos):
         return pos[:, 0] >= self.cfg.cold_share * self.cfg.size if self.cfg.cold_places else np.full(len(pos), self.warm)
@@ -540,10 +549,14 @@ class World:
         if len(eaters):
             particles, sugars = water.eat(self.pos[i[eaters]], cfg.cell_radius + 0.4)
             food[eaters] = particles * cfg.food_energy + sugars * cfg.sugar_energy
-            picked = np.zeros((len(i), 2))
+            picked = np.zeros((len(i), water.berry_kinds))
             picked[eaters] = water.eat_berries(self.pos[i[eaters]], cfg.cell_radius + 0.4)
             self._learn(i, picked)
             good, bad = picked[:, water.good_kind], picked[:, 1 - water.good_kind]
+            if cfg.more_berries:
+                good, bad = picked @ self.good_now, picked @ ~self.good_now
+                for name, eaten, feeds in zip("ABCD", picked.sum(0), self.good_now):
+                    self.tally[f"{'good' if feeds else 'bad'}_{name}"] += int(eaten)
             if cfg.cold_places:
                 cold = ~self._warm_at(self.pos[i])
                 good, bad = np.where(cold, bad, good), np.where(cold, good, bad)

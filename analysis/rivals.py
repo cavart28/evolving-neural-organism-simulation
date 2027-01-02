@@ -1,4 +1,4 @@
-"""After round M18: which brain wins when cells are born and die?   python3 analysis/rivals.py [cold-places]
+"""After round M18: which brain wins when cells are born and die?   python3 analysis/rivals.py [cold-places | four-berries]
 
 The contest used elsewhere counts food in 600 steps without births or deaths. Here two kinds of grazers share a world, half each,
 and breed without mutations. The winner is who has more descendants: log of the odds, gained per 1,000 steps."""
@@ -17,18 +17,40 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 import stairs                                                                             # noqa: E402
 from ecosystem.config import EcoConfig                                                    # noqa: E402
 from ecosystem.experiment import CONDITIONS                                               # noqa: E402
-from ecosystem.genome import MIXING, Genomes, random_genomes                              # noqa: E402
+from ecosystem.genome import MIXING, SENSORS, Genomes, random_genomes                              # noqa: E402
 from ecosystem.world import World                                                         # noqa: E402
 
 sys.argv = ARGS                          # the worker processes get these too
-PLACES = ARGS[1:] == ["cold-places"]
-OUT, STEPS, N_WORLDS = Path("runs/exp_cold_places" if PLACES else "runs/exp_short_winters") / "rivals.json", 2000, 16
+PLACES, FOUR = (ARGS[1:] == [x] for x in ("cold-places", "four-berries"))
+OUT, STEPS, N_WORLDS = Path("runs/exp_cold_places" if PLACES else "runs/exp_four_berries" if FOUR else "runs/exp_short_winters") / "rivals.json", 2000, 16
 FIXED = dict.fromkeys(("mutation_rate", "neuron_change", "wire_change", "pace_sd", "body_sd", "sense_gain", "sense_sd", "enzyme_gain",
                        "enzyme_sd", "care_sd"), 0.0)
 WORLDS = {"always warm": CONDITIONS["short winters"] | {"cold_share": 0.0}, "short winters": CONDITIONS["short winters"],
           "half cold": CONDITIONS["seasons"]}
 if PLACES:
     WORLDS = {"a quarter cold": CONDITIONS["cold places"], "half cold": CONDITIONS["cold places"] | {"cold_share": 0.5}}
+
+
+def nose(**gates):
+    """A neuron for each berry that leads towards it, through a gate: from light, from warmth, always."""
+    def build(cfg):
+        g = stairs.seasonal(*[(0, 0, 0, 0)] * max(len(gates), 2))(cfg)
+        g.w_in[:] = 0
+        for k, (berry, gate) in enumerate(gates.items()):
+            smell = SENSORS.index({"a": "berry A", "b": "berry B", "c": "food", "d": "sugar"}[berry] + " left-right")
+            g.acuity[:, smell], g.w_in[:, k, smell], g.gate[:, k, [stairs.LIGHT, stairs.WARMTH, -1]] = 1, 1, gate
+        return g
+    return build
+
+
+AGAINST = "follows both"
+if FOUR:                # each step is one neuron, or one or two gate connections
+    OPEN, DAY, NIGHT, WARM, COLD = (0, 0, 0), (.5, 0, -1), (-.5, 0, 0), (0, .5, -1), (0, -.5, 0)
+    WORLDS, AGAINST = {"four berries": CONDITIONS["four berries"]}, "A by day, B at night"
+    stairs.STEPS = {AGAINST: nose(a=DAY, b=NIGHT), "follows A and B": nose(a=OPEN, b=OPEN), "follows all four": nose(a=OPEN, b=OPEN, c=OPEN, d=OPEN),
+                    "and C always": nose(a=DAY, b=NIGHT, c=OPEN), "and C in the warmth": nose(a=DAY, b=NIGHT, c=WARM),
+                    "and C and D always": nose(a=DAY, b=NIGHT, c=OPEN, d=OPEN), "and C in the warmth, D always": nose(a=DAY, b=NIGHT, c=WARM, d=OPEN),
+                    "all four at the right time": nose(a=DAY, b=NIGHT, c=WARM, d=COLD)}
 
 
 def race(job):
@@ -51,8 +73,8 @@ def race(job):
 
 
 def main():
-    names = [n for n in stairs.STEPS if n != "follows both"]
-    jobs = [(w, n, "follows both", s) for w in WORLDS for n in names for s in range(N_WORLDS)]
+    names = [n for n in stairs.STEPS if n != AGAINST]
+    jobs = [(w, n, AGAINST, s) for w in WORLDS for n in names for s in range(N_WORLDS)]
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", os.cpu_count()))) as pool:
         got = list(pool.map(race, jobs))
     rows = []

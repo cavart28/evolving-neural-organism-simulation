@@ -1,4 +1,4 @@
-"""Rounds M1, M4, M6 to M9 and M12 to M15, M17 to M19: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter | gates | few-senses | longer | all-senses | seasons | short-winters | cold-places]
+"""Rounds M1, M4, M6 to M9 and M12 to M15, M17 to M20: which worlds give brains that do more?   python3 analysis/complexity.py run | table [full | shells | few | days | days-learn | stairs | stairs-quarter | gates | few-senses | longer | all-senses | seasons | short-winters | cold-places | four-berries]
 
 All lineages of all four worlds share one pool. A stopped run goes on where it was when started again."""
 import json
@@ -15,7 +15,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from ecosystem.arena import contest                                                       # noqa: E402
 from ecosystem.config import EcoConfig                                                    # noqa: E402
-from ecosystem.experiment import CONDITIONS, TESTED_IN, _keep, _key, without             # noqa: E402
+from ecosystem.experiment import CONDITIONS, FEW_SENSES, TESTED_IN, _keep, _key, without             # noqa: E402
 from ecosystem.genome import SENSORS, Genomes                                            # noqa: E402
 from ecosystem.world import World                                                         # noqa: E402
 
@@ -45,18 +45,19 @@ ROUNDS = {"full": (["large, gentle rewiring", "large", "gentle rewiring", "every
           # "schooled": the first cells come from round M15's populations after 90,000 steps of day and night
           "seasons": (["seasons, large, schooled", "seasons, large"], range(341, 349), Path("runs/exp_seasons/brains_complexity.json")),
           "short-winters": (["short winters, large, schooled", "short winters, large"], range(341, 349), Path("runs/exp_short_winters/brains_complexity.json")),
-          "cold-places": (["cold places, large, schooled", "small cold places, large, schooled"], range(341, 349), Path("runs/exp_cold_places/brains_complexity.json"))}
+          "cold-places": (["cold places, large, schooled", "small cold places, large, schooled"], range(341, 349), Path("runs/exp_cold_places/brains_complexity.json")),
+          "four-berries": (["four berries, large, schooled", "four berries, large"], range(341, 349), Path("runs/exp_four_berries/brains_complexity.json"))}
 WORLDS, SEEDS, OUT = ROUNDS[sys.argv[2] if len(sys.argv) > 2 else "full"]
-MOMENTS, N_WORLDS = [30_000, 60_000, 90_000] if sys.argv[2:] == ["longer"] else [30_000, 60_000] if sys.argv[2:] in (["seasons"], ["short-winters"], ["cold-places"]) else [12_000, 30_000], 12
+MOMENTS, N_WORLDS = [30_000, 60_000, 90_000] if sys.argv[2:] in (["longer"], ["four-berries"]) else [30_000, 60_000] if sys.argv[2:] in (["seasons"], ["short-winters"], ["cold-places"]) else [12_000, 30_000], 12
 
 
-def school(seed: int) -> list:
-    """Cells that have evolved with day and night, and now sense warmth too. No wire leads there yet."""
+def school(seed: int, new=("warmth",)) -> list:
+    """Cells that have evolved with day and night, and now have new senses too. No wire leads there yet."""
     with np.load(f"runs/exp_longer/natives_{seed}.npz") as f:
         found = [Genomes(**{k: f[f"{s}/{k}"].astype(np.float32) if f[f"{s}/{k}"].dtype == np.float16 else f[f"{s}/{k}"]
                             for k in Genomes.__dataclass_fields__}) for s in ("grazer", "hunter")]
     for g in found:
-        g.acuity[:, SENSORS.index("warmth")] = 1
+        g.acuity[:, [SENSORS.index(s) for s in new]] = 1
     return found
 
 
@@ -71,7 +72,7 @@ def lineage(job) -> dict:
     if half_way.exists():
         world, row, past = pickle.loads(half_way.read_bytes())          # only ever written below
     else:
-        world, row, past = World(cfg, seed, school(seed) if schooled else None), {"condition": condition, "seed": seed}, []
+        world, row, past = World(cfg, seed, school(seed, set(cfg.only_senses) - set(FEW_SENSES["only_senses"])) if schooled else None), {"condition": condition, "seed": seed}, []
 
     def keep():
         half_way.with_suffix(".new").write_bytes(pickle.dumps((world, row, past)))

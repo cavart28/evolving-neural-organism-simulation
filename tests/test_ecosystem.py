@@ -1016,3 +1016,27 @@ def test_berries_swap_roles_in_cold_places():
     assert np.allclose(w._sense(grazers)[sharp][:, warmth], w._warm_at(w.pos[grazers[sharp]]) * np.log1p(8))
     with pytest.raises(ValueError):
         World(replace(cfg, learning=True), 0)
+
+
+def test_four_berries_ask_two_separate_questions():
+    from ecosystem.experiment import CONDITIONS
+    cfg = replace(CFG, **CONDITIONS["four berries"])
+    w = World(cfg, 0, reproduce=False)
+    assert np.bincount(w.water.berry_kind).tolist() == [cfg.n_berries // 4] * 4
+    seen, eaten = set(), np.arange(4.)
+    w.water.eat_berries = lambda pos, reach: np.tile(eaten, (len(pos), 1))
+    for _ in range(300):
+        w.tally.clear()
+        w.step()
+        n = w.tally["grazer_steps"]
+        assert w.good_now.tolist() == [w.day, not w.day, w.warm, not w.warm]
+        assert w.tally["good_berries"] == n * eaten[w.good_now].sum() and w.tally["bad_berries"] == n * eaten[~w.good_now].sum()
+        seen.add((w.day, w.warm))
+    assert len(seen) == 4
+    i = np.flatnonzero(w.alive)[:5]
+    w.genes.acuity[i] = 1
+    w.water.more_scents[:] = np.array([1, 0])[:, None, None]        # only C smells
+    s = w._sense(i)
+    assert np.allclose(s[:, SENSORS.index("food level")], np.log1p(8), atol=1e-4) and not s[:, SENSORS.index("sugar level")].any()
+    with pytest.raises(ValueError):
+        World(replace(cfg, learning=True), 0)
