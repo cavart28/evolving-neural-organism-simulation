@@ -248,6 +248,9 @@ def mutate(rng: np.random.Generator, parents: Genomes, cfg: EcoConfig) -> Genome
         np.clip(g.pace, cfg.slowest_pace, 1, out=g.pace)
     if cfg.linger_sd:
         g.linger = np.clip(g.linger + rng.normal(0, cfg.linger_sd, g.linger.shape), 0, 1).astype(np.float32)
+    if cfg.gate_change:
+        new = rng.random(g.gate.shape) < cfg.gate_change
+        g.gate = np.where(new, np.where(g.gate < 0, rng.integers(0, N_IN, g.gate.shape), -1), g.gate).astype(np.int16)
 
     g.body += rng.normal(0, cfg.body_sd, g.body.shape)
     np.clip(g.body, (0.4, 0, 0, 0, 0, 0), (1.8, cfg.max_spike, 1, 1, 1, 1), out=g.body)

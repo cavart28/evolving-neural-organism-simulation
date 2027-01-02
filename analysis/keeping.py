@@ -2,6 +2,7 @@
 PYTHONPATH=. python3 analysis/keeping.py evolve folder world seed [seed ...]      world: a name in reach.py, such as careful
 PYTHONPATH=. python3 analysis/keeping.py go_on folder world seed [seed ...]       20,000 steps more for the populations of round 67
 PYTHONPATH=. python3 analysis/keeping.py trust folder world seed [seed ...]       and 20,000 more for those of round 69
+PYTHONPATH=. python3 analysis/keeping.py gates folder world seed [seed ...]       and 20,000 more for those of trust.py founders
 PYTHONPATH=. python3 analysis/keeping.py read folder [folder ...]"""
 import json
 import logging
@@ -66,7 +67,8 @@ def read(folders: list) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    if sys.argv[1] in ("evolve", "go_on", "trust"):
-        {"evolve": evolve, "go_on": go_on, "trust": partial(go_on, founders="runs/exp67/big/{}_20000.npz")}[sys.argv[1]](Path(sys.argv[2]), sys.argv[3], list(map(int, sys.argv[4:])))
+    if sys.argv[1] in ("evolve", "go_on", "trust", "gates"):
+        {"evolve": evolve, "go_on": go_on, "trust": partial(go_on, founders="runs/exp67/big/{}_20000.npz"),
+         "gates": partial(go_on, founders="runs/exp81/founders/{}.npz")}[sys.argv[1]](Path(sys.argv[2]), sys.argv[3], list(map(int, sys.argv[4:])))
     else:
         read(sys.argv[2:])

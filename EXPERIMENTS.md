@@ -3097,3 +3097,28 @@ Predictions, written down before the run:
 1. "Own" wins: at least .65, the first memory in a neuron to do so.
 2. "Even" wins as well, at least .6, since there, too, the memory agrees with what the cell does while it smells. Then the harm in the earlier rounds came from the conflict and not from a lack of specialists.
 3. "Own, noisy" stays below .6, because the gate hardly hears anything.
+
+Results (`runs/exp80/owns.jsonl`, 12 races each, share of the descendants after 750, 1500, 2250 and 3000 steps):
+
+| Strength of the turning | share with memory against without | ahead | worlds 13 to 16 |
+|---|---|---|---|
+| own | .56 .61 .55 .54 ± .04 | 9 of 12 | .54 .64 .41 .56 |
+| even | .62 .64 .63 **.68 ± .04** | 11 of 12 | .56 .69 .70 .76 |
+| own, noisy nose | .49 .45 .43 .47 ± .04 | 6 of 12 | .57 .52 .39 .41 |
+
+1. **Wrong**: .54, not clearly above chance. 2. **Right**. 3. **Right**.
+
+"Even" is the first memory in a neuron that pays. It is one clear result among some fifteen kinds of memory neurons tried, but 11 of 12 races and more than four standard errors are more than that many tries give by luck. What the two that failed here tell:
+the specialists were not the whole story, since giving them their own memory did not help them much. Memory pays in those who turn to both berries. I do not know why. The
+neurons of rounds 82 and 83 came on top of the reflexes, so that everybody turned more than evolution had settled on, and here the turning stays as strong as it was on average. And the clean nose is needed.
+
+## Round 86: can evolution find the memory?
+The grazers of "even", with their clean nose and two gated neurons, but without memory: both neurons let go at once. Now `linger` can evolve, from 0, in steps of .05 per division, and gates come and go (`gate_change` .003 per neuron and division). In the
+control "deaf gates" everything mutates just the same but lingering does nothing. 20,000 steps, four worlds each (`analysis/trust.py founders`, then `analysis/keeping.py gates`, `runs/exp81`). Without lingering a gate holds no memory, so in the control gates are kept
+or lost by chance.
+
+Predictions, written down before the run:
+
+1. Gated neurons linger more than in the control at the end (`grazer_held`), in at least 3 of 4 worlds and by at least .15 on average.
+2. More gates are left than in the control.
+3. The noses get worse in both, and then the memory is worth less. If 1 fails, I expect this to be the reason.

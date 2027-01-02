@@ -87,6 +87,9 @@ class EcoConfig(Config):
     linger_sd: float = 0.0          # > 0: neurons can evolve to let go more slowly than they take in, as real ones do. Such a
                                     # neuron lingers on what it felt last until something new comes. This is how much that
                                     # changes per division, between 0 (the start) and 1 (never lets go)
+    linger_works: bool = True       # False: the gene does nothing, to see what chance alone does to it
+    gate_change: float = 0.0        # chance per neuron and division to lose its gate, or to gain one if it has none: a random
+                                    # sense that has to speak for the neuron to hear anything new
 
     # Gene exchange: a dividing cell can give its child genes of a neighbour of its species. How
     # often it does so is heritable (0..1).

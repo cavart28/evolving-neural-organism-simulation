@@ -5,6 +5,7 @@ import numpy as np
 
 from ecosystem.config import EcoConfig
 from ecosystem.genome import N_IN, mutate, random_genomes, think
+from ecosystem.world import World
 
 CFG = replace(EcoConfig(), linger_sd=0.05)
 
@@ -44,3 +45,27 @@ def test_a_gate_tells_nothing_to_hear_from_straight_ahead():
     a = np.tanh(1)
     assert np.allclose(follow(0.9, [1, 0, 0, 0], gate=[1, 0, 0, 1]), [a, 0.9 * a, 0.81 * a, 0], atol=1e-5)
     assert np.allclose(follow(0, [1, 1, 0], gate=[1, 0, 1]), [a, 0, 0], atol=1e-5)
+
+
+def test_gates_come_and_go_only_when_asked():
+    rng, every = np.random.default_rng(0), np.arange(400)
+    parents = random_genomes(rng, 400, CFG, hunter=False)
+    assert np.all(mutate(rng, parents[every], CFG).gate == -1)
+    some = replace(CFG, gate_change=0.1)
+    children = mutate(rng, parents[every], some)
+    assert 0.08 < (children.gate >= 0).mean() < 0.12 and children.gate.max() < N_IN
+    children.gate[:] = 3
+    assert 0.08 < (mutate(rng, children[every], some).gate < 0).mean() < 0.12
+
+
+def test_lingering_can_be_switched_off_without_touching_the_gene():
+    hidden = []
+    for works in (True, False):
+        world = World(replace(CFG, linger_works=works, linger_sd=0), 1)
+        world.genes.linger[:] = 1
+        world.step()
+        before = world.genes.linger.copy()
+        world.step()
+        assert before.all() and np.all(world.genes.linger == before)
+        hidden.append(world.hidden.copy())
+    assert np.abs(hidden[0] - hidden[1]).max() > 0.01

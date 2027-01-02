@@ -4,6 +4,7 @@ Slots 0..max_grazers-1 hold grazers, the rest hold hunters. Both use the same ki
 genome. As before there is no fitness score, only survival and division.
 """
 from collections import Counter
+from dataclasses import replace
 
 import numpy as np
 
@@ -574,6 +575,8 @@ class World:
         genes, hunter = self.genes[i], self.is_hunter[i]
         forgetful = self._lack(i, "memory")
         self.hidden[i[forgetful]], genes.pace[forgetful] = 0, 1
+        if not self.cfg.linger_works:
+            genes = replace(genes, linger=np.zeros_like(genes.linger))
         self.hidden[i], self.motors[i] = think(genes, self._sense(i), self.hidden[i], self.pull, self.bite)
         thrust, strike = np.maximum(self.motors[i, 0], 0), np.maximum(self.motors[i, 2], 0)
         speed, spike, armour = genes.body.T[:3]
@@ -700,6 +703,9 @@ class World:
             row[f"{name}_senses"] = (g.acuity > 0).sum(1).mean() if len(live) else 0
             row[f"{name}_echo"] = g.echo.mean() if len(live) else 0
             row[f"{name}_linger"] = g.linger[g.active].mean() if len(live) else 0
+            gated = g.active & (g.gate >= 0)
+            row[f"{name}_gates"] = gated.sum(1).mean() if len(live) else 0
+            row[f"{name}_held"] = g.linger[gated].mean() if gated.any() else 0      # how well gated neurons remember
             row[f"{name}_trust"] = np.exp(np.log(g.trust).mean()) if len(live) else 0
             for k, trait in enumerate(("speed", "spike", "armour", "learning", "pain", "mixing")):
                 row[f"{name}_{trait}"] = g.body[:, k].mean() if len(live) else 0
